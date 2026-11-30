@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b3997066db69a952bd6f352b0e208ac914191e015e62c72bbe4f3cab396d8de1 -->
+<!-- input sha256 7513156f9aaff9ca6dd90c5b3dd64492463d653b133c9497fb69f754a5194cbd -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -318,7 +318,7 @@ of either gap does (established, [spec] Table 7-3, PDF 165).
 Which half of a 64-bit store reaches a 32-bit window-offset register is
 unknown. No shipped software or published source depends on it, as far as the
 constant-address scan shows. The scan records only 4-byte stores to the source
-and drawing window-offset registers (generated/inventory/mmio.tsv). Routes tried: [spec]
+and drawing window-offset registers (generated/inventory/mmio.jsonl). Routes tried: [spec]
 Table 7-3 and Table 7-9, which give no store-width rule for these words, and the
 public NetBSD driver, which writes both offsets with 32-bit stores (inferred,
 software expectation). Not checked: whether a copy loop stores doublewords across
@@ -367,7 +367,7 @@ Array of 3 registers, stride 4.
 
 Table 7-3 lists each GL vertex word as 32 bits, non-global and write-only, in 13.6 fixed point (established, [spec] PDF 166). The GL-mode text on PDF 197 instead gives 13.4 unsigned fixed point over [0, 2^13) (established). The feature list on PDF 159 gives 6-bit subpixel precision, which fits the 13.6 reading. The two engine descriptions conflict. Which one the engine implements is unknown.
 
-Start-alias stores (inferred, software expectation, generated/inventory/mmio.tsv). The scan records 32-bit stores through the start alias of the x and y words of Vertex.GL[0] and Vertex.GL[1]. It records 64-bit alias stores to Vertex.GL[0].x and Vertex.GL[1].x as well, and no alias store to any Vertex.GL[2] word. The 64-bit alias stores are not explained, so the alias width is unsettled.
+Start-alias stores (inferred, software expectation, generated/inventory/mmio.jsonl). The scan records 32-bit stores through the start alias of the x and y words of Vertex.GL[0] and Vertex.GL[1]. It records 64-bit alias stores to Vertex.GL[0].x and Vertex.GL[1].x as well, and no alias store to any Vertex.GL[2] word. The 64-bit alias stores are not explained, so the alias width is unsettled.
 
 Readback extents (inferred, software expectation). The shipped GL readback routine writes inclusive pixel indices, not the half-open edges of the
 scissor: the far x is the start x plus the programmed copy width minus one,

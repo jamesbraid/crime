@@ -1,0 +1,166 @@
+{
+  "elf_images": 55,
+  "families": {
+    "000906c6bec027d7": 16,
+    "7c5fa717c78a6886": 15,
+    "a7f8e79c899b9a1f": 76,
+    "ce484dcffeb409ea": 504,
+    "e6920726c7de4809": 76,
+    "ff9eab1ced7158f1": 504
+  },
+  "images": 82,
+  "key": "56334a4343128405f9dbb6dd763e56f150ad182c81134624a92181bc79fbf1ca",
+  "parts": {
+    "config": "060a4359e71169e4e3b6ad38ef4629efad16bea8cc967fa501229da6208c6d7d",
+    "families": "3d07930a2878ee1af2452afae9991bbf8ed032042a0f629851cd1cb6dea2163b",
+    "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "manifest": "37867dc1ef46ce2954eaddab1b8ff3a59a186822e2c3e1e8a338351c76430055",
+    "schema": 1,
+    "tool": "5e01ece926e4a87b3b6d4fd065d7388fa1a60daa05f809e21da1357754b912c7",
+    "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32"
+  },
+  "resolved_sites": 5165,
+  "root_files": 71,
+  "rows": {
+    "binaries": 82,
+    "functions": 17280,
+    "ioctls": 42,
+    "mmio": 171,
+    "spec-registers": 234,
+    "tokens": 83,
+    "ucode": 0
+  },
+  "schema": 1,
+  "scope_report": [
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "MIPS CPU exception vectors, TLB refill handlers and TLB maintenance: no graphics register, token or ioctl use",
+      "rows": 88,
+      "rule": 1
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "MIPS floating-point unit emulation and FPU state handling: no graphics register, token or ioctl use",
+      "rows": 54,
+      "rule": 2
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "CPU cache maintenance primitives: no graphics register, token or ioctl use",
+      "rows": 55,
+      "rule": 3
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Generic C library, memory copy, user-access and checksum routines: no graphics register, token or ioctl use",
+      "rows": 59,
+      "rule": 4
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Generic kernel atomics, locks, semaphores and interrupt-priority-level helpers: no graphics register, token or ioctl use",
+      "rows": 79,
+      "rule": 5
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "CPU counter, kernel clock, time-of-day, timeout and delay routines: no graphics register, token or ioctl use",
+      "rows": 75,
+      "rule": 6
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "CPU performance-counter and branch-prediction control: no graphics register, token or ioctl use",
+      "rows": 62,
+      "rule": 7
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Flash ROM, NVRAM, firmware-call and environment-variable routines: no graphics register, token or ioctl use",
+      "rows": 46,
+      "rule": 8
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Context switch, thread start-up, signal delivery and debugger-trap routines: no graphics register, token or ioctl use",
+      "rows": 29,
+      "rule": 9
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Kernel memory-map bookkeeping and CPU hot-plug routines: no graphics register, token or ioctl use",
+      "rows": 26,
+      "rule": 10
+    },
+    {
+      "binaries": "usr/gfx/arch/GENERIC/Xsgi",
+      "reason": "X protocol request dispatch and byte-swapped dispatch of the generic server; none reaches CRIME or GBE registers or an ioctl",
+      "rows": 752,
+      "rule": 11
+    },
+    {
+      "binaries": "usr/gfx/arch/GENERIC/Xsgi",
+      "reason": "X keyboard extension: keymap and keyboard state, not display hardware",
+      "rows": 110,
+      "rule": 12
+    },
+    {
+      "binaries": "usr/gfx/arch/GENERIC/Xsgi",
+      "reason": "Low-bandwidth X proxy extension, session-manager protocol, authorisation, security and record extensions, host access control: network and policy code",
+      "rows": 286,
+      "rule": 13
+    },
+    {
+      "binaries": "usr/gfx/arch/GENERIC/Xsgi",
+      "reason": "Font loading, font-file formats, font-server client and decompression: no display hardware access",
+      "rows": 210,
+      "rule": 14
+    },
+    {
+      "binaries": "usr/gfx/arch/GENERIC/Xsgi",
+      "reason": "Synchronisation, multi-screen, double-buffer, multibuffer, printing, shared-memory and screen-saver extensions: software state, no register or ioctl access",
+      "rows": 103,
+      "rule": 15
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "R10000/R4000-family cache-error and secondary-cache ECC handling (error vectors, tag and data correction, error logging and printing): CPU code that reads the processor's own cache and error registers, with no graphics register, token or ioctl use",
+      "rows": 42,
+      "rule": 16
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Generic CPU and FPU helpers (single-instruction coprocessor-0 register accessors, FPU conversion and arithmetic emulation, MIPS instruction decoding, time-of-day conversion): no graphics register, token or ioctl use",
+      "rows": 25,
+      "rule": 17
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
+      "reason": "Generic kernel and board-support leaf routines (empty stubs and constant returns, software-interrupt and processor-state helpers, block fill and copy, fault-recovery and memory-probe helpers, front-panel LED and system-identity routines, diagnostic printing, assertion failure, power button, profiling tick, the zero-fill and copy entry points of the block routines and the software trap vector alias): each body read in full, with no CRIME or GBE register, token or ioctl use",
+      "rows": 52,
+      "rule": 18
+    },
+    {
+      "binaries": "usr/gfx/setmon",
+      "reason": "C start-up, profiling hook and empty initialiser stub of the executable: no graphics register, token or ioctl use",
+      "rows": 3,
+      "rule": 19
+    }
+  ],
+  "sha256": {
+    "binaries.jsonl": "3ae80cd0c625d1d8a32f979dca72ce2aefe7957642906b31a865d68725350d18",
+    "families-check.jsonl": "54907f6811dbe8a4d9f039932b0331751d0eb20b97f3cfce7c18ca1ba43e7514",
+    "functions.jsonl": "a6aa6ba9f9fa2d7ef1096c6499912efe0ef52db1767af7c6efd6412fe7ad9b38",
+    "ioctls.jsonl": "7346cb2a45bc0229927787a7649b48732ee571284278fa49da0345eb220ba1c2",
+    "mmio.jsonl": "54d1540cc437e28d5e4697b070b980632a63b5a863ad5c9efd2a318ae9f3f1cb",
+    "spec-registers.jsonl": "770ddd8cb111538cdde4978f5af0458c68ca59ecbb61df502080202c816411f4",
+    "tokens.jsonl": "55fa3959dfd47cff6c77cc0bbffd19f8fcdeabe76269920f001fcdb8fac2588b",
+    "ucode.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "truncated": [],
+  "unresolved_by_window": {
+    "GBE": 20,
+    "RE": 31
+  },
+  "unresolved_sites": 51
+}
