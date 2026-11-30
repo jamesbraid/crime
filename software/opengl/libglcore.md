@@ -1028,14 +1028,14 @@ One entry each, for routines of the N32 build that were read from first instruct
   Otherwise it calls `ioctl` and keeps the result.
   A nonzero result with the dump word nonzero calls `perror` with `__glCrmTexIoctl Error`; with the dump word zero it returns -1 at once.
   With the dump word nonzero it prints one line after success or failure, chosen by the request.
-  Request 22017 (0x5601) prints the texture allocate request with the argument words at +4, +8, +0 and +12.
-  Request 22018 prints the texture dealloc request with the argument itself.
-  Request 22019 (0x5603) prints the texture define request with the words at +0, +4 and +8, then a second line with the six words at +12, +16, +20, +24, +28 and +32.
+  Request 22017 (0x5601) prints `CRIME_TEX_ALLOC` with the argument words at +4, +8, +0 and +12.
+  Request 22018 prints `CRIME_TEX_DEALLOC` with the argument itself.
+  Request 22019 (0x5603) prints `CRIME_TEX_DEFINE` with the words at +0, +4 and +8, then a second line with the six words at +12, +16, +20, +24, +28 and +32.
   Other requests print nothing.
   It returns 0 when the `ioctl` result was zero and -1 otherwise, chosen by `movz` in the return's delay slot.
 - `texIoctlBind` in `usr/gfx/arch/IP32CRM32/libGLcore.so`: binds a texture slot through the driver, a 120-byte routine at 0xd96e540. Established.
   The arguments are the context and the slot number, which it keeps on the stack.
-  With the dump word at gp-21560 nonzero it first prints `the texture ioctl bind request: slotId %d`.
+  With the dump word at gp-21560 nonzero it first prints `CRIME_TEX_IOCTL_BIND: slotId %d`.
   It calls `ioctl` with the descriptor at context +31504, request 22096 (0x5650) and the address of the saved slot number.
   A nonzero result calls `perror` with `GL Error : texIoctlBind ` whatever the dump word is, and returns -1.
   A zero result returns 0. It writes no engine register.
