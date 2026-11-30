@@ -16,7 +16,7 @@ graphics family or from an emulator fills a gap in another.
 ## Labels
 
 Every fact is **established** (read in full from a published document, a capture, a shipped binary,
-the public IRIX source tree cited by path, or public open-source code cited by project, revision and
+the public IRIX source tree, or public open-source code cited by project, revision and
 file), **inferred** (a reasoned reading, with the reasoning) or **unknown**. Unlabelled means unknown.
 Established needs the whole function body or table. Readings built from call lists, register-store
 summaries, a sibling build or a name are inferred. An entry not yet checked against its source ends
@@ -25,6 +25,8 @@ reformat an entry to change its grade. Independent audits sample entries against
 their measured rates are published beside the coverage figures.
 
 ## Evidence order
+
+IRIX source rules: `retools/docs/irix-source.md`.
 
 Take a register or behaviour fact from the highest source that states it and grade it by that source:
 the public IRIX source tree (`irix-657m-src`), then shipped binaries, then public Linux, NetBSD and
