@@ -2,6 +2,10 @@
 
 # software
 
+| Page | Title | Summary |
+|---|---|---|
+| [renderer-poll-sites.md](renderer-poll-sites.md) | What the shipped O2 software does while the renderer is busy: every poll site and what a late completion changes | Where the IRIX 6.5.30 O2 kernel, OpenGL driver and X module read the renderer status word, wait for interface-buffer... |
+
 ## kernel
 
 | Page | Title | Summary |
