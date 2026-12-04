@@ -141,7 +141,7 @@ Not covered by any site: how long the engine takes for real work. No shipped sof
 
 ## Still unknown, and what would settle it
 
-- Whether the empty interrupt (input 25) is level-sensitive and whether it asserts below or at the programmed threshold. No shipped code depends on the difference beyond the sleep in `crmFifoWait`. Settle by the specification's interrupt table text or a later specification revision; the kernel handlers (0x0..0x118) were read and do not compare the level.
+- Whether the empty interrupt (input 25) asserts below or at the programmed threshold. That it is level-triggered is established by the CRIME specification's interrupt table (pp. 106-112: renderer causes 22-24 edge, 25-27 level, all on IP2), as recorded in the QEMU CRIME manual page. No shipped code depends on the threshold detail beyond the sleep in `crmFifoWait`.
 - Whether `+0x20c4`, saved after idle in `crimePcxSwap` (0x2fe4), is rendering-modified state (a line-stipple position) and not only a stored pattern. Settle by tracing the OpenGL line-stipple set-up that writes the shadow slot at offset 0x1f0, bit 0 (the `__glCrmPickAllProcs` spin guards it).
 - The caller-by-caller handling of `crmFifoWait` and `crmIdleWait` failure in `crime_tp.o` (six `crmFifoWait` sites, five idle sites) and the two libGLcore `0x5605` callers that may pass flag bit 6: read each call's result branch.
 - Whether any CPU loop reads tile memory in the X module (the `cfb32` routines in `crm.so` and the four chunks of ioctl `0x55fc`): read the callers of `ddv_mappfns`-mapped chunks' consumers in `crm.so` (`crmMapGbe`, `getFBConsumption` are named senders).
