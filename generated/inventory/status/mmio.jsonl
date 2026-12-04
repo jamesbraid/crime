@@ -33,8 +33,8 @@
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":32,"section":"Register entries whose sites need more than three names","state":"Done"}
 {"doc":"devices/re/memory.md#crime-registers-by-access-site-6530","grade":"understood","row":33,"section":"CRIME registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/re/memory.md#crime-registers-by-access-site-6530","grade":"understood","row":34,"section":"CRIME registers by access site (6.5.30)","state":"Done"}
-{"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":35,"section":"GBE registers by access site (6.5.30)","state":"Done"}
-{"doc":"devices/gbe/gbe.md#registers-the-base-kernel-touches-at-shutdown-early_gbe_stop","grade":"understood","row":36,"section":"Registers the base kernel touches at shutdown (`early_gbe_stop`)","state":"Done"}
+{"doc":"devices/gbe/gbe.md#reset-state-rev-11-gbe-spec-pp-36-47","grade":"understood","row":35,"section":"Reset state (rev 1.1, [gbe-spec] pp. 36-47)","state":"Done"}
+{"doc":"devices/gbe/gbe.md#conversion-in-crmloadtimingtable-established-from-the-disassembly","grade":"understood","row":36,"section":"Conversion in `crmLoadTimingTable` (established from the disassembly)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":37,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":38,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#specification-registers-by-irix-use","grade":"understood","row":39,"section":"Specification registers by IRIX use","state":"Done"}
@@ -75,7 +75,7 @@
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":74,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":75,"section":"Register roles","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":76,"section":"Register roles","state":"Done"}
-{"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":77,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
+{"doc":"devices/re/memory.md#rendering-tlb-formats","grade":"understood","row":77,"section":"Rendering TLB formats","state":"Done"}
 {"doc":"devices/re/memory.md#rendering-tlb-formats","grade":"understood","row":78,"section":"Rendering TLB formats","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":79,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":80,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
@@ -109,7 +109,7 @@
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":108,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":109,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":110,"section":"Register roles","state":"Done"}
-{"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":111,"section":"Register roles","state":"Done"}
+{"doc":"software/opengl/opengl.md#transfer-step-colour-and-mask-words","grade":"understood","row":111,"section":"Transfer-step, colour and mask words","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":112,"section":"Register roles","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":113,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":114,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}

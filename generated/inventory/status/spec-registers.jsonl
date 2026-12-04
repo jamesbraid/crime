@@ -30,7 +30,7 @@
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":29,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":30,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":31,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
-{"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":32,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
+{"doc":"devices/re/memory.md#rendering-tlb-formats","grade":"understood","row":32,"section":"Rendering TLB formats","state":"Done"}
 {"doc":"devices/re/memory.md#rendering-tlb-formats","grade":"understood","row":33,"section":"Rendering TLB formats","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":34,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":35,"section":"Constant words by register","state":"Done"}
@@ -62,7 +62,7 @@
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":61,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":62,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":63,"section":"Register roles","state":"Done"}
-{"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":64,"section":"Register roles","state":"Done"}
+{"doc":"software/opengl/opengl.md#transfer-step-colour-and-mask-words","grade":"understood","row":64,"section":"Transfer-step, colour and mask words","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"understood","row":65,"section":"Register roles","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":66,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":67,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
@@ -120,8 +120,8 @@
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":119,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#register-roles","grade":"no-software-dependency","row":120,"section":"Register roles","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":121,"section":"Constant words by register","state":"Done"}
-{"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":122,"section":"GBE registers by access site (6.5.30)","state":"Done"}
-{"doc":"devices/gbe/gbe.md#registers-the-base-kernel-touches-at-shutdown-early_gbe_stop","grade":"understood","row":123,"section":"Registers the base kernel touches at shutdown (`early_gbe_stop`)","state":"Done"}
+{"doc":"devices/gbe/gbe.md#reset-state-rev-11-gbe-spec-pp-36-47","grade":"understood","row":122,"section":"Reset state (rev 1.1, [gbe-spec] pp. 36-47)","state":"Done"}
+{"doc":"devices/gbe/gbe.md#conversion-in-crmloadtimingtable-established-from-the-disassembly","grade":"understood","row":123,"section":"Conversion in `crmLoadTimingTable` (established from the disassembly)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#reset-state-rev-11-gbe-spec-pp-36-47","grade":"understood","row":124,"section":"Reset state (rev 1.1, [gbe-spec] pp. 36-47)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":125,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":126,"section":"GBE registers by access site (6.5.30)","state":"Done"}
