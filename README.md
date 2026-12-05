@@ -10,15 +10,15 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
-| binaries | 82 | 0 | 1 | 81 | 98.8 | - |
-| functions | 14184 | 531 | 8818 | 4835 | 34.1 | 15124 (5446) |
+| binaries | 86 | 4 | 1 | 81 | 94.2 | - |
+| functions | 15447 | 1794 | 8818 | 4835 | 31.3 | 16387 (5446) |
 | mmio | 171 | 0 | 0 | 171 | 100.0 | - |
 | tokens | 83 | 0 | 0 | 83 | 100.0 | - |
 | ioctls | 42 | 0 | 0 | 42 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 234 | 0 | 0 | 234 | 100.0 | - |
 
-Checklist key `2cce08bce975` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy 81fd01049e3d.
+Checklist key `397191c3ec16` (86 files in scope); cross-workspace check: kona 06a887515e17, odsy 81fd01049e3d.
 <!-- re-status:end -->
 
 CRIME is the O2's memory controller and its 2D/3D rendering engine in one chip. The O2 has no video memory of

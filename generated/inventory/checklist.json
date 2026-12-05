@@ -1,5 +1,5 @@
 {
-  "elf_images": 55,
+  "elf_images": 60,
   "families": {
     "000906c6bec027d7": 16,
     "7c5fa717c78a6886": 15,
@@ -8,10 +8,10 @@
     "e6920726c7de4809": 76,
     "ff9eab1ced7158f1": 504
   },
-  "images": 82,
-  "key": "2cce08bce9751472bee8605e3aa4c414cc08334bbc7b826d94396462078b3507",
+  "images": 86,
+  "key": "397191c3ec1675d48449234a34ecb22767365dd1eaf2109b878e8c19c906b6b2",
   "parts": {
-    "config": "060a4359e71169e4e3b6ad38ef4629efad16bea8cc967fa501229da6208c6d7d",
+    "config": "87df4adfaeb93e4d4d39981a0ee62acaf68bf83fea4b36bd72fa36b6f38e4929",
     "families": "3d07930a2878ee1af2452afae9991bbf8ed032042a0f629851cd1cb6dea2163b",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "manifest": "37867dc1ef46ce2954eaddab1b8ff3a59a186822e2c3e1e8a338351c76430055",
@@ -22,8 +22,8 @@
   "resolved_sites": 5165,
   "root_files": 71,
   "rows": {
-    "binaries": 82,
-    "functions": 17280,
+    "binaries": 86,
+    "functions": 18543,
     "ioctls": 42,
     "mmio": 171,
     "spec-registers": 234,
@@ -148,9 +148,9 @@
     }
   ],
   "sha256": {
-    "binaries.jsonl": "3ae80cd0c625d1d8a32f979dca72ce2aefe7957642906b31a865d68725350d18",
+    "binaries.jsonl": "dac0ed34581c5794989d93b2851b5c18a5f534f14f5d45478e0650b20ae860ac",
     "families-check.jsonl": "54907f6811dbe8a4d9f039932b0331751d0eb20b97f3cfce7c18ca1ba43e7514",
-    "functions.jsonl": "a6aa6ba9f9fa2d7ef1096c6499912efe0ef52db1767af7c6efd6412fe7ad9b38",
+    "functions.jsonl": "0d0d4510f56dcbd880105d4567d8b8e5bed11ae4b947c3b8fcd98a62a15526bf",
     "ioctls.jsonl": "7346cb2a45bc0229927787a7649b48732ee571284278fa49da0345eb220ba1c2",
     "mmio.jsonl": "54d1540cc437e28d5e4697b070b980632a63b5a863ad5c9efd2a318ae9f3f1cb",
     "spec-registers.jsonl": "770ddd8cb111538cdde4978f5af0458c68ca59ecbb61df502080202c816411f4",

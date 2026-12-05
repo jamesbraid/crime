@@ -1,10 +1,7 @@
 {"doc":"references/binaries.md#diagnostics","grade":"understood","row":0,"section":"Diagnostics","state":"Done"}
 {"doc":"references/binaries.md#diagnostics","grade":"understood","row":1,"section":"Diagnostics","state":"Done"}
-{"doc":"references/binaries.md#diagnostics","grade":"located","row":2,"section":"Diagnostics","state":"Partial"}
-{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":3,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
-{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":4,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
-{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":5,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
-{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":6,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
+{"doc":"references/binaries.md#diagnostics","grade":"located","row":5,"section":"Diagnostics","state":"Partial"}
+{"doc":"devices/vice/vice.md#microcode-shipped-with-the-irix-installation-media","grade":"named-only","row":6,"section":"Microcode shipped with the IRIX installation media","state":"To do"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":7,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":8,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":9,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
@@ -21,17 +18,17 @@
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":20,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":21,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":22,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
-{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":23,"section":"OpenGL and the X server","state":"Done"}
-{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":24,"section":"OpenGL and the X server","state":"Done"}
-{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":25,"section":"OpenGL and the X server","state":"Done"}
-{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":26,"section":"OpenGL and the X server","state":"Done"}
+{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":23,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
+{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":24,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
+{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":25,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
+{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":26,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":27,"section":"OpenGL and the X server","state":"Done"}
-{"doc":"software/kernel/functions.md#kernel-routines-one-entry-each-gfxo","grade":"understood","row":28,"section":"Kernel routines, one entry each (`gfx.o`)","state":"Done"}
-{"doc":"references/binaries.md#display-configuration-tools","grade":"understood","row":29,"section":"Display configuration tools","state":"Done"}
-{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":30,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
-{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":31,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
-{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":32,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
-{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":33,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
+{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":28,"section":"OpenGL and the X server","state":"Done"}
+{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":29,"section":"OpenGL and the X server","state":"Done"}
+{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":30,"section":"OpenGL and the X server","state":"Done"}
+{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":31,"section":"OpenGL and the X server","state":"Done"}
+{"doc":"software/kernel/functions.md#kernel-routines-one-entry-each-gfxo","grade":"understood","row":32,"section":"Kernel routines, one entry each (`gfx.o`)","state":"Done"}
+{"doc":"references/binaries.md#display-configuration-tools","grade":"understood","row":33,"section":"Display configuration tools","state":"Done"}
 {"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":34,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
 {"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":35,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
 {"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":36,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
@@ -54,12 +51,12 @@
 {"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":53,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
 {"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":54,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
 {"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":55,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
-{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":56,"section":"OpenGL and the X server","state":"Done"}
-{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":57,"section":"OpenGL and the X server","state":"Done"}
-{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":58,"section":"Video and image-conversion libraries","state":"Done"}
-{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":59,"section":"Video and image-conversion libraries","state":"Done"}
-{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":60,"section":"Video and image-conversion libraries","state":"Done"}
-{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":61,"section":"Video and image-conversion libraries","state":"Done"}
+{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":56,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
+{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":57,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
+{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":58,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
+{"doc":"references/binaries.md#format-file-entries-usrgfxucodecrmvof","grade":"understood","row":59,"section":"Format file entries (`usr/gfx/ucode/CRM/vof/`)","state":"Done"}
+{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":60,"section":"OpenGL and the X server","state":"Done"}
+{"doc":"references/binaries.md#opengl-and-the-x-server","grade":"understood","row":61,"section":"OpenGL and the X server","state":"Done"}
 {"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":62,"section":"Video and image-conversion libraries","state":"Done"}
 {"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":63,"section":"Video and image-conversion libraries","state":"Done"}
 {"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":64,"section":"Video and image-conversion libraries","state":"Done"}
@@ -79,4 +76,8 @@
 {"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":78,"section":"Video and image-conversion libraries","state":"Done"}
 {"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":79,"section":"Video and image-conversion libraries","state":"Done"}
 {"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":80,"section":"Video and image-conversion libraries","state":"Done"}
-{"doc":"references/binaries.md#diagnostics","grade":"understood","row":81,"section":"Diagnostics","state":"Done"}
+{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":81,"section":"Video and image-conversion libraries","state":"Done"}
+{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":82,"section":"Video and image-conversion libraries","state":"Done"}
+{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":83,"section":"Video and image-conversion libraries","state":"Done"}
+{"doc":"references/binaries.md#video-and-image-conversion-libraries","grade":"understood","row":84,"section":"Video and image-conversion libraries","state":"Done"}
+{"doc":"references/binaries.md#diagnostics","grade":"understood","row":85,"section":"Diagnostics","state":"Done"}
