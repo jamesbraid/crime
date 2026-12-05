@@ -9,14 +9,14 @@
     "ff9eab1ced7158f1": 504
   },
   "images": 82,
-  "key": "2cce08bce9751472bee8605e3aa4c414cc08334bbc7b826d94396462078b3507",
+  "key": "1a9335a0deed990bd7a78d02b6558b73b3d144c88d2cf29bfd02a548791026d3",
   "parts": {
     "config": "060a4359e71169e4e3b6ad38ef4629efad16bea8cc967fa501229da6208c6d7d",
     "families": "3d07930a2878ee1af2452afae9991bbf8ed032042a0f629851cd1cb6dea2163b",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "manifest": "37867dc1ef46ce2954eaddab1b8ff3a59a186822e2c3e1e8a338351c76430055",
-    "schema": 1,
-    "tool": "48502a8bc1625bc553f4dc3f3c92e73482928f5160cad9c846ea495781eb660f",
+    "schema": 2,
+    "tool": "27a090eb69d59d06f835b7277e8b23402412e6b047f1089c0ffa55b3d4acd571",
     "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32; pefile 2024.8.26; capstone 5.0.6"
   },
   "resolved_sites": 5165,
@@ -30,7 +30,7 @@
     "tokens": 83,
     "ucode": 0
   },
-  "schema": 1,
+  "schema": 2,
   "scope_report": [
     {
       "binaries": "usr/cpu/sysgen/IP32boot/kernel.o",
@@ -150,7 +150,7 @@
   "sha256": {
     "binaries.jsonl": "3ae80cd0c625d1d8a32f979dca72ce2aefe7957642906b31a865d68725350d18",
     "families-check.jsonl": "54907f6811dbe8a4d9f039932b0331751d0eb20b97f3cfce7c18ca1ba43e7514",
-    "functions.jsonl": "a6aa6ba9f9fa2d7ef1096c6499912efe0ef52db1767af7c6efd6412fe7ad9b38",
+    "functions.jsonl": "a56a6d5ae745ef069ddcc0e3ef5ff0e71a8d153f7ea31412d24d04fdf1d34af9",
     "ioctls.jsonl": "7346cb2a45bc0229927787a7649b48732ee571284278fa49da0345eb220ba1c2",
     "mmio.jsonl": "54d1540cc437e28d5e4697b070b980632a63b5a863ad5c9efd2a318ae9f3f1cb",
     "spec-registers.jsonl": "770ddd8cb111538cdde4978f5af0458c68ca59ecbb61df502080202c816411f4",
