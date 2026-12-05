@@ -22,7 +22,7 @@
     {"group": "tools", "role": "shared-tool", "paths": ["usr/gfx/gfxinit", "usr/gfx/setmon"]},
     {"group": "video-formats", "role": "board-data", "paths": ["usr/gfx/ucode/CRM/vof"]},
     {"group": "standalone", "role": "board-diagnostic", "paths": ["sbin/stand/ide.IP32", "sbin/stand/symmon.IP32", "usr/sbin/Confidence/dualchannel"]},
-    {"group": "firmware", "role": "board-firmware", "arch": "mips", "layout": "sgi-prom", "paths": ["usr/cpu/firmware/ip32prom.image"]}
+    {"group": "firmware", "role": "board-firmware", "paths": ["usr/cpu/firmware/ip32prom.image"]}
   ],
   "exclude": [],
   "scope": [
