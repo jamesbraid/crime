@@ -47,7 +47,7 @@ What a driver has to reproduce to feed the engine the way the 6.5.30 N32 `libGLc
 
 The caller of the set-up routine (`__glRenderFlatTriangle` `0x0d934960`; the one-face, smooth and strip variants at `0x0d934bc4`, `0x0d934e00`, `0x0d93504c` and `0x0d935240` repeat the same compares and arithmetic) prepares three things before any engine write (established, all five read):
 
-1. It sorts the three vertices by window y, the float at vertex +132, with strict less-than compares, by a swap or a rotation. Call the sorted vertices V1, V2, V3, so y1 <= y2 <= y3. The routine remembers whether the permutation was odd; that parity only feeds the face-culling test.
+1. It sorts the three vertices by window y, the float at vertex +132, with strict less-than compares, by a swap or a rotation. Call the sorted vertices V1, V2, V3, so y1 <= y2 <= y3. The routine remembers whether the permutation was odd; the parity only selects an entry of a byte table at gc+30516 that is compared with gc+30521 (inferred to be the face-culling test).
 2. It stores `x1 - x3` at gc+30180, `x2 - x3` at +30184, `y1 - y3` at +30188 and `y2 - y3` at +30192, and the area term `D = (x1 - x3)(y2 - y3) - (x2 - x3)(y1 - y3)` at +30176 (the `msub.s` at `0x0d934a68`). A zero D returns without any engine write.
 3. It passes the set-up routine the three vertices in sorted order and a fifth argument that is 1 when D is positive and 0 when it is negative (`movt` on the compare, `0x0d934a8c`).
 
@@ -90,7 +90,7 @@ The start alias adds `0x800` to a register offset and commits the primitive afte
 | Smooth RGBA Z | `0x0d936f2c` | the RGBA writes with Bs `+0x20e8` and As `+0x20ec` plain, then `+0x21d0`, `+0x21d8` | Depth.Zs alias `+0x29c8` |
 | General and textured (`__glCrmFillTriangle`) | `0x0d9372b0` | Primitive, three Vertex.GL, the shade, depth and fog groups the state word selects, then for a textured triangle `+0x2134`, `+0x2138` to `+0x215c`, Sqs `+0x2120`, Tqs `+0x2128` | Texture.Qs alias `+0x2930`; an untextured triangle (state bit 3 clear) writes zero to PixPipeNull alias `+0x29f0` |
 
-Slopes always go to the plain registers; only the last write uses the alias. The flat routines never write a slope. The routines test no FIFO space (see Flow control).
+Slopes always go to the plain registers; only the last write uses the alias. The flat colour routines write no colour slope; Flat Z writes the two depth slopes. The routines test no FIFO space (see Flow control).
 
 ### Clearing the depth buffer
 
