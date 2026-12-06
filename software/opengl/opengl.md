@@ -51,7 +51,7 @@ The caller of the set-up routine (`__glRenderFlatTriangle` `0x0d934960`; the one
 2. It stores `x1 - x3` at gc+30180, `x2 - x3` at +30184, `y1 - y3` at +30188 and `y2 - y3` at +30192, and the area term `D = (x1 - x3)(y2 - y3) - (x2 - x3)(y1 - y3)` at +30176 (the `msub.s` at `0x0d934a68`). A zero D returns without any engine write.
 3. It passes the set-up routine the three vertices in sorted order and a fifth argument that is 1 when D is positive and 0 when it is negative (`movt` on the compare, `0x0d934a8c`).
 
-Every set-up routine (`__glCrmFlatTriangle` `0x0d936410` and the seven smooth and Z variants after it, and `__glCrmFillTriangle` `0x0d9372b0`) then picks the edge type and the start vertex with the same four-way test of the sign bit of `x1 - x3` (`bgez` on the word at gc+30180) and the fifth argument (established; the branch and `movn`/`movz` sequences at `0x0d93641c`, `0x0d936518`, `0x0d9366b8`, `0x0d9367e0` and the same place in each sibling):
+Every set-up routine (`__glCrmFlatTriangle` `0x0d936410` and the seven smooth and Z variants after it, and `__glCrmFillTriangle` `0x0d9372b0`) then picks the edge type with the same four-way test of the sign bit of `x1 - x3` (`bgez` on the word at gc+30180) and the fifth argument. The routines that evaluate starts (every one except the flat routine, for example FlatZ at `0x0d936518` to `0x0d936540`) pick the start vertex with the same test; the flat routine writes V1, V2, V3 and evaluates no start (established; the flat routine's `movn` at `0x0d93641c`, FlatZ's `movz` at `0x0d936540`, the `bnez` on the fifth argument at `0x0d9366b8`):
 
 | `x1 - x3` | D | Edge type (Primitive 17:16) | Start vertex |
 |---|---|---|---|
@@ -155,7 +155,7 @@ Established for the N32 build (`sw` is a 32-bit store, `sd` and `sdc1` 64-bit, `
 | Vertex.GL in the depth clears and `__glCrmFastRect` | `sw` of each of `+0x2080`, `+0x2084`, `+0x2088`, `+0x208c` | `0x0d94a6dc` to `0x0d94a738`, `0x0d966800` to `0x0d966818` |
 | Vertex.GL of a point | one `sdc1` of the x and y pair at `+0x2080` or, for the commit, the alias `+0x2880` | `0x0d95e284`, `0x0d95c4dc` |
 | Depth.func `+0x21c0` | `sw` | `0x0d94a16c`, `0x0d94a430` |
-| Depth.Zs `+0x21c8` and alias `+0x29c8` | `sdc1` (64-bit) | `0x0d936628`, `0x0d93668c`, `0x0d94a530` |
+| Depth.Zs `+0x21c8` and alias `+0x29c8` | 64-bit: `sdc1`, except two plain-Zs `sd` stores in `__glCrmDepthLine` (`0x0d93893c`, `0x0d938ab4`) | `0x0d936628`, `0x0d93668c`, `0x0d94a530` |
 | Depth.dzdx `+0x21d0`, dzdy `+0x21d8` | `sdc1` (64-bit) | `0x0d936600`, `0x0d936608`, `0x0d94a73c` |
 | Shade.Rs, Gs, Bs, As `+0x20e0` to `+0x20ec` and the slopes `+0x20f0` to `+0x210c` in triangle set-up | `swc1` (32-bit, one register per store) | `0x0d9368f4` to `0x0d936974`; the 64-bit pair stores of these registers belong to the line routines |
 | Shade.fgColor `+0x20d0` and alias `+0x28d0` | `sw` (packed RGBA) or `swc1` (colour index) | `0x0d9364d0`, `0x0d9364e8` |

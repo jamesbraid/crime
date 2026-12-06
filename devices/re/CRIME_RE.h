@@ -298,8 +298,8 @@
 #define PRIM_WIDTH_MASK     0xffffu /* half the line width in subpixels */
 /* Triangles: libGLcore writes 0x02000000..0x02030000. After sorting the
  * vertices by y, the edge type comes from the sign of x1 - x3 (gc+30180) and
- * of the area term (gc+30176), and fixes the start vertex: types 0 and 1
- * start at V3, types 2 and 3 at V1 [E, software/opengl/opengl.md, Driver
+ * of the area term (gc+30176). Routines that evaluate starts (all but the
+ * flat one) start types 0 and 1 at V3 and types 2 and 3 at V1 [E, software/opengl/opengl.md, Driver
  * first-slice facts]. */
 
 /*
