@@ -5338,7 +5338,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":6649,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":6650,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":6651,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":6652,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/opengl.md#window-and-context-set-up-before-the-first-gl-draw","grade":"located","row":6652,"section":"Window and context set-up before the first GL draw","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":6653,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore-o32.md#dispatch-routines","grade":"understood","row":6654,"section":"Dispatch routines","state":"Done"}
 {"doc":"software/opengl/libglcore-o32.md#point-store-and-buffer-selection-routines-of-the-o32-driver-second-backfill","grade":"understood","row":6655,"section":"Point, store and buffer-selection routines of the o32 driver (second backfill)","state":"Done"}
@@ -9337,7 +9337,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10648,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10649,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10650,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"named-only","row":10651,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"To do"}
+{"doc":"software/opengl/opengl.md#window-and-context-set-up-before-the-first-gl-draw","grade":"named-only","row":10651,"section":"Window and context set-up before the first GL draw","state":"To do"}
 {"doc":"software/opengl/libglcore.md#the-crime-gl-driver-source-unit-2","grade":"understood","row":10652,"section":"the CRIME GL driver source unit 2","state":"Done"}
 {"doc":"software/opengl/libglcore.md#the-crime-gl-driver-source-unit-2","grade":"understood","row":10653,"section":"the CRIME GL driver source unit 2","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10654,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
@@ -9581,7 +9581,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10892,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10893,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10894,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10895,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}
+{"doc":"software/opengl/opengl.md#window-and-context-set-up-before-the-first-gl-draw","grade":"named-only","row":10895,"section":"Window and context set-up before the first GL draw","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10896,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10897,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10898,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
