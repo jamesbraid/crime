@@ -9456,11 +9456,11 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10767,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10768,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10769,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}
-{"doc":"software/opengl/opengl.md#triangle-set-up-vertex-order-edge-type-start-vertex","grade":"named-only","row":10770,"section":"Triangle set-up: vertex order, edge type, start vertex","state":"To do"}
+{"doc":"devices/re/pixel-arithmetic.md#alpha-test-order-and-alpha-source","grade":"named-only","row":10770,"section":"Alpha test: order and alpha source","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10771,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"devices/re/pixel-arithmetic.md#antialiased-lines","grade":"named-only","row":10772,"section":"Antialiased lines","state":"To do"}
 {"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10773,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}
-{"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10774,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}
+{"doc":"devices/re/pixel-arithmetic.md#alpha-test-failed-fragments","grade":"named-only","row":10774,"section":"Alpha test: failed fragments","state":"To do"}
 {"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10775,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}
 {"doc":"software/opengl/libglcore.md#triangle-pixel-transfer-and-pick-routines-of-the-n32-driver-reading-pass","grade":"named-only","row":10776,"section":"Triangle, pixel-transfer and pick routines of the N32 driver (reading pass)","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10777,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
