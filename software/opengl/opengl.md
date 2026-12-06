@@ -92,6 +92,32 @@ The start alias adds `0x800` to a register offset and commits the primitive afte
 
 Slopes always go to the plain registers; only the last write uses the alias. The flat routines never write a slope. The routines test no FIFO space (see Flow control).
 
+### Clearing the depth buffer
+
+Established, from `ClearDepth` (`0x0d94a300`), `FirstClearDepth` (`0x0d94a7a0`) and the record set-up `__glCrmInitDepth` (`0x0d94ad20`). The three routines are static in the binary, so the names are the build's function table's. The clear value is `z = trunc(0x3fffffff * d)` where `d` is `glClearDepth` clamped to [0, 1] (the double at gc+1640, the word at record +76 which is gc+31304, stored `0x3fffffff` at `0x0d946514`); `z` is a signed 32-bit result of `trunc.w.d`.
+
+Which path runs is chosen once, when the record is set up. With the environment variable `GLCRMTAGZCLEAR` absent (the string at `0x0da41c38`, read at `0x0d94ae5c`) the record's byte +96 is 1 and a clear first sends the kernel request `0x5606` (12 bytes: `z >> 6`, the word `0x77777777`, bytes 4 and 2, and a flag byte holding bit 20 of the draw-mode word), which clears through the memory transfer engine ([ioctls.md](../kernel/ioctls.md), [mte.md](../../devices/mte/mte.md)); the routine draws only if bit 1 of the flag byte comes back set. A driver that draws the clear itself follows the first sequence below. With the variable present, byte +96 is 0 and `FirstClearDepth` draws the whole window once, then every later clear draws one band (second and third sequences); the bands use the stencil's top byte as a generation tag and are inferred to make a clear cost one 256th of the rows.
+
+Plain draw (`ClearDepth`, byte +96 equal to 1, `0x0d94a634` to `0x0d94a794`), engine writes in order. "Cached" means the write is skipped when the value equals the last one the library sent:
+
+| Order | Register | Value |
+|---|---|---|
+| 1 | Depth.func `+0x21c0` | the current word with `0x0e000000` ORed in (bits 27:25 = 7, ALWAYS); the clear value is not in this word |
+| 2 | DrawMode `+0x2018`, cached | `0x400006`, with bit 20 copied from the saved draw-mode word (GL, depth test, depth write; stencil and colour writes off) |
+| 3 | Primitive `+0x2060`, cached | `0x03020000` (rectangle, edge type 2) |
+| 4 | Vertex.GL `+0x2080`, `+0x2084`, `+0x2088`, `+0x208c` | the clip box words gc+29700, +29704, +29708, +29712 (left, upper, right, lower, biased pixels) each shifted left by 6, as four 32-bit stores |
+| 5 | Depth.dzdx `+0x21d0`, Depth.dzdy `+0x21d8` | 0, 64-bit |
+| 6 | Depth.Zs alias `+0x29c8` | `trunc(float32(z) * 64.0)` as a 64-bit integer; this write commits the rectangle |
+| 7 | DrawMode, cached; Depth.func | the saved draw-mode word, then the word of step 1 as it was before |
+
+Note the arithmetic of step 6: converting `z` to single precision rounds it to 24 significant bits, so for `d` near 1.0 the value `0x3fffffff` becomes exactly 2^30 and Zs becomes 2^36, one step above the largest 24-bit depth. A model must clamp the stepper to 2^24 - 1 ([pixel-arithmetic.md](../../devices/re/pixel-arithmetic.md), clamping, software expectation: the driver sends this value for every clear to 1.0).
+
+First draw (`FirstClearDepth`, byte +96 equal to 0, `0x0d94a81c` to `0x0d94aa34`): it writes StencilMode `+0x21e0` = `0xffff7002` (reference 0xff, mask 0xff, comparison ALWAYS, pass operation REPLACE, the other two KEEP), then Depth.func = (old word & `0xff000000`) | `0x0e000000` | ((z >> 6) & `0xffffff`), then DrawMode `0x400007` and Primitive `0x03020000` (both cached, no scissor bit), then calls the context method at gc+28 (its third and fourth results are read as the width and height, inferred from their use) and writes Vertex.GL `+0x2080` = `gc[3660] << 6`, `+0x2084` = `gc[3664] << 6`, `+0x2088` = `(gc[3660] + width) << 6`, `+0x208c` = `(gc[3664] + height) << 6` as 32-bit stores, zeroes `+0x21d8` and `+0x21d0`, and commits with Depth.Zs alias `+0x29c8` as above. It then restores DrawMode, StencilMode and Depth.func, sets the record's routine to `ClearDepth` and calls `__glCrmPassDepthFunc`. The words at gc+3660 and gc+3664 are the window origin in biased pixels (0x21000 at context creation, `devices/re/CRIME_RE.h`), so the integer vertex form is `(x + 0x21000) << 6`: pixel 0 is `0x00840000`.
+
+Band draw (`ClearDepth`, byte +96 equal to 0, `0x0d94a358` to `0x0d94a574`): the record's words +80 and +100 are added and the top byte of the sum is the band number `n`. The band is the rows `h * n >> 8` to `h * (n + 1) >> 8` (signed shifts, `h` the word at gc+1700), offset by gc+3664; an empty band skips every engine write. Otherwise the writes are StencilMode = `n << 24 | 0x00ff7002`, Depth.func as in the first draw, DrawMode `0x400007` with bit 20 copied from the saved word (cached), Primitive `0x03020000` (cached), the four Vertex.GL words with x from gc+3660 to gc+3660 plus the word at gc+1696 (no minus one) and y from the band start to the band end minus one, `+0x21d0` and `+0x21d8` zero, and the Zs alias commit; then DrawMode, StencilMode and Depth.func are restored and `__glCrmPassDepthFunc` is called. The stencil tag purpose is inferred; the instructions are established.
+
+All three draw with the depth function ALWAYS and write nothing to the colour planes. In none of them is Vertex.GL written as a doubleword pair or through an alias; the commit is always the Zs alias.
+
 ## Global state
 
 State setters (`crm_attrib`, `crm_depth`, `crm_stencil`, `crm_texture`) build the register word in the context, compare it with the last value sent, and write it to both the hardware mapping and a shadow page (established). DrawMode is held at context offset `0x7d58`. The enable setters write it at once unless a state word (at `0x1018` in m2c's output) already reads 2, the value every setter stores when it defers work (established, `__glCrmEnableDither` and siblings); value 1 makes the API entry points raise `GL_INVALID_OPERATION`, so it marks `glBegin`/`glEnd` (inferred). Deferred words are sent later by the validation path (inferred). Inferred: the shadow lets the kernel restore global registers after another process used the engine.
