@@ -36,7 +36,9 @@
  * spec PDF 186 calls the offset START_OFFSET without a number]. libGLcore
  * commits through whichever register it writes last, not through a fixed
  * one [E]: Shade.fgColor (0x28d0) and PixPipeNull (0x29f0) in
- * gl:crm_astri:__glCrmFlatTriangle, Depth.Zs (0x29c8) in __glCrmFlatZTriangle,
+ * gl:crm_astri:__glCrmFlatTriangle, Shade.fgColor or, with the flag word
+ * set, Depth.Zs (0x29c8) in __glCrmFlatZTriangle, Shade.As (0x28ec) in the
+ * smooth colour-index and RGBA routines, Depth.Zs in every smooth Z routine,
  * Shade.Bs (0x28e8) in __glCrmSmoothRGBTriangle, Texture.Qs (0x2930) in
  * gl:crm_astextri:__glCrmFillTriangle, MTE.dst1 (0x3838) in
  * k:crime_dma:crime_clear_buffer.
@@ -294,9 +296,11 @@
 #define PRIM_LINE_SKIP_LAST (1u << 18)
 #define PRIM_EDGE_SHIFT     16  /* 0 LR/BT, 1 RL/BT, 2 LR/TB, 3 RL/TB */
 #define PRIM_WIDTH_MASK     0xffffu /* half the line width in subpixels */
-/* Triangles: libGLcore writes 0x02000000..0x02030000; the edge type comes
- * from the sign of the triangle's area term (gc+30180) and from which vertex
- * starts the scan [E, gl:crm_astri:__glCrmFlatTriangle]. */
+/* Triangles: libGLcore writes 0x02000000..0x02030000. After sorting the
+ * vertices by y, the edge type comes from the sign of x1 - x3 (gc+30180) and
+ * of the area term (gc+30176), and fixes the start vertex: types 0 and 1
+ * start at V3, types 2 and 3 at V1 [E, software/opengl/opengl.md, Driver
+ * first-slice facts]. */
 
 /*
  * GL vertex encoding [I]. libGLcore does not convert window coordinates to
@@ -347,7 +351,7 @@
  * Depth slopes: Zs, dz/dx, dz/dy are 64-bit integers made by truncating
  * (window z * 64.0) toward zero (gc+32024 = 0x42800000) [E,
  * gl:crm_astri:__glCrmFlatZTriangle trunc.l.s]. Zs is evaluated at the
- * pixel corner below and left of the start vertex [E, same function].
+ * whole-pixel corner (smaller x and y) of the start vertex [E, same function].
  * Window z spans 0 .. 0x3fffffff: libGLcore sets the depth maximum
  * (gc+31304) to 0x3fffffff [E, gl:crm_context] and SetDepthRange scales
  * the viewport z to [near, far] * that maximum [E, gl:soft/so_xform].

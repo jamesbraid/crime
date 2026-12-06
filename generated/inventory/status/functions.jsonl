@@ -9456,7 +9456,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10767,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10768,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10769,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}
-{"doc":"software/opengl/opengl.md#software-transform-lighting-clipping-and-dispatch-pass-3","grade":"named-only","row":10770,"section":"Software transform, lighting, clipping and dispatch (pass 3)","state":"To do"}
+{"doc":"software/opengl/opengl.md#triangle-set-up-vertex-order-edge-type-start-vertex","grade":"named-only","row":10770,"section":"Triangle set-up: vertex order, edge type, start vertex","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10771,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"devices/re/pixel-arithmetic.md#antialiased-lines","grade":"named-only","row":10772,"section":"Antialiased lines","state":"To do"}
 {"doc":"software/opengl/opengl.md#validation-call-outs-of-__glcrmpickallprocs-pass-5","grade":"named-only","row":10773,"section":"Validation call-outs of `__glCrmPickAllProcs` (pass 5)","state":"To do"}

@@ -32,12 +32,65 @@ flowchart LR
 
 `__glCrmFlatTriangle` (the CRIME GL driver assembly unit 3, source lines 444-522) is the shortest complete primitive (established):
 
-1. Write Primitive (`+0x2060`) with opcode 2 and an edge type chosen from the sign of the area term and the starting vertex.
+1. Write Primitive (`+0x2060`) with opcode 2 and an edge type from the sign of x1 - x3 and of the area term of the y-sorted vertices (the rule is in [Driver first-slice facts](#driver-first-slice-facts)).
 2. Write the three Vertex.GL pairs (`+0x2080`, `+0x2088`, `+0x2090`) with 64-bit stores of the biased float window coordinates.
 3. Write Shade.fgColor through the start alias (`+0x28d0`), packing RGBA 8-bit integers as `R<<24 | G<<16 | B<<8 | A`, or the colour index unchanged.
 4. When bit 1 of the context word at offset 32892 is set, the routine skips step 3 and commits with a write to PixPipeNull through the start alias (`+0x29f0`) (established). Inferred: the flag means the foreground colour is already loaded.
 
 Smooth, depth and textured variants add Shade, Depth and Texture register writes before the commit, and commit through whichever register they write last (established; see the start-alias note in `devices/re/CRIME_RE.h`).
+
+## Driver first-slice facts
+
+What a driver has to reproduce to feed the engine the way the 6.5.30 N32 `libGLcore.so` does for triangles, depth clears and the first draw states. Grades: **established** (an instruction at a named address in the N32 build unless another object is named), **software expectation** (the shipped driver depends on it, the chip is not confirmed), **inferred**, **unknown**. Nothing here was measured on hardware. Addresses are virtual addresses in the named object.
+
+### Triangle set-up: vertex order, edge type, start vertex
+
+The caller of the set-up routine (`__glRenderFlatTriangle` `0x0d934960`; the one-face, smooth and strip variants at `0x0d934bc4`, `0x0d934e00`, `0x0d93504c` and `0x0d935240` repeat the same compares and arithmetic) prepares three things before any engine write (established, all five read):
+
+1. It sorts the three vertices by window y, the float at vertex +132, with strict less-than compares, by a swap or a rotation. Call the sorted vertices V1, V2, V3, so y1 <= y2 <= y3. The routine remembers whether the permutation was odd; that parity only feeds the face-culling test.
+2. It stores `x1 - x3` at gc+30180, `x2 - x3` at +30184, `y1 - y3` at +30188 and `y2 - y3` at +30192, and the area term `D = (x1 - x3)(y2 - y3) - (x2 - x3)(y1 - y3)` at +30176 (the `msub.s` at `0x0d934a68`). A zero D returns without any engine write.
+3. It passes the set-up routine the three vertices in sorted order and a fifth argument that is 1 when D is positive and 0 when it is negative (`movt` on the compare, `0x0d934a8c`).
+
+Every set-up routine (`__glCrmFlatTriangle` `0x0d936410` and the seven smooth and Z variants after it, and `__glCrmFillTriangle` `0x0d9372b0`) then picks the edge type and the start vertex with the same four-way test of the sign bit of `x1 - x3` (`bgez` on the word at gc+30180) and the fifth argument (established; the branch and `movn`/`movz` sequences at `0x0d93641c`, `0x0d936518`, `0x0d9366b8`, `0x0d9367e0` and the same place in each sibling):
+
+| `x1 - x3` | D | Edge type (Primitive 17:16) | Start vertex |
+|---|---|---|---|
+| zero or positive | positive | 0, left to right and bottom to top | V3 |
+| negative | negative | 1, right to left and bottom to top | V3 |
+| negative | positive | 2, left to right and top to bottom | V1 |
+| zero or positive | negative | 3, right to left and top to bottom | V1 |
+
+Edge type bit 0 is therefore "D is negative" and bit 1 is "x1 - x3 is negative exactly when D is positive". The two bottom-to-top types start at the vertex with the largest y, the two top-to-bottom types at the one with the smallest y. The names of the four types are the specification's (`devices/re/registers.toml`, `primitive`). The Primitive word is `0x02000000 | edge << 16`: flat, smooth RGB and the textured routine build it from constants (`lui` of `0x200` to `0x203`), and the colour-index smooth routines OR the edge into the word at gc+32104, which `__glCrmPickTriangleProcs` sets to `0x02000000` (`0x0d9515b0`). Primitive is the first engine write, then Vertex.GL[0], [1], [2] at `+0x2080`, `+0x2088` and `+0x2090` in sorted order V1, V2, V3 whatever the start vertex is. The earlier statement that the edge type depends on "the sign of the area term" was wrong: the area term decides only the fifth argument; the other half of the test is the sign of `x1 - x3`.
+
+The o32 build was compared only by its store lists (`0x0d934c40` to `0x0d935c20`): the registers and their order match the N32 routines. Its prologues were not read.
+
+### Where the starting values are evaluated
+
+Established (`__glCrmFlatZTriangle` `0x0d9364f8`, instructions `0x0d936544` to `0x0d9365f4`; `__glCrmSmoothRGBTriangle` `0x0d9367b8`, `0x0d936854` to `0x0d93695c`; `__glCrmFillTriangle`, `0x0d9372fc` to `0x0d937328`): the set-up reads the start vertex's x and y words as integers, clears the low six bits (`and` with -64), moves the result back as a float, and subtracts the vertex's own coordinate. Because the biased window coordinates lie in [131072, 262144) (`devices/re/CRIME_RE.h`, "GL vertex encoding"), clearing six bits of the raw word floors the coordinate to a whole pixel. Each start value is then the vertex's value plus the x slope times `floor(x) - x` plus the y slope times `floor(y) - y`, scaled and truncated toward zero:
+
+- Zs: `z + dzdx * dx + dzdy * dy`, times 64.0 (gc+32024), truncated to a 64-bit integer (`trunc.l.s`). No half unit is added.
+- Rs, Gs, Bs, As (and the index start of the colour-index routines): the colour of the start vertex, the same arithmetic, times 4096.0 (256.0 in the 12-bit index visual, gc+32016), truncated to 32 bits.
+- Texture Sqs, Tqs and Qs: the same dx and dy, then the +2048 the existing notes record.
+
+So the starts are evaluated at the whole-pixel corner of the pixel that contains the start vertex (the corner with the smaller x and smaller y), not at a pixel centre and not at the vertex itself. The start vertex is the one in the table above, and its colour pointer (vertex +8) and depth (vertex +136) feed the start. Unknown: where inside a pixel the engine takes its own sample for pixel (X, Y) relative to the integer value the driver gives it; a model should step the starts from that integer corner.
+
+### Which write starts a triangle
+
+The start alias adds `0x800` to a register offset and commits the primitive after that write (`devices/re/CRIME_RE.h`). Each routine commits through the last register it writes. Established, from the engine-register stores of each routine (store widths in the table at the end of this section):
+
+| Routine | Address | Writes before the commit, in order | Commit write |
+|---|---|---|---|
+| Flat | `0x0d936410` | Primitive, three Vertex.GL | Shade.fgColor alias `+0x28d0`; when bit 1 of the word at gc+32892 is set it skips the colour and writes zero to PixPipeNull alias `+0x29f0` |
+| Flat Z | `0x0d9364f8` | Primitive, three Vertex.GL, Depth.dzdx `+0x21d0`, Depth.dzdy `+0x21d8`, Depth.Zs `+0x21c8` | Shade.fgColor alias `+0x28d0`; with the same flag it skips the plain Zs and fgColor stores and writes Zs to its alias `+0x29c8` |
+| Smooth colour index | `0x0d936690` | Primitive, three Vertex.GL, `+0x2104` (dadx), `+0x210c` (dady) | Shade.As alias `+0x28ec`; the index lives in the alpha stepper |
+| Smooth RGB | `0x0d9367b8` | Primitive, three Vertex.GL, `+0x20f0`, `+0x20f8`, `+0x20f4`, `+0x20fc`, Rs `+0x20e0`, Gs `+0x20e4`, `+0x2100`, `+0x2108` | Shade.Bs alias `+0x28e8` |
+| Smooth RGBA | `0x0d936978` | the RGB writes, then `+0x2104`, `+0x210c`, Bs `+0x20e8` | Shade.As alias `+0x28ec` |
+| Smooth colour index Z | `0x0d936b94` | as smooth colour index, then `+0x21d0`, `+0x21d8`, As `+0x20ec` | Depth.Zs alias `+0x29c8` |
+| Smooth RGB Z | `0x0d936d14` | the smooth RGB writes, then `+0x21d0`, `+0x21d8`, Bs `+0x20e8` | Depth.Zs alias `+0x29c8` |
+| Smooth RGBA Z | `0x0d936f2c` | the RGBA writes with Bs `+0x20e8` and As `+0x20ec` plain, then `+0x21d0`, `+0x21d8` | Depth.Zs alias `+0x29c8` |
+| General and textured (`__glCrmFillTriangle`) | `0x0d9372b0` | Primitive, three Vertex.GL, the shade, depth and fog groups the state word selects, then for a textured triangle `+0x2134`, `+0x2138` to `+0x215c`, Sqs `+0x2120`, Tqs `+0x2128` | Texture.Qs alias `+0x2930`; an untextured triangle (state bit 3 clear) writes zero to PixPipeNull alias `+0x29f0` |
+
+Slopes always go to the plain registers; only the last write uses the alias. The flat routines never write a slope. The routines test no FIFO space (see Flow control).
 
 ## Global state
 
