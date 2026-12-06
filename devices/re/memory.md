@@ -262,6 +262,8 @@ What a CPU that runs little-endian can assume when it reads or writes CRIME, the
 
 No source separates the first two rows: no little-endian software ran on a CRIME, the VHDL is not available, and the specification's endian text is a pin, a status bit and a to-do line. The first row is the simpler hardware (a register file that latches SysAD with no lane logic) and is where the CPU side points, so it is the working reading. The second is what an emulator that makes a byte address name the same byte for both byte orders builds.
 
+Read side of the lane row (inferred, same grade): a little-endian `lw` at engine `+0x4000` returns the word a big-endian `lw` reaches at `+0x4004`, the low half of the status doubleword, not the status word, because a little-endian word at an offset of 0 modulo 8 is on SysAD[31:0]. The status word needs the little-endian `lw` at `+0x4004`. What the low half holds is unknown (see the shipped reads of the status word below).
+
 **A run-time test that decides it (inferred; no hardware read).** Three registers have contents fixed by documents and by shipped software, so one read of each says which rule the machine follows, without assuming either.
 
 - CRIME ID at `+0x0`: family `0xa` in bits 7:4 of the low byte, revision in bits 3:0 ([spec] table 5-8; `crimeProbe` in `crime_init.o` rejects any high nibble other than `0xa`). A little-endian `ld` returns `0x0000_0000_0000_00a?` under the lane rule and `0xa?00_0000_0000_0000` under the address-invariant rule.
