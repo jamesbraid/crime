@@ -5192,3 +5192,17 @@ One entry per routine, filed here from the reading batches by binary.
   The `lw` at 0xa0031760 loads 4 bytes from [0xffffffffa0001020] +0x1c.
   The `jalr` at 0xa003176c calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
   The return at 0xa0031778 has v0 = ret(?).
+
+- `_munge_decc` in `sbin/stand/symmon.IP32` at 0xa0023850 (n32).
+  Evidence grade: inferred.
+  Exact binary: `sbin/stand/symmon.IP32`.
+  Range: 0xa0023850-0xa00238dc (140 bytes).
+  It occupies 140 bytes.
+  The return at 0xa00238d4 has v0 = ?.
+
+- `set_tlbpid` in `sbin/stand/symmon.IP32` at 0xa00247c8 (n32).
+  Evidence grade: inferred.
+  Exact binary: `sbin/stand/symmon.IP32`.
+  Range: 0xa00247c8-0xa00247dc (20 bytes).
+  It occupies 20 bytes.
+  The return at 0xa00247d4 has v0 = ?.

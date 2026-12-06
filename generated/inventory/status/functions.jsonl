@@ -312,7 +312,7 @@
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-exception-entry-timing-reset-and-accessors","grade":"understood","row":311,"section":"Routines of `symmon.IP32`: exception entry, timing, reset and accessors","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"understood","row":312,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"understood","row":313,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Done"}
-{"doc":"software/kernel/readings/kernel.o.md#readings-usrcpusysgenip32bootkernelo","grade":"located","row":314,"section":"Readings: `usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
+{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":314,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":315,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":316,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":317,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
@@ -1370,7 +1370,7 @@
 {"doc":"software/kernel/functions.md#cache-error-idle-wait-and-pci-error-routines-kernelo","grade":"understood","row":1382,"section":"Cache-error, idle-wait and PCI-error routines (`kernel.o`)","state":"Done"}
 {"doc":"software/kernel/readings/kernel.o.md#readings-usrcpusysgenip32bootkernelo","grade":"located","row":1383,"section":"Readings: `usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/readings/kernel.o.md#readings-usrcpusysgenip32bootkernelo","grade":"located","row":1384,"section":"Readings: `usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/readings/kernel.o.md#readings-usrcpusysgenip32bootkernelo","grade":"located","row":1385,"section":"Readings: `usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
+{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":1385,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":1386,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":1387,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/kernel/functions.md#kernel-routines-one-entry-each-kernelo-graphics-and-timing-support","grade":"understood","row":1388,"section":"Kernel routines, one entry each (`kernel.o`, graphics and timing support)","state":"Done"}
