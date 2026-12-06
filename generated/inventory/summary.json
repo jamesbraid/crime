@@ -546,7 +546,7 @@
       "rows": 3447,
       "shared_address": 68,
       "table": "functions in usr/gfx/arch/IP32CRM/libGLcore.so",
-      "templated": 1105,
+      "templated": 1106,
       "to_do": 0,
       "understood_distinct": 1446,
       "understood_with_open": 55
@@ -1365,7 +1365,7 @@
       "rows": 14184,
       "shared_address": 214,
       "table": "functions",
-      "templated": 7801,
+      "templated": 7802,
       "to_do": 531,
       "understood_distinct": 4157,
       "understood_with_open": 87

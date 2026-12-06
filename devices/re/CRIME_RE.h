@@ -353,7 +353,8 @@
  * gl:crm_astri:__glCrmFlatZTriangle trunc.l.s]. Zs is evaluated at the
  * whole-pixel corner (smaller x and y) of the start vertex [E, same function].
  * Window z spans 0 .. 0x3fffffff: libGLcore sets the depth maximum
- * (gc+31304) to 0x3fffffff [E, gl:crm_context] and SetDepthRange scales
+ * (gc+31304) to 0x3fffffff on the CRIME path (the pixmap path stores
+ * 0x7fffff80) [E, gl:crm_context] and SetDepthRange scales
  * the viewport z to [near, far] * that maximum [E, gl:soft/so_xform].
  * Multiplied by 64 the largest value is 2^36, which is exactly the spec's
  * 25.12 format holding a 24-bit integer part: the stored depth equals
