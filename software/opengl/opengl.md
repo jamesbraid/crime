@@ -118,6 +118,54 @@ Band draw (`ClearDepth`, byte +96 equal to 0, `0x0d94a358` to `0x0d94a574`): the
 
 All three draw with the depth function ALWAYS and write nothing to the colour planes. In none of them is Vertex.GL written as a doubleword pair or through an alias; the commit is always the Zs alias.
 
+### Vertex.GL bits above 18
+
+Three forms of the same coordinate reach `+0x2080` onwards in shipped code, and they differ above bit 18 (established, instructions named):
+
+| Producer | Word for window pixel x | Bits 31:19 |
+|---|---|---|
+| triangle, point and line set-up (`__glCrmFlatTriangle` `0x0d936410` and siblings, `sdc1`/`sd` of the biased float) | `0x48040000 + 64 x`: the raw single-precision bits of `135168.0 + x` | `0x900`: exponent bits 30 and 27 |
+| the depth clear (`0x0d94a6cc` to `0x0d94a704`, `0x0d94a958` to `0x0d94a9b8`) | `(x + 0x21000) << 6`, that is `0x00840000 + 64 x` | bit 23 set |
+| kernel pixel DMA and the read-back routine (`pixel-transfer.md`) | `(x << 6) & 0x7ffff` with the bias taken as 4096 | all zero |
+
+Bits 18:0 agree: all three carry `x + 4096` as an unsigned 13.6 value. The same drawable is cleared with the second form, drawn with the first and read with the third, and the shipped driver works, so the engine must ignore bits 31:19, or at least bits 30, 27 and 23. Grade: software expectation for those three patterns. Nothing reads a Vertex.GL word back and no code shows a mask, so whether the engine masks or merely tolerates them is unknown, and so is the effect of any other pattern above bit 18 (no shipped code writes a sign-extended negative coordinate).
+
+### DrawMode bits for triangles against the QEMU model's mask
+
+The QEMU page `crime.rst` ("Draw states") lists the refused states in prose and does not print a mask. The triangle mask is the constant `DRAW_TRIANGLE` (`0x5b97ff`) in the QEMU branch's `rust/hw/mips/sgi-crime/src/gl_native.rs` at commit `99c1859d312f`. Read there (not run): bit 14 is cleared first when the fog start is `0xff000` and both slopes are zero, and bit 11 is added to the mask when depth or stencil is enabled or the triangle is a texture-alpha triangle (texture, alpha test and GL set; shading, stipple, transfer, fog, antialiasing, blend, depth and stencil clear; destination BufMode `0x228`, or the split form `0x226`/`0x227` with bit 1 of the draw-mode word clear). The mask accepts bits 22, 20, 19, 17, 16, 15, 12, 10, 9, 8 and 7:0. It refuses bits 23, 21, 18 and 13 always, and bits 14 and 11 outside the cases above.
+
+What the N32 library sets in the draw-mode word it keeps at gc+32088 for triangles (established unless marked):
+
+- Bit 22 always: the word starts at `0x00400000` (`0x0d946ec4`).
+- Bit 16 smooth shading, bit 15 texture, bits 7 to 3 colour and byte masks, bit 8 dither, bit 9 logic op, bit 10 blend, bit 2 depth test, bit 1 depth write, bit 0 stencil: all accepted. Bit 20 (scissor) is copied around by the clear and scissor routines and accepted.
+- **Bit 11 (alpha test) is set whenever GL_ALPHA_TEST is on in an RGB visual**, with no test of depth, stencil or texture (`__glCrmEnableAlphaTest` `0x0d940200`, `ori` `0x800` at `0x0d940234`). An alpha-tested triangle with no depth test, no stencil and no texture-alpha form therefore carries a bit the mask refuses.
+- **Bit 14 (fog) is set when GL_FOG is on in an RGB visual** (`__glCrmEnableFogTest`, `0x4000` at `0x0d940b34`); untextured triangles clear it again in the cheap-fog wrapper, but textured triangles keep it and `__glCrmFillTriangle` writes real Fog.Fs, dfdx and dfdy (`0x0d9377a0` to `0x0d9377a8`), which the mask refuses unless they are the identity values.
+- Bit 13 (coverage) is never set (the existing negative result under Fog and antialiasing).
+- Bits 23, 21 and 18: inferred that no triangle path sets them. Bit 21 appears only in the pixel-transfer words `0x600040` (stipple upload) and `0x600078` (read-back); the span-stipple routines set bit 18 and the line-stipple routines bit 19, none of them in a triangle; no store of the draw-mode word in the triangle wrappers or setters I read builds `0x800000`. I did not prove this for every one of the 88 stores of the word.
+
+### Store widths shipped code uses
+
+Established for the N32 build (`sw` is a 32-bit store, `sd` and `sdc1` 64-bit, `swc1` a 32-bit float store); the o32 triangle routines use the same widths for the registers they write. Offsets are from the rendering window. An alias write has the same width as the plain register. The table counts the engine-register stores in the triangle routines, the clears and the setters; the `sd` stores of a shadow-page copy loop (`__glCrmPickTextureProcs`, `0x0d9735b0` to `0x0d973660`) are not engine writes.
+
+| Register | Width | Where (examples) |
+|---|---|---|
+| DrawMode `+0x2018` | `sw` | all 166 stores with displacement `0x2018` in the N32 library, for example `0x0d940848`, `0x0d94a478`, `0x0d96dac0` |
+| Primitive `+0x2060` | `sw` | every set-up routine (`0x0d936440`, `0x0d93733c`) and every clear |
+| Vertex.GL `+0x2080`, `+0x2088`, `+0x2090` in triangle set-up | one 64-bit store for the x and y pair: `sdc1` in Flat (`0x0d936454`), `sd` in the other routines (`0x0d936560`) | the three pairs |
+| Vertex.GL in the depth clears and `__glCrmFastRect` | `sw` of each of `+0x2080`, `+0x2084`, `+0x2088`, `+0x208c` | `0x0d94a6dc` to `0x0d94a738`, `0x0d966800` to `0x0d966818` |
+| Vertex.GL of a point | one `sdc1` of the x and y pair at `+0x2080` or, for the commit, the alias `+0x2880` | `0x0d95e284`, `0x0d95c4dc` |
+| Depth.func `+0x21c0` | `sw` | `0x0d94a16c`, `0x0d94a430` |
+| Depth.Zs `+0x21c8` and alias `+0x29c8` | `sdc1` (64-bit) | `0x0d936628`, `0x0d93668c`, `0x0d94a530` |
+| Depth.dzdx `+0x21d0`, dzdy `+0x21d8` | `sdc1` (64-bit) | `0x0d936600`, `0x0d936608`, `0x0d94a73c` |
+| Shade.Rs, Gs, Bs, As `+0x20e0` to `+0x20ec` and the slopes `+0x20f0` to `+0x210c` in triangle set-up | `swc1` (32-bit, one register per store) | `0x0d9368f4` to `0x0d936974`; the 64-bit pair stores of these registers belong to the line routines |
+| Shade.fgColor `+0x20d0` and alias `+0x28d0` | `sw` (packed RGBA) or `swc1` (colour index) | `0x0d9364d0`, `0x0d9364e8` |
+| StencilMode `+0x21e0`, mask `+0x21e8` | `sw` | `0x0d94a3dc`, `0x0d96da68` |
+| Texture.Sqs `+0x2120`, Tqs `+0x2128` | `sd` | `0x0d937cfc`, `0x0d937d00` |
+| Texture slopes `+0x2138` to `+0x2150` | `sdc1` | `0x0d937bfc` to `0x0d937c20` |
+| Texture.Qs alias `+0x2930`, dqdx, dqdy, `+0x2134` | `sw`, `swc1`, `swc1`, `sw` | `0x0d937d04`, `0x0d937c64`, `0x0d937c88`, `0x0d937b48` |
+| Fog.Fs, dfdx, dfdy | `swc1` | `0x0d9377a0` to `0x0d9377a8` |
+| PixPipeNull alias `+0x29f0` | `sw` of zero | `0x0d9364f4`, `0x0d937d10` |
+
 ## Global state
 
 State setters (`crm_attrib`, `crm_depth`, `crm_stencil`, `crm_texture`) build the register word in the context, compare it with the last value sent, and write it to both the hardware mapping and a shadow page (established). DrawMode is held at context offset `0x7d58`. The enable setters write it at once unless a state word (at `0x1018` in m2c's output) already reads 2, the value every setter stores when it defers work (established, `__glCrmEnableDither` and siblings); value 1 makes the API entry points raise `GL_INVALID_OPERATION`, so it marks `glBegin`/`glEnd` (inferred). Deferred words are sent later by the validation path (inferred). Inferred: the shadow lets the kernel restore global registers after another process used the engine.

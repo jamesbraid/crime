@@ -9633,7 +9633,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10944,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10945,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"","grade":"named-only","row":10946,"section":"","state":"To do"}
-{"doc":"software/opengl/opengl.md#how-the-state-word-m-gc30436-is-built-__glcrmpickallprocs","grade":"named-only","row":10947,"section":"How the state word `m` (gc+30436) is built (`__glCrmPickAllProcs`)","state":"To do"}
+{"doc":"software/opengl/opengl.md#store-widths-shipped-code-uses","grade":"named-only","row":10947,"section":"Store widths shipped code uses","state":"To do"}
 {"doc":"devices/re/memory.md#where-a-texel-sits-inside-a-tile","grade":"named-only","row":10948,"section":"Where a texel sits inside a tile","state":"To do"}
 {"doc":"devices/re/memory.md#16-bit-texel-types-4-to-8","grade":"named-only","row":10949,"section":"16-bit texel types 4 to 8","state":"To do"}
 {"doc":"devices/re/memory.md#texture-level-layout-in-the-texture-tlb","grade":"named-only","row":10950,"section":"Texture level layout in the texture TLB","state":"To do"}
