@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 531a15113af2c834f84b093118e096274948ae8d18d527fe6d6aa066db1c0a2b */
+/* input sha256 dc3529b75276cae9947f965296ac1996df17e2e854f273cafec77d5121a8501e */
 /* O2 VICE imaging and compression engine registers */
 /* Names are VICE_*; name source: ours. */
 #ifndef HW_VICE_REGS_H

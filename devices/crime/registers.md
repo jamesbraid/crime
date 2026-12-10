@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e09823292fd061f80e732abd3061c93055949d32cf135d107e535fe38e993f61 -->
+<!-- input sha256 a3c384b65e6ee331f968015fe6c57af0005ce448060ee0b88952642c5c44c18b -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -237,7 +237,7 @@ Interrupt status bit positions, from the CRIME 1.5 specification's Table 5-5 (PD
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `vice` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Read by the IRIX VICE probe, which never writes this word to acknowledge it (established, kernel add_vice). Whether the bit stays set after the VICE cause is cleared, and so whether a later guest that unmasks it sees a spurious interrupt, is unknown. |
+| 31 | `vice` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Read by the IRIX VICE probe, which never writes this word to acknowledge it (established, the unnamed VICE probe routine (called from add_cpuboard)). Whether the bit stays set after the VICE cause is cleared, and so whether a later guest that unmasks it sees a spurious interrupt, is unknown. |
 | 30 | `syscorerr` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 | 29 | `soft1` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Registered by the shipped IRIX kernel as its priority 2 software interrupt; the role is inferred from the software interrupt word. |
 | 28 | `soft0` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Registered by the shipped IRIX kernel as its priority 1 software interrupt; the role is inferred from the software interrupt word. |
