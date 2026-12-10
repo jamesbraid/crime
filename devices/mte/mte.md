@@ -39,6 +39,10 @@ Established: several fills load an 8-bit-per-mask constant such as `0x0a0a0a0a` 
 
 The kernel clear (`crime_clear_buffer`) uses the same address word. See devices/mte/MTE.h for its sequence.
 
+Established (`crime_dma.o` listing `software/kernel/disasm/crime_dma/crime_dma.text.s`, `crime_clear_buffer` lines 889 to 897 and 1056 to 1070, whole routine read): the kernel does not choose the buffer. It builds MTE.mode from two bytes of the 12-byte ioctl 0x5606 request: byte +8 (1, 2 or 4, else error 22) shifted right by one goes to mode bits 9:8 (the depth field 0, 1 or 2), and byte +9 shifted left by two goes to bits 4:2 (the destination select) unchanged. The word is stored once, before the first rectangle, to `+0x3000` and its shadow. The request's first two words go to the fill value (`+0x3018`) and the byte mask (`+0x3008`). The decompiled listing (`software/kernel/decomp/crime_dma.c`) shows the mode as an unnamed stack argument because it drops the load of byte +9; the assembly has `lbu $t0,9($s2)`, `sll $t0,$t0,2` and the `or` into the mode.
+
+So the destination select is whatever byte the library sends, read with the specification's encoding (0 tiles A, 1 B, 2 C, 3 texture, 4 linear A, 5 linear B, 6 clip ID; spec PDF 184-185). The library sends byte +8 = 4 and byte +9 = 2 for the depth and stencil clears (`software/opengl/libglcore-o32.md`, "bytes 4 and 2"), which makes tile group C the target of a depth clear; that agrees with the tile-load evidence in [memory.md](../re/memory.md) (the bullet that loads the depth tiles into translation group C). Colour clears send the BufMode buffer-type bits 12:10 in the same byte. The engine's reading of the select is the specification's table; no shipped code reads the select back.
+
 ## Unknown
 
 - MTE completion: the engine's MTE idle bit is status bit 25 (NetBSD `CRIME_DE_MTE_IDLE`); IRIX polls the combined idle bit 28 only. Interrupts, reset, host-memory transfers and ordering against pixel-pipeline primitives are settled or labelled in `software/kernel/reset.md` (pass 7): commit order, no MTE-specific interrupt, no reset value any software depends on.
