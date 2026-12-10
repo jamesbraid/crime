@@ -2,7 +2,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7513156f9aaff9ca6dd90c5b3dd64492463d653b133c9497fb69f754a5194cbd -->
+<!-- input sha256 24f78975fbed450c80cd7d08d66ccdcbc9f99f8f6f97ff76b677f1918862fe02 -->
 <genxml unit="re" prefix="RE" title="O2 CRIME rendering engine: interface buffer, linear TLBs and clip state" from="published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings">
   <doc>CRIME rendering engine interface buffer, translation tables, pixel pipeline registers and status.</doc>
   <space name="re" unit="byte"/>
@@ -646,7 +646,8 @@ is discarded.</doc>
     <doc>Blend constant colour, read and written as a 32-bit word (established, [spec] register map, PDF 169, which names it "blend RGBA constant color"). The constant-color and constant-alpha factor codes of Blend.func select it. The specification does not draw its per-byte layout. The shipped library packs the four clamped floats, each times 255.0 and truncated, as red in 31:24, green 23:16, blue 15:8 and alpha 7:0 (established, [binary] libGLcore __glCrmPassBlendColor); the engine's reading is inferred to match.</doc>
   </struct>
   <struct name="BLEND_FUNC" size="4" grade="established" from="published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings" register="yes" offset="0x21a8" access="rw" space="re" reset="unknown">
-    <doc>Blend equation and factors. The source factor table has a SRC_ALPHA_SATURATE row with no factor given, and the destination factor table has no such code (established absence, [spec] Tables 7-20 and 7-21, PDF 208-209). The specification's factor arithmetic therefore omits it. It also gives no clamp for ADD or SUBTRACT. Both are unknown here; see devices/re/pixel-arithmetic.md.</doc>
+    <doc>Blend equation and factors. The source factor table has a SRC_ALPHA_SATURATE row with no factor given, and the destination factor table has no such code (established absence, [spec] Tables 7-20 and 7-21, PDF 208-209). The specification's factor arithmetic therefore omits it. It also gives no clamp for ADD or SUBTRACT. Both are unknown here; see devices/re/pixel-arithmetic.md.
+Bits 31:12 are reserved in the specification (PDF 180). The shipped library writes them from an uninitialised stack slot (established, [binary] libGLcore __glCrmPassBlendFunc, both ABIs), so only bits 11:0 are defined. That the chip ignores them is inferred, not stated by any source.</doc>
     <field name="op" start="8" size="4" type="blend_func_op" grade="established"/>
     <field name="src" start="4" size="4" type="blend_func_src" grade="established"/>
     <field name="dst" start="0" size="4" type="blend_func_dst" grade="established"/>

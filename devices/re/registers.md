@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7513156f9aaff9ca6dd90c5b3dd64492463d653b133c9497fb69f754a5194cbd -->
+<!-- input sha256 24f78975fbed450c80cd7d08d66ccdcbc9f99f8f6f97ff76b677f1918862fe02 -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -595,6 +595,7 @@ Blend constant colour, read and written as a 32-bit word (established, [spec] re
 ### Register `blend_func`
 
 Blend equation and factors. The source factor table has a SRC_ALPHA_SATURATE row with no factor given, and the destination factor table has no such code (established absence, [spec] Tables 7-20 and 7-21, PDF 208-209). The specification's factor arithmetic therefore omits it. It also gives no clamp for ADD or SUBTRACT. Both are unknown here; see devices/re/pixel-arithmetic.md.
+Bits 31:12 are reserved in the specification (PDF 180). The shipped library writes them from an uninitialised stack slot (established, [binary] libGLcore __glCrmPassBlendFunc, both ABIs), so only bits 11:0 are defined. That the chip ignores them is inferred, not stated by any source.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

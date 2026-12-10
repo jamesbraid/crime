@@ -1013,7 +1013,8 @@ width = 32
 grade = "established"
 space = "re"
 doc = """
-Blend equation and factors. The source factor table has a SRC_ALPHA_SATURATE row with no factor given, and the destination factor table has no such code (established absence, [spec] Tables 7-20 and 7-21, PDF 208-209). The specification's factor arithmetic therefore omits it. It also gives no clamp for ADD or SUBTRACT. Both are unknown here; see devices/re/pixel-arithmetic.md."""
+Blend equation and factors. The source factor table has a SRC_ALPHA_SATURATE row with no factor given, and the destination factor table has no such code (established absence, [spec] Tables 7-20 and 7-21, PDF 208-209). The specification's factor arithmetic therefore omits it. It also gives no clamp for ADD or SUBTRACT. Both are unknown here; see devices/re/pixel-arithmetic.md.
+Bits 31:12 are reserved in the specification (PDF 180). The shipped library writes them from an uninitialised stack slot (established, [binary] libGLcore __glCrmPassBlendFunc, both ABIs), so only bits 11:0 are defined. That the chip ignores them is inferred, not stated by any source."""
 
 [registers.blend_func.fields.op]
 bits = [11, 8]
