@@ -151,7 +151,7 @@ Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). 
 
 [registers.cpu_error_stat.fields]
 addr_39_34 = { bits = [8, 3], grade = "unknown" }
-illegal_addr = { bits = [2, 2], grade = "established", doc = "Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Table 5-1 (printed page 5-5) gives every CPU write as accepted with no response, so whether an unclaimed write sets this bit is unknown." }
+illegal_addr = { bits = [2, 2], grade = "established", doc = "Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Whether an unclaimed write sets this bit is unknown." }
 vice_write_parity = { bits = [1, 1], grade = "established" }
 cpu_write_parity = { bits = [0, 0], grade = "established" }
 
@@ -311,7 +311,7 @@ The CRIME 1.5 specification places the CPU error status register here, on its ow
 
 [registers.cpu_error_stat_15.fields]
 addr_39_34 = { bits = [8, 3], grade = "established", doc = "Address bits 39:34 of a CPU PIO error. Table 5-17 marks it new in 1.5 \"if it can be implemented\", so whether a fitted part sets it is unknown." }
-illegal_addr = { bits = [2, 2], grade = "established", doc = "Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Table 5-1 (printed page 5-5) gives every CPU write as accepted with no response, so whether an unclaimed write sets this bit is unknown." }
+illegal_addr = { bits = [2, 2], grade = "established", doc = "Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Whether an unclaimed write sets this bit is unknown." }
 vice_write_parity = { bits = [1, 1], grade = "established", doc = "No longer supported on 1.5, because SysADC is not used (Table 5-17, PDF 120)." }
 cpu_write_parity = { bits = [0, 0], grade = "established", doc = "No longer supported on 1.5, because SysADC is not used (Table 5-17, PDF 120)." }
 

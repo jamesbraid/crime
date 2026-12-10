@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bc8228a0a31fcf10b1a51d06a3b283e9d4ea5b92ccde31663c38431bfc8b4a07 */
+/* input sha256 e09823292fd061f80e732abd3061c93055949d32cf135d107e535fe38e993f61 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H

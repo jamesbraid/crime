@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bc8228a0a31fcf10b1a51d06a3b283e9d4ea5b92ccde31663c38431bfc8b4a07 -->
+<!-- input sha256 e09823292fd061f80e732abd3061c93055949d32cf135d107e535fe38e993f61 -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -113,7 +113,7 @@ Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 8:3 | `addr_39_34` | unknown |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
-| 2 | `illegal_addr` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Table 5-1 (printed page 5-5) gives every CPU write as accepted with no response, so whether an unclaimed write sets this bit is unknown. |
+| 2 | `illegal_addr` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Whether an unclaimed write sets this bit is unknown. |
 | 1 | `vice_write_parity` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 | 0 | `cpu_write_parity` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 
@@ -221,7 +221,7 @@ The CRIME 1.5 specification places the CPU error status register here, on its ow
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 8:3 | `addr_39_34` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Address bits 39:34 of a CPU PIO error. Table 5-17 marks it new in 1.5 "if it can be implemented", so whether a fitted part sets it is unknown. |
-| 2 | `illegal_addr` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Table 5-1 (printed page 5-5) gives every CPU write as accepted with no response, so whether an unclaimed write sets this bit is unknown. |
+| 2 | `illegal_addr` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Whether an unclaimed write sets this bit is unknown. |
 | 1 | `vice_write_parity` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | No longer supported on 1.5, because SysADC is not used (Table 5-17, PDF 120). |
 | 0 | `cpu_write_parity` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | No longer supported on 1.5, because SysADC is not used (Table 5-17, PDF 120). |
 

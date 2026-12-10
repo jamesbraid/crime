@@ -386,7 +386,7 @@ One row per register offset the shipped code reaches, from the disassembly under
   `ide.IP32` stores 0x400 (bit 10, soft reset) at 0xa00e47a8 and 0x800 (bit 11, cold reset) at 0xa00e47c4, each in a loop that repeats until the machine resets.
 - `+0x10` Interrupt Status: the read-only OR of the hardware and software interrupt registers (table 5-10). Established.
   `crimeFifoFullHandler` in `crime.o` shifts bit 26, the rendering-engine FIFO-full level, to the sign position to test it.
-  `add_vice` in `kernel.o` masks bit 31, the VICE line, to decide whether it registers a video-engine board through `add_to_inventory`.
+  The unnamed routine at 0x8168 in `kernel.o`, called from add_cpuboard at 0x826c, reads the interrupt status with a 64-bit `ld` from 0xb4000010 and masks bit 31, the VICE line, to decide whether it registers a video-engine board through `add_to_inventory`.
   The same probe (`kernel.o` 0x8168) first stores 4 to VICE `+0xe014` (the enable word) and zero to `+0x1bc`, the low word of the doubleword the VICE map calls the MSP software interrupt. It never reads either back; the inventory entry depends only on bit 31.
   `intr` in `kernel.o` reads it to find the pending sources.
   The routine at 0xa00c4ba8 in `ide.IP32` prints its low 16 bits, the MACE sources.
