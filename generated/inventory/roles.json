@@ -3063,7 +3063,6 @@
 "addChild":["attaches a subtree to a branch that has room"],
 "add_cpuboard":["adds the cpu board to the hardware inventory a # byte routine at offset #"],
 "add_ioboard":["the board inventory hook of this machine an # byte routine at offset #"],
-"add_vice":["probes the video compression engine and registers it in the hardware inventory a # byte routine with no symbol at offset #"],
 "addr_to_ibank":["gives the internal memory bank of a physical address a # byte routine at offset #"],
 "addulongtolarge":["adds an unsigned # bit value to a # bit number held as two words a # byte routine at # # # # n"],
 "align_malloc":["allocates a block whose address is a multiple of a power of two alignment from the debugger s heap a # byte routine at address #"],
