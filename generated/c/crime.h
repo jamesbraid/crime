@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 14bc49f2731f254414d717cc7e77c2b94aee5470f9af71257d95ebe43f5bd6d2 */
+/* input sha256 bc8228a0a31fcf10b1a51d06a3b283e9d4ea5b92ccde31663c38431bfc8b4a07 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -50,7 +50,7 @@
 #define CRIME_CONTROL_COLD_RESET_SHIFT               11 /* established */
 #define CRIME_CONTROL_COLD_RESET_MASK                0x1ull
 #define CRIME_CONTROL_COLD_RESET_INPLACE (CRIME_CONTROL_COLD_RESET_MASK << CRIME_CONTROL_COLD_RESET_SHIFT)
-#define CRIME_CONTROL_SOFT_RESET_SHIFT               10 /* established */
+#define CRIME_CONTROL_SOFT_RESET_SHIFT               10 /* unknown */
 #define CRIME_CONTROL_SOFT_RESET_MASK                0x1ull
 #define CRIME_CONTROL_SOFT_RESET_INPLACE (CRIME_CONTROL_SOFT_RESET_MASK << CRIME_CONTROL_SOFT_RESET_SHIFT)
 #define CRIME_CONTROL_WATCHDOG_ENABLE_SHIFT          9 /* established */

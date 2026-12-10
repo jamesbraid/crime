@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 14bc49f2731f254414d717cc7e77c2b94aee5470f9af71257d95ebe43f5bd6d2 */
+/* input sha256 bc8228a0a31fcf10b1a51d06a3b283e9d4ea5b92ccde31663c38431bfc8b4a07 */
 /* O2 CRIME memory controller and CPU interface registers */
 /* Names are CRIME_*; name source: ours. */
 #ifndef HW_CRIME_REGS_H
@@ -22,7 +22,7 @@ REG64(CRIME_CONTROL, 0x8) /* established */
 FIELD(CRIME_CONTROL, SYSADC_GEN_ENABLE, 13, 1) /* established */
 FIELD(CRIME_CONTROL, SYSADC_CHECK_ENABLE, 12, 1) /* established */
 FIELD(CRIME_CONTROL, COLD_RESET, 11, 1) /* established */
-FIELD(CRIME_CONTROL, SOFT_RESET, 10, 1) /* established */
+FIELD(CRIME_CONTROL, SOFT_RESET, 10, 1) /* unknown */
 FIELD(CRIME_CONTROL, WATCHDOG_ENABLE, 9, 1) /* established */
 FIELD(CRIME_CONTROL, ENDIAN, 8, 1) /* established */
 FIELD(CRIME_CONTROL, JUICE_MODE, 5, 3) /* established */

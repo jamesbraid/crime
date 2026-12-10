@@ -41,8 +41,8 @@ doc = "The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The rese
 [registers.control.fields]
 sysadc_gen_enable = { bits = [13, 13], grade = "established" }
 sysadc_check_enable = { bits = [12, 12], grade = "established" }
-cold_reset = { bits = [11, 11], grade = "established" }
-soft_reset = { bits = [10, 10], grade = "established" }
+cold_reset = { bits = [11, 11], grade = "established", doc = "The 1.5 draft (Table 5-9, printed page 5-26) says a write of 1 resets the system with power-on reset. Whether the shipped O2 does that on this write is unknown; see questions/README.md." }
+soft_reset = { bits = [10, 10], grade = "unknown", doc = "Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. The effect of a write on the shipped part is unknown; see questions/README.md." }
 watchdog_enable = { bits = [9, 9], grade = "established" }
 endian = { bits = [8, 8], grade = "established" }
 juice_mode = { bits = [7, 5], grade = "established", doc = "Load-ignore threshold for coherent loads. Resets to 001 (established, [spec] PDF 114 to 115, Table 5-9)." }
@@ -151,7 +151,7 @@ Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). 
 
 [registers.cpu_error_stat.fields]
 addr_39_34 = { bits = [8, 3], grade = "unknown" }
-illegal_addr = { bits = [2, 2], grade = "established" }
+illegal_addr = { bits = [2, 2], grade = "established", doc = "Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Table 5-1 (printed page 5-5) gives every CPU write as accepted with no response, so whether an unclaimed write sets this bit is unknown." }
 vice_write_parity = { bits = [1, 1], grade = "established" }
 cpu_write_parity = { bits = [0, 0], grade = "established" }
 
@@ -311,7 +311,7 @@ The CRIME 1.5 specification places the CPU error status register here, on its ow
 
 [registers.cpu_error_stat_15.fields]
 addr_39_34 = { bits = [8, 3], grade = "established", doc = "Address bits 39:34 of a CPU PIO error. Table 5-17 marks it new in 1.5 \"if it can be implemented\", so whether a fitted part sets it is unknown." }
-illegal_addr = { bits = [2, 2], grade = "established" }
+illegal_addr = { bits = [2, 2], grade = "established", doc = "Table 5-17 (printed page 5-32) records an invalid CPU address without naming the access kind. Table 5-1 (printed page 5-5) gives every CPU write as accepted with no response, so whether an unclaimed write sets this bit is unknown." }
 vice_write_parity = { bits = [1, 1], grade = "established", doc = "No longer supported on 1.5, because SysADC is not used (Table 5-17, PDF 120)." }
 cpu_write_parity = { bits = [0, 0], grade = "established", doc = "No longer supported on 1.5, because SysADC is not used (Table 5-17, PDF 120)." }
 
