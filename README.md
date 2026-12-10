@@ -18,7 +18,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 234 | 0 | 0 | 234 | 100.0 | - |
 
-Checklist key `1a9335a0deed` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy 81fd01049e3d.
+Checklist key `1a9335a0deed` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy ce5b83267575.
 <!-- re-status:end -->
 
 CRIME is the O2's memory controller and its 2D/3D rendering engine in one chip. The O2 has no video memory of
