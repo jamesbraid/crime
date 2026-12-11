@@ -35,6 +35,10 @@ Established (crm.s 2375-2440 and the repeated variants at 3815, 4270, 5954 and o
 
 Established: several fills load an 8-bit-per-mask constant such as `0x0a0a0a0a` and `0x05050505` or `0xa0a0a0a0` (crm.s 27760-27790) into the stipple or colour path, with selection by a `movz` on a depth test. These are checkerboard-like patterns. Their purpose (a dither for sixteen-bit windows is the likeliest) is inferred only.
 
+## The PROM's colour method (read 2026-12-10)
+
+Established (`ip32prom.image` 4.18, firmware segment, routine at `0x81039c88`, reached through a method table, whole body read): the console graphics driver's set-colour method takes a byte, replicates it into all four bytes of a word, stores that word to the flat colour register (`+0x20d0`) and to the transfer engine's FG register (`+0x3018`). The byte-wide argument and the replication fit 8-bit pixels (the PROM console's pixel size was not checked here), so for 8-bit pixels the shipped firmware expects FG to hold the pixel value repeated four times. Software expectation (inferred): the engine uses FG as a 32-bit pattern and does not widen it for depth 0; whether the depth field changes how FG is read for 16- and 32-bit pixels is not shown by this routine (the kernel's clear, above, passes the library's word through unchanged). The same PROM image has no other store at `+0x3000` to `+0x3078` (a displacement search of the three PROM segments), so its copies and scrolls, if it makes any with the engine, are not issued with a constant displacement; the PROM's drawing and scrolling routines are the next place to read for a copy case.
+
 ## Kernel clear, for comparison
 
 The kernel clear (`crime_clear_buffer`) uses the same address word. See devices/mte/MTE.h for its sequence.
