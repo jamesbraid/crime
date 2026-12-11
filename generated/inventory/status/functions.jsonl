@@ -9626,13 +9626,13 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10938,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"devices/re/memory.md#texture-level-layout-in-the-texture-tlb","grade":"named-only","row":10939,"section":"Texture level layout in the texture TLB","state":"To do"}
 {"doc":"software/opengl/libglcore.md#the-crime-gl-driver-texture-source-unit","grade":"understood","row":10940,"section":"the CRIME GL driver texture source unit","state":"Done"}
-{"doc":"software/opengl/libglcore-o32.md#routines-the-decompiler-cannot-read","grade":"named-only","row":10941,"section":"Routines the decompiler cannot read","state":"To do"}
+{"doc":"devices/re/pixel-arithmetic.md#texture-words-as-the-driver-writes-them-software-expectation-read-2026-12-10","grade":"named-only","row":10941,"section":"Texture words as the driver writes them (software expectation, read 2026-12-10)","state":"To do"}
 {"doc":"software/kernel/ioctls.md#what-libglcore-sends","grade":"named-only","row":10942,"section":"What libGLcore sends","state":"To do"}
 {"doc":"software/kernel/ioctls.md#what-libglcore-sends","grade":"named-only","row":10943,"section":"What libGLcore sends","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10944,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10945,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"","grade":"named-only","row":10946,"section":"","state":"To do"}
-{"doc":"software/opengl/opengl.md#store-widths-shipped-code-uses","grade":"named-only","row":10947,"section":"Store widths shipped code uses","state":"To do"}
+{"doc":"devices/re/pixel-arithmetic.md#texture-words-as-the-driver-writes-them-software-expectation-read-2026-12-10","grade":"named-only","row":10947,"section":"Texture words as the driver writes them (software expectation, read 2026-12-10)","state":"To do"}
 {"doc":"devices/re/memory.md#where-a-texel-sits-inside-a-tile","grade":"named-only","row":10948,"section":"Where a texel sits inside a tile","state":"To do"}
 {"doc":"devices/re/memory.md#16-bit-texel-types-4-to-8","grade":"named-only","row":10949,"section":"16-bit texel types 4 to 8","state":"To do"}
 {"doc":"devices/re/memory.md#texture-level-layout-in-the-texture-tlb","grade":"named-only","row":10950,"section":"Texture level layout in the texture TLB","state":"To do"}
@@ -9643,7 +9643,7 @@
 {"doc":"software/opengl/opengl.md#texture-format-selection-and-download-table-pass-5","grade":"named-only","row":10955,"section":"Texture format selection and download table (pass 5)","state":"To do"}
 {"doc":"software/opengl/opengl.md#texture-format-selection-and-download-table-pass-5","grade":"named-only","row":10956,"section":"Texture format selection and download table (pass 5)","state":"To do"}
 {"doc":"software/opengl/opengl.md#texture-format-selection-and-download-table-pass-5","grade":"named-only","row":10957,"section":"Texture format selection and download table (pass 5)","state":"To do"}
-{"doc":"software/opengl/opengl.md#texture-format-selection-and-download-table-pass-5","grade":"named-only","row":10958,"section":"Texture format selection and download table (pass 5)","state":"To do"}
+{"doc":"devices/re/memory.md#16-bit-texel-types-4-to-8","grade":"named-only","row":10958,"section":"16-bit texel types 4 to 8","state":"To do"}
 {"doc":"devices/re/memory.md#16-bit-texel-types-4-to-8","grade":"named-only","row":10959,"section":"16-bit texel types 4 to 8","state":"To do"}
 {"doc":"devices/re/memory.md#where-a-texel-sits-inside-a-tile","grade":"named-only","row":10960,"section":"Where a texel sits inside a tile","state":"To do"}
 {"doc":"devices/re/memory.md#levels-smaller-than-128-texels","grade":"named-only","row":10961,"section":"Levels smaller than 128 texels","state":"To do"}
