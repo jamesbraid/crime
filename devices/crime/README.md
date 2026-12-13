@@ -10,6 +10,19 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 
 - [CRIME.h, the annotated header](CRIME.h)
 
+## Where to find
+
+The rendering engine and the memory controller are documented in [../re/](../re/README.md); the answers to the questions below are there, not on this page.
+
+| Question | Section |
+|---|---|
+| Which register write commits a primitive (the START offset) | [Commit model](../re/interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list): any pixel-pipeline or transfer register offset plus `0x800`; [command sequences](../re/de-2d-drawing.md#rules-that-apply-to-every-sequence); the alias in [CRIME_RE.h](../re/CRIME_RE.h) |
+| What interrupt input 26 (interface buffer full) does and when it asserts | [What a CPU sees when the buffer fills](../re/interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills); the kernel handlers in [Inputs IRIX registers](../re/memory.md#inputs-irix-registers) |
+| What an invalid or missing TLB entry does, and what a model must raise | [Validity and misses](../re/memory.md#validity-and-misses-pass-7) (the access does not happen; the specification gives no error capture or interrupt for it) |
+| The interface buffer's levels, status word and reset | [Interface buffer](../re/interface-buffer.md) |
+| How CRIME 1.1 and 1.5 differ and how software tells | The `id` register and `get_crimerev` in [Control, watchdog, time, ECC enable and revision code](../re/memory.md#control-watchdog-time-ecc-enable-and-revision-code-pass-4); the byte-order and mode-stream differences in [the section below](#where-the-cpu-modules-mode-bits-and-byte-order-come-from) |
+| Interrupt inputs and the dispatcher | [Interrupt controller as IRIX drives it](../re/memory.md#interrupt-controller-as-irix-6530-drives-it), the interrupt names in [CRIME.h](CRIME.h) |
+
 ## Used by
 
 - [Context save and restore (IRIX 6.5.30, O2)](../../software/kernel/context.md)

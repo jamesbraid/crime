@@ -16,6 +16,13 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 - [Rendering states an emulator may refuse: dither, clip-ID and the rest](refused-states.md)
 - [CRIME_RE.h, the annotated header](CRIME_RE.h)
 
+## Where to find
+
+- The START alias that commits a primitive (offset `0x800`), the 64-entry interface buffer, input 26 when it fills and the `+0x408` reset: [Interface buffer](interface-buffer.md).
+- What an invalid or missing TLB entry does, tile-entry layout and the no-ECC alias: [Rendering TLB formats](memory.md).
+- CRIME 1.1 against 1.5, the revision code and the CPU module's mode bits: [the revision code section](memory.md#control-watchdog-time-ecc-enable-and-revision-code-pass-4) and [the CRIME page](../crime/README.md#where-the-cpu-modules-mode-bits-and-byte-order-come-from).
+- Ordered write sequences for fills, copies, lines and pixel pushes: [Command sequences for a 2D driver](de-2d-drawing.md#command-sequences-for-a-2d-driver-2026-11-27).
+
 ## Used by
 
 - [Context save and restore (IRIX 6.5.30, O2)](../../software/kernel/context.md)
