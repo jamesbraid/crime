@@ -24458,3 +24458,23 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x48c398 targets 0x48c3d8, is taken when v0(=ret(glxErrorFlagIsSet)) == 0, and falls through when v0(=ret(glxErrorFlagIsSet)) != 0.
   The `beq` branch at 0x48c3d0 targets 0x48c418 and is always taken.
   The return at 0x48c424 has v0 = one of ?, ret(glxErrorFlagIsSet).
+
+## Render-request dispatcher families
+
+```family
+admit: binary
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_*
+read: __glXDisp_Begin in usr/lib/X11/dyDDX/glx.so at 0x4611a0; __glXDisp_Accum in usr/lib/X11/dyDDX/glx.so at 0x43fe00; __glXDisp_CullFace in usr/lib/X11/dyDDX/glx.so at 0x42e310; __glXDisp_TexCoord3fv in usr/lib/X11/dyDDX/glx.so at 0x42b380; __glXDisp_Materialiv in usr/lib/X11/dyDDX/glx.so at 0x42d6a0; __glXDisp_EvalCoord1dv in usr/lib/X11/dyDDX/glx.so at 0x42b740; __glXDisp_Map1d in usr/lib/X11/dyDDX/glx.so at 0x443d70; __glXDisp_DrawPixels in usr/lib/X11/dyDDX/glx.so at 0x436df0; __glXDisp_Bitmap in usr/lib/X11/dyDDX/glx.so at 0x447d00
+cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
+role: Established. Server-side handler for one GLX render request: it takes the address of the request payload in a0, loads the GL entry point of the same name from the global offset table (glCullFace for __glXDisp_CullFace) and calls it with the payload's words as arguments, or with the payload address itself when the entry point takes a vector. A double-precision vector payload at an address that is not a multiple of eight is first moved down four bytes with memcpy. The image routines (Bitmap, DrawPixels, the texture, filter and table loaders) first set the six pixel-unpack modes 0xcf0 to 0xcf5 with glPixelStorei from the first words of the payload. A mechanical check of every member's global offset table loads found the same-named entry point in all but DrawArrays, which calls the DrawArraysEXT handler instead. No hardware access.
+```
+
+```family
+admit: binary
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_*
+read: __glXDispSwap_Color4fv in usr/lib/X11/dyDDX/glx.so at 0x42d150; __glXDispSwap_Enable in usr/lib/X11/dyDDX/glx.so at 0x42d700; __glXDispSwap_Color4dv in usr/lib/X11/dyDDX/glx.so at 0x42d2e0; __glXDispSwap_InitNames in usr/lib/X11/dyDDX/glx.so at 0x442d50; __glXDispSwap_ConvolutionFilter1DEXT in usr/lib/X11/dyDDX/glx.so at 0x471740
+cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
+role: Established. Server-side handler for one GLX render request from a client of the opposite byte order: it reverses the bytes of the payload's multi-byte fields in place (a byte-load and byte-store sequence, or a loop over the elements of a vector) and then does what the non-swapping handler of the same name does, calling the same-named GL entry point through the global offset table. 229 of the 249 members contain byte stores; the other 20 (Color4bv, InitNames, PushMatrix, End and similar) have only one-byte elements or no payload and just call. Two members differ from the pattern: DrawArrays calls the DrawArraysEXT handler, and ConvolutionFilter1DEXT calls glConvolutionFilter2DEXT where its non-swapping sibling calls the 1D entry point. No hardware access.
+```
