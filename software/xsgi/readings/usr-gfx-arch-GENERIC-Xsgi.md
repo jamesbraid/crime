@@ -80838,35 +80838,277 @@ One entry per routine, filed here from the reading batches by binary.
   Range: 0x1028a0dc-0x1028a0e0 (4 bytes).
   It occupies 4 bytes.
 
-## Empty routines
+
+## Byte-checked families
 
 ```family
 binaries: usr/gfx/arch/GENERIC/Xsgi
-members: SGIStereoResetProc..GMD, XvdiDestroyEncoding, PEX_FAKE_ExtReset..DOD, NoopDDA, XETSwNoOperation, DCStubResetProc, SGIResetProc..FAD, SGICapCloseDownProc..GOD, simpleBellControl..OGC, XTestResetProc..ACD, ResetProc..NFE, DPMSResetProc..JKD, XCMiscResetProc..GND, MITResetProc..PJE, ShapeResetProc..ANC, sp_curve_out, sp_end_contour_out, EVIResetProc..PED, NoopDestroySet..JLG, sp_end_sub_char_out, ESAStubResetProc
+members: DCStubResetProc, DPMSResetProc..JKD, ESAStubResetProc, EVIResetProc..PED, MITResetProc..PJE, NoopDDA, NoopDestroySet..JLG, PEX_FAKE_ExtReset..DOD, ResetProc..NFE, SGICapCloseDownProc..GOD, SGIResetProc..FAD, SGIStereoResetProc..GMD, ShapeResetProc..ANC, XCMiscResetProc..GND, XETSwNoOperation, XTestResetProc..ACD, XvdiDestroyEncoding, simpleBellControl..OGC, sp_curve_out, sp_end_contour_out, sp_end_sub_char_out
 match: 03 e0 00 08 00 00 00 00
-shape: Two words: jump to the return address and an empty delay slot.
-varies: Nothing; all eight bytes are fixed.
-role: Established. Returns at once with no register or memory change, so the caller's argument registers and v0 are untouched. Inferred: these are the do-nothing entries of the server's callback tables (the extension reset and close-down hooks, empty ddx entry points, the empty outline-font drawing callbacks), kept so a call through the table is harmless. Representative member NoopDDA at 0x1008dcb0, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
+shape: A 8-byte routine of 2 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: Nothing; all bytes are fixed.
+role: Inferred. Returns at once with no register or memory change: the first word is the jump to ra (0x03e00008) and the delay slot is zero, so each member is 8 bytes. The slot is one the build fills with an empty routine, such as an extension entry point this board does not implement or an empty hook. Representative member DCStubResetProc at 0x100a9010 (8 bytes); 21 members share this body. No hardware access.
 ```
 
-## Reply byte-swap family
-
 ```family
-admit: binary
 binaries: usr/gfx/arch/GENERIC/Xsgi
-members: SGetPointerControlReply, SListFontsWithInfoReply, SQueryKeymapReply, STranslateCoordsReply, SGetGeometryReply, SAllocNamedColorReply, SQueryBestSizeReply, SGetPropertyReply, SAllocColorCellsReply, SGetKeyboardControlReply, SLookupColorReply, SGetWindowAttributesReply, SListFontsReply, SListHostsReply, SGetImageReply, SGetInputFocusReply, SGetAtomNameReply, SGetMotionEventsReply, SGetFontPathReply, SQueryFontReply, SGetSelectionOwnerReply, SGetKeyboardMappingReply, SListExtensionsReply, SGetScreenSaverReply, SListPropertiesReply, SInternAtomReply, SQueryTreeReply, SGetPointerMappingReply, SQueryTextExtentsReply, SGetModifierMappingReply, SAllocColorPlanesReply, SQueryColorsReply, SGenericReply, SListInstalledColormapsReply, SAllocColorReply, SQueryPointerReply
-read: SQueryKeymapReply in usr/gfx/arch/GENERIC/Xsgi at 0x100877a0; SListFontsReply in usr/gfx/arch/GENERIC/Xsgi at 0x10120cf0; SGetGeometryReply in usr/gfx/arch/GENERIC/Xsgi at 0x1009a1e0; SInternAtomReply in usr/gfx/arch/GENERIC/Xsgi at 0x101bf720; SGenericReply in usr/gfx/arch/GENERIC/Xsgi at 0x10233ec0
-cite: X Window System Protocol, X Consortium Standard, version 11 release 6
-role: Established. X server reply byte-swapper for clients of the opposite byte order: it takes the reply record in a2 (the third argument), reverses the bytes of the 16-bit sequence number at offset 2, then of the 32-bit length at offset 4 and of every further multi-byte field the reply carries (offsets 8 and 9 for the font and atom lists, offsets 8 to 21 for GetGeometry, and so on, by byte loads and stores), and calls WriteToClient at 0x100b3500 with the first two arguments unchanged to queue the reply. SGenericReply swaps only the sequence number. Every member listed here was checked mechanically for the call to WriteToClient; the routines are the server's per-request swap entries of the published X protocol. No hardware access.
+members: SGetInputFocusReply, SGetKeyboardMappingReply, SGetModifierMappingReply, SGetPointerMappingReply, SGetScreenSaverReply, SGetSelectionOwnerReply, SInternAtomReply, SListExtensionsReply, SQueryBestSizeReply, SQueryKeymapReply
+match: 90 c3 00 .. 90 c7 00 .. 90 c8 00 .. 90 c9 00 .. 90 ca 00 02 90 cb 00 03 a0 cb 00 02 a0 ca 00 03 a0 c9 00 .. a0 c8 00 .. 3c 02 10 2d 27 bd ff f0 ff bc 00 08 24 5c d5 a0 8f 99 84 fc a0 c7 00 .. ff bf 00 00 0c 02 cd 40 a0 c3 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
+field: off0 = u32be@0 & 0xff
+field: off1 = u32be@4 & 0xff
+field: off2 = u32be@8 & 0xff
+field: off3 = u32be@12 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off9 = u32be@36 & 0xff
+field: off15 = u32be@60 & 0xff
+field: off18 = u32be@72 & 0xff
+shape: A 92-byte routine of 23 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: off0, the displacement of a load or store at byte 0; off1, the displacement of a load or store at byte 4; off2, the displacement of a load or store at byte 8; off3, the displacement of a load or store at byte 12; off8, the displacement of a load or store at byte 32; off9, the displacement of a load or store at byte 36; off15, the displacement of a load or store at byte 60; off18, the displacement of a load or store at byte 72
+role: Inferred. X server reply byte-swapper: it reverses the bytes of the sequence number at offset 2, the length at offset 4 and the further multi-byte fields of the reply record in a2, then calls `WriteToClient` with its first two arguments unchanged. Representative member SGetInputFocusReply at 0x10141b10 (92 bytes); 10 members share this body. No hardware access.
 ```
 
-## Request byte-swap family
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: SGetAtomNameReply, SGetFontPathReply, SGetPointerControlReply, SListFontsReply, SListHostsReply, SListInstalledColormapsReply, SListPropertiesReply, SQueryColorsReply
+match: 90 c3 00 .. 90 c7 00 .. 90 c8 00 .. 90 c9 00 .. 90 ca 00 .. 90 cb 00 .. 90 cc 00 02 90 cd 00 03 a0 cd 00 02 a0 cc 00 03 a0 cb 00 .. a0 ca 00 .. a0 c9 00 .. a0 c8 00 .. 3c 02 10 2d 27 bd ff f0 ff bc 00 08 24 5c d5 a0 8f 99 84 fc a0 c7 00 .. ff bf 00 00 0c 02 cd 40 a0 c3 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
+field: off0 = u32be@0 & 0xff
+field: off1 = u32be@4 & 0xff
+field: off2 = u32be@8 & 0xff
+field: off3 = u32be@12 & 0xff
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+field: off10 = u32be@40 & 0xff
+field: off11 = u32be@44 & 0xff
+field: off12 = u32be@48 & 0xff
+field: off13 = u32be@52 & 0xff
+field: off19 = u32be@76 & 0xff
+field: off22 = u32be@88 & 0xff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: off0, the displacement of a load or store at byte 0; off1, the displacement of a load or store at byte 4; off2, the displacement of a load or store at byte 8; off3, the displacement of a load or store at byte 12; off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20; off10, the displacement of a load or store at byte 40; off11, the displacement of a load or store at byte 44; off12, the displacement of a load or store at byte 48; off13, the displacement of a load or store at byte 52; off19, the displacement of a load or store at byte 76; off22, the displacement of a load or store at byte 88
+role: Inferred. X server reply byte-swapper: it reverses the bytes of the sequence number at offset 2, the length at offset 4 and the further multi-byte fields of the reply record in a2, then calls `WriteToClient` with its first two arguments unchanged. Representative member SGetAtomNameReply at 0x10152570 (108 bytes); 8 members share this body. No hardware access.
+```
 
 ```family
-admit: binary
 binaries: usr/gfx/arch/GENERIC/Xsgi
-members: XETSwChangePointerControl, XETSwCopyArea, XETSwReparentWindow, XETSwGrabPointer, XETSwInternAtom, XETSwQueryBestSize, XETSwSetDashes, XETSwCreateColormap, XETSwChangeHosts, XETSwAllocColorPlanes, XETSwUngrabButton, XETSwGetProperty, XETSwCreateGlyphCursor, XETSwStoreNamedColor, XETSwOpenFont, XETSwGrabKey, XETSwAllocNamedColor, XETSwGetMotionEvents, XETSwWarpPointer, XETSwSimpleReq, XETSwAllocColorCells, XETSwConvertSelection, XETSwRecolorCursor, XETSwCreatePixmap, XETSwUngrabKey, XETSwSetFontPath, XETSwStoreColors, XETSwSetInputFocus, XETSwQueryExtension, XETSwResourceReq, XETSwClearToBackground, XETSwPolyText, XETSwSetScreenSaver, XETSwListFonts, XETSwChangeActivePointerGrab, XETSwCreateCursor, XETSwCopyPlane, XETSwDeleteProperty, XETSwTranslateCoords, XETSwImageText, XETSwListFontsWithInfo, XETSwGetImage, XETSwSetSelectionOwner, XETSwChangeKeyboardMapping, XETSwAllocColor, XETSwPutImage, XETSwLookupColor, XETSwCopyColormapAndFree, XETSwGrabKeyboard, XETSwGrabButton, XETSwCopyGC
-read: XETSwReparentWindow in usr/gfx/arch/GENERIC/Xsgi at 0x10070e10; XETSwOpenFont in usr/gfx/arch/GENERIC/Xsgi at 0x1012c3e0; XETSwQueryBestSize in usr/gfx/arch/GENERIC/Xsgi at 0x1009c190; XETSwSimpleReq in usr/gfx/arch/GENERIC/Xsgi at 0x1014a260; XETSwChangeKeyboardMapping in usr/gfx/arch/GENERIC/Xsgi at 0x1022ca40
-cite: X Window System Protocol, X Consortium Standard, version 11 release 6
-role: Established. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, the routine exchanges the two bytes of the 16-bit length at offset 2 and then the bytes of each further multi-byte field the request carries (SimpleReq only the length, QueryBestSize the fields at offsets 4 to 11, ReparentWindow the fields at offsets 4 to 15), loops over the repeated items where the request has a list (ChangeKeyboardMapping swaps its count of keysyms, four bytes each), and returns without calling anything. Inferred: the table slot that holds it is used for requests from clients whose byte order differs from the server's. Members listed here passed a mechanical check for no calls, at least two byte stores and a closing return; the longer unrolled ones (CreateWindow, CreateGC, ChangeProperty and similar) are not listed. No hardware access.
+members: SAllocColorCellsReply, SGetImageReply, SGetMotionEventsReply, STranslateCoordsReply
+match: 90 c3 00 .. 90 c7 00 .. 90 c8 00 .. 90 c9 00 .. 90 ca 00 .. 90 cb 00 .. 90 cc 00 .. 90 cd 00 .. 90 ce 00 02 90 cf 00 03 a0 cf 00 02 a0 ce 00 03 a0 cd 00 .. a0 cc 00 .. a0 cb 00 .. a0 ca 00 .. a0 c9 00 .. a0 c8 00 .. 3c 02 10 2d 27 bd ff f0 ff bc 00 08 24 5c d5 a0 8f 99 84 fc a0 c7 00 .. ff bf 00 00 0c 02 cd 40 a0 c3 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
+field: off0 = u32be@0 & 0xff
+field: off1 = u32be@4 & 0xff
+field: off2 = u32be@8 & 0xff
+field: off3 = u32be@12 & 0xff
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+field: off6 = u32be@24 & 0xff
+field: off7 = u32be@28 & 0xff
+field: off12 = u32be@48 & 0xff
+field: off13 = u32be@52 & 0xff
+field: off14 = u32be@56 & 0xff
+field: off15 = u32be@60 & 0xff
+field: off16 = u32be@64 & 0xff
+field: off17 = u32be@68 & 0xff
+field: off23 = u32be@92 & 0xff
+field: off26 = u32be@104 & 0xff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: off0, the displacement of a load or store at byte 0; off1, the displacement of a load or store at byte 4; off2, the displacement of a load or store at byte 8; off3, the displacement of a load or store at byte 12; off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20; off6, the displacement of a load or store at byte 24; off7, the displacement of a load or store at byte 28; off12, the displacement of a load or store at byte 48; off13, the displacement of a load or store at byte 52; off14, the displacement of a load or store at byte 56; off15, the displacement of a load or store at byte 60; off16, the displacement of a load or store at byte 64; off17, the displacement of a load or store at byte 68; off23, the displacement of a load or store at byte 92; off26, the displacement of a load or store at byte 104
+role: Inferred. X server reply byte-swapper: it reverses the bytes of the sequence number at offset 2, the length at offset 4 and the further multi-byte fields of the reply record in a2, then calls `WriteToClient` with its first two arguments unchanged. Representative member SAllocColorCellsReply at 0x100b2630 (124 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: SGetKeyboardControlReply, SLookupColorReply
+match: 90 c3 00 .. 90 c7 00 .. 90 c8 00 .. 90 c9 00 .. 90 ca 00 .. 90 cb 00 .. 90 cc 00 .. 90 cd 00 .. 90 ce 00 .. 90 cf 00 .. 90 c1 00 03 27 bd ff f0 ff bf 00 00 90 df 00 02 a0 c1 00 02 90 d8 00 .. 90 d9 00 .. a0 d8 00 .. a0 cf 00 .. a0 ce 00 .. a0 cd 00 .. a0 cc 00 .. a0 cb 00 .. a0 ca 00 .. a0 c9 00 .. a0 c8 00 .. a0 d9 00 .. 3c 02 10 2d ff bc 00 08 24 5c d5 a0 8f 99 84 fc a0 c7 00 .. a0 df 00 03 0c 02 cd 40 a0 c3 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
+field: off0 = u32be@0 & 0xff
+field: off1 = u32be@4 & 0xff
+field: off2 = u32be@8 & 0xff
+field: off3 = u32be@12 & 0xff
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+field: off6 = u32be@24 & 0xff
+field: off7 = u32be@28 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off9 = u32be@36 & 0xff
+field: off15 = u32be@60 & 0xff
+field: off16 = u32be@64 & 0xff
+field: off17 = u32be@68 & 0xff
+field: off18 = u32be@72 & 0xff
+field: off19 = u32be@76 & 0xff
+field: off20 = u32be@80 & 0xff
+field: off21 = u32be@84 & 0xff
+field: off22 = u32be@88 & 0xff
+field: off23 = u32be@92 & 0xff
+field: off24 = u32be@96 & 0xff
+field: off25 = u32be@100 & 0xff
+field: off26 = u32be@104 & 0xff
+field: off31 = u32be@124 & 0xff
+field: off34 = u32be@136 & 0xff
+shape: A 156-byte routine of 39 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: off0, the displacement of a load or store at byte 0; off1, the displacement of a load or store at byte 4; off2, the displacement of a load or store at byte 8; off3, the displacement of a load or store at byte 12; off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20; off6, the displacement of a load or store at byte 24; off7, the displacement of a load or store at byte 28; off8, the displacement of a load or store at byte 32; off9, the displacement of a load or store at byte 36; off15, the displacement of a load or store at byte 60; off16, the displacement of a load or store at byte 64; off17, the displacement of a load or store at byte 68; off18, the displacement of a load or store at byte 72; off19, the displacement of a load or store at byte 76; off20, the displacement of a load or store at byte 80; off21, the displacement of a load or store at byte 84; off22, the displacement of a load or store at byte 88; off23, the displacement of a load or store at byte 92; off24, the displacement of a load or store at byte 96; off25, the displacement of a load or store at byte 100; off26, the displacement of a load or store at byte 104; off31, the displacement of a load or store at byte 124; off34, the displacement of a load or store at byte 136
+role: Inferred. X server reply byte-swapper: it reverses the bytes of the sequence number at offset 2, the length at offset 4 and the further multi-byte fields of the reply record in a2, then calls `WriteToClient` with its first two arguments unchanged. Representative member SGetKeyboardControlReply at 0x1011e320 (156 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwAllocColorPlanes, XETSwClearToBackground, XETSwCopyGC, XETSwCreateColormap, XETSwCreatePixmap, XETSwGetMotionEvents, XETSwImageText, XETSwPolyText, XETSwReparentWindow, XETSwSetSelectionOwner, XETSwTranslateCoords
+match: 90 81 00 03 90 82 00 02 90 83 00 07 90 85 00 04 90 86 00 06 90 87 00 05 90 88 00 .. 90 89 00 08 90 8a 00 .. 90 8b 00 .. 90 8c 00 .. 90 8d 00 0c 90 8e 00 .. 90 8f 00 .. a0 8f 00 .. a0 8e 00 .. a0 8d 00 .. a0 8c 00 0c a0 8b 00 .. a0 8a 00 .. a0 89 00 .. a0 88 00 08 a0 87 00 06 a0 86 00 05 a0 85 00 07 a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off6 = u32be@24 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off9 = u32be@36 & 0xff
+field: off10 = u32be@40 & 0xff
+field: off12 = u32be@48 & 0xff
+field: off13 = u32be@52 & 0xff
+field: off14 = u32be@56 & 0xff
+field: off15 = u32be@60 & 0xff
+field: off16 = u32be@64 & 0xff
+field: off18 = u32be@72 & 0xff
+field: off19 = u32be@76 & 0xff
+field: off20 = u32be@80 & 0xff
+shape: A 116-byte routine of 29 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off6, the displacement of a load or store at byte 24; off8, the displacement of a load or store at byte 32; off9, the displacement of a load or store at byte 36; off10, the displacement of a load or store at byte 40; off12, the displacement of a load or store at byte 48; off13, the displacement of a load or store at byte 52; off14, the displacement of a load or store at byte 56; off15, the displacement of a load or store at byte 60; off16, the displacement of a load or store at byte 64; off18, the displacement of a load or store at byte 72; off19, the displacement of a load or store at byte 76; off20, the displacement of a load or store at byte 80
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwAllocColorPlanes at 0x100f50b0 (116 bytes); 11 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwAllocNamedColor, XETSwChangePointerControl, XETSwGrabKey, XETSwLookupColor, XETSwOpenFont, XETSwUngrabButton, XETSwUngrabKey
+match: 90 81 00 03 90 82 00 02 90 83 00 .. 90 85 00 04 90 86 00 .. 90 87 00 .. 90 88 00 09 90 89 00 08 a0 89 00 09 a0 88 00 08 a0 87 00 .. a0 86 00 .. a0 85 00 .. a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off2 = u32be@8 & 0xff
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+field: off10 = u32be@40 & 0xff
+field: off11 = u32be@44 & 0xff
+field: off12 = u32be@48 & 0xff
+shape: A 68-byte routine of 17 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off2, the displacement of a load or store at byte 8; off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20; off10, the displacement of a load or store at byte 40; off11, the displacement of a load or store at byte 44; off12, the displacement of a load or store at byte 48
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwAllocNamedColor at 0x1012d200 (68 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwAllocColorCells, XETSwCopyColormapAndFree, XETSwDeleteProperty, XETSwGrabKeyboard, XETSwQueryBestSize, XETSwSetDashes, XETSwSetInputFocus
+match: 90 81 00 03 90 82 00 02 90 83 00 07 90 85 00 04 90 86 00 06 90 87 00 05 90 88 00 .. 90 89 00 08 90 8a 00 .. 90 8b 00 .. a0 8b 00 .. a0 8a 00 .. a0 89 00 .. a0 88 00 08 a0 87 00 06 a0 86 00 05 a0 85 00 07 a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off6 = u32be@24 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off9 = u32be@36 & 0xff
+field: off10 = u32be@40 & 0xff
+field: off11 = u32be@44 & 0xff
+field: off12 = u32be@48 & 0xff
+shape: A 84-byte routine of 21 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off6, the displacement of a load or store at byte 24; off8, the displacement of a load or store at byte 32; off9, the displacement of a load or store at byte 36; off10, the displacement of a load or store at byte 40; off11, the displacement of a load or store at byte 44; off12, the displacement of a load or store at byte 48
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwAllocColorCells at 0x10155df0 (84 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwChangeHosts, XETSwInternAtom, XETSwQueryExtension, XETSwSetFontPath
+match: 90 81 00 03 90 82 00 02 90 83 00 .. 90 85 00 .. a0 85 00 .. a0 83 00 .. a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off2 = u32be@8 & 0xff
+field: off3 = u32be@12 & 0xff
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+shape: A 36-byte routine of 9 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off2, the displacement of a load or store at byte 8; off3, the displacement of a load or store at byte 12; off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwChangeHosts at 0x100c7220 (36 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwGetImage, XETSwGrabButton, XETSwPutImage, XETSwRecolorCursor
+match: 90 83 00 07 90 85 00 04 90 86 00 06 90 87 00 05 90 88 00 .. 90 89 00 08 90 8a 00 .. 90 8b 00 .. 90 8c 00 .. 90 8d 00 .. 90 8e 00 .. 90 8f 00 .. 90 98 00 .. 90 99 00 .. a0 99 00 .. a0 98 00 .. a0 8f 00 .. a0 8e 00 .. a0 8d 00 .. a0 8c 00 .. a0 8b 00 .. a0 8a 00 .. a0 89 00 .. a0 88 00 08 a0 87 00 06 a0 86 00 05 a0 85 00 07 a0 83 00 04 90 82 00 .. 90 81 00 .. a0 81 00 .. 90 81 00 03 a0 82 00 .. 90 82 00 02 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off4 = u32be@16 & 0xff
+field: off6 = u32be@24 & 0xff
+field: off7 = u32be@28 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off9 = u32be@36 & 0xff
+field: off10 = u32be@40 & 0xff
+field: off11 = u32be@44 & 0xff
+field: off12 = u32be@48 & 0xff
+field: off13 = u32be@52 & 0xff
+field: off14 = u32be@56 & 0xff
+field: off15 = u32be@60 & 0xff
+field: off16 = u32be@64 & 0xff
+field: off17 = u32be@68 & 0xff
+field: off18 = u32be@72 & 0xff
+field: off19 = u32be@76 & 0xff
+field: off20 = u32be@80 & 0xff
+field: off21 = u32be@84 & 0xff
+field: off22 = u32be@88 & 0xff
+field: off28 = u32be@112 & 0xff
+field: off29 = u32be@116 & 0xff
+field: off30 = u32be@120 & 0xff
+field: off32 = u32be@128 & 0xff
+shape: A 148-byte routine of 37 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off4, the displacement of a load or store at byte 16; off6, the displacement of a load or store at byte 24; off7, the displacement of a load or store at byte 28; off8, the displacement of a load or store at byte 32; off9, the displacement of a load or store at byte 36; off10, the displacement of a load or store at byte 40; off11, the displacement of a load or store at byte 44; off12, the displacement of a load or store at byte 48; off13, the displacement of a load or store at byte 52; off14, the displacement of a load or store at byte 56; off15, the displacement of a load or store at byte 60; off16, the displacement of a load or store at byte 64; off17, the displacement of a load or store at byte 68; off18, the displacement of a load or store at byte 72; off19, the displacement of a load or store at byte 76; off20, the displacement of a load or store at byte 80; off21, the displacement of a load or store at byte 84; off22, the displacement of a load or store at byte 88; off28, the displacement of a load or store at byte 112; off29, the displacement of a load or store at byte 116; off30, the displacement of a load or store at byte 120; off32, the displacement of a load or store at byte 128
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwGetImage at 0x1022ac50 (148 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwListFonts, XETSwListFontsWithInfo, XETSwResourceReq, XETSwSetScreenSaver
+match: 90 81 00 03 90 82 00 02 90 83 00 .. 90 85 00 04 90 86 00 .. 90 87 00 .. a0 87 00 .. a0 86 00 .. a0 85 00 .. a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off2 = u32be@8 & 0xff
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+field: off6 = u32be@24 & 0xff
+field: off7 = u32be@28 & 0xff
+field: off8 = u32be@32 & 0xff
+shape: A 52-byte routine of 13 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off2, the displacement of a load or store at byte 8; off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20; off6, the displacement of a load or store at byte 24; off7, the displacement of a load or store at byte 28; off8, the displacement of a load or store at byte 32
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwListFonts at 0x101c77c0 (52 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwConvertSelection, XETSwGetProperty, XETSwWarpPointer
+match: 90 88 00 0b 90 89 00 08 90 8a 00 0a 90 8b 00 09 90 8c 00 .. 90 8d 00 0c 90 8e 00 .. 90 8f 00 .. 90 98 00 .. 90 99 00 10 a0 99 00 .. a0 98 00 10 a0 8f 00 .. a0 8e 00 .. a0 8d 00 .. a0 8c 00 0c a0 8b 00 0a a0 8a 00 09 a0 89 00 0b a0 88 00 08 90 87 00 .. 90 86 00 .. 90 85 00 14 90 83 00 .. 90 82 00 .. 90 81 00 .. a0 81 00 .. 90 81 00 03 a0 82 00 .. 90 82 00 02 a0 83 00 14 90 83 00 07 a0 85 00 .. 90 85 00 04 a0 86 00 .. 90 86 00 06 a0 87 00 .. 90 87 00 05 a0 87 00 06 a0 86 00 05 a0 85 00 07 a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off4 = u32be@16 & 0xff
+field: off6 = u32be@24 & 0xff
+field: off7 = u32be@28 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off10 = u32be@40 & 0xff
+field: off12 = u32be@48 & 0xff
+field: off13 = u32be@52 & 0xff
+field: off14 = u32be@56 & 0xff
+field: off20 = u32be@80 & 0xff
+field: off21 = u32be@84 & 0xff
+field: off23 = u32be@92 & 0xff
+field: off24 = u32be@96 & 0xff
+field: off25 = u32be@100 & 0xff
+field: off26 = u32be@104 & 0xff
+field: off28 = u32be@112 & 0xff
+field: off32 = u32be@128 & 0xff
+field: off34 = u32be@136 & 0xff
+field: off36 = u32be@144 & 0xff
+shape: A 180-byte routine of 45 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off4, the displacement of a load or store at byte 16; off6, the displacement of a load or store at byte 24; off7, the displacement of a load or store at byte 28; off8, the displacement of a load or store at byte 32; off10, the displacement of a load or store at byte 40; off12, the displacement of a load or store at byte 48; off13, the displacement of a load or store at byte 52; off14, the displacement of a load or store at byte 56; off20, the displacement of a load or store at byte 80; off21, the displacement of a load or store at byte 84; off23, the displacement of a load or store at byte 92; off24, the displacement of a load or store at byte 96; off25, the displacement of a load or store at byte 100; off26, the displacement of a load or store at byte 104; off28, the displacement of a load or store at byte 112; off32, the displacement of a load or store at byte 128; off34, the displacement of a load or store at byte 136; off36, the displacement of a load or store at byte 144
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwConvertSelection at 0x1015e520 (180 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwCopyPlane, XETSwCreateCursor, XETSwCreateGlyphCursor
+match: 90 98 00 11 90 99 00 10 a0 99 00 11 a0 98 00 10 90 8f 00 .. 90 8e 00 .. 90 8d 00 1c 90 8c 00 .. 90 8b 00 1a 90 8a 00 1b 90 89 00 18 90 88 00 19 90 87 00 16 90 86 00 17 90 85 00 14 90 83 00 15 90 82 00 12 90 81 00 13 a0 81 00 12 90 81 00 03 a0 82 00 13 90 82 00 02 a0 83 00 14 90 83 00 07 a0 85 00 15 90 85 00 04 a0 86 00 16 90 86 00 06 a0 87 00 17 90 87 00 05 a0 88 00 18 90 88 00 0b a0 89 00 19 90 89 00 08 a0 8a 00 1a 90 8a 00 0a a0 8b 00 1b 90 8b 00 09 a0 8c 00 1c 90 8c 00 0f a0 8d 00 .. 90 8d 00 0c a0 8e 00 .. 90 8e 00 0e a0 8f 00 .. 90 8f 00 0d a0 8f 00 0e a0 8e 00 0d a0 8d 00 0f a0 8c 00 0c a0 8b 00 0a a0 8a 00 09 a0 89 00 0b a0 88 00 08 a0 87 00 06 a0 86 00 05 a0 85 00 07 a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off4 = u32be@16 & 0xff
+field: off5 = u32be@20 & 0xff
+field: off7 = u32be@28 & 0xff
+field: off40 = u32be@160 & 0xff
+field: off42 = u32be@168 & 0xff
+field: off44 = u32be@176 & 0xff
+shape: A 244-byte routine of 61 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off4, the displacement of a load or store at byte 16; off5, the displacement of a load or store at byte 20; off7, the displacement of a load or store at byte 28; off40, the displacement of a load or store at byte 160; off42, the displacement of a load or store at byte 168; off44, the displacement of a load or store at byte 176
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwCopyPlane at 0x10208680 (244 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwAllocColor, XETSwChangeActivePointerGrab, XETSwStoreNamedColor
+match: 90 81 00 03 90 82 00 02 90 83 00 07 90 85 00 04 90 86 00 06 90 87 00 05 90 88 00 .. 90 89 00 08 90 8a 00 .. 90 8b 00 .. 90 8c 00 0d 90 8d 00 0c a0 8d 00 0d a0 8c 00 0c a0 8b 00 .. a0 8a 00 .. a0 89 00 .. a0 88 00 08 a0 87 00 06 a0 86 00 05 a0 85 00 07 a0 83 00 04 a0 82 00 03 03 e0 00 08 a0 81 00 02
+field: off6 = u32be@24 & 0xff
+field: off8 = u32be@32 & 0xff
+field: off9 = u32be@36 & 0xff
+field: off14 = u32be@56 & 0xff
+field: off15 = u32be@60 & 0xff
+field: off16 = u32be@64 & 0xff
+shape: A 100-byte routine of 25 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: off6, the displacement of a load or store at byte 24; off8, the displacement of a load or store at byte 32; off9, the displacement of a load or store at byte 36; off14, the displacement of a load or store at byte 56; off15, the displacement of a load or store at byte 60; off16, the displacement of a load or store at byte 64
+role: Inferred. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, and the routine swaps the 16-bit length at offset 2 and the further multi-byte fields, with no calls. The slot that holds it is probably used for requests from clients of the opposite byte order. Representative member XETSwAllocColor at 0x1022db40 (100 bytes); 3 members share this body. No hardware access.
 ```

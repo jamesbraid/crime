@@ -24459,36 +24459,656 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x48c3d0 targets 0x48c418 and is always taken.
   The return at 0x48c424 has v0 = one of ?, ret(glxErrorFlagIsSet).
 
-## Render-request dispatcher families
 
-```family
-admit: binary
-binaries: usr/lib/X11/dyDDX/glx.so
-members: __glXDisp_*
-read: __glXDisp_Begin in usr/lib/X11/dyDDX/glx.so at 0x4611a0; __glXDisp_Accum in usr/lib/X11/dyDDX/glx.so at 0x43fe00; __glXDisp_CullFace in usr/lib/X11/dyDDX/glx.so at 0x42e310; __glXDisp_TexCoord3fv in usr/lib/X11/dyDDX/glx.so at 0x42b380; __glXDisp_Materialiv in usr/lib/X11/dyDDX/glx.so at 0x42d6a0; __glXDisp_EvalCoord1dv in usr/lib/X11/dyDDX/glx.so at 0x42b740; __glXDisp_Map1d in usr/lib/X11/dyDDX/glx.so at 0x443d70; __glXDisp_DrawPixels in usr/lib/X11/dyDDX/glx.so at 0x436df0; __glXDisp_Bitmap in usr/lib/X11/dyDDX/glx.so at 0x447d00
-cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
-role: Established. Server-side handler for one GLX render request: it takes the address of the request payload in a0, loads the GL entry point of the same name from the global offset table (glCullFace for __glXDisp_CullFace) and calls it with the payload's words as arguments, or with the payload address itself when the entry point takes a vector. A double-precision vector payload at an address that is not a multiple of eight is first moved down four bytes with memcpy. The image routines (Bitmap, DrawPixels, the texture, filter and table loaders) first set the six pixel-unpack modes 0xcf0 to 0xcf5 with glPixelStorei from the first words of the payload. A mechanical check of every member's global offset table loads found the same-named entry point in all but DrawArrays, which calls the DrawArraysEXT handler instead. No hardware access.
-```
-
-```family
-admit: binary
-binaries: usr/lib/X11/dyDDX/glx.so
-members: __glXDispSwap_*
-read: __glXDispSwap_Color4fv in usr/lib/X11/dyDDX/glx.so at 0x42d150; __glXDispSwap_Enable in usr/lib/X11/dyDDX/glx.so at 0x42d700; __glXDispSwap_Color4dv in usr/lib/X11/dyDDX/glx.so at 0x42d2e0; __glXDispSwap_InitNames in usr/lib/X11/dyDDX/glx.so at 0x442d50; __glXDispSwap_ConvolutionFilter1DEXT in usr/lib/X11/dyDDX/glx.so at 0x471740
-cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
-role: Established. Server-side handler for one GLX render request from a client of the opposite byte order: it reverses the bytes of the payload's multi-byte fields in place (a byte-load and byte-store sequence, or a loop over the elements of a vector) and then does what the non-swapping handler of the same name does, calling the same-named GL entry point through the global offset table. 229 of the 249 members contain byte stores; the other 20 (Color4bv, InitNames, PushMatrix, End and similar) have only one-byte elements or no payload and just call. Two members differ from the pattern: DrawArrays calls the DrawArraysEXT handler, and ConvolutionFilter1DEXT calls glConvolutionFilter2DEXT where its non-swapping sibling calls the 1D entry point. No hardware access.
-```
-
-## Size-routine forwarder family
+## Byte-checked families
 
 ```family
 binaries: usr/lib/X11/dyDDX/glx.so
-members: glx*Size
+members: __glXDisp_Color3bv, __glXDisp_Color3fv, __glXDisp_Color3iv, __glXDisp_Color3sv, __glXDisp_Color3ubv, __glXDisp_Color3uiv, __glXDisp_Color3usv, __glXDisp_Color4bv, __glXDisp_Color4fv, __glXDisp_Color4iv, __glXDisp_Color4sv, __glXDisp_Color4ubv, __glXDisp_Color4uiv, __glXDisp_Color4usv, __glXDisp_EdgeFlagv, __glXDisp_EvalCoord1fv, __glXDisp_EvalCoord2fv, __glXDisp_Indexfv, __glXDisp_Indexiv, __glXDisp_Indexsv, __glXDisp_Indexubv, __glXDisp_LoadMatrixf, __glXDisp_MultMatrixf, __glXDisp_Normal3bv, __glXDisp_Normal3fv, __glXDisp_Normal3iv, __glXDisp_Normal3sv, __glXDisp_RasterPos2fv, __glXDisp_RasterPos2iv, __glXDisp_RasterPos2sv, __glXDisp_RasterPos3fv, __glXDisp_RasterPos3iv, __glXDisp_RasterPos3sv, __glXDisp_RasterPos4fv, __glXDisp_RasterPos4iv, __glXDisp_RasterPos4sv, __glXDisp_TexCoord1fv, __glXDisp_TexCoord1iv, __glXDisp_TexCoord1sv, __glXDisp_TexCoord2fv, __glXDisp_TexCoord2iv, __glXDisp_TexCoord2sv, __glXDisp_TexCoord3fv, __glXDisp_TexCoord3iv, __glXDisp_TexCoord3sv, __glXDisp_TexCoord4fv, __glXDisp_TexCoord4iv, __glXDisp_TexCoord4sv, __glXDisp_Vertex2fv, __glXDisp_Vertex2iv, __glXDisp_Vertex2sv, __glXDisp_Vertex3fv, __glXDisp_Vertex3iv, __glXDisp_Vertex3sv, __glXDisp_Vertex4fv, __glXDisp_Vertex4iv, __glXDisp_Vertex4sv
 match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 14 8f a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
-field: gp_hi = u32be@12 & 0xff
-field: gp_lo = u32be@16 & 0xffff
-field: slot = u32be@32 & 0xffff
-shape: Sets gp from t9, loads a function address from a global offset table slot, calls it with the caller's arguments in a0 unchanged, restores gp and ra and returns the callee's result in v0.
-varies: gp_hi and gp_lo, the two halves of the gp displacement, and slot, the global offset table slot the callee address comes from.
-role: Established. Forwarder for the byte-count routine of one GL parameter command: it passes its argument straight to the size routine of a related command and returns that result, so the count for the integer-vector form is taken from the float-vector routine or the other way round (glxLightModelfvSize calls glxLightModelivSize, glxTexGenfvSize calls glxTexGenivSize, and the pixel-map forms glxGetPixelMapfvSize and glxGetPixelMapusvSize call glxGetPixelMapSize). The forwarding target is a size routine of the same family in every member checked, and each member is 64 bytes with one call through t9. Representative member glxLightModelfvSize at 0x42c8c0. No hardware access.
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot8 = u32be@32 & 0xffff
+shape: A 64-byte routine of 16 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot8, the global offset table slot loaded at byte 32
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Color3bv at 0x481580 (64 bytes); 57 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Begin, __glXDisp_BlendEquationEXT, __glXDisp_CallList, __glXDisp_Clear, __glXDisp_ClearStencil, __glXDisp_CullFace, __glXDisp_DepthFunc, __glXDisp_Disable, __glXDisp_DrawBuffer, __glXDisp_Enable, __glXDisp_EvalPoint1, __glXDisp_FrameZoomSGIX, __glXDisp_FrontFace, __glXDisp_IndexMask, __glXDisp_ListBase, __glXDisp_LoadName, __glXDisp_LogicOp, __glXDisp_MatrixMode, __glXDisp_PixelTexGenSGIX, __glXDisp_PushAttrib, __glXDisp_PushName, __glXDisp_ReadBuffer, __glXDisp_ReadInstrumentsSGIX, __glXDisp_ResetHistogramEXT, __glXDisp_ResetMinmaxEXT, __glXDisp_SamplePatternSGIS, __glXDisp_ShadeModel, __glXDisp_StencilMask, __glXDisp_StopInstrumentsSGIX
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot9 = u32be@36 & 0xffff
+shape: A 68-byte routine of 17 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot9, the global offset table slot loaded at byte 36
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Begin at 0x4611a0 (68 bytes); 29 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Color3dv, __glXDisp_Color4dv, __glXDisp_EvalCoord1dv, __glXDisp_EvalCoord2dv, __glXDisp_Indexdv, __glXDisp_LoadMatrixd, __glXDisp_MultMatrixd, __glXDisp_Normal3dv, __glXDisp_RasterPos2dv, __glXDisp_RasterPos3dv, __glXDisp_RasterPos4dv, __glXDisp_ReferencePlaneSGIX, __glXDisp_TexCoord1dv, __glXDisp_TexCoord2dv, __glXDisp_TexCoord3dv, __glXDisp_TexCoord4dv, __glXDisp_Vertex2dv, __glXDisp_Vertex3dv, __glXDisp_Vertex4dv
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 02 00 .. 24 42 .. .. 03 22 e0 21 af a4 00 14 8f a1 00 14 30 21 00 07 10 20 00 0b 00 00 00 00 8f a4 00 14 24 84 ff fc 8f a5 00 14 24 06 00 .. 8f 99 91 6c 03 20 f8 09 00 00 00 00 8f a5 00 14 24 a5 ff fc af a5 00 14 8f a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: const14 = u32be@56 & 0xff
+field: slot22 = u32be@88 & 0xffff
+shape: A 120-byte routine of 30 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; const14, a small constant loaded with an immediate add at byte 56; slot22, the global offset table slot loaded at byte 88
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `memcpy`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Color3dv at 0x4813c0 (120 bytes); 19 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ColorTableParameterfvSGI, __glXDisp_ColorTableParameterivSGI, __glXDisp_ConvolutionParameterfvEXT, __glXDisp_ConvolutionParameterivEXT, __glXDisp_DetailTexFuncSGIS, __glXDisp_Lightfv, __glXDisp_Lightiv, __glXDisp_Materialfv, __glXDisp_Materialiv, __glXDisp_PixelMapfv, __glXDisp_PixelMapuiv, __glXDisp_PixelMapusv, __glXDisp_SharpenTexFuncSGIS, __glXDisp_TexEnvfv, __glXDisp_TexEnviv, __glXDisp_TexGenfv, __glXDisp_TexGeniv, __glXDisp_TexParameterfv, __glXDisp_TexParameteriv
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a6 00 14 24 c6 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot13 = u32be@52 & 0xffff
+shape: A 84-byte routine of 21 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot13, the global offset table slot loaded at byte 52
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_ColorTableParameterfvSGI at 0x46ba10 (84 bytes); 19 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_BindTextureEXT, __glXDisp_BlendFunc, __glXDisp_ColorMaterial, __glXDisp_EvalPoint2, __glXDisp_Fogi, __glXDisp_Hint, __glXDisp_LightModeli, __glXDisp_PixelTransferi, __glXDisp_PolygonMode, __glXDisp_SpriteParameteriSGIX
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot11 = u32be@44 & 0xffff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot11, the global offset table slot loaded at byte 44
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_BindTextureEXT at 0x45dc90 (76 bytes); 10 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_End, __glXDisp_InitNames, __glXDisp_LoadIdentity, __glXDisp_PopAttrib, __glXDisp_PopMatrix, __glXDisp_PopName, __glXDisp_PushMatrix, __glXDisp_StartInstrumentsSGIX, __glXDisp_TagSampleBufferSGIX
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot7 = u32be@28 & 0xffff
+shape: A 60-byte routine of 15 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot7, the global offset table slot loaded at byte 28
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_End at 0x465750 (60 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ConvolutionParameteriEXT, __glXDisp_EvalMesh1, __glXDisp_Lighti, __glXDisp_Materiali, __glXDisp_StencilFunc, __glXDisp_StencilOp, __glXDisp_TexEnvi, __glXDisp_TexGeni, __glXDisp_TexParameteri
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a6 00 14 8c c6 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot13 = u32be@52 & 0xffff
+shape: A 84-byte routine of 21 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot13, the global offset table slot loaded at byte 52
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_ConvolutionParameteriEXT at 0x4536e0 (84 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_FogFuncSGIS, __glXDisp_Fogfv, __glXDisp_Fogiv, __glXDisp_LightModelfv, __glXDisp_LightModeliv, __glXDisp_PointParameterfvSGIS, __glXDisp_SpriteParameterfvSGIX, __glXDisp_SpriteParameterivSGIX
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 24 a5 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot11 = u32be@44 & 0xffff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot11, the global offset table slot loaded at byte 44
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_FogFuncSGIS at 0x470380 (76 bytes); 8 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Accum, __glXDisp_AlphaFunc, __glXDisp_Fogf, __glXDisp_LightModelf, __glXDisp_PixelTransferf, __glXDisp_PointParameterfSGIS, __glXDisp_SpriteParameterfSGIX
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a1 00 14 c4 2d 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot11 = u32be@44 & 0xffff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot11, the global offset table slot loaded at byte 44
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Accum at 0x43fe00 (76 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ConvolutionParameterfEXT, __glXDisp_Lightf, __glXDisp_Materialf, __glXDisp_TexEnvf, __glXDisp_TexGenf, __glXDisp_TexParameterf
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a1 00 14 c4 2e 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot13 = u32be@52 & 0xffff
+shape: A 84-byte routine of 21 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot13, the global offset table slot loaded at byte 52
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_ConvolutionParameterfEXT at 0x481520 (84 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_CopyColorSubTable, __glXDisp_CopyColorTableSGI, __glXDisp_CopyConvolutionFilter1DEXT, __glXDisp_CopyPixels, __glXDisp_EvalMesh2
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a6 00 14 8c c6 00 08 8f a7 00 14 8c e7 00 0c 8f a8 00 14 8d 08 00 10 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot17 = u32be@68 & 0xffff
+shape: A 100-byte routine of 25 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot17, the global offset table slot loaded at byte 68
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_CopyColorSubTable at 0x479520 (100 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ClearIndex, __glXDisp_LineWidth, __glXDisp_PassThrough, __glXDisp_PointSize
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 02 00 .. 24 42 .. .. 03 22 e0 21 af a4 00 14 8f a1 00 14 c4 2c 00 00 8f 99 94 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot9 = u32be@36 & 0xff
+shape: A 68-byte routine of 17 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot9, the global offset table slot loaded at byte 36
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_ClearIndex at 0x472c60 (68 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_BlendColorEXT, __glXDisp_ClearAccum, __glXDisp_ClearColor, __glXDisp_Rotatef
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 c4 8c 00 00 8f a3 00 14 c4 6d 00 04 8f a2 00 14 c4 4e 00 08 8f a1 00 14 c4 2f 00 0c 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot15 = u32be@60 & 0xffff
+shape: A 92-byte routine of 23 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot15, the global offset table slot loaded at byte 60
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_BlendColorEXT at 0x46f3c0 (92 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_PixelZoom, __glXDisp_PolygonOffset, __glXDisp_PolygonOffsetEXT
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 03 00 .. 24 63 .. .. 03 23 e0 21 af a4 00 14 8f a2 00 14 c4 4c 00 00 8f a1 00 14 c4 2d 00 04 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot11 = u32be@44 & 0xff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot11, the global offset table slot loaded at byte 44
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_PixelZoom at 0x47c000 (76 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Rectfv, __glXDisp_Rectiv, __glXDisp_Rectsv
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 06 00 06 24 c6 .. .. 03 26 e0 21 af a4 00 14 8f a4 00 14 8f a5 00 14 24 a5 00 .. 8f 99 93 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: imm4 = u32be@16 & 0xffff
+field: imm9 = u32be@36 & 0xff
+field: slot10 = u32be@40 & 0xff
+shape: A 72-byte routine of 18 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm4, an immediate at byte 16; imm9, an immediate at byte 36; slot10, the global offset table slot loaded at byte 40
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Rectfv at 0x4388e0 (72 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ColorSubTable, __glXDisp_ColorTableSGI, __glXDisp_ConvolutionFilter1DEXT
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 07 00 .. 24 e7 .. .. 03 27 e0 21 af a4 00 24 8f a6 00 24 af a6 00 00 24 04 0c f0 8f a5 00 00 90 a5 00 00 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f1 8f a5 00 00 90 a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f2 8f a5 00 00 8c a5 00 04 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f3 8f a5 00 00 8c a5 00 08 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f4 8f a5 00 00 8c a5 00 0c 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f5 8f a5 00 00 8c a5 00 10 8f 99 91 f0 03 20 f8 09 00 00 00 00 8f a4 00 00 8c 84 00 14 8f a5 00 00 8c a5 00 18 8f a6 00 00 8c c6 00 1c 8f a7 00 00 8c e7 00 .. 8f a8 00 00 8d 08 00 .. 8f a9 00 00 25 29 00 .. 8f 99 96 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: off52 = u32be@208 & 0xff
+field: off54 = u32be@216 & 0xff
+field: imm56 = u32be@224 & 0xff
+field: slot57 = u32be@228 & 0xff
+shape: A 260-byte routine of 65 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; off52, the displacement of a load or store at byte 208; off54, the displacement of a load or store at byte 216; imm56, an immediate at byte 224; slot57, the global offset table slot loaded at byte 228
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 7 calls through the global offset table, in code order: `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). The a0 values loaded before the calls include 0xcf0, 0xcf1, 0xcf2, 0xcf3, 0xcf4, 0xcf5. Representative member __glXDisp_ColorSubTable at 0x46f960 (260 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ColorMask, __glXDisp_TextureColorMaskSGIS
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 90 84 00 00 8f a5 00 14 90 a5 00 01 8f a6 00 14 90 c6 00 02 8f a7 00 14 90 e7 00 03 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot15 = u32be@60 & 0xffff
+shape: A 92-byte routine of 23 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot15, the global offset table slot loaded at byte 60
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_ColorMask at 0x42eea0 (92 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_CopyConvolutionFilter2DEXT, __glXDisp_CopyTexSubImage1DEXT
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. 94 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a6 00 14 8c c6 00 08 8f a7 00 14 8c e7 00 0c 8f a8 00 14 8d 08 00 10 8f a9 00 14 8d 29 00 14 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xff00
+field: slot19 = u32be@76 & 0xff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot19, the global offset table slot loaded at byte 76
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_CopyConvolutionFilter2DEXT at 0x4341b0 (108 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Scaled, __glXDisp_Translated
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 02 00 .. 24 42 .. .. 03 22 e0 21 af a4 00 14 8f a1 00 14 30 21 00 07 10 20 00 0b 00 00 00 00 8f a4 00 14 24 84 ff fc 8f a5 00 14 24 06 00 18 8f 99 91 6c 03 20 f8 09 00 00 00 00 8f a5 00 14 24 a5 ff fc af a5 00 14 8f a8 00 14 d5 0c 00 00 8f a7 00 14 d4 ed 00 08 8f a6 00 14 d4 ce 00 10 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot27 = u32be@108 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot27, the global offset table slot loaded at byte 108
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `memcpy`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Scaled at 0x43f220 (140 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Scalef, __glXDisp_Translatef
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a3 00 14 c4 6c 00 00 8f a2 00 14 c4 4d 00 04 8f a1 00 14 c4 2e 00 08 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot13 = u32be@52 & 0xff
+shape: A 84-byte routine of 21 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot13, the global offset table slot loaded at byte 52
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Scalef at 0x43f2b0 (84 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_CopyTexImage2DEXT, __glXDisp_CopyTexSubImage2DEXT
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a6 00 14 8c c6 00 08 8f a7 00 14 8c e7 00 0c 8f a8 00 14 8d 08 00 10 8f a9 00 14 8d 29 00 14 8f aa 00 14 8d 4a 00 18 8f ab 00 14 8d 6b 00 1c 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot23 = u32be@92 & 0xff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot23, the global offset table slot loaded at byte 92
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_CopyTexImage2DEXT at 0x440c30 (124 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_TexImage2D, __glXDisp_TexSubImage2DEXT
+match: 27 bd ff c0 ff bc 00 20 ff bf 00 18 3c 07 00 .. 24 e7 .. .. 03 27 e0 21 af a4 00 34 8f a6 00 34 af a6 00 10 24 04 0c f0 8f a5 00 10 90 a5 00 00 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f1 8f a5 00 10 90 a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f2 8f a5 00 10 8c a5 00 04 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f3 8f a5 00 10 8c a5 00 08 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f4 8f a5 00 10 8c a5 00 0c 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f5 8f a5 00 10 8c a5 00 10 8f 99 91 f0 03 20 f8 09 00 00 00 00 8f a4 00 10 8c 84 00 14 8f a5 00 10 8c a5 00 18 8f a6 00 10 8c c6 00 1c 8f a7 00 10 8c e7 00 20 8f a8 00 10 8d 08 00 24 8f a9 00 10 8d 29 00 28 8f aa 00 10 8d 4a 00 2c 8f ab 00 10 8d 6b 00 30 8f ac 00 10 25 8c 00 .. af ac 00 04 8f 99 96 .. 03 20 f8 09 00 00 00 00 df bc 00 20 df bf 00 18 27 bd 00 40 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: imm62 = u32be@248 & 0xff
+field: slot64 = u32be@256 & 0xff
+shape: A 288-byte routine of 72 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; imm62, an immediate at byte 248; slot64, the global offset table slot loaded at byte 256
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 7 calls through the global offset table, in code order: `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). The a0 values loaded before the calls include 0xcf0, 0xcf1, 0xcf2, 0xcf3, 0xcf4, 0xcf5. Representative member __glXDisp_TexImage2D at 0x45be70 (288 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_ConvolutionFilter2DEXT, __glXDisp_TexSubImage1DEXT
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 07 00 .. 24 e7 .. .. 03 27 e0 21 af a4 00 24 8f a6 00 24 af a6 00 00 24 04 0c f0 8f a5 00 00 90 a5 00 00 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f1 8f a5 00 00 90 a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f2 8f a5 00 00 8c a5 00 04 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f3 8f a5 00 00 8c a5 00 08 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f4 8f a5 00 00 8c a5 00 0c 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f5 8f a5 00 00 8c a5 00 10 8f 99 91 f0 03 20 f8 09 00 00 00 00 8f a4 00 00 8c 84 00 14 8f a5 00 00 8c a5 00 18 8f a6 00 00 8c c6 00 1c 8f a7 00 00 8c e7 00 .. 8f a8 00 00 8d 08 00 .. 8f a9 00 00 8d 29 00 .. 8f aa 00 00 25 4a 00 .. 8f 99 96 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: off52 = u32be@208 & 0xff
+field: off54 = u32be@216 & 0xff
+field: off56 = u32be@224 & 0xff
+field: imm58 = u32be@232 & 0xff
+field: slot59 = u32be@236 & 0xff
+shape: A 268-byte routine of 67 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; off52, the displacement of a load or store at byte 208; off54, the displacement of a load or store at byte 216; off56, the displacement of a load or store at byte 224; imm58, an immediate at byte 232; slot59, the global offset table slot loaded at byte 236
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 7 calls through the global offset table, in code order: `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). The a0 values loaded before the calls include 0xcf0, 0xcf1, 0xcf2, 0xcf3, 0xcf4, 0xcf5. Representative member __glXDisp_ConvolutionFilter2DEXT at 0x4593f0 (268 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Scissor, __glXDisp_Viewport
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 8c 84 00 00 8f a5 00 14 8c a5 00 04 8f a6 00 14 8c c6 00 08 8f a7 00 14 8c e7 00 0c 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot15 = u32be@60 & 0xffff
+shape: A 92-byte routine of 23 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot15, the global offset table slot loaded at byte 60
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Scissor at 0x45b670 (92 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDisp_Frustum, __glXDisp_Ortho
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 02 00 .. 24 42 .. .. 03 22 e0 21 af a4 00 14 8f a1 00 14 30 21 00 07 10 20 00 0b 00 00 00 00 8f a4 00 14 24 84 ff fc 8f a5 00 14 24 06 00 30 8f 99 91 6c 03 20 f8 09 00 00 00 00 8f a5 00 14 24 a5 ff fc af a5 00 14 8f ab 00 14 d5 6c 00 00 8f aa 00 14 d5 4d 00 08 8f a9 00 14 d5 2e 00 10 8f a8 00 14 d5 0f 00 18 8f a7 00 14 d4 f0 00 20 8f a6 00 14 d4 d1 00 28 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot33 = u32be@132 & 0xff
+shape: A 164-byte routine of 41 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot33, the global offset table slot loaded at byte 132
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `memcpy`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). Representative member __glXDisp_Frustum at 0x464630 (164 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Color3fv, __glXDispSwap_Color3iv, __glXDispSwap_Color3uiv, __glXDispSwap_Color4fv, __glXDispSwap_Color4iv, __glXDispSwap_Color4uiv, __glXDispSwap_EvalCoord1fv, __glXDispSwap_EvalCoord2fv, __glXDispSwap_Indexfv, __glXDispSwap_Indexiv, __glXDispSwap_LoadMatrixf, __glXDispSwap_MultMatrixf, __glXDispSwap_Normal3fv, __glXDispSwap_Normal3iv, __glXDispSwap_RasterPos2fv, __glXDispSwap_RasterPos2iv, __glXDispSwap_RasterPos3fv, __glXDispSwap_RasterPos3iv, __glXDispSwap_RasterPos4fv, __glXDispSwap_RasterPos4iv, __glXDispSwap_TexCoord1fv, __glXDispSwap_TexCoord1iv, __glXDispSwap_TexCoord2fv, __glXDispSwap_TexCoord2iv, __glXDispSwap_TexCoord3fv, __glXDispSwap_TexCoord3iv, __glXDispSwap_TexCoord4fv, __glXDispSwap_TexCoord4iv, __glXDispSwap_Vertex2fv, __glXDispSwap_Vertex2iv, __glXDispSwap_Vertex3fv, __glXDispSwap_Vertex3iv, __glXDispSwap_Vertex4fv, __glXDispSwap_Vertex4iv
+match: 27 bd ff d0 ff bc 00 18 ff bf 00 10 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 24 8f a4 00 24 af a4 00 00 8f a3 00 24 24 63 00 .. af a3 00 04 8f a1 00 00 8f a2 00 04 00 22 08 2b 10 20 00 23 00 00 00 00 8f b8 00 00 83 18 00 00 a3 b8 00 08 8f af 00 00 25 ef 00 03 81 ef 00 00 8f b8 00 00 a3 0f 00 00 83 ad 00 08 8f ae 00 00 25 ce 00 03 a1 cd 00 00 8f ac 00 00 25 8c 00 01 81 8c 00 00 a3 ac 00 08 8f ab 00 00 25 6b 00 02 81 6b 00 00 8f ac 00 00 25 8c 00 01 a1 8b 00 00 83 a9 00 08 8f aa 00 00 25 4a 00 02 a1 49 00 00 8f a8 00 00 25 08 00 04 af a8 00 00 8f a6 00 00 8f a7 00 04 00 c7 30 2b 14 c0 ff df 00 00 00 00 8f a4 00 24 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 18 df bf 00 10 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: imm10 = u32be@40 & 0xff
+field: slot52 = u32be@208 & 0xffff
+shape: A 240-byte routine of 60 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; imm10, an immediate at byte 40; slot52, the global offset table slot loaded at byte 208
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 6 byte stores. Representative member __glXDispSwap_Color3fv at 0x435900 (240 bytes); 34 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Begin, __glXDispSwap_BlendEquationEXT, __glXDispSwap_CallList, __glXDispSwap_Clear, __glXDispSwap_ClearStencil, __glXDispSwap_CullFace, __glXDispSwap_DepthFunc, __glXDispSwap_Disable, __glXDispSwap_DrawBuffer, __glXDispSwap_Enable, __glXDispSwap_EvalPoint1, __glXDispSwap_FrameZoomSGIX, __glXDispSwap_FrontFace, __glXDispSwap_IndexMask, __glXDispSwap_ListBase, __glXDispSwap_LoadName, __glXDispSwap_LogicOp, __glXDispSwap_MatrixMode, __glXDispSwap_PixelTexGenSGIX, __glXDispSwap_PushAttrib, __glXDispSwap_PushName, __glXDispSwap_ReadBuffer, __glXDispSwap_ReadInstrumentsSGIX, __glXDispSwap_ResetHistogramEXT, __glXDispSwap_ResetMinmaxEXT, __glXDispSwap_SamplePatternSGIS, __glXDispSwap_ShadeModel, __glXDispSwap_StencilMask, __glXDispSwap_StopInstrumentsSGIX
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 0d 00 .. 25 ad .. .. 03 2d e0 21 af a4 00 24 8f ac 00 24 81 8c 00 00 a3 ac 00 00 8f ab 00 24 81 6b 00 03 8f ac 00 24 a1 8b 00 00 83 a9 00 00 8f aa 00 24 a1 49 00 03 8f a8 00 24 81 08 00 01 a3 a8 00 00 8f a7 00 24 80 e7 00 02 8f a8 00 24 a1 07 00 01 83 a5 00 00 8f a6 00 24 a0 c5 00 02 8f a4 00 24 8c 84 00 00 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot29 = u32be@116 & 0xffff
+shape: A 148-byte routine of 37 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot29, the global offset table slot loaded at byte 116
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 6 byte stores. Representative member __glXDispSwap_Begin at 0x431780 (148 bytes); 29 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Color3dv, __glXDispSwap_Color4dv, __glXDispSwap_EvalCoord1dv, __glXDispSwap_EvalCoord2dv, __glXDispSwap_Indexdv, __glXDispSwap_LoadMatrixd, __glXDispSwap_MultMatrixd, __glXDispSwap_Normal3dv, __glXDispSwap_RasterPos2dv, __glXDispSwap_RasterPos3dv, __glXDispSwap_RasterPos4dv, __glXDispSwap_ReferencePlaneSGIX, __glXDispSwap_TexCoord1dv, __glXDispSwap_TexCoord2dv, __glXDispSwap_TexCoord3dv, __glXDispSwap_TexCoord4dv, __glXDispSwap_Vertex2dv, __glXDispSwap_Vertex3dv, __glXDispSwap_Vertex4dv
+match: 27 bd ff d0 ff bc 00 18 ff bf 00 10 3c 02 00 .. 24 42 .. .. 03 22 e0 21 af a4 00 24 8f a1 00 24 30 21 00 07 10 20 00 0b 00 00 00 00 8f a4 00 24 24 84 ff fc 8f a5 00 24 24 06 00 .. 8f 99 91 6c 03 20 f8 09 00 00 00 00 8f a5 00 24 24 a5 ff fc af a5 00 24 8f a9 00 24 af a9 00 00 8f a8 00 24 25 08 00 .. af a8 00 04 8f a6 00 00 8f a7 00 04 00 c7 30 2b 10 c0 00 3f 00 00 00 00 8f aa 00 00 81 4a 00 00 a3 aa 00 08 8f a9 00 00 25 29 00 07 81 29 00 00 8f aa 00 00 a1 49 00 00 83 a7 00 08 8f a8 00 00 25 08 00 07 a1 07 00 00 8f a6 00 00 24 c6 00 01 80 c6 00 00 a3 a6 00 08 8f a5 00 00 24 a5 00 06 80 a5 00 00 8f a6 00 00 24 c6 00 01 a0 c5 00 00 83 a3 00 08 8f a4 00 00 24 84 00 06 a0 83 00 00 8f a2 00 00 24 42 00 02 80 42 00 00 a3 a2 00 08 8f a1 00 00 24 21 00 05 80 21 00 00 8f a2 00 00 24 42 00 02 a0 41 00 00 83 b9 00 08 8f bf 00 00 27 ff 00 05 a3 f9 00 00 8f b8 00 00 27 18 00 03 83 18 00 00 a3 b8 00 08 8f af 00 00 25 ef 00 04 81 ef 00 00 8f b8 00 00 27 18 00 03 a3 0f 00 00 83 ad 00 08 8f ae 00 00 25 ce 00 04 a1 cd 00 00 8f ac 00 00 25 8c 00 08 af ac 00 00 8f aa 00 00 8f ab 00 04 01 4b 50 2b 15 40 ff c3 00 00 00 00 8f a4 00 24 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 18 df bf 00 10 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: const14 = u32be@56 & 0xff
+field: imm24 = u32be@96 & 0xff
+field: slot94 = u32be@376 & 0xffff
+shape: A 408-byte routine of 102 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; const14, a small constant loaded with an immediate add at byte 56; imm24, an immediate at byte 96; slot94, the global offset table slot loaded at byte 376
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `memcpy`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 12 byte stores. Representative member __glXDispSwap_Color3dv at 0x435f40 (408 bytes); 19 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Color3sv, __glXDispSwap_Color3usv, __glXDispSwap_Color4sv, __glXDispSwap_Color4usv, __glXDispSwap_Indexsv, __glXDispSwap_Normal3sv, __glXDispSwap_RasterPos2sv, __glXDispSwap_RasterPos3sv, __glXDispSwap_RasterPos4sv, __glXDispSwap_TexCoord1sv, __glXDispSwap_TexCoord2sv, __glXDispSwap_TexCoord3sv, __glXDispSwap_TexCoord4sv, __glXDispSwap_Vertex2sv, __glXDispSwap_Vertex3sv, __glXDispSwap_Vertex4sv
+match: 27 bd ff d0 ff bc 00 18 ff bf 00 10 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 24 8f a4 00 24 af a4 00 00 8f a3 00 24 24 63 00 .. af a3 00 04 8f a1 00 00 8f a2 00 04 00 22 08 2b 10 20 00 15 00 00 00 00 8f ac 00 00 81 8c 00 00 a3 ac 00 08 8f ab 00 00 25 6b 00 01 81 6b 00 00 8f ac 00 00 a1 8b 00 00 83 a9 00 08 8f aa 00 00 25 4a 00 01 a1 49 00 00 8f a8 00 00 25 08 00 02 af a8 00 00 8f a6 00 00 8f a7 00 04 00 c7 30 2b 14 c0 ff ed 00 00 00 00 8f a4 00 24 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 18 df bf 00 10 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: imm10 = u32be@40 & 0xff
+field: slot38 = u32be@152 & 0xffff
+shape: A 184-byte routine of 46 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; imm10, an immediate at byte 40; slot38, the global offset table slot loaded at byte 152
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 3 byte stores. Representative member __glXDispSwap_Color3sv at 0x42d4d0 (184 bytes); 16 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_ColorTableParameterfvSGI, __glXDispSwap_ColorTableParameterivSGI, __glXDispSwap_ConvolutionParameterfvEXT, __glXDispSwap_ConvolutionParameterivEXT, __glXDispSwap_Lightfv, __glXDispSwap_Lightiv, __glXDispSwap_Materialfv, __glXDispSwap_Materialiv, __glXDispSwap_TexEnvfv, __glXDispSwap_TexEnviv, __glXDispSwap_TexGenfv, __glXDispSwap_TexGeniv, __glXDispSwap_TexParameterfv, __glXDispSwap_TexParameteriv
+match: 27 bd ff c0 ff bc 00 20 ff bf 00 18 3c 0a 00 .. 25 4a .. .. 03 2a e0 21 af a4 00 34 8f a9 00 34 81 29 00 04 a3 a9 00 00 8f a8 00 34 81 08 00 07 8f a9 00 34 a1 28 00 04 83 a6 00 00 8f a7 00 34 a0 e6 00 07 8f a5 00 34 80 a5 00 05 a3 a5 00 00 8f a4 00 34 80 84 00 06 8f a5 00 34 a0 a4 00 05 83 a2 00 00 8f a3 00 34 a0 62 00 06 8f a1 00 34 8c 21 00 04 af a1 00 04 8f a4 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 af a2 00 08 8f ab 00 08 05 61 00 02 00 00 00 00 af a0 00 08 8f a6 00 34 80 c6 00 00 a3 a6 00 00 8f a5 00 34 80 a5 00 03 8f a6 00 34 a0 c5 00 00 83 a3 00 00 8f a4 00 34 a0 83 00 03 8f a2 00 34 80 42 00 01 a3 a2 00 00 8f a1 00 34 80 21 00 02 8f a2 00 34 a0 41 00 01 83 b9 00 00 8f bf 00 34 a3 f9 00 02 8f b8 00 34 27 18 00 08 af b8 00 0c 8f ae 00 34 8f af 00 08 00 0f 78 80 01 cf 70 21 25 ce 00 08 af ae 00 10 8f ac 00 0c 8f ad 00 10 01 8d 60 2b 11 80 00 23 00 00 00 00 8f b9 00 0c 83 39 00 00 a3 b9 00 00 8f b8 00 0c 27 18 00 03 83 18 00 00 8f b9 00 0c a3 38 00 00 83 ae 00 00 8f af 00 0c 25 ef 00 03 a1 ee 00 00 8f ad 00 0c 25 ad 00 01 81 ad 00 00 a3 ad 00 00 8f ac 00 0c 25 8c 00 02 81 8c 00 00 8f ad 00 0c 25 ad 00 01 a1 ac 00 00 83 aa 00 00 8f ab 00 0c 25 6b 00 02 a1 6a 00 00 8f a9 00 0c 25 29 00 04 af a9 00 0c 8f a7 00 0c 8f a8 00 10 00 e8 38 2b 14 e0 ff df 00 00 00 00 8f a4 00 34 8c 84 00 00 8f a5 00 34 8c a5 00 04 8f a6 00 34 24 c6 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 20 df bf 00 18 27 bd 00 40 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot31 = u32be@124 & 0xffff
+field: slot113 = u32be@452 & 0xffff
+shape: A 484-byte routine of 121 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot31, the global offset table slot loaded at byte 124; slot113, the global offset table slot loaded at byte 452
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `glx<cmd>Size`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 18 byte stores. Representative member __glXDispSwap_ColorTableParameterfvSGI at 0x4602b0 (484 bytes); 14 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_BindTextureEXT, __glXDispSwap_BlendFunc, __glXDispSwap_ColorMaterial, __glXDispSwap_EvalPoint2, __glXDispSwap_Fogi, __glXDispSwap_Hint, __glXDispSwap_LightModeli, __glXDispSwap_PixelTransferi, __glXDispSwap_PolygonMode, __glXDispSwap_SpriteParameteriSGIX
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 03 00 .. 24 63 .. .. 03 23 e0 21 af a4 00 24 8f a2 00 24 80 42 00 00 a3 a2 00 00 8f a1 00 24 80 21 00 03 8f a2 00 24 a0 41 00 00 83 b9 00 00 8f bf 00 24 a3 f9 00 03 8f b8 00 24 83 18 00 01 a3 b8 00 00 8f af 00 24 81 ef 00 02 8f b8 00 24 a3 0f 00 01 83 ad 00 00 8f ae 00 24 a1 cd 00 02 8f ac 00 24 81 8c 00 04 a3 ac 00 00 8f ab 00 24 81 6b 00 07 8f ac 00 24 a1 8b 00 04 83 a9 00 00 8f aa 00 24 a1 49 00 07 8f a8 00 24 81 08 00 05 a3 a8 00 00 8f a7 00 24 80 e7 00 06 8f a8 00 24 a1 07 00 05 83 a5 00 00 8f a6 00 24 a0 c5 00 06 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot51 = u32be@204 & 0xffff
+shape: A 236-byte routine of 59 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot51, the global offset table slot loaded at byte 204
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 12 byte stores. Representative member __glXDispSwap_BindTextureEXT at 0x42d7a0 (236 bytes); 10 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_ConvolutionParameteriEXT, __glXDispSwap_EvalMesh1, __glXDispSwap_Lighti, __glXDispSwap_Materiali, __glXDispSwap_StencilFunc, __glXDispSwap_StencilOp, __glXDispSwap_TexEnvi, __glXDispSwap_TexGeni, __glXDispSwap_TexParameteri
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 0b 00 .. 25 6b .. .. 03 2b e0 21 af a4 00 24 8f aa 00 24 81 4a 00 00 a3 aa 00 00 8f a9 00 24 81 29 00 03 8f aa 00 24 a1 49 00 00 83 a7 00 00 8f a8 00 24 a1 07 00 03 8f a6 00 24 80 c6 00 01 a3 a6 00 00 8f a5 00 24 80 a5 00 02 8f a6 00 24 a0 c5 00 01 83 a3 00 00 8f a4 00 24 a0 83 00 02 8f a2 00 24 80 42 00 04 a3 a2 00 00 8f a1 00 24 80 21 00 07 8f a2 00 24 a0 41 00 04 83 b9 00 00 8f bf 00 24 a3 f9 00 07 8f b8 00 24 83 18 00 05 a3 b8 00 00 8f af 00 24 81 ef 00 06 8f b8 00 24 a3 0f 00 05 83 ad 00 00 8f ae 00 24 a1 cd 00 06 8f ac 00 24 81 8c 00 08 a3 ac 00 00 8f ab 00 24 81 6b 00 0b 8f ac 00 24 a1 8b 00 08 83 a9 00 00 8f aa 00 24 a1 49 00 0b 8f a8 00 24 81 08 00 09 a3 a8 00 00 8f a7 00 24 80 e7 00 0a 8f a8 00 24 a1 07 00 09 83 a5 00 00 8f a6 00 24 a0 c5 00 0a 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a6 00 24 8c c6 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot73 = u32be@292 & 0xffff
+shape: A 324-byte routine of 81 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot73, the global offset table slot loaded at byte 292
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 18 byte stores. Representative member __glXDispSwap_ConvolutionParameteriEXT at 0x489fe0 (324 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_End, __glXDispSwap_InitNames, __glXDispSwap_LoadIdentity, __glXDispSwap_PopAttrib, __glXDispSwap_PopMatrix, __glXDispSwap_PopName, __glXDispSwap_PushMatrix, __glXDispSwap_StartInstrumentsSGIX, __glXDispSwap_TagSampleBufferSGIX
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot7 = u32be@28 & 0xffff
+shape: A 60-byte routine of 15 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot7, the global offset table slot loaded at byte 28
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It does no byte swapping, its payload having one-byte elements or none. Representative member __glXDispSwap_End at 0x474e30 (60 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Fogfv, __glXDispSwap_Fogiv, __glXDispSwap_LightModelfv, __glXDispSwap_LightModeliv, __glXDispSwap_PointParameterfvSGIS, __glXDispSwap_SpriteParameterfvSGIX, __glXDispSwap_SpriteParameterivSGIX
+match: 27 bd ff c0 ff bc 00 20 ff bf 00 18 3c 0a 00 .. 25 4a .. .. 03 2a e0 21 af a4 00 34 8f a9 00 34 81 29 00 00 a3 a9 00 00 8f a8 00 34 81 08 00 03 8f a9 00 34 a1 28 00 00 83 a6 00 00 8f a7 00 34 a0 e6 00 03 8f a5 00 34 80 a5 00 01 a3 a5 00 00 8f a4 00 34 80 84 00 02 8f a5 00 34 a0 a4 00 01 83 a2 00 00 8f a3 00 34 a0 62 00 02 8f a1 00 34 8c 21 00 00 af a1 00 04 8f a4 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 af a2 00 08 8f ab 00 08 05 61 00 02 00 00 00 00 af a0 00 08 8f b8 00 34 27 18 00 04 af b8 00 0c 8f ae 00 34 8f af 00 08 00 0f 78 80 01 cf 70 21 25 ce 00 04 af ae 00 10 8f ac 00 0c 8f ad 00 10 01 8d 60 2b 11 80 00 23 00 00 00 00 8f a9 00 0c 81 29 00 00 a3 a9 00 00 8f a8 00 0c 25 08 00 03 81 08 00 00 8f a9 00 0c a1 28 00 00 83 a6 00 00 8f a7 00 0c 24 e7 00 03 a0 e6 00 00 8f a5 00 0c 24 a5 00 01 80 a5 00 00 a3 a5 00 00 8f a4 00 0c 24 84 00 02 80 84 00 00 8f a5 00 0c 24 a5 00 01 a0 a4 00 00 83 a2 00 00 8f a3 00 0c 24 63 00 02 a0 62 00 00 8f a1 00 0c 24 21 00 04 af a1 00 0c 8f b9 00 0c 8f bf 00 10 03 3f c8 2b 17 20 ff df 00 00 00 00 8f a4 00 34 8c 84 00 00 8f a5 00 34 24 a5 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 20 df bf 00 18 27 bd 00 40 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot31 = u32be@124 & 0xffff
+field: slot91 = u32be@364 & 0xffff
+shape: A 396-byte routine of 99 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot31, the global offset table slot loaded at byte 124; slot91, the global offset table slot loaded at byte 364
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `glx<cmd>Size`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 12 byte stores. Representative member __glXDispSwap_Fogfv at 0x437060 (396 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Color3bv, __glXDispSwap_Color3ubv, __glXDispSwap_Color4bv, __glXDispSwap_Color4ubv, __glXDispSwap_EdgeFlagv, __glXDispSwap_Indexubv, __glXDispSwap_Normal3bv
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 14 8f a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot8 = u32be@32 & 0xffff
+shape: A 64-byte routine of 16 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot8, the global offset table slot loaded at byte 32
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It does no byte swapping, its payload having one-byte elements or none. Representative member __glXDispSwap_Color3bv at 0x436600 (64 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Accum, __glXDispSwap_AlphaFunc, __glXDispSwap_Fogf, __glXDispSwap_LightModelf, __glXDispSwap_PixelTransferf, __glXDispSwap_PointParameterfSGIS, __glXDispSwap_SpriteParameterfSGIX
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 03 00 .. 24 63 .. .. 03 23 e0 21 af a4 00 24 8f a2 00 24 80 42 00 00 a3 a2 00 00 8f a1 00 24 80 21 00 03 8f a2 00 24 a0 41 00 00 83 b9 00 00 8f bf 00 24 a3 f9 00 03 8f b8 00 24 83 18 00 01 a3 b8 00 00 8f af 00 24 81 ef 00 02 8f b8 00 24 a3 0f 00 01 83 ad 00 00 8f ae 00 24 a1 cd 00 02 8f ac 00 24 81 8c 00 04 a3 ac 00 00 8f ab 00 24 81 6b 00 07 8f ac 00 24 a1 8b 00 04 83 a9 00 00 8f aa 00 24 a1 49 00 07 8f a8 00 24 81 08 00 05 a3 a8 00 00 8f a7 00 24 80 e7 00 06 8f a8 00 24 a1 07 00 05 83 a5 00 00 8f a6 00 24 a0 c5 00 06 8f a4 00 24 8c 84 00 00 8f a1 00 24 c4 2d 00 04 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot51 = u32be@204 & 0xffff
+shape: A 236-byte routine of 59 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot51, the global offset table slot loaded at byte 204
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 12 byte stores. Representative member __glXDispSwap_Accum at 0x450630 (236 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_ConvolutionParameterfEXT, __glXDispSwap_Lightf, __glXDispSwap_Materialf, __glXDispSwap_TexEnvf, __glXDispSwap_TexGenf, __glXDispSwap_TexParameterf
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 0b 00 .. 25 6b .. .. 03 2b e0 21 af a4 00 24 8f aa 00 24 81 4a 00 00 a3 aa 00 00 8f a9 00 24 81 29 00 03 8f aa 00 24 a1 49 00 00 83 a7 00 00 8f a8 00 24 a1 07 00 03 8f a6 00 24 80 c6 00 01 a3 a6 00 00 8f a5 00 24 80 a5 00 02 8f a6 00 24 a0 c5 00 01 83 a3 00 00 8f a4 00 24 a0 83 00 02 8f a2 00 24 80 42 00 04 a3 a2 00 00 8f a1 00 24 80 21 00 07 8f a2 00 24 a0 41 00 04 83 b9 00 00 8f bf 00 24 a3 f9 00 07 8f b8 00 24 83 18 00 05 a3 b8 00 00 8f af 00 24 81 ef 00 06 8f b8 00 24 a3 0f 00 05 83 ad 00 00 8f ae 00 24 a1 cd 00 06 8f ac 00 24 81 8c 00 08 a3 ac 00 00 8f ab 00 24 81 6b 00 0b 8f ac 00 24 a1 8b 00 08 83 a9 00 00 8f aa 00 24 a1 49 00 0b 8f a8 00 24 81 08 00 09 a3 a8 00 00 8f a7 00 24 80 e7 00 0a 8f a8 00 24 a1 07 00 09 83 a5 00 00 8f a6 00 24 a0 c5 00 0a 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a1 00 24 c4 2e 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot73 = u32be@292 & 0xffff
+shape: A 324-byte routine of 81 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot73, the global offset table slot loaded at byte 292
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 18 byte stores. Representative member __glXDispSwap_ConvolutionParameterfEXT at 0x45d000 (324 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_CopyColorSubTable, __glXDispSwap_CopyColorTableSGI, __glXDispSwap_CopyConvolutionFilter1DEXT, __glXDispSwap_CopyPixels, __glXDispSwap_EvalMesh2
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 09 00 .. 25 29 .. .. 03 29 e0 21 af a4 00 24 8f a8 00 24 81 08 00 00 a3 a8 00 00 8f a7 00 24 80 e7 00 03 8f a8 00 24 a1 07 00 00 83 a5 00 00 8f a6 00 24 a0 c5 00 03 8f a4 00 24 80 84 00 01 a3 a4 00 00 8f a3 00 24 80 63 00 02 8f a4 00 24 a0 83 00 01 83 a1 00 00 8f a2 00 24 a0 41 00 02 8f bf 00 24 83 ff 00 04 a3 bf 00 00 8f b9 00 24 83 39 00 07 8f bf 00 24 a3 f9 00 04 83 af 00 00 8f b8 00 24 a3 0f 00 07 8f ae 00 24 81 ce 00 05 a3 ae 00 00 8f ad 00 24 81 ad 00 06 8f ae 00 24 a1 cd 00 05 83 ab 00 00 8f ac 00 24 a1 8b 00 06 8f aa 00 24 81 4a 00 08 a3 aa 00 00 8f a9 00 24 81 29 00 0b 8f aa 00 24 a1 49 00 08 83 a7 00 00 8f a8 00 24 a1 07 00 0b 8f a6 00 24 80 c6 00 09 a3 a6 00 00 8f a5 00 24 80 a5 00 0a 8f a6 00 24 a0 c5 00 09 83 a3 00 00 8f a4 00 24 a0 83 00 0a 8f a2 00 24 80 42 00 0c a3 a2 00 00 8f a1 00 24 80 21 00 0f 8f a2 00 24 a0 41 00 0c 83 b9 00 00 8f bf 00 24 a3 f9 00 0f 8f b8 00 24 83 18 00 0d a3 b8 00 00 8f af 00 24 81 ef 00 0e 8f b8 00 24 a3 0f 00 0d 83 ad 00 00 8f ae 00 24 a1 cd 00 0e 8f ac 00 24 81 8c 00 10 a3 ac 00 00 8f ab 00 24 81 6b 00 13 8f ac 00 24 a1 8b 00 10 83 a9 00 00 8f aa 00 24 a1 49 00 13 8f a8 00 24 81 08 00 11 a3 a8 00 00 8f a7 00 24 80 e7 00 12 8f a8 00 24 a1 07 00 11 83 a5 00 00 8f a6 00 24 a0 c5 00 12 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a6 00 24 8c c6 00 08 8f a7 00 24 8c e7 00 0c 8f a8 00 24 8d 08 00 10 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot117 = u32be@468 & 0xffff
+shape: A 500-byte routine of 125 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot117, the global offset table slot loaded at byte 468
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 30 byte stores. Representative member __glXDispSwap_CopyColorSubTable at 0x483e70 (500 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_DetailTexFuncSGIS, __glXDispSwap_PixelMapfv, __glXDispSwap_PixelMapuiv, __glXDispSwap_SharpenTexFuncSGIS
+match: 27 bd ff d0 ff bc 00 18 ff bf 00 10 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 24 8f a4 00 24 80 84 00 04 a3 a4 00 00 8f a3 00 24 80 63 00 07 8f a4 00 24 a0 83 00 04 83 a1 00 00 8f a2 00 24 a0 41 00 07 8f bf 00 24 83 ff 00 05 a3 bf 00 00 8f b9 00 24 83 39 00 06 8f bf 00 24 a3 f9 00 05 83 af 00 00 8f b8 00 24 a3 0f 00 06 8f ae 00 24 8d ce 00 04 af ae 00 04 8f ad 00 24 81 ad 00 00 a3 ad 00 00 8f ac 00 24 81 8c 00 03 8f ad 00 24 a1 ac 00 00 83 aa 00 00 8f ab 00 24 a1 6a 00 03 8f a9 00 24 81 29 00 01 a3 a9 00 00 8f a8 00 24 81 08 00 02 8f a9 00 24 a1 28 00 01 83 a6 00 00 8f a7 00 24 a0 e6 00 02 8f a5 00 24 24 a5 00 08 af a5 00 08 8f a3 00 24 8f a4 00 04 00 04 20 .. 00 64 18 21 24 63 00 08 af a3 00 0c 8f a1 00 08 8f a2 00 0c 00 22 08 2b 10 20 00 23 00 00 00 00 8f b8 00 08 83 18 00 00 a3 b8 00 00 8f af 00 08 25 ef 00 03 81 ef 00 00 8f b8 00 08 a3 0f 00 00 83 ad 00 00 8f ae 00 08 25 ce 00 03 a1 cd 00 00 8f ac 00 08 25 8c 00 01 81 8c 00 00 a3 ac 00 00 8f ab 00 08 25 6b 00 02 81 6b 00 00 8f ac 00 08 25 8c 00 01 a1 8b 00 00 83 a9 00 00 8f aa 00 08 25 4a 00 02 a1 49 00 00 8f a8 00 08 25 08 00 04 af a8 00 08 8f a6 00 08 8f a7 00 0c 00 c7 30 2b 14 c0 ff df 00 00 00 00 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a6 00 24 24 c6 00 08 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 18 df bf 00 10 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: w55 = u32be@220 & 0xff
+field: slot104 = u32be@416 & 0xffff
+shape: A 448-byte routine of 112 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; w55, an instruction field at byte 220; slot104, the global offset table slot loaded at byte 416
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 18 byte stores. Representative member __glXDispSwap_DetailTexFuncSGIS at 0x47aa50 (448 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_ClearIndex, __glXDispSwap_LineWidth, __glXDispSwap_PassThrough, __glXDispSwap_PointSize
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 0a 00 .. 25 4a .. .. 03 2a e0 21 af a4 00 24 8f a9 00 24 81 29 00 00 a3 a9 00 00 8f a8 00 24 81 08 00 03 8f a9 00 24 a1 28 00 00 83 a6 00 00 8f a7 00 24 a0 e6 00 03 8f a5 00 24 80 a5 00 01 a3 a5 00 00 8f a4 00 24 80 84 00 02 8f a5 00 24 a0 a4 00 01 83 a2 00 00 8f a3 00 24 a0 62 00 02 8f a1 00 24 c4 2c 00 00 8f 99 94 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot29 = u32be@116 & 0xff
+shape: A 148-byte routine of 37 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot29, the global offset table slot loaded at byte 116
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 6 byte stores. Representative member __glXDispSwap_ClearIndex at 0x4338e0 (148 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_BlendColorEXT, __glXDispSwap_ClearAccum, __glXDispSwap_ClearColor, __glXDispSwap_Rotatef
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 24 8f bf 00 24 83 ff 00 00 a3 bf 00 00 8f b9 00 24 83 39 00 03 8f bf 00 24 a3 f9 00 00 83 af 00 00 8f b8 00 24 a3 0f 00 03 8f ae 00 24 81 ce 00 01 a3 ae 00 00 8f ad 00 24 81 ad 00 02 8f ae 00 24 a1 cd 00 01 83 ab 00 00 8f ac 00 24 a1 8b 00 02 8f aa 00 24 81 4a 00 04 a3 aa 00 00 8f a9 00 24 81 29 00 07 8f aa 00 24 a1 49 00 04 83 a7 00 00 8f a8 00 24 a1 07 00 07 8f a6 00 24 80 c6 00 05 a3 a6 00 00 8f a5 00 24 80 a5 00 06 8f a6 00 24 a0 c5 00 05 83 a3 00 00 8f a4 00 24 a0 83 00 06 8f a2 00 24 80 42 00 08 a3 a2 00 00 8f a1 00 24 80 21 00 0b 8f a2 00 24 a0 41 00 08 83 b9 00 00 8f bf 00 24 a3 f9 00 0b 8f b8 00 24 83 18 00 09 a3 b8 00 00 8f af 00 24 81 ef 00 0a 8f b8 00 24 a3 0f 00 09 83 ad 00 00 8f ae 00 24 a1 cd 00 0a 8f ac 00 24 81 8c 00 0c a3 ac 00 00 8f ab 00 24 81 6b 00 0f 8f ac 00 24 a1 8b 00 0c 83 a9 00 00 8f aa 00 24 a1 49 00 0f 8f a8 00 24 81 08 00 0d a3 a8 00 00 8f a7 00 24 80 e7 00 0e 8f a8 00 24 a1 07 00 0d 83 a5 00 00 8f a6 00 24 a0 c5 00 0e 8f a4 00 24 c4 8c 00 00 8f a3 00 24 c4 6d 00 04 8f a2 00 24 c4 4e 00 08 8f a1 00 24 c4 2f 00 0c 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot95 = u32be@380 & 0xffff
+shape: A 412-byte routine of 103 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot95, the global offset table slot loaded at byte 380
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 24 byte stores. Representative member __glXDispSwap_BlendColorEXT at 0x453740 (412 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_PixelZoom, __glXDispSwap_PolygonOffset, __glXDispSwap_PolygonOffsetEXT
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 24 8f bf 00 24 83 ff 00 00 a3 bf 00 00 8f b9 00 24 83 39 00 03 8f bf 00 24 a3 f9 00 00 83 af 00 00 8f b8 00 24 a3 0f 00 03 8f ae 00 24 81 ce 00 01 a3 ae 00 00 8f ad 00 24 81 ad 00 02 8f ae 00 24 a1 cd 00 01 83 ab 00 00 8f ac 00 24 a1 8b 00 02 8f aa 00 24 81 4a 00 04 a3 aa 00 00 8f a9 00 24 81 29 00 07 8f aa 00 24 a1 49 00 04 83 a7 00 00 8f a8 00 24 a1 07 00 07 8f a6 00 24 80 c6 00 05 a3 a6 00 00 8f a5 00 24 80 a5 00 06 8f a6 00 24 a0 c5 00 05 83 a3 00 00 8f a4 00 24 a0 83 00 06 8f a2 00 24 c4 4c 00 00 8f a1 00 24 c4 2d 00 04 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot51 = u32be@204 & 0xff
+shape: A 236-byte routine of 59 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot51, the global offset table slot loaded at byte 204
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 12 byte stores. Representative member __glXDispSwap_PixelZoom at 0x4825d0 (236 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Rectfv, __glXDispSwap_Rectiv
+match: 27 bd ff d0 ff bc 00 18 ff bf 00 10 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 24 8f a4 00 24 af a4 00 00 8f a3 00 24 24 63 00 08 af a3 00 04 8f a1 00 00 8f a2 00 04 00 22 08 2b 10 20 00 23 00 00 00 00 8f b8 00 00 83 18 00 00 a3 b8 00 08 8f af 00 00 25 ef 00 03 81 ef 00 00 8f b8 00 00 a3 0f 00 00 83 ad 00 08 8f ae 00 00 25 ce 00 03 a1 cd 00 00 8f ac 00 00 25 8c 00 01 81 8c 00 00 a3 ac 00 08 8f ab 00 00 25 6b 00 02 81 6b 00 00 8f ac 00 00 25 8c 00 01 a1 8b 00 00 83 a9 00 08 8f aa 00 00 25 4a 00 02 a1 49 00 00 8f a8 00 00 25 08 00 04 af a8 00 00 8f a6 00 00 8f a7 00 04 00 c7 30 2b 14 c0 ff df 00 00 00 00 8f a2 00 24 24 42 00 08 af a2 00 00 8f a1 00 24 24 21 00 10 af a1 00 04 8f b9 00 00 8f bf 00 04 03 3f c8 2b 13 20 00 23 00 00 00 00 8f ad 00 00 81 ad 00 00 a3 ad 00 08 8f ac 00 00 25 8c 00 03 81 8c 00 00 8f ad 00 00 a1 ac 00 00 83 aa 00 08 8f ab 00 00 25 6b 00 03 a1 6a 00 00 8f a9 00 00 25 29 00 01 81 29 00 00 a3 a9 00 08 8f a8 00 00 25 08 00 02 81 08 00 00 8f a9 00 00 25 29 00 01 a1 28 00 00 83 a6 00 08 8f a7 00 00 24 e7 00 02 a0 e6 00 00 8f a5 00 00 24 a5 00 04 af a5 00 00 8f a3 00 00 8f a4 00 04 00 64 18 2b 14 60 ff df 00 00 00 00 8f a4 00 24 8f a5 00 24 24 a5 00 08 8f 99 93 .. 03 20 f8 09 00 00 00 00 df bc 00 18 df bf 00 10 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot99 = u32be@396 & 0xff
+shape: A 428-byte routine of 107 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot99, the global offset table slot loaded at byte 396
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 12 byte stores. Representative member __glXDispSwap_Rectfv at 0x488230 (428 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_CopyTexImage2DEXT, __glXDispSwap_CopyTexSubImage2DEXT
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 0f 00 .. 25 ef .. .. 03 2f e0 21 af a4 00 24 8f ae 00 24 81 ce 00 00 a3 ae 00 00 8f ad 00 24 81 ad 00 03 8f ae 00 24 a1 cd 00 00 83 ab 00 00 8f ac 00 24 a1 8b 00 03 8f aa 00 24 81 4a 00 01 a3 aa 00 00 8f a9 00 24 81 29 00 02 8f aa 00 24 a1 49 00 01 83 a7 00 00 8f a8 00 24 a1 07 00 02 8f a6 00 24 80 c6 00 04 a3 a6 00 00 8f a5 00 24 80 a5 00 07 8f a6 00 24 a0 c5 00 04 83 a3 00 00 8f a4 00 24 a0 83 00 07 8f a2 00 24 80 42 00 05 a3 a2 00 00 8f a1 00 24 80 21 00 06 8f a2 00 24 a0 41 00 05 83 b9 00 00 8f bf 00 24 a3 f9 00 06 8f b8 00 24 83 18 00 08 a3 b8 00 00 8f af 00 24 81 ef 00 0b 8f b8 00 24 a3 0f 00 08 83 ad 00 00 8f ae 00 24 a1 cd 00 0b 8f ac 00 24 81 8c 00 09 a3 ac 00 00 8f ab 00 24 81 6b 00 0a 8f ac 00 24 a1 8b 00 09 83 a9 00 00 8f aa 00 24 a1 49 00 0a 8f a8 00 24 81 08 00 0c a3 a8 00 00 8f a7 00 24 80 e7 00 0f 8f a8 00 24 a1 07 00 0c 83 a5 00 00 8f a6 00 24 a0 c5 00 0f 8f a4 00 24 80 84 00 0d a3 a4 00 00 8f a3 00 24 80 63 00 0e 8f a4 00 24 a0 83 00 0d 83 a1 00 00 8f a2 00 24 a0 41 00 0e 8f bf 00 24 83 ff 00 10 a3 bf 00 00 8f b9 00 24 83 39 00 13 8f bf 00 24 a3 f9 00 10 83 af 00 00 8f b8 00 24 a3 0f 00 13 8f ae 00 24 81 ce 00 11 a3 ae 00 00 8f ad 00 24 81 ad 00 12 8f ae 00 24 a1 cd 00 11 83 ab 00 00 8f ac 00 24 a1 8b 00 12 8f aa 00 24 81 4a 00 14 a3 aa 00 00 8f a9 00 24 81 29 00 17 8f aa 00 24 a1 49 00 14 83 a7 00 00 8f a8 00 24 a1 07 00 17 8f a6 00 24 80 c6 00 15 a3 a6 00 00 8f a5 00 24 80 a5 00 16 8f a6 00 24 a0 c5 00 15 83 a3 00 00 8f a4 00 24 a0 83 00 16 8f a2 00 24 80 42 00 18 a3 a2 00 00 8f a1 00 24 80 21 00 1b 8f a2 00 24 a0 41 00 18 83 b9 00 00 8f bf 00 24 a3 f9 00 1b 8f b8 00 24 83 18 00 19 a3 b8 00 00 8f af 00 24 81 ef 00 1a 8f b8 00 24 a3 0f 00 19 83 ad 00 00 8f ae 00 24 a1 cd 00 1a 8f ac 00 24 81 8c 00 1c a3 ac 00 00 8f ab 00 24 81 6b 00 1f 8f ac 00 24 a1 8b 00 1c 83 a9 00 00 8f aa 00 24 a1 49 00 1f 8f a8 00 24 81 08 00 1d a3 a8 00 00 8f a7 00 24 80 e7 00 1e 8f a8 00 24 a1 07 00 1d 83 a5 00 00 8f a6 00 24 a0 c5 00 1e 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a6 00 24 8c c6 00 08 8f a7 00 24 8c e7 00 0c 8f a8 00 24 8d 08 00 10 8f a9 00 24 8d 29 00 14 8f aa 00 24 8d 4a 00 18 8f ab 00 24 8d 6b 00 1c 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot183 = u32be@732 & 0xff
+shape: A 764-byte routine of 191 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot183, the global offset table slot loaded at byte 732
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 48 byte stores. Representative member __glXDispSwap_CopyTexImage2DEXT at 0x42b9d0 (764 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Scaled, __glXDispSwap_Translated
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 02 00 .. 24 42 .. .. 03 22 e0 21 af a4 00 24 8f a1 00 24 30 21 00 07 10 20 00 0b 00 00 00 00 8f a4 00 24 24 84 ff fc 8f a5 00 24 24 06 00 18 8f 99 91 6c 03 20 f8 09 00 00 00 00 8f a5 00 24 24 a5 ff fc af a5 00 24 8f a2 00 24 80 42 00 00 a3 a2 00 00 8f a1 00 24 80 21 00 07 8f a2 00 24 a0 41 00 00 83 b9 00 00 8f bf 00 24 a3 f9 00 07 8f b8 00 24 83 18 00 01 a3 b8 00 00 8f af 00 24 81 ef 00 06 8f b8 00 24 a3 0f 00 01 83 ad 00 00 8f ae 00 24 a1 cd 00 06 8f ac 00 24 81 8c 00 02 a3 ac 00 00 8f ab 00 24 81 6b 00 05 8f ac 00 24 a1 8b 00 02 83 a9 00 00 8f aa 00 24 a1 49 00 05 8f a8 00 24 81 08 00 03 a3 a8 00 00 8f a7 00 24 80 e7 00 04 8f a8 00 24 a1 07 00 03 83 a5 00 00 8f a6 00 24 a0 c5 00 04 8f a4 00 24 80 84 00 08 a3 a4 00 00 8f a3 00 24 80 63 00 0f 8f a4 00 24 a0 83 00 08 83 a1 00 00 8f a2 00 24 a0 41 00 0f 8f bf 00 24 83 ff 00 09 a3 bf 00 00 8f b9 00 24 83 39 00 0e 8f bf 00 24 a3 f9 00 09 83 af 00 00 8f b8 00 24 a3 0f 00 0e 8f ae 00 24 81 ce 00 0a a3 ae 00 00 8f ad 00 24 81 ad 00 0d 8f ae 00 24 a1 cd 00 0a 83 ab 00 00 8f ac 00 24 a1 8b 00 0d 8f aa 00 24 81 4a 00 0b a3 aa 00 00 8f a9 00 24 81 29 00 0c 8f aa 00 24 a1 49 00 0b 83 a7 00 00 8f a8 00 24 a1 07 00 0c 8f a6 00 24 80 c6 00 10 a3 a6 00 00 8f a5 00 24 80 a5 00 17 8f a6 00 24 a0 c5 00 10 83 a3 00 00 8f a4 00 24 a0 83 00 17 8f a2 00 24 80 42 00 11 a3 a2 00 00 8f a1 00 24 80 21 00 16 8f a2 00 24 a0 41 00 11 83 b9 00 00 8f bf 00 24 a3 f9 00 16 8f b8 00 24 83 18 00 12 a3 b8 00 00 8f af 00 24 81 ef 00 15 8f b8 00 24 a3 0f 00 12 83 ad 00 00 8f ae 00 24 a1 cd 00 15 8f ac 00 24 81 8c 00 13 a3 ac 00 00 8f ab 00 24 81 6b 00 14 8f ac 00 24 a1 8b 00 13 83 a9 00 00 8f aa 00 24 a1 49 00 14 8f a8 00 24 d5 0c 00 00 8f a7 00 24 d4 ed 00 08 8f a6 00 24 d4 ce 00 10 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot147 = u32be@588 & 0xff
+shape: A 620-byte routine of 155 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot147, the global offset table slot loaded at byte 588
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `memcpy`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 36 byte stores. Representative member __glXDispSwap_Scaled at 0x42ca80 (620 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Scalef, __glXDispSwap_Translatef
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 0a 00 .. 25 4a .. .. 03 2a e0 21 af a4 00 24 8f a9 00 24 81 29 00 00 a3 a9 00 00 8f a8 00 24 81 08 00 03 8f a9 00 24 a1 28 00 00 83 a6 00 00 8f a7 00 24 a0 e6 00 03 8f a5 00 24 80 a5 00 01 a3 a5 00 00 8f a4 00 24 80 84 00 02 8f a5 00 24 a0 a4 00 01 83 a2 00 00 8f a3 00 24 a0 62 00 02 8f a1 00 24 80 21 00 04 a3 a1 00 00 8f bf 00 24 83 ff 00 07 8f a1 00 24 a0 3f 00 04 83 b8 00 00 8f b9 00 24 a3 38 00 07 8f af 00 24 81 ef 00 05 a3 af 00 00 8f ae 00 24 81 ce 00 06 8f af 00 24 a1 ee 00 05 83 ac 00 00 8f ad 00 24 a1 ac 00 06 8f ab 00 24 81 6b 00 08 a3 ab 00 00 8f aa 00 24 81 4a 00 0b 8f ab 00 24 a1 6a 00 08 83 a8 00 00 8f a9 00 24 a1 28 00 0b 8f a7 00 24 80 e7 00 09 a3 a7 00 00 8f a6 00 24 80 c6 00 0a 8f a7 00 24 a0 e6 00 09 83 a4 00 00 8f a5 00 24 a0 a4 00 0a 8f a3 00 24 c4 6c 00 00 8f a2 00 24 c4 4d 00 04 8f a1 00 24 c4 2e 00 08 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot73 = u32be@292 & 0xff
+shape: A 324-byte routine of 81 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot73, the global offset table slot loaded at byte 292
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 18 byte stores. Representative member __glXDispSwap_Scalef at 0x42ccf0 (324 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Frustum, __glXDispSwap_Ortho
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 02 00 07 24 42 .. .. 03 22 e0 21 af a4 00 24 8f a1 00 24 30 21 00 07 10 20 00 0b 00 00 00 00 8f a4 00 24 24 84 ff fc 8f a5 00 24 24 06 00 30 8f 99 91 6c 03 20 f8 09 00 00 00 00 8f a5 00 24 24 a5 ff fc af a5 00 24 8f b9 00 24 83 39 00 00 a3 b9 00 00 8f b8 00 24 83 18 00 07 8f b9 00 24 a3 38 00 00 83 ae 00 00 8f af 00 24 a1 ee 00 07 8f ad 00 24 81 ad 00 01 a3 ad 00 00 8f ac 00 24 81 8c 00 06 8f ad 00 24 a1 ac 00 01 83 aa 00 00 8f ab 00 24 a1 6a 00 06 8f a9 00 24 81 29 00 02 a3 a9 00 00 8f a8 00 24 81 08 00 05 8f a9 00 24 a1 28 00 02 83 a6 00 00 8f a7 00 24 a0 e6 00 05 8f a5 00 24 80 a5 00 03 a3 a5 00 00 8f a4 00 24 80 84 00 04 8f a5 00 24 a0 a4 00 03 83 a2 00 00 8f a3 00 24 a0 62 00 04 8f a1 00 24 80 21 00 08 a3 a1 00 00 8f bf 00 24 83 ff 00 0f 8f a1 00 24 a0 3f 00 08 83 b8 00 00 8f b9 00 24 a3 38 00 0f 8f af 00 24 81 ef 00 09 a3 af 00 00 8f ae 00 24 81 ce 00 0e 8f af 00 24 a1 ee 00 09 83 ac 00 00 8f ad 00 24 a1 ac 00 0e 8f ab 00 24 81 6b 00 0a a3 ab 00 00 8f aa 00 24 81 4a 00 0d 8f ab 00 24 a1 6a 00 0a 83 a8 00 00 8f a9 00 24 a1 28 00 0d 8f a7 00 24 80 e7 00 0b a3 a7 00 00 8f a6 00 24 80 c6 00 0c 8f a7 00 24 a0 e6 00 0b 83 a4 00 00 8f a5 00 24 a0 a4 00 0c 8f a3 00 24 80 63 00 10 a3 a3 00 00 8f a2 00 24 80 42 00 17 8f a3 00 24 a0 62 00 10 83 bf 00 00 8f a1 00 24 a0 3f 00 17 8f b9 00 24 83 39 00 11 a3 b9 00 00 8f b8 00 24 83 18 00 16 8f b9 00 24 a3 38 00 11 83 ae 00 00 8f af 00 24 a1 ee 00 16 8f ad 00 24 81 ad 00 12 a3 ad 00 00 8f ac 00 24 81 8c 00 15 8f ad 00 24 a1 ac 00 12 83 aa 00 00 8f ab 00 24 a1 6a 00 15 8f a9 00 24 81 29 00 13 a3 a9 00 00 8f a8 00 24 81 08 00 14 8f a9 00 24 a1 28 00 13 83 a6 00 00 8f a7 00 24 a0 e6 00 14 8f a5 00 24 80 a5 00 18 a3 a5 00 00 8f a4 00 24 80 84 00 1f 8f a5 00 24 a0 a4 00 18 83 a2 00 00 8f a3 00 24 a0 62 00 1f 8f a1 00 24 80 21 00 19 a3 a1 00 00 8f bf 00 24 83 ff 00 1e 8f a1 00 24 a0 3f 00 19 83 b8 00 00 8f b9 00 24 a3 38 00 1e 8f af 00 24 81 ef 00 1a a3 af 00 00 8f ae 00 24 81 ce 00 1d 8f af 00 24 a1 ee 00 1a 83 ac 00 00 8f ad 00 24 a1 ac 00 1d 8f ab 00 24 81 6b 00 1b a3 ab 00 00 8f aa 00 24 81 4a 00 1c 8f ab 00 24 a1 6a 00 1b 83 a8 00 00 8f a9 00 24 a1 28 00 1c 8f a7 00 24 80 e7 00 20 a3 a7 00 00 8f a6 00 24 80 c6 00 27 8f a7 00 24 a0 e6 00 20 83 a4 00 00 8f a5 00 24 a0 a4 00 27 8f a3 00 24 80 63 00 21 a3 a3 00 00 8f a2 00 24 80 42 00 26 8f a3 00 24 a0 62 00 21 83 bf 00 00 8f a1 00 24 a0 3f 00 26 8f b9 00 24 83 39 00 22 a3 b9 00 00 8f b8 00 24 83 18 00 25 8f b9 00 24 a3 38 00 22 83 ae 00 00 8f af 00 24 a1 ee 00 25 8f ad 00 24 81 ad 00 23 a3 ad 00 00 8f ac 00 24 81 8c 00 24 8f ad 00 24 a1 ac 00 23 83 aa 00 00 8f ab 00 24 a1 6a 00 24 8f a9 00 24 81 29 00 28 a3 a9 00 00 8f a8 00 24 81 08 00 2f 8f a9 00 24 a1 28 00 28 83 a6 00 00 8f a7 00 24 a0 e6 00 2f 8f a5 00 24 80 a5 00 29 a3 a5 00 00 8f a4 00 24 80 84 00 2e 8f a5 00 24 a0 a4 00 29 83 a2 00 00 8f a3 00 24 a0 62 00 2e 8f a1 00 24 80 21 00 2a a3 a1 00 00 8f bf 00 24 83 ff 00 2d 8f a1 00 24 a0 3f 00 2a 83 b8 00 00 8f b9 00 24 a3 38 00 2d 8f af 00 24 81 ef 00 2b a3 af 00 00 8f ae 00 24 81 ce 00 2c 8f af 00 24 a1 ee 00 2b 83 ac 00 00 8f ad 00 24 a1 ac 00 2c 8f ab 00 24 d5 6c 00 00 8f aa 00 24 d5 4d 00 08 8f a9 00 24 d5 2e 00 10 8f a8 00 24 d5 0f 00 18 8f a7 00 24 d4 f0 00 20 8f a6 00 24 d4 d1 00 28 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm4 = u32be@16 & 0xffff
+field: slot273 = u32be@1092 & 0xff
+shape: A 1124-byte routine of 281 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm4, an immediate at byte 16; slot273, the global offset table slot loaded at byte 1092
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 2 calls through the global offset table, in code order: `memcpy`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 72 byte stores. Representative member __glXDispSwap_Frustum at 0x431820 (1124 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_TexImage2D, __glXDispSwap_TexSubImage2DEXT
+match: 27 bd ff c0 ff bc 00 20 ff bf 00 18 3c 0d 00 .. 25 ad .. .. 03 2d e0 21 af a4 00 34 8f ac 00 34 af ac 00 10 8f ab 00 10 81 6b 00 04 a3 ab 00 14 8f aa 00 10 81 4a 00 07 8f ab 00 10 a1 6a 00 04 83 a8 00 14 8f a9 00 10 a1 28 00 07 8f a7 00 10 80 e7 00 05 a3 a7 00 14 8f a6 00 10 80 c6 00 06 8f a7 00 10 a0 e6 00 05 83 a4 00 14 8f a5 00 10 a0 a4 00 06 8f a3 00 10 80 63 00 08 a3 a3 00 14 8f a2 00 10 80 42 00 0b 8f a3 00 10 a0 62 00 08 83 bf 00 14 8f a1 00 10 a0 3f 00 0b 8f b9 00 10 83 39 00 09 a3 b9 00 14 8f b8 00 10 83 18 00 0a 8f b9 00 10 a3 38 00 09 83 ae 00 14 8f af 00 10 a1 ee 00 0a 8f ad 00 10 81 ad 00 0c a3 ad 00 14 8f ac 00 10 81 8c 00 0f 8f ad 00 10 a1 ac 00 0c 83 aa 00 14 8f ab 00 10 a1 6a 00 0f 8f a9 00 10 81 29 00 0d a3 a9 00 14 8f a8 00 10 81 08 00 0e 8f a9 00 10 a1 28 00 0d 83 a6 00 14 8f a7 00 10 a0 e6 00 0e 8f a5 00 10 80 a5 00 10 a3 a5 00 14 8f a4 00 10 80 84 00 13 8f a5 00 10 a0 a4 00 10 83 a2 00 14 8f a3 00 10 a0 62 00 13 8f a1 00 10 80 21 00 11 a3 a1 00 14 8f bf 00 10 83 ff 00 12 8f a1 00 10 a0 3f 00 11 83 b8 00 14 8f b9 00 10 a3 38 00 12 8f af 00 10 81 ef 00 14 a3 af 00 14 8f ae 00 10 81 ce 00 17 8f af 00 10 a1 ee 00 14 83 ac 00 14 8f ad 00 10 a1 ac 00 17 8f ab 00 10 81 6b 00 15 a3 ab 00 14 8f aa 00 10 81 4a 00 16 8f ab 00 10 a1 6a 00 15 83 a8 00 14 8f a9 00 10 a1 28 00 16 8f a7 00 10 80 e7 00 18 a3 a7 00 14 8f a6 00 10 80 c6 00 1b 8f a7 00 10 a0 e6 00 18 83 a4 00 14 8f a5 00 10 a0 a4 00 1b 8f a3 00 10 80 63 00 19 a3 a3 00 14 8f a2 00 10 80 42 00 1a 8f a3 00 10 a0 62 00 19 83 bf 00 14 8f a1 00 10 a0 3f 00 1a 8f b9 00 10 83 39 00 1c a3 b9 00 14 8f b8 00 10 83 18 00 1f 8f b9 00 10 a3 38 00 1c 83 ae 00 14 8f af 00 10 a1 ee 00 1f 8f ad 00 10 81 ad 00 1d a3 ad 00 14 8f ac 00 10 81 8c 00 1e 8f ad 00 10 a1 ac 00 1d 83 aa 00 14 8f ab 00 10 a1 6a 00 1e 8f a9 00 10 81 29 00 20 a3 a9 00 14 8f a8 00 10 81 08 00 23 8f a9 00 10 a1 28 00 20 83 a6 00 14 8f a7 00 10 a0 e6 00 23 8f a5 00 10 80 a5 00 21 a3 a5 00 14 8f a4 00 10 80 84 00 22 8f a5 00 10 a0 a4 00 21 83 a2 00 14 8f a3 00 10 a0 62 00 22 8f a1 00 10 80 21 00 24 a3 a1 00 14 8f bf 00 10 83 ff 00 27 8f a1 00 10 a0 3f 00 24 83 b8 00 14 8f b9 00 10 a3 38 00 27 8f af 00 10 81 ef 00 25 a3 af 00 14 8f ae 00 10 81 ce 00 26 8f af 00 10 a1 ee 00 25 83 ac 00 14 8f ad 00 10 a1 ac 00 26 8f ab 00 10 81 6b 00 28 a3 ab 00 14 8f aa 00 10 81 4a 00 2b 8f ab 00 10 a1 6a 00 28 83 a8 00 14 8f a9 00 10 a1 28 00 2b 8f a7 00 10 80 e7 00 29 a3 a7 00 14 8f a6 00 10 80 c6 00 2a 8f a7 00 10 a0 e6 00 29 83 a4 00 14 8f a5 00 10 a0 a4 00 2a 8f a3 00 10 80 63 00 2c a3 a3 00 14 8f a2 00 10 80 42 00 2f 8f a3 00 10 a0 62 00 2c 83 bf 00 14 8f a1 00 10 a0 3f 00 2f 8f b9 00 10 83 39 00 2d a3 b9 00 14 8f b8 00 10 83 18 00 2e 8f b9 00 10 a3 38 00 2d 83 ae 00 14 8f af 00 10 a1 ee 00 2e 8f ad 00 10 81 ad 00 30 a3 ad 00 14 8f ac 00 10 81 8c 00 33 8f ad 00 10 a1 ac 00 30 83 aa 00 14 8f ab 00 10 a1 6a 00 33 8f a9 00 10 81 29 00 31 a3 a9 00 14 8f a8 00 10 81 08 00 32 8f a9 00 10 a1 28 00 31 83 a6 00 14 8f a7 00 10 a0 e6 00 32 24 04 0c f0 8f a5 00 10 90 a5 00 00 2c a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f1 8f a5 00 10 90 a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f2 8f a5 00 10 8c a5 00 04 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f3 8f a5 00 10 8c a5 00 08 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f4 8f a5 00 10 8c a5 00 0c 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f5 8f a5 00 10 8c a5 00 10 8f 99 91 f0 03 20 f8 09 00 00 00 00 8f a4 00 10 8c 84 00 14 8f a5 00 10 8c a5 00 18 8f a6 00 10 8c c6 00 1c 8f a7 00 10 8c e7 00 20 8f a8 00 10 8d 08 00 24 8f a9 00 10 8d 29 00 28 8f aa 00 10 8d 4a 00 2c 8f ab 00 10 8d 6b 00 30 8f ac 00 10 25 8c 00 .. af ac 00 04 8f 99 96 .. 03 20 f8 09 00 00 00 00 df bc 00 20 df bf 00 18 27 bd 00 40 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: imm303 = u32be@1212 & 0xff
+field: slot305 = u32be@1220 & 0xff
+shape: A 1252-byte routine of 313 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; imm303, an immediate at byte 1212; slot305, the global offset table slot loaded at byte 1220
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 7 calls through the global offset table, in code order: `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). The a0 values loaded before the calls include 0xcf0, 0xcf1, 0xcf2, 0xcf3, 0xcf4, 0xcf5. It first reverses the byte order of payload fields with 72 byte stores. Representative member __glXDispSwap_TexImage2D at 0x434a50 (1252 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_CopyConvolutionFilter2DEXT, __glXDispSwap_CopyTexSubImage1DEXT
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 1f 00 .. 27 ff .. .. 03 3f e0 21 af a4 00 24 8f b8 00 24 83 18 00 00 a3 b8 00 00 8f af 00 24 81 ef 00 03 8f b8 00 24 a3 0f 00 00 83 ad 00 00 8f ae 00 24 a1 cd 00 03 8f ac 00 24 81 8c 00 01 a3 ac 00 00 8f ab 00 24 81 6b 00 02 8f ac 00 24 a1 8b 00 01 83 a9 00 00 8f aa 00 24 a1 49 00 02 8f a8 00 24 81 08 00 04 a3 a8 00 00 8f a7 00 24 80 e7 00 07 8f a8 00 24 a1 07 00 04 83 a5 00 00 8f a6 00 24 a0 c5 00 07 8f a4 00 24 80 84 00 05 a3 a4 00 00 8f a3 00 24 80 63 00 06 8f a4 00 24 a0 83 00 05 83 a1 00 00 8f a2 00 24 a0 41 00 06 8f bf 00 24 83 ff 00 08 a3 bf 00 00 8f b9 00 24 83 39 00 0b 8f bf 00 24 a3 f9 00 08 83 af 00 00 8f b8 00 24 a3 0f 00 0b 8f ae 00 24 81 ce 00 09 a3 ae 00 00 8f ad 00 24 81 ad 00 0a 8f ae 00 24 a1 cd 00 09 83 ab 00 00 8f ac 00 24 a1 8b 00 0a 8f aa 00 24 81 4a 00 0c a3 aa 00 00 8f a9 00 24 81 29 00 0f 8f aa 00 24 a1 49 00 0c 83 a7 00 00 8f a8 00 24 a1 07 00 0f 8f a6 00 24 80 c6 00 0d a3 a6 00 00 8f a5 00 24 80 a5 00 0e 8f a6 00 24 a0 c5 00 0d 83 a3 00 00 8f a4 00 24 a0 83 00 0e 8f a2 00 24 80 42 00 10 a3 a2 00 00 8f a1 00 24 80 21 00 13 8f a2 00 24 a0 41 00 10 83 b9 00 00 8f bf 00 24 a3 f9 00 13 8f b8 00 24 83 18 00 11 a3 b8 00 00 8f af 00 24 81 ef 00 12 8f b8 00 24 a3 0f 00 11 83 ad 00 00 8f ae 00 24 a1 cd 00 12 8f ac 00 24 81 8c 00 14 a3 ac 00 00 8f ab 00 24 81 6b 00 17 8f ac 00 24 a1 8b 00 14 83 a9 00 00 8f aa 00 24 a1 49 00 17 8f a8 00 24 81 08 00 15 a3 a8 00 00 8f a7 00 24 80 e7 00 16 8f a8 00 24 a1 07 00 15 83 a5 00 00 8f a6 00 24 a0 c5 00 16 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a6 00 24 8c c6 00 08 8f a7 00 24 8c e7 00 0c 8f a8 00 24 8d 08 00 10 8f a9 00 24 8d 29 00 14 8f 99 95 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot139 = u32be@556 & 0xff
+shape: A 588-byte routine of 147 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot139, the global offset table slot loaded at byte 556
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 36 byte stores. Representative member __glXDispSwap_CopyConvolutionFilter2DEXT at 0x48a880 (588 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_ColorSubTable, __glXDispSwap_ColorTableSGI
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 07 00 05 24 e7 .. .. 03 27 e0 21 af a4 00 24 8f a6 00 24 af a6 00 00 8f a5 00 00 80 a5 00 04 a3 a5 00 04 8f a4 00 00 80 84 00 07 8f a5 00 00 a0 a4 00 04 83 a2 00 04 8f a3 00 00 a0 62 00 07 8f a1 00 00 80 21 00 05 a3 a1 00 04 8f bf 00 00 83 ff 00 06 8f a1 00 00 a0 3f 00 05 83 b8 00 04 8f b9 00 00 a3 38 00 06 8f af 00 00 81 ef 00 08 a3 af 00 04 8f ae 00 00 81 ce 00 0b 8f af 00 00 a1 ee 00 08 83 ac 00 04 8f ad 00 00 a1 ac 00 0b 8f ab 00 00 81 6b 00 09 a3 ab 00 04 8f aa 00 00 81 4a 00 0a 8f ab 00 00 a1 6a 00 09 83 a8 00 04 8f a9 00 00 a1 28 00 0a 8f a7 00 00 80 e7 00 0c a3 a7 00 04 8f a6 00 00 80 c6 00 0f 8f a7 00 00 a0 e6 00 0c 83 a4 00 04 8f a5 00 00 a0 a4 00 0f 8f a3 00 00 80 63 00 0d a3 a3 00 04 8f a2 00 00 80 42 00 0e 8f a3 00 00 a0 62 00 0d 83 bf 00 04 8f a1 00 00 a0 3f 00 0e 8f b9 00 00 83 39 00 10 a3 b9 00 04 8f b8 00 00 83 18 00 13 8f b9 00 00 a3 38 00 10 83 ae 00 04 8f af 00 00 a1 ee 00 13 8f ad 00 00 81 ad 00 11 a3 ad 00 04 8f ac 00 00 81 8c 00 12 8f ad 00 00 a1 ac 00 11 83 aa 00 04 8f ab 00 00 a1 6a 00 12 8f a9 00 00 81 29 00 14 a3 a9 00 04 8f a8 00 00 81 08 00 17 8f a9 00 00 a1 28 00 14 83 a6 00 04 8f a7 00 00 a0 e6 00 17 8f a5 00 00 80 a5 00 15 a3 a5 00 04 8f a4 00 00 80 84 00 16 8f a5 00 00 a0 a4 00 15 83 a2 00 04 8f a3 00 00 a0 62 00 16 8f a1 00 00 80 21 00 18 a3 a1 00 04 8f bf 00 00 83 ff 00 1b 8f a1 00 00 a0 3f 00 18 83 b8 00 04 8f b9 00 00 a3 38 00 1b 8f af 00 00 81 ef 00 19 a3 af 00 04 8f ae 00 00 81 ce 00 1a 8f af 00 00 a1 ee 00 19 83 ac 00 04 8f ad 00 00 a1 ac 00 1a 8f ab 00 00 81 6b 00 1c a3 ab 00 04 8f aa 00 00 81 4a 00 1f 8f ab 00 00 a1 6a 00 1c 83 a8 00 04 8f a9 00 00 a1 28 00 1f 8f a7 00 00 80 e7 00 1d a3 a7 00 04 8f a6 00 00 80 c6 00 1e 8f a7 00 00 a0 e6 00 1d 83 a4 00 04 8f a5 00 00 a0 a4 00 1e 8f a3 00 00 80 63 00 20 a3 a3 00 04 8f a2 00 00 80 42 00 23 8f a3 00 00 a0 62 00 20 83 bf 00 04 8f a1 00 00 a0 3f 00 23 8f b9 00 00 83 39 00 21 a3 b9 00 04 8f b8 00 00 83 18 00 22 8f b9 00 00 a3 38 00 21 83 ae 00 04 8f af 00 00 a1 ee 00 22 8f ad 00 00 81 ad 00 24 a3 ad 00 04 8f ac 00 00 81 8c 00 27 8f ad 00 00 a1 ac 00 24 83 aa 00 04 8f ab 00 00 a1 6a 00 27 8f a9 00 00 81 29 00 25 a3 a9 00 04 8f a8 00 00 81 08 00 26 8f a9 00 00 a1 28 00 25 83 a6 00 04 8f a7 00 00 a0 e6 00 26 24 04 0c f0 8f a5 00 00 90 a5 00 00 2c a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f1 8f a5 00 00 90 a5 00 01 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f2 8f a5 00 00 8c a5 00 04 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f3 8f a5 00 00 8c a5 00 08 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f4 8f a5 00 00 8c a5 00 0c 8f 99 91 f0 03 20 f8 09 00 00 00 00 24 04 0c f5 8f a5 00 00 8c a5 00 10 8f 99 91 f0 03 20 f8 09 00 00 00 00 8f a4 00 00 8c 84 00 14 8f a5 00 00 8c a5 00 18 8f a6 00 00 8c c6 00 1c 8f a7 00 00 8c e7 00 20 8f a8 00 00 8d 08 00 24 8f a9 00 00 25 29 00 28 8f 99 96 .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm4 = u32be@16 & 0xffff
+field: slot238 = u32be@952 & 0xff
+shape: A 984-byte routine of 246 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: imm4, an immediate at byte 16; slot238, the global offset table slot loaded at byte 952
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 7 calls through the global offset table, in code order: `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `glPixelStorei`, `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). The a0 values loaded before the calls include 0xcf0, 0xcf1, 0xcf2, 0xcf3, 0xcf4, 0xcf5. It first reverses the byte order of payload fields with 54 byte stores. Representative member __glXDispSwap_ColorSubTable at 0x4420c0 (984 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_Scissor, __glXDispSwap_Viewport
+match: 27 bd ff d0 ff bc 00 10 ff bf 00 08 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 24 8f bf 00 24 83 ff 00 00 a3 bf 00 00 8f b9 00 24 83 39 00 03 8f bf 00 24 a3 f9 00 00 83 af 00 00 8f b8 00 24 a3 0f 00 03 8f ae 00 24 81 ce 00 01 a3 ae 00 00 8f ad 00 24 81 ad 00 02 8f ae 00 24 a1 cd 00 01 83 ab 00 00 8f ac 00 24 a1 8b 00 02 8f aa 00 24 81 4a 00 04 a3 aa 00 00 8f a9 00 24 81 29 00 07 8f aa 00 24 a1 49 00 04 83 a7 00 00 8f a8 00 24 a1 07 00 07 8f a6 00 24 80 c6 00 05 a3 a6 00 00 8f a5 00 24 80 a5 00 06 8f a6 00 24 a0 c5 00 05 83 a3 00 00 8f a4 00 24 a0 83 00 06 8f a2 00 24 80 42 00 08 a3 a2 00 00 8f a1 00 24 80 21 00 0b 8f a2 00 24 a0 41 00 08 83 b9 00 00 8f bf 00 24 a3 f9 00 0b 8f b8 00 24 83 18 00 09 a3 b8 00 00 8f af 00 24 81 ef 00 0a 8f b8 00 24 a3 0f 00 09 83 ad 00 00 8f ae 00 24 a1 cd 00 0a 8f ac 00 24 81 8c 00 0c a3 ac 00 00 8f ab 00 24 81 6b 00 0f 8f ac 00 24 a1 8b 00 0c 83 a9 00 00 8f aa 00 24 a1 49 00 0f 8f a8 00 24 81 08 00 0d a3 a8 00 00 8f a7 00 24 80 e7 00 0e 8f a8 00 24 a1 07 00 0d 83 a5 00 00 8f a6 00 24 a0 c5 00 0e 8f a4 00 24 8c 84 00 00 8f a5 00 24 8c a5 00 04 8f a6 00 24 8c c6 00 08 8f a7 00 24 8c e7 00 0c 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 10 df bf 00 08 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot95 = u32be@380 & 0xffff
+shape: A 412-byte routine of 103 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot95, the global offset table slot loaded at byte 380
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It first reverses the byte order of payload fields with 24 byte stores. Representative member __glXDispSwap_Scissor at 0x47e1a0 (412 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: __glXDispSwap_ColorMask, __glXDispSwap_TextureColorMaskSGIS
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 05 00 .. 24 a5 .. .. 03 25 e0 21 af a4 00 14 8f a4 00 14 90 84 00 00 8f a5 00 14 90 a5 00 01 8f a6 00 14 90 c6 00 02 8f a7 00 14 90 e7 00 03 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot15 = u32be@60 & 0xffff
+shape: A 92-byte routine of 23 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot15, the global offset table slot loaded at byte 60
+role: Inferred. Server-side handler for one GLX render request; a0 is the request payload. It makes 1 call through the global offset table, in code order: `gl<cmd>`, where `gl<cmd>` is the GL entry point named like the member (glCullFace for __glXDisp_CullFace). It does no byte swapping, its payload having one-byte elements or none. Representative member __glXDispSwap_ColorMask at 0x473f90 (92 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: glxColorTableParameterivSGISize, glxConvolutionParameterfvEXTSize, glxGetColorTableParameterfvSize, glxGetColorTableParameterivSGISize, glxGetColorTableParameterivSize, glxGetConvolutionParameterfvEXTSize, glxGetConvolutionParameterfvSize, glxGetHistogramParameterfvSize, glxGetHistogramParameterivEXTSize, glxGetHistogramParameterivSize, glxGetLightivSize, glxGetMinmaxParameterfvSize, glxGetMinmaxParameterivEXTSize, glxGetMinmaxParameterivSize, glxGetPixelMapfvSize, glxGetPixelMapusvSize, glxGetTexEnvivSize, glxGetTexGendvSize, glxGetTexGenivSize, glxGetTexParameterivSize, glxLightModelfvSize, glxLightfvSize, glxMaterialfvSize, glxSpriteParameterivSGIXSize, glxTexEnvfvSize, glxTexGendvSize, glxTexGenfvSize, glxTexParameterfvSize
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 14 8f a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi3 = u32be@12 & 0xff
+field: imm4 = u32be@16 & 0xffff
+field: slot8 = u32be@32 & 0xffff
+shape: A 64-byte routine of 16 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm4, an immediate at byte 16; slot8, the global offset table slot loaded at byte 32
+role: Inferred. Forwarder for the byte-count routine of one GL parameter command: it makes one call through the global offset table, to the size routine `glxColorTableParameterfvSGISize` for `glxColorTableParameterivSGISize`, passing its own argument unchanged and returning that result. The callee is a size routine of a related command in every member. Representative member glxColorTableParameterivSGISize at 0x4397f0 (64 bytes); 28 members share this body. No hardware access.
 ```

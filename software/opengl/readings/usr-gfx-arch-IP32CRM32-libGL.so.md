@@ -816,30 +816,6 @@ One entry per routine, filed here from the reading batches by binary.
   The `jalr` at 0xd8434c0 calls __glXInit [0xd80e1b8] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
   The return at 0xd8434d0 has v0 = ret(__glXInit).
 
-## Render-command encoder family
-
-```family
-admit: binary
-binaries: usr/gfx/arch/IP32CRM32/libGL.so
-members: __glx_Vertex4sv, __glx_ClipPlane, __glx_PolygonMode, __glx_Vertex4s, __glx_Vertex4iv, __glx_Vertex4i, __glx_ColorMaterial, __glx_PointSize, __glx_InitNames, __glx_LoadName, __glx_Fogf, __glx_CullFace, __glx_Vertex4fv, __glx_TexParameterf, __glx_TexParameterfv, __glx_TexParameteri, __glx_TexParameteriv, __glx_TexGeni, __glx_ShadeModel, __glx_PassThrough, __glx_Vertex4f, __glx_Scissor, __glx_Vertex4dv, __glx_PopName, __glx_Vertex4d, __glx_Fogfv, __glx_LightModelf, __glx_Materialfv, __glx_Lightiv, __glx_Lighti, __glx_Lightfv, __glx_TexEnvfv, __glx_Materialf, __glx_LineWidth, __glx_LineStipple, __glx_LightModeliv, __glx_LightModeli, __glx_LightModelfv, __glx_TexEnvf, __glx_TexEnvi, __glx_Lightf, __glx_Hint, __glx_TexGeniv, __glx_FrontFace, __glx_Fogiv, __glx_Fogi, __glx_Materialiv, __glx_TexEnviv, __glx_TexGend, __glx_TexGendv, __glx_TexGenf, __glx_TexGenfv, __glx_Materiali, __glx_Vertex3d, __glx_TexCoord1d, __glx_Rectsv, __glx_Rects, __glx_Rectiv, __glx_Rectdv, __glx_Rectf, __glx_Rectfv, __glx_Recti, __glx_TexCoord1dv, __glx_TexCoord2dv, __glx_TexCoord2d, __glx_TexCoord1sv, __glx_TexCoord1s, __glx_TexCoord1f, __glx_TexCoord1fv, __glx_TexCoord1i, __glx_TexCoord1iv, __glx_Rectd, __glx_RasterPos3s, __glx_RasterPos3iv, __glx_RasterPos3i, __glx_RasterPos3fv, __glx_RasterPos2sv, __glx_RasterPos3d, __glx_RasterPos3dv, __glx_RasterPos3f, __glx_RasterPos3sv, __glx_RasterPos4sv, __glx_RasterPos4s, __glx_RasterPos4iv, __glx_RasterPos4i, __glx_RasterPos4d, __glx_RasterPos4dv, __glx_RasterPos4f, __glx_RasterPos4fv, __glx_TexCoord2f, __glx_Vertex2iv, __glx_Vertex2i, __glx_Vertex2fv, __glx_Vertex2f, __glx_TexCoord4s, __glx_TexCoord4sv, __glx_Vertex2d, __glx_Vertex2dv, __glx_Vertex2s, __glx_Vertex3sv, __glx_Vertex3s, __glx_Vertex3iv, __glx_Vertex3i, __glx_Vertex2sv, __glx_Vertex3dv, __glx_Vertex3f, __glx_Vertex3fv, __glx_TexCoord4iv, __glx_TexCoord3f, __glx_TexCoord3dv, __glx_TexCoord3d, __glx_TexCoord2sv, __glx_TexCoord2fv, __glx_TexCoord2i, __glx_TexCoord2iv, __glx_TexCoord2s, __glx_TexCoord3fv, __glx_TexCoord4dv, __glx_TexCoord4f, __glx_TexCoord4fv, __glx_TexCoord4i, __glx_TexCoord4d, __glx_TexCoord3i, __glx_TexCoord3iv, __glx_TexCoord3s, __glx_TexCoord3sv, __glx_EvalCoord1fv, __glx_CopyTexSubImage2DEXT, __glx_CopyTexSubImage1DEXT, __glx_CopyTexImage2DEXT, __glx_CopyTexImage1DEXT, __glx_CopyColorTableSGI, __glx_ColorTableParameterivSGI, __glx_CopyTexSubImage3DEXT, __glx_ColorTableParameterfvSGI, __glx_CopyConvolutionFilter2DEXT, __glx_CopyConvolutionFilter1DEXT, __glx_ConvolutionParameterivEXT, __glx_ConvolutionParameteriEXT, __glx_ConvolutionParameterfvEXT, __glx_ConvolutionParameterfEXT, __glx_TagSampleBufferSGIX, __glx_HistogramEXT, __glx_PrioritizeTexturesEXT, __glx_BindTextureEXT, __glx_SharpenTexFuncSGIS, __glx_DetailTexFuncSGIS, __glx_ResetMinmaxEXT, __glx_ResetHistogramEXT, __glx_MinmaxEXT, __glx_SamplePatternSGIS, __glx_EvalCoord2d, __glx_EvalCoord1f, __glx_EvalCoord1dv, __glx_EvalCoord1d, __glx_MapGrid2f, __glx_MapGrid2d, __glx_MapGrid1f, __glx_EvalCoord2dv, __glx_AlphaFunc, __glx_EvalPoint2, __glx_EvalMesh2, __glx_EvalPoint1, __glx_EvalMesh1, __glx_EvalCoord2fv, __glx_EvalCoord2f, __glx_MapGrid1d, __glx_ClearStencil, __glx_ClearColor, __glx_ClearIndex, __glx_ClearAccum, __glx_Clear, __glx_DrawBuffer, __glx_PushName, __glx_ClearDepth, __glx_PushAttrib, __glx_PopAttrib, __glx_Accum, __glx_IndexMask, __glx_DepthMask, __glx_ColorMask, __glx_StencilMask, __glx_BlendFunc, __glx_Scaled, __glx_Rotatef, __glx_Rotated, __glx_PushMatrix, __glx_PopMatrix, __glx_Ortho, __glx_MultMatrixd, __glx_Scalef, __glx_SampleMaskSGIS, __glx_PolygonOffsetEXT, __glx_BlendEquationEXT, __glx_BlendColorEXT, __glx_Viewport, __glx_Translatef, __glx_Translated, __glx_MultMatrixf, __glx_PixelTransferi, __glx_PixelTransferf, __glx_PixelZoom, __glx_DepthFunc, __glx_StencilOp, __glx_StencilFunc, __glx_LogicOp, __glx_ReadBuffer, __glx_MatrixMode, __glx_LoadMatrixd, __glx_LoadMatrixf, __glx_LoadIdentity, __glx_Frustum, __glx_DepthRange, __glx_CopyPixels, __glx_Indexdv, __glx_Color4d, __glx_Color4bv, __glx_Color4b, __glx_Color3usv, __glx_Color3us, __glx_Color3uiv, __glx_Color4dv, __glx_Color4ub, __glx_Color4sv, __glx_Color4s, __glx_Color4iv, __glx_Color4i, __glx_Color4fv, __glx_Color4f, __glx_Color3ui, __glx_Color3dv, __glx_Color3d, __glx_Color3bv, __glx_Color3b, __glx_Begin, __glx_ListBase, __glx_CallList, __glx_Color3f, __glx_Color3ubv, __glx_Color3ub, __glx_Color3sv, __glx_Color3s, __glx_Color3iv, __glx_Color3i, __glx_Color3fv, __glx_Color4ubv, __glx_Normal3s, __glx_Normal3iv, __glx_Normal3i, __glx_Normal3fv, __glx_Normal3f, __glx_Normal3dv, __glx_Normal3d, __glx_Normal3sv, __glx_RasterPos2s, __glx_RasterPos2iv, __glx_RasterPos2i, __glx_RasterPos2fv, __glx_RasterPos2f, __glx_RasterPos2dv, __glx_RasterPos2d, __glx_Normal3bv, __glx_End, __glx_EdgeFlagv, __glx_EdgeFlag, __glx_Color4usv, __glx_Color4us, __glx_Color4uiv, __glx_Color4ui, __glx_Indexd, __glx_Normal3b, __glx_Indexsv, __glx_Indexs, __glx_Indexiv, __glx_Indexi, __glx_Indexfv, __glx_Indexf, __glx_PixelMapuiv, __glx_PixelMapfv, __glx_Map2f, __glx_Map2d, __glx_Map1f, __glx_Map1d, __glx_CallLists, __glx_PixelMapusv, __glx_PolygonStipple, __glx_Bitmap, __glx_TexImage1D, __glx_TexImage2D, __glx_TexImage3D4D, __glx_DrawPixels, __glx_TexSubImage3D4DEXT, __glx_TexSubImage1D2DEXT, __glx_ConvolutionFilter1D2D, __glx_SeparableFilter2DEXT, __glx_ColorTableSGI, __glx_ColorSubTable, __glx_Disable, __glx_Enable, __glx_PolygonOffset, __glx_Indexub, __glx_Indexubv, __glx_PixelTexGenSGIX, __glx_SpriteParameterfSGIX, __glx_SpriteParameterfvSGIX, __glx_SpriteParameteriSGIX, __glx_SpriteParameterivSGIX, __glx_TexFilterFuncSGIS, __glx_PointParameterfSGIS, __glx_PointParameterfvSGIS, __glx_FogFuncSGIS, __glx_ReadInstrumentsSGIX, __glx_StartInstrumentsSGIX, __glx_StopInstrumentsSGIX, __glx_ReferencePlaneSGIX, __glx_FrameZoomSGIX, __glx_CopyColorSubTable, __glx_TextureColorMaskSGIS
-read: __glx_Begin in usr/gfx/arch/IP32CRM32/libGL.so at 0xd827b08; __glx_Accum in usr/gfx/arch/IP32CRM32/libGL.so at 0xd818d80; __glx_Fogfv in usr/gfx/arch/IP32CRM32/libGL.so at 0xd810270; __glx_Vertex3f in usr/gfx/arch/IP32CRM32/libGL.so at 0xd813124; __glx_LoadName in usr/gfx/arch/IP32CRM32/libGL.so at 0xd80f990
-cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
-role: Established. Client-side encoder for one GLX render command: it reads the current context from the fixed word at 0x1014, takes the render buffer descriptor at offset 276 of it, and at the buffer's write pointer (offset 4 of the descriptor) stores a halfword length at offset 0 and a halfword opcode at offset 2, then the command's arguments (for vector commands, a memcpy of the array after sizing it with the matching size routine). It advances the write pointer by the rounded length and, when the pointer passes the limit at offset 8 of the descriptor, calls __glXFlushRenderBuffer. The opcodes read (Begin 4, Vertex3f 70, Fogfv 81, LoadName 122, Accum 137) are the render-request numbers of the published GLX protocol encoding. Members listed here pass a mechanical check for both halfword stores and the flush call; the Get, Gen, Delete and Is commands, which wait for a reply, are not listed. No hardware access.
-```
-
-## Size-routine forwarder family
-
-```family
-binaries: usr/gfx/arch/IP32CRM32/libGL.so
-members: __glX*_size
-match: 3c 01 00 .. 27 bd ff f0 24 21 .. .. ff bc 00 08 03 21 e0 21 8f 99 83 .. ff bf 00 00 03 20 f8 09 00 00 00 00 df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
-field: gp_hi = u32be@0 & 0xff
-field: gp_lo = u32be@8 & 0xffff
-field: slot = u32be@20 & 0xff
-shape: Sets gp from t9, loads a function address from a global offset table slot, calls it with the caller's arguments in a0 unchanged, restores gp and ra and returns the callee's result in v0.
-varies: gp_hi and gp_lo, the two halves of the gp displacement, and slot, the global offset table slot the callee address comes from.
-role: Established. Forwarder for the byte-count routine of one GL parameter command: it passes its argument straight to the size routine of a related command and returns that result, so the count for the integer-vector form is taken from the float-vector routine or the other way round (__glXMaterialiv_size calls __glXMaterialfv_size, __glXFogfv_size calls __glXFogiv_size and __glXTexGenfv_size calls __glXTexGendv_size). The forwarding target is a size routine of the same family in every member checked, and each member is 52 bytes with one call through t9. Representative member __glXMaterialiv_size at 0xd825bf8. No hardware access.
-```
 
 - `__glXError` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd80ee54 (n32).
   Evidence grade: inferred.
@@ -12385,3 +12361,1754 @@ role: Established. Forwarder for the byte-count routine of one GL parameter comm
   The `beq` branch at 0xd842414 targets 0xd842428, is taken when t9(=[[[[0x1014]+276]+216]+124]) == 0, and falls through when t9(=[[[[0x1014]+276]+216]+124]) != 0.
   The `beq` branch at 0xd842444 targets 0xd8423b0 and is always taken.
   The return at 0xd842434 has v0 = ?.
+
+
+- `__glx_Color4bv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd827138 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd827138-0xd8271c0 (136 bytes).
+  It occupies 136 bytes.
+  The `lw` at 0xd827138 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82713c loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd827140 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd827148 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd827150 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lb` at 0xd827154 loads 1 byte from a0 (arg0 at entry) +0x0.
+  The `sb` at 0xd827158 stores 1 byte to [[[0x1014]+276]+4] +0x4.
+  The `lb` at 0xd82715c loads 1 byte from a0 (arg0 at entry) +0x1.
+  The `sb` at 0xd827160 stores 1 byte to [[[0x1014]+276]+4] +0x5.
+  The `lb` at 0xd827164 loads 1 byte from a0 (arg0 at entry) +0x2.
+  The `sb` at 0xd827168 stores 1 byte to [[[0x1014]+276]+4] +0x6.
+  The `lb` at 0xd82716c loads 1 byte from a0 (arg0 at entry) +0x3.
+  The `sb` at 0xd827170 stores 1 byte to [[[0x1014]+276]+4] +0x7.
+  The `lw` at 0xd827174 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd827198 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd8271b0 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+8, a2=[a0+3]:1, a3=[[0x1014]+276], a4=[a0+2]:1, a5=[a0+1]:1, a6=[a0]:1, a7=0xe.
+  The `bne` branch at 0xd827194 targets 0xd8271a8, is taken when at(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+8) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+8) (unsigned).
+  The `beq` branch at 0xd8271b8 targets 0xd82719c and is always taken.
+  The return at 0xd8271a0 has v0 = one of 0x27098, ret(__glXFlushRenderBuffer).
+
+- `__glx_Color3usv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82723c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82723c-0xd8272bc (128 bytes).
+  It occupies 128 bytes.
+  The `lw` at 0xd82723c loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd827240 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd827244 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd82724c stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd827254 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lhu` at 0xd827258 loads 2 bytes from a0 (arg0 at entry) +0x0.
+  The `sh` at 0xd82725c stores 2 bytes to [[[0x1014]+276]+4] +0x4.
+  The `lhu` at 0xd827260 loads 2 bytes from a0 (arg0 at entry) +0x2.
+  The `sh` at 0xd827264 stores 2 bytes to [[[0x1014]+276]+4] +0x6.
+  The `lhu` at 0xd827268 loads 2 bytes from a0 (arg0 at entry) +0x4.
+  The `sh` at 0xd82726c stores 2 bytes to [[[0x1014]+276]+4] +0x8.
+  The `lw` at 0xd827270 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd827294 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd8272ac calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+12, a2=[a0+4]:2, a3=[[0x1014]+276], a4=[a0+2]:2, a5=[a0]:2, a6=0xd, a7=0xc.
+  The `bne` branch at 0xd827290 targets 0xd8272a4, is taken when at(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+12) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+12) (unsigned).
+  The `beq` branch at 0xd8272b4 targets 0xd827298 and is always taken.
+  The return at 0xd82729c has v0 = one of 0x26f94, ret(__glXFlushRenderBuffer).
+
+- `__glx_Color3ubv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd827cc0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd827cc0-0xd827d40 (128 bytes).
+  It occupies 128 bytes.
+  The `lw` at 0xd827cc0 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd827cc4 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd827cc8 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd827cd0 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd827cd8 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lbu` at 0xd827cdc loads 1 byte from a0 (arg0 at entry) +0x0.
+  The `sb` at 0xd827ce0 stores 1 byte to [[[0x1014]+276]+4] +0x4.
+  The `lbu` at 0xd827ce4 loads 1 byte from a0 (arg0 at entry) +0x1.
+  The `sb` at 0xd827ce8 stores 1 byte to [[[0x1014]+276]+4] +0x5.
+  The `lbu` at 0xd827cec loads 1 byte from a0 (arg0 at entry) +0x2.
+  The `sb` at 0xd827cf0 stores 1 byte to [[[0x1014]+276]+4] +0x6.
+  The `lw` at 0xd827cf4 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd827d18 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd827d30 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+8, a2=[a0+2]:1, a3=[[0x1014]+276], a4=[a0+1]:1, a5=[a0]:1, a6=0xb, a7=0x8.
+  The `bne` branch at 0xd827d14 targets 0xd827d28, is taken when at(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+8) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+8) (unsigned).
+  The `beq` branch at 0xd827d38 targets 0xd827d1c and is always taken.
+  The return at 0xd827d20 has v0 = one of 0x26510, ret(__glXFlushRenderBuffer).
+
+- `__glx_Color4ubv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd828028 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd828028-0xd8280b0 (136 bytes).
+  It occupies 136 bytes.
+  The `lw` at 0xd828028 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82802c loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd828030 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd828038 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd828040 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lbu` at 0xd828044 loads 1 byte from a0 (arg0 at entry) +0x0.
+  The `sb` at 0xd828048 stores 1 byte to [[[0x1014]+276]+4] +0x4.
+  The `lbu` at 0xd82804c loads 1 byte from a0 (arg0 at entry) +0x1.
+  The `sb` at 0xd828050 stores 1 byte to [[[0x1014]+276]+4] +0x5.
+  The `lbu` at 0xd828054 loads 1 byte from a0 (arg0 at entry) +0x2.
+  The `sb` at 0xd828058 stores 1 byte to [[[0x1014]+276]+4] +0x6.
+  The `lbu` at 0xd82805c loads 1 byte from a0 (arg0 at entry) +0x3.
+  The `sb` at 0xd828060 stores 1 byte to [[[0x1014]+276]+4] +0x7.
+  The `lw` at 0xd828064 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd828088 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd8280a0 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+8, a2=[a0+3]:1, a3=[[0x1014]+276], a4=[a0+2]:1, a5=[a0+1]:1, a6=[a0]:1, a7=0x13.
+  The `bne` branch at 0xd828084 targets 0xd828098, is taken when at(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+8) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+8) (unsigned).
+  The `beq` branch at 0xd8280a8 targets 0xd82808c and is always taken.
+  The return at 0xd828090 has v0 = one of 0x261a8, ret(__glXFlushRenderBuffer).
+
+- `__glx_Color4usv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd828a84 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd828a84-0xd828b0c (136 bytes).
+  It occupies 136 bytes.
+  The `lw` at 0xd828a84 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd828a88 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd828a8c loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd828a94 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd828a9c stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lhu` at 0xd828aa0 loads 2 bytes from a0 (arg0 at entry) +0x0.
+  The `sh` at 0xd828aa4 stores 2 bytes to [[[0x1014]+276]+4] +0x4.
+  The `lhu` at 0xd828aa8 loads 2 bytes from a0 (arg0 at entry) +0x2.
+  The `sh` at 0xd828aac stores 2 bytes to [[[0x1014]+276]+4] +0x6.
+  The `lhu` at 0xd828ab0 loads 2 bytes from a0 (arg0 at entry) +0x4.
+  The `sh` at 0xd828ab4 stores 2 bytes to [[[0x1014]+276]+4] +0x8.
+  The `lhu` at 0xd828ab8 loads 2 bytes from a0 (arg0 at entry) +0x6.
+  The `sh` at 0xd828abc stores 2 bytes to [[[0x1014]+276]+4] +0xa.
+  The `lw` at 0xd828ac0 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd828ae4 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd828afc calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+12, a2=[a0+6]:2, a3=[[0x1014]+276], a4=[a0+4]:2, a5=[a0+2]:2, a6=[a0]:2, a7=0x15.
+  The `bne` branch at 0xd828ae0 targets 0xd828af4, is taken when at(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+12) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+12) (unsigned).
+  The `beq` branch at 0xd828b04 targets 0xd828ae8 and is always taken.
+  The return at 0xd828aec has v0 = one of 0x2574c, ret(__glXFlushRenderBuffer).
+
+- `__glx_Color4uiv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd828b88 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd828b88-0xd828c0c (132 bytes).
+  It occupies 132 bytes.
+  The `lw` at 0xd828b88 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd828b8c loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd828b90 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd828b98 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd828b9c stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd828ba0 loads 4 bytes from a0 (arg0 at entry) +0x0.
+  The `sw` at 0xd828ba4 stores 4 bytes to [[[0x1014]+276]+4] +0x4.
+  The `lw` at 0xd828ba8 loads 4 bytes from a0 (arg0 at entry) +0x4.
+  The `sw` at 0xd828bac stores 4 bytes to [[[0x1014]+276]+4] +0x8.
+  The `lw` at 0xd828bb0 loads 4 bytes from a0 (arg0 at entry) +0x8.
+  The `sw` at 0xd828bb4 stores 4 bytes to [[[0x1014]+276]+4] +0xc.
+  The `lw` at 0xd828bb8 loads 4 bytes from a0 (arg0 at entry) +0xc.
+  The `sw` at 0xd828bbc stores 4 bytes to [[[0x1014]+276]+4] +0x10.
+  The `lw` at 0xd828bc0 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd828be4 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd828bfc calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+20, a2=[a0+12], a3=[[0x1014]+276], a4=[a0+8], a5=[a0+4], a6=[a0], a7=0x14.
+  The `bne` branch at 0xd828be0 targets 0xd828bf4, is taken when at(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+20) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+20) (unsigned).
+  The `beq` branch at 0xd828c04 targets 0xd828be8 and is always taken.
+  The return at 0xd828bec has v0 = one of 0x25648, ret(__glXFlushRenderBuffer).
+
+- `__glx_Color4ui` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd828c0c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd828c0c-0xd828c84 (120 bytes).
+  It occupies 120 bytes.
+  The `lw` at 0xd828c0c loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd828c10 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd828c14 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sw` at 0xd828c18 stores 4 bytes to [[[0x1014]+276]+4] +0x10.
+  The `sw` at 0xd828c1c stores 4 bytes to [[[0x1014]+276]+4] +0xc.
+  The `sw` at 0xd828c20 stores 4 bytes to [[[0x1014]+276]+4] +0x8.
+  The `sw` at 0xd828c24 stores 4 bytes to [[[0x1014]+276]+4] +0x4.
+  The `sh` at 0xd828c2c stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd828c30 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd828c34 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd828c58 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd828c74 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+20, a2=a2 at entry (arg2), a3=a3 at entry (arg3), a5=[[[0x1014]+276]+4]+20, a6=[[0x1014]+276], a7=0x14.
+  The `bne` branch at 0xd828c54 targets 0xd828c68, is taken when at(=[[[0x1014]+276]+8]) < a5(=[[[0x1014]+276]+4]+20) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= a5(=[[[0x1014]+276]+4]+20) (unsigned).
+  The `beq` branch at 0xd828c7c targets 0xd828c5c and is always taken.
+  The return at 0xd828c60 has v0 = one of 0x255c4, ret(__glXFlushRenderBuffer).
+
+- `__glx_Map2f` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd829684 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd829684-0xd8299a4 (800 bytes).
+  It occupies 800 bytes.
+  The `lw` at 0xd8296bc loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd8296c8 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd8296d0 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd829730 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd829748 loads 4 bytes from [[0x1014]+276] +0x10c.
+  The `lw` at 0xd829764 loads 4 bytes from [[0x1014]+276] +0xc.
+  3 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd8297a4, `sw` at 0xd8297b0, `sw` at 0xd8297cc.
+  4 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd8297a8, `swc1` at 0xd8297ac, `swc1` at 0xd8297b4.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd8297c4, `sh` at 0xd8297d8.
+  The `lw` at 0xd8297e4 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd8297f4 stores 4 bytes to [[0x1014]+276] +0x4.
+  3 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xb0, including `lw` at 0xd829810, `lw` at 0xd829834, `lw` at 0xd829900.
+  3 such `sw` accesses store 4 bytes to [[0x1014]+276] +0xb0, including `sw` at 0xd829844, `sw` at 0xd829858, `sw` at 0xd829914.
+  The `sw` at 0xd82988c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd829890 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x14.
+  The `sw` at 0xd829894 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x8.
+  The `swc1` at 0xd8298ac stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `swc1` at 0xd8298b0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x18.
+  The `sw` at 0xd8298b8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `swc1` at 0xd8298c0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x10.
+  The `swc1` at 0xd8298c4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0xc.
+  The `sw` at 0xd8298d0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `jalr` at 0xd8296d4 calls __glXEvalComputeK with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd8297d4 calls __glXFillMap2f with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=?, a3=a3 at entry (arg3), a4=a7 at entry (arg7).
+  The `jalr` at 0xd829800 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd829874 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd8298f0 calls malloc with a0=?, a1=?, a2=?, a3=?, a5=a7 at entry (arg7), a6=a0 at entry (arg0), a7=a4 at entry (arg4).
+  The `jalr` at 0xd829920 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd829940 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x24, a3=?, a5=a7 at entry (arg7), a6=a0 at entry (arg0), a7=a4 at entry (arg4).
+  The `jalr` at 0xd82996c calls __glXFillMap2f with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=?, a3=a3 at entry (arg3), a4=a7 at entry (arg7), a6=ret(malloc).
+  The `jalr` at 0xd829988 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x24, a3=ret(malloc).
+  The `jalr` at 0xd829994 calls free with a0=ret(malloc), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd8296dc targets 0xd829830, is taken when v0(=ret(__glXEvalComputeK)) == 0, and falls through when v0(=ret(__glXEvalComputeK)) != 0.
+  The `bne` branch at 0xd8296ec targets 0xd829810, is taken when t9(=a7) < v0(=ret(__glXEvalComputeK)) (signed), and falls through when t9(=a7) >= v0(=ret(__glXEvalComputeK)) (signed).
+  The `bne` branch at 0xd8296fc targets 0xd829810, is taken when ra(=a3) < v0(=ret(__glXEvalComputeK)) (signed), and falls through when ra(=a3) >= v0(=ret(__glXEvalComputeK)) (signed).
+  The `blez` branch at 0xd829708 targets 0xd829810, is taken when a0(?) <= 0 (signed), and falls through when a0(?) > 0 (signed).
+  The `blez` branch at 0xd829714 targets 0xd829810, is taken when at(=a4) <= 0 (signed), and falls through when at(=a4) > 0 (signed).
+  The `beq` branch at 0xd829740 targets 0xd829818, is taken when a1(=[[[0x1014]+276]+216]) == 0, and falls through when a1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82975c targets 0xd829868, is taken when a5(=[[[0x1014]+276]+268]) < v0(?) (signed), and falls through when a5(=[[[0x1014]+276]+268]) >= v0(?) (signed).
+  The `bne` branch at 0xd82976c targets 0xd829918, is taken when a7(=[[[0x1014]+276]+12]) < t0(?) (unsigned), and falls through when a7(=[[[0x1014]+276]+12]) >= t0(?) (unsigned).
+  The `beq` branch at 0xd8297f0 targets 0xd829818, is taken when at(=[[[0x1014]+276]+8]) >= v0(?) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) < v0(?) (unsigned).
+  The `beq` branch at 0xd829808 targets 0xd82981c and is always taken.
+  The `beq` branch at 0xd829814 targets 0xd829848, is taken when a0(=[[[0x1014]+276]+176]) == 0, and falls through when a0(=[[[0x1014]+276]+176]) != 0.
+  The `bne` branch at 0xd829838 targets 0xd82981c, is taken when a1(=[[[0x1014]+276]+176]) != 0, and falls through when a1(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd829840 targets 0xd829818 and is always taken.
+  The `bne` branch at 0xd8298cc targets 0xd8298ec, is taken when s0(=ret(__glXEvalComputeK)) != a5(=a7), and falls through when s0(=ret(__glXEvalComputeK)) == a5(=a7).
+  The `beq` branch at 0xd8298e4 targets 0xd829930, is taken when t2(=a3) == t3(?), and falls through when t2(=a3) != t3(?).
+  The `bne` branch at 0xd8298f8 targets 0xd829950, is taken when v0(=ret(malloc)) != 0, and falls through when v0(=ret(malloc)) == 0.
+  The `bne` branch at 0xd829904 targets 0xd82981c, is taken when ra(=[[[0x1014]+276]+176]) != 0, and falls through when ra(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd829910 targets 0xd829818 and is always taken.
+  The `beq` branch at 0xd829928 targets 0xd829774 and is always taken.
+  The `beq` branch at 0xd829948 targets 0xd82981c and is always taken.
+  The `beq` branch at 0xd82999c targets 0xd82981c and is always taken.
+  The return at 0xd829828 has v0 = one of ret(__glXFlushRenderBuffer), ret(__glXEvalComputeK), ?, ret(malloc), ret(__glXSendLargeCommand), ret(free).
+  The return at 0xd829860 has v0 = ret(__glXEvalComputeK).
+
+- `__glx_Map2d` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd8299a4 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd8299a4-0xd829d50 (940 bytes).
+  It occupies 940 bytes.
+  The `lw` at 0xd8299dc loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd8299e8 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd8299f0 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd829a48 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd829a64 loads 4 bytes from [[0x1014]+276] +0x10c.
+  The `lw` at 0xd829a80 loads 4 bytes from [[0x1014]+276] +0xc.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd829aa8, `sh` at 0xd829ab4.
+  3 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd829b20, `sw` at 0xd829b2c, `sw` at 0xd829b38.
+  The `lw` at 0xd829b44 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd829b54 stores 4 bytes to [[0x1014]+276] +0x4.
+  3 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xb0, including `lw` at 0xd829b70, `lw` at 0xd829b94, `lw` at 0xd829cb0.
+  3 such `sw` accesses store 4 bytes to [[0x1014]+276] +0xb0, including `sw` at 0xd829ba0, `sw` at 0xd829bc8, `sw` at 0xd829cc0.
+  The `sw` at 0xd829c08 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd829c14 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd829c74 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd829c78 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd829c80 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `jalr` at 0xd8299f4 calls __glXEvalComputeK with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd829ab0 calls memcpy with a0=?, a1=sp-56, a2=0x8, a3=?.
+  The `jalr` at 0xd829ac8 calls memcpy with a0=?, a1=sp-48, a2=0x8, a3=?.
+  The `jalr` at 0xd829ae0 calls memcpy with a0=?, a1=sp-24, a2=0x8, a3=?.
+  The `jalr` at 0xd829af8 calls memcpy with a0=?, a1=sp-16, a2=0x8, a3=?.
+  The `jalr` at 0xd829b34 calls __glXFillMap2d with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=?, a3=a3 at entry (arg3), a4=a7 at entry (arg7), a7=a0 at entry (arg0).
+  The `jalr` at 0xd829b60 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd829be4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd829c10 calls memcpy with a0=ret(__glXFlushRenderBuffer)+8, a1=sp-56, a2=0x8, a3=0x91.
+  The `jalr` at 0xd829c28 calls memcpy with a0=ret(__glXFlushRenderBuffer)+16, a1=sp-48, a2=0x8, a3=?.
+  The `jalr` at 0xd829c40 calls memcpy with a0=ret(__glXFlushRenderBuffer)+24, a1=sp-24, a2=0x8, a3=?.
+  The `jalr` at 0xd829c58 calls memcpy with a0=ret(__glXFlushRenderBuffer)+32, a1=sp-16, a2=0x8, a3=?.
+  The `jalr` at 0xd829ca0 calls malloc with a0=?, a1=a0 at entry (arg0), a2=ret(__glXFlushRenderBuffer), a3=a7 at entry (arg7).
+  The `jalr` at 0xd829ccc calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd829cec calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x34, a3=?, a6=a3 at entry (arg3).
+  The `jalr` at 0xd829d18 calls __glXFillMap2d with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=?, a3=a3 at entry (arg3), a4=a7 at entry (arg7), a6=ret(malloc).
+  The `jalr` at 0xd829d34 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x34, a3=ret(malloc).
+  The `jalr` at 0xd829d40 calls free with a0=ret(malloc), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd8299fc targets 0xd829b94, is taken when v0(=ret(__glXEvalComputeK)) == 0, and falls through when v0(=ret(__glXEvalComputeK)) != 0.
+  The `bne` branch at 0xd829a0c targets 0xd829b70, is taken when t9(=a7) < v0(=ret(__glXEvalComputeK)) (signed), and falls through when t9(=a7) >= v0(=ret(__glXEvalComputeK)) (signed).
+  The `bne` branch at 0xd829a18 targets 0xd829b70, is taken when ra(=a3) < v0(=ret(__glXEvalComputeK)) (signed), and falls through when ra(=a3) >= v0(=ret(__glXEvalComputeK)) (signed).
+  The `blez` branch at 0xd829a20 targets 0xd829b70, is taken when a0(?) <= 0 (signed), and falls through when a0(?) > 0 (signed).
+  The `blez` branch at 0xd829a2c targets 0xd829b70, is taken when at(=a4) <= 0 (signed), and falls through when at(=a4) > 0 (signed).
+  The `beq` branch at 0xd829a5c targets 0xd829b7c, is taken when a1(=[[[0x1014]+276]+216]) == 0, and falls through when a1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd829a78 targets 0xd829bd8, is taken when a5(=[[[0x1014]+276]+268]) < v0(?) (signed), and falls through when a5(=[[[0x1014]+276]+268]) >= v0(?) (signed).
+  The `bne` branch at 0xd829a88 targets 0xd829cc4, is taken when a7(=[[[0x1014]+276]+12]) < t0(?) (unsigned), and falls through when a7(=[[[0x1014]+276]+12]) >= t0(?) (unsigned).
+  The `beq` branch at 0xd829b50 targets 0xd829b7c, is taken when t2(=[[[0x1014]+276]+8]) >= v0(?) (unsigned), and falls through when t2(=[[[0x1014]+276]+8]) < v0(?) (unsigned).
+  The `beq` branch at 0xd829b68 targets 0xd829b80 and is always taken.
+  The `beq` branch at 0xd829b74 targets 0xd829bbc, is taken when t8(=[[[0x1014]+276]+176]) == 0, and falls through when t8(=[[[0x1014]+276]+176]) != 0.
+  The `bne` branch at 0xd829b98 targets 0xd829b7c, is taken when t9(=[[[0x1014]+276]+176]) != 0, and falls through when t9(=[[[0x1014]+276]+176]) == 0.
+  The `bne` branch at 0xd829c7c targets 0xd829c9c, is taken when s0(=ret(__glXEvalComputeK)) != a3(=a7), and falls through when s0(=ret(__glXEvalComputeK)) == a3(=a7).
+  The `beq` branch at 0xd829c94 targets 0xd829cdc, is taken when a6(=a3) == a7(?), and falls through when a6(=a3) != a7(?).
+  The `bne` branch at 0xd829ca8 targets 0xd829cfc, is taken when v0(=ret(malloc)) != 0, and falls through when v0(=ret(malloc)) == 0.
+  The `bne` branch at 0xd829cb4 targets 0xd829b7c, is taken when t2(=[[[0x1014]+276]+176]) != 0, and falls through when t2(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd829cbc targets 0xd829b7c and is always taken.
+  The `beq` branch at 0xd829cd4 targets 0xd829a90 and is always taken.
+  The `beq` branch at 0xd829cf4 targets 0xd829b80 and is always taken.
+  The `beq` branch at 0xd829d48 targets 0xd829b80 and is always taken.
+  The return at 0xd829b8c has v0 = one of ret(__glXFlushRenderBuffer), ?, ret(__glXSendLargeCommand), ret(free).
+  The return at 0xd829bb4 has v0 = ret(__glXEvalComputeK).
+  The return at 0xd829bd0 has v0 = ret(__glXEvalComputeK).
+
+- `__glx_Map1f` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd829d50 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd829d50-0xd829ff4 (676 bytes).
+  It occupies 676 bytes.
+  The `lw` at 0xd829d7c loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd829d90 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd829da0 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd829dc8 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd829de0 loads 4 bytes from [[0x1014]+276] +0x10c.
+  The `lw` at 0xd829dfc loads 4 bytes from [[0x1014]+276] +0xc.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd829e14, `sh` at 0xd829e2c.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd829e24, `sw` at 0xd829e28.
+  2 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd829e44, `swc1` at 0xd829e50.
+  The `lw` at 0xd829e58 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd829e68 stores 4 bytes to [[0x1014]+276] +0x4.
+  3 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xb0, including `lw` at 0xd829e84, `lw` at 0xd829eb0, `lw` at 0xd829f54.
+  3 such `sw` accesses store 4 bytes to [[0x1014]+276] +0xb0, including `sw` at 0xd829ec0, `sw` at 0xd829ed0, `sw` at 0xd829f68.
+  The `sw` at 0xd829f08 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd829f14 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x14.
+  The `sw` at 0xd829f18 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x8.
+  The `swc1` at 0xd829f28 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x10.
+  The `swc1` at 0xd829f2c stores 4 bytes to ret(__glXFlushRenderBuffer) +0xc.
+  The `sw` at 0xd829f38 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `jalr` at 0xd829d9c calls __glXEvalComputeK with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd829e4c calls __glXFillMap1f with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=a3 at entry (arg3), a3=a5 at entry (arg5), a7=0x90.
+  The `jalr` at 0xd829e74 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd829ef8 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd829f44 calls malloc with a0=?, a1=a4 at entry (arg4), a2=?, a3=?.
+  The `jalr` at 0xd829f74 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd829f98 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x18, a3=a5 at entry (arg5).
+  The `jalr` at 0xd829fbc calls __glXFillMap1f with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=a3 at entry (arg3), a3=a5 at entry (arg5), a4=ret(malloc).
+  The `jalr` at 0xd829fd8 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x18, a3=ret(malloc).
+  The `jalr` at 0xd829fe4 calls free with a0=ret(malloc), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd829da8 targets 0xd829eac, is taken when v0(=ret(__glXEvalComputeK)) == 0, and falls through when v0(=ret(__glXEvalComputeK)) != 0.
+  The `bne` branch at 0xd829db4 targets 0xd829e84, is taken when s2(=a3) < v0(=ret(__glXEvalComputeK)) (signed), and falls through when s2(=a3) >= v0(=ret(__glXEvalComputeK)) (signed).
+  The `blez` branch at 0xd829dbc targets 0xd829e84, is taken when t9(=a4) <= 0 (signed), and falls through when t9(=a4) > 0 (signed).
+  The `beq` branch at 0xd829dd8 targets 0xd829e8c, is taken when a1(=[[[0x1014]+276]+216]) == 0, and falls through when a1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd829df4 targets 0xd829eec, is taken when a3(=[[[0x1014]+276]+268]) < v0(?) (signed), and falls through when a3(=[[[0x1014]+276]+268]) >= v0(?) (signed).
+  The `bne` branch at 0xd829e04 targets 0xd829f6c, is taken when a4(=[[[0x1014]+276]+12]) < a5(?) (unsigned), and falls through when a4(=[[[0x1014]+276]+12]) >= a5(?) (unsigned).
+  The `beq` branch at 0xd829e64 targets 0xd829e8c, is taken when t1(=[[[0x1014]+276]+8]) >= s3(?) (unsigned), and falls through when t1(=[[[0x1014]+276]+8]) < s3(?) (unsigned).
+  The `beq` branch at 0xd829e7c targets 0xd829e90 and is always taken.
+  The `beq` branch at 0xd829e88 targets 0xd829ec4, is taken when t3(=[[[0x1014]+276]+176]) == 0, and falls through when t3(=[[[0x1014]+276]+176]) != 0.
+  The `bne` branch at 0xd829eb4 targets 0xd829e90, is taken when t8(=[[[0x1014]+276]+176]) != 0, and falls through when t8(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd829ebc targets 0xd829e8c and is always taken.
+  The `beq` branch at 0xd829f34 targets 0xd829f84, is taken when s1(=ret(__glXEvalComputeK)) == s2(=a3), and falls through when s1(=ret(__glXEvalComputeK)) != s2(=a3).
+  The `bne` branch at 0xd829f4c targets 0xd829fa8, is taken when v0(=ret(malloc)) != 0, and falls through when v0(=ret(malloc)) == 0.
+  The `bne` branch at 0xd829f58 targets 0xd829e90, is taken when a3(=[[[0x1014]+276]+176]) != 0, and falls through when a3(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd829f64 targets 0xd829e8c and is always taken.
+  The `beq` branch at 0xd829f7c targets 0xd829e0c and is always taken.
+  The `beq` branch at 0xd829fa0 targets 0xd829e90 and is always taken.
+  The `beq` branch at 0xd829fec targets 0xd829e90 and is always taken.
+  The return at 0xd829ea4 has v0 = one of ret(__glXFlushRenderBuffer), ret(__glXEvalComputeK), ?, ret(malloc), ret(__glXSendLargeCommand), ret(free).
+  The return at 0xd829ee4 has v0 = ret(__glXEvalComputeK).
+
+- `__glx_Map1d` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd829ff4 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd829ff4-0xd82a2d0 (732 bytes).
+  It occupies 732 bytes.
+  The `lw` at 0xd82a020 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82a034 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82a044 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82a068 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82a084 loads 4 bytes from [[0x1014]+276] +0x10c.
+  The `lw` at 0xd82a0a0 loads 4 bytes from [[0x1014]+276] +0xc.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82a0b8, `sh` at 0xd82a0d0.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82a104, `sw` at 0xd82a108.
+  The `lw` at 0xd82a118 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82a128 stores 4 bytes to [[0x1014]+276] +0x4.
+  3 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xb0, including `lw` at 0xd82a144, `lw` at 0xd82a174, `lw` at 0xd82a234.
+  3 such `sw` accesses store 4 bytes to [[0x1014]+276] +0xb0, including `sw` at 0xd82a184, `sw` at 0xd82a190, `sw` at 0xd82a244.
+  The `sw` at 0xd82a1e0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82a1ec stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82a214 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82a21c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x18.
+  The `jalr` at 0xd82a040 calls __glXEvalComputeK with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd82a0cc calls memcpy with a0=?, a1=sp-40, a2=0x8, a3=?, a7=0x8f.
+  The `jalr` at 0xd82a0e0 calls memcpy with a0=?, a1=sp-32, a2=0x8, a3=?.
+  The `jalr` at 0xd82a10c calls __glXFillMap1d with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=a3 at entry (arg3), a3=a5 at entry (arg5).
+  The `jalr` at 0xd82a134 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82a1b8 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82a1e8 calls memcpy with a0=ret(__glXFlushRenderBuffer)+8, a1=sp-40, a2=0x8, a3=0x8f.
+  The `jalr` at 0xd82a200 calls memcpy with a0=ret(__glXFlushRenderBuffer)+16, a1=sp-32, a2=0x8, a3=?.
+  The `jalr` at 0xd82a224 calls malloc with a0=?, a1=a0 at entry (arg0), a2=ret(__glXFlushRenderBuffer), a3=a4 at entry (arg4).
+  The `jalr` at 0xd82a250 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82a274 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x20, a3=a5 at entry (arg5).
+  The `jalr` at 0xd82a298 calls __glXFillMap1d with a0=ret(__glXEvalComputeK), a1=a4 at entry (arg4), a2=a3 at entry (arg3), a3=a5 at entry (arg5), a4=ret(malloc).
+  The `jalr` at 0xd82a2b4 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x20, a3=ret(malloc).
+  The `jalr` at 0xd82a2c0 calls free with a0=ret(malloc), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd82a048 targets 0xd82a170, is taken when v0(=ret(__glXEvalComputeK)) == 0, and falls through when v0(=ret(__glXEvalComputeK)) != 0.
+  The `bne` branch at 0xd82a054 targets 0xd82a144, is taken when s3(=a3) < v0(=ret(__glXEvalComputeK)) (signed), and falls through when s3(=a3) >= v0(=ret(__glXEvalComputeK)) (signed).
+  The `blez` branch at 0xd82a05c targets 0xd82a144, is taken when t9(=a4) <= 0 (signed), and falls through when t9(=a4) > 0 (signed).
+  The `beq` branch at 0xd82a07c targets 0xd82a150, is taken when a1(=[[[0x1014]+276]+216]) == 0, and falls through when a1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82a098 targets 0xd82a1ac, is taken when a3(=[[[0x1014]+276]+268]) < v0(?) (signed), and falls through when a3(=[[[0x1014]+276]+268]) >= v0(?) (signed).
+  The `bne` branch at 0xd82a0a8 targets 0xd82a248, is taken when a4(=[[[0x1014]+276]+12]) < a5(?) (unsigned), and falls through when a4(=[[[0x1014]+276]+12]) >= a5(?) (unsigned).
+  The `beq` branch at 0xd82a124 targets 0xd82a150, is taken when t2(=[[[0x1014]+276]+8]) >= s1(?) (unsigned), and falls through when t2(=[[[0x1014]+276]+8]) < s1(?) (unsigned).
+  The `beq` branch at 0xd82a13c targets 0xd82a154 and is always taken.
+  The `beq` branch at 0xd82a148 targets 0xd82a188, is taken when t8(=[[[0x1014]+276]+176]) == 0, and falls through when t8(=[[[0x1014]+276]+176]) != 0.
+  The `bne` branch at 0xd82a178 targets 0xd82a154, is taken when t9(=[[[0x1014]+276]+176]) != 0, and falls through when t9(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd82a180 targets 0xd82a150 and is always taken.
+  The `beq` branch at 0xd82a218 targets 0xd82a260, is taken when s2(=ret(__glXEvalComputeK)) == s3(=a3), and falls through when s2(=ret(__glXEvalComputeK)) != s3(=a3).
+  The `bne` branch at 0xd82a22c targets 0xd82a284, is taken when v0(=ret(malloc)) != 0, and falls through when v0(=ret(malloc)) == 0.
+  The `bne` branch at 0xd82a238 targets 0xd82a150, is taken when a5(=[[[0x1014]+276]+176]) != 0, and falls through when a5(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd82a240 targets 0xd82a150 and is always taken.
+  The `beq` branch at 0xd82a258 targets 0xd82a0b0 and is always taken.
+  The `beq` branch at 0xd82a27c targets 0xd82a154 and is always taken.
+  The `beq` branch at 0xd82a2c8 targets 0xd82a154 and is always taken.
+  The return at 0xd82a168 has v0 = one of ret(__glXFlushRenderBuffer), ?, ret(__glXEvalComputeK), ret(__glXSendLargeCommand), ret(free).
+  The return at 0xd82a1a4 has v0 = ret(__glXEvalComputeK).
+
+- `__glx_CallLists` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82a2d0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82a2d0-0xd82a438 (360 bytes).
+  It occupies 360 bytes.
+  The `lw` at 0xd82a308 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82a30c loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82a31c loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82a328 loads 4 bytes from [[0x1014]+276] +0xc.
+  The `lw` at 0xd82a334 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82a338 loads 4 bytes from [[0x1014]+276] +0x10c.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82a35c, `sh` at 0xd82a360.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82a370, `sw` at 0xd82a37c.
+  The `lw` at 0xd82a380 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82a390 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82a400 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82a408 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82a420 stores 4 bytes to ret(__glXFlushRenderBuffer) +0xc.
+  The `sw` at 0xd82a42c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x8.
+  The `jalr` at 0xd82a300 calls __glXCallLists_size with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd82a378 calls memcpy with a0=?, a1=a2 at entry (arg2), a2=ret(__glXCallLists_size), a3=?, a7=0x2.
+  The `jalr` at 0xd82a3b8 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=ret(__glXCallLists_size), a3=?, a7=0x2.
+  The `jalr` at 0xd82a3d4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82a3ec calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?, a7=0x2.
+  The `jalr` at 0xd82a428 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x10, a3=a2 at entry (arg2), a4=ret(__glXCallLists_size), a6=0x2, a7=a0 at entry (arg0).
+  The `beq` branch at 0xd82a330 targets 0xd82a394, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82a348 targets 0xd82a3e4, is taken when t8(=[[[0x1014]+276]+268]) < s1(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s1(?) (signed).
+  The `bne` branch at 0xd82a350 targets 0xd82a3b0, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `bne` branch at 0xd82a38c targets 0xd82a3cc, is taken when v1(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when v1(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82a3c4 targets 0xd82a354 and is always taken.
+  The `beq` branch at 0xd82a3dc targets 0xd82a398 and is always taken.
+  The `beq` branch at 0xd82a430 targets 0xd82a398 and is always taken.
+  The return at 0xd82a3a8 has v0 = one of ?, ret(__glXFlushRenderBuffer), ret(__glXSendLargeCommand).
+
+- `__glx_PixelMapusv` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82a438 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82a438-0xd82a5d4 (412 bytes).
+  It occupies 412 bytes.
+  The `lw` at 0xd82a448 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82a458 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82a470 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82a474 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82a480 loads 4 bytes from [[0x1014]+276] +0x10c.
+  The `lw` at 0xd82a4ac loads 4 bytes from [[0x1014]+276] +0xc.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82a4c4, `sw` at 0xd82a4dc.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82a4d0, `sh` at 0xd82a4e8.
+  The `lw` at 0xd82a4ec loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82a4fc stores 4 bytes to [[0x1014]+276] +0x4.
+  The `lw` at 0xd82a520 loads 4 bytes from [[0x1014]+276] +0xb0.
+  The `sw` at 0xd82a534 stores 4 bytes to [[0x1014]+276] +0xb0.
+  The `sw` at 0xd82a594 stores 4 bytes to ret(__glXFlushRenderBuffer) +0xc.
+  The `sw` at 0xd82a5a4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82a5b0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82a5c8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x8.
+  The `jalr` at 0xd82a4e4 calls memcpy with a0=?, a1=a2 at entry (arg2), a2=(a1 + a1), a3=?, a7=0xaa.
+  The `jalr` at 0xd82a558 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=a2 at entry (arg2), a3=a3 at entry (arg3), a7=0xaa.
+  The `jalr` at 0xd82a574 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82a58c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=a2 at entry (arg2), a3=a3 at entry (arg3), a7=0xaa.
+  The `jalr` at 0xd82a5c4 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=ret(__glXFlushRenderBuffer), a2=0x10, a3=a2 at entry (arg2), a4=(a1 + a1), a6=0xaa, a7=a0 at entry (arg0).
+  The `bltz` branch at 0xd82a46c targets 0xd82a520, is taken when a1 < 0 (signed), and falls through when a1 >= 0 (signed).
+  The `beq` branch at 0xd82a478 targets 0xd82a500, is taken when t8(=[[[0x1014]+276]+216]) == 0, and falls through when t8(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82a4a0 targets 0xd82a584, is taken when t9(=[[[0x1014]+276]+268]) < s2(?) (signed), and falls through when t9(=[[[0x1014]+276]+268]) >= s2(?) (signed).
+  The `bne` branch at 0xd82a4bc targets 0xd82a554, is taken when t8(=[[[0x1014]+276]+12]) < t9(?) (unsigned), and falls through when t8(=[[[0x1014]+276]+12]) >= t9(?) (unsigned).
+  The `bne` branch at 0xd82a4f8 targets 0xd82a56c, is taken when at(=[[[0x1014]+276]+8]) < s1(?) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= s1(?) (unsigned).
+  The `bne` branch at 0xd82a524 targets 0xd82a500, is taken when v0(=[[[0x1014]+276]+176]) != 0, and falls through when v0(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd82a564 targets 0xd82a4c4 and is always taken.
+  The `beq` branch at 0xd82a57c targets 0xd82a504 and is always taken.
+  The `beq` branch at 0xd82a5cc targets 0xd82a504 and is always taken.
+  The return at 0xd82a518 has v0 = one of ?, ret(__glXFlushRenderBuffer), ret(__glXSendLargeCommand).
+  The return at 0xd82a54c has v0 = [[[0x1014]+276]+176].
+
+- `__glx_PolygonStipple` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82a80c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82a80c-0xd82a904 (248 bytes).
+  It occupies 248 bytes.
+  The `lw` at 0xd82a850 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82a854 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82a85c loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82a864 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd82a870 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd82a880 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd82a88c loads 4 bytes from [[0x1014]+276] +0xa8.
+  The `lw` at 0xd82a8bc loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82a8d0 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd82a848 calls __glXImageSize with a0=0x20, a1=0x20, a2=0x1, a3=0x1, a4=0x1900, a5=0x1a00.
+  The `jalr` at 0xd82a8a4 calls (unknown callee) with a0=[[0x1014]+276], a1=0x20, a2=0x20, a3=0x1900, a4=0x1a00, a5=a0 at entry (arg0), a6=[[[0x1014]+276]+4]+24, a7=[[[0x1014]+276]+4]+4.
+  The `jalr` at 0xd82a8f4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd82a860 targets 0xd82a8d4, is taken when v0(=[[[0x1014]+276]+216]) == 0, and falls through when v0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82a8cc targets 0xd82a8ec, is taken when at(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82a8fc targets 0xd82a8d8 and is always taken.
+  The return at 0xd82a8e4 has v0 = one of ?, ret(__glXFlushRenderBuffer).
+
+- `__glx_Bitmap` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82a904 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82a904-0xd82ab00 (508 bytes).
+  It occupies 508 bytes.
+  The `lw` at 0xd82a95c loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82a960 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82a970 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82a97c loads 4 bytes from [[0x1014]+276] +0xc.
+  The `lw` at 0xd82a988 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82a98c loads 4 bytes from [[0x1014]+276] +0x10c.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82a9ac, `sh` at 0xd82a9b0.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82a9bc, `sw` at 0xd82a9c0.
+  4 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd82a9d4, `swc1` at 0xd82a9d8, `swc1` at 0xd82a9dc.
+  The `lw` at 0xd82a9e4 loads 4 bytes from [[0x1014]+276] +0xa8.
+  The `lw` at 0xd82aa14 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82aa28 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82aa94 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82aa9c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82aaa8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82aaac stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `swc1` at 0xd82aac0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `swc1` at 0xd82aac4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `swc1` at 0xd82aad0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `swc1` at 0xd82aad8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `jalr` at 0xd82a954 calls __glXImageSize with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=0x1, a3=0x1, a4=0x1900, a5=0x1a00.
+  The `jalr` at 0xd82a9fc calls (unknown callee) with a0=[[0x1014]+276], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=0x1900, a4=0x1a00, a5=a6 at entry (arg6).
+  The `jalr` at 0xd82aa4c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82aa68 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82aa80 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82aaf0 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=ret(__glXImageSize), a2=a0 at entry (arg0), a3=a1 at entry (arg1), a4=0x1900, a5=0x1a00, a7=ret(__glXFlushRenderBuffer)+52.
+  The `beq` branch at 0xd82a984 targets 0xd82aa2c, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82a99c targets 0xd82aa78, is taken when t8(=[[[0x1014]+276]+268]) < s2(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s2(?) (signed).
+  The `bne` branch at 0xd82a9a4 targets 0xd82aa48, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `bne` branch at 0xd82aa24 targets 0xd82aa60, is taken when at(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when at(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82aa58 targets 0xd82a9ac and is always taken.
+  The `beq` branch at 0xd82aa70 targets 0xd82aa30 and is always taken.
+  The `beq` branch at 0xd82aaf8 targets 0xd82aa30 and is always taken.
+  The return at 0xd82aa40 has v0 = one of ?, ret(__glXFlushRenderBuffer), ret(SendLargeImage).
+
+- `__glx_TexImage1D` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82ab00 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82ab00-0xd82add0 (720 bytes).
+  It occupies 720 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1014, including `lw` at 0xd82ab54, `lw` at 0xd82abdc.
+  2 such `lw` accesses load 4 bytes from [0x1014] +0x114, including `lw` at 0xd82ab58, `lw` at 0xd82abe0.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xd8, including `lw` at 0xd82ab60, `lw` at 0xd82abf4.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xc, including `lw` at 0xd82ab70, `lw` at 0xd82ac1c.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82ab7c, `lw` at 0xd82ac08.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x10c, including `lw` at 0xd82ab80, `lw` at 0xd82ac0c.
+  12 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82ac2c, `sw` at 0xd82ac30, `sw` at 0xd82ac38.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82ac44, `sh` at 0xd82ac48.
+  The `lw` at 0xd82ac7c loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82acb4, `sb` at 0xd82acb8, `sb` at 0xd82acbc.
+  The `lw` at 0xd82accc loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82ace0 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82ad28 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x38.
+  The `sw` at 0xd82ad2c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x34.
+  The `sw` at 0xd82ad34 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82ad3c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82ad40 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82ad48 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82ad5c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82ad60 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82ad64 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82ad7c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `jalr` at 0xd82aba4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=-0x4.
+  The `jalr` at 0xd82abd4 calls __glXImageSize with a0=a3 at entry (arg3), a1=0x1, a2=0x1, a3=0x1, a4=a5 at entry (arg5), a5=a6 at entry (arg6).
+  The `jalr` at 0xd82ac94 calls (unknown callee) with a0=[[0x1014]+276], a1=a3 at entry (arg3), a2=0x1, a3=a5 at entry (arg5), a4=a6 at entry (arg6), a5=a7 at entry (arg7).
+  The `jalr` at 0xd82ad20 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=-0x4.
+  The `bgezall` at 0xd82ad9c calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=?, a2=a3 at entry (arg3), a3=0x1, a4=a5 at entry (arg5), a5=a6 at entry (arg6), a6=a7 at entry (arg7), a7=ret(__glXFlushRenderBuffer)+60.
+  The `jalr` at 0xd82adb4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=-0x4.
+  The `bne` branch at 0xd82ab4c targets 0xd82abb8, is taken when a0 != at(=0x8063), and falls through when a0 == at(=0x8063).
+  The `beq` branch at 0xd82ab78 targets 0xd82ace4, is taken when a0(=[[[0x1014]+276]+216]) == 0, and falls through when a0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82ab8c targets 0xd82ad10, is taken when t8(=[[[0x1014]+276]+268]) < 0x38 (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= 0x38 (signed).
+  The `beq` branch at 0xd82ab94 targets 0xd82adc4, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd82abb0 targets 0xd82ac2c and is always taken.
+  The `beq` branch at 0xd82ac04 targets 0xd82ace4, is taken when at(=[[[0x1014]+276]+216]) == 0, and falls through when at(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82ac14 targets 0xd82ad18, is taken when t8(=[[[0x1014]+276]+268]) < s6(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s6(?) (signed).
+  The `bne` branch at 0xd82ac24 targets 0xd82aba0, is taken when t8(=[[[0x1014]+276]+12]) < t9(?) (unsigned), and falls through when t8(=[[[0x1014]+276]+12]) >= t9(?) (unsigned).
+  The `blez` branch at 0xd82ac68 targets 0xd82aca4, is taken when s5(?) <= 0 (signed), and falls through when s5(?) > 0 (signed).
+  The `beq` branch at 0xd82ac74 targets 0xd82aca4, is taken when a1(=a7) == 0, and falls through when a1(=a7) != 0.
+  The `beq` branch at 0xd82ac9c targets 0xd82acc4 and is always taken.
+  The `bne` branch at 0xd82acdc targets 0xd82adac, is taken when a2(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when a2(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82ada4 targets 0xd82ace8 and is always taken.
+  The `beq` branch at 0xd82adbc targets 0xd82ace8 and is always taken.
+  The `beq` branch at 0xd82adc8 targets 0xd82ac2c and is always taken.
+  The return at 0xd82ad08 has v0 = one of ?, ret(SendLargeImage), ret(__glXFlushRenderBuffer).
+
+- `__glx_TexImage2D` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82add0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82add0-0xd82b0a4 (724 bytes).
+  It occupies 724 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1014, including `lw` at 0xd82ae28, `lw` at 0xd82aea8.
+  2 such `lw` accesses load 4 bytes from [0x1014] +0x114, including `lw` at 0xd82ae2c, `lw` at 0xd82aeac.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xd8, including `lw` at 0xd82ae34, `lw` at 0xd82aeb0.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xc, including `lw` at 0xd82ae40, `lw` at 0xd82aec4.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82ae4c, `lw` at 0xd82aed0.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x10c, including `lw` at 0xd82ae50, `lw` at 0xd82aed4.
+  12 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82aef8, `sw` at 0xd82aefc, `sw` at 0xd82af00.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82af0c, `sh` at 0xd82af10.
+  The `lw` at 0xd82af48 loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82af80, `sb` at 0xd82af84, `sb` at 0xd82af88.
+  The `lw` at 0xd82af9c loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82afb0 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82affc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x38.
+  The `sw` at 0xd82b000 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x34.
+  The `sw` at 0xd82b004 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82b008 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82b010 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82b018 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82b02c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82b030 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82b038 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82b058 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `jalr` at 0xd82ae74 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82aea0 calls __glXImageSize with a0=a3 at entry (arg3), a1=a4 at entry (arg4), a2=0x1, a3=0x1, a4=a6 at entry (arg6), a5=a7 at entry (arg7).
+  The `jalr` at 0xd82af5c calls (unknown callee) with a0=[[0x1014]+276], a1=a3 at entry (arg3), a2=a4 at entry (arg4), a3=a6 at entry (arg6), a4=a7 at entry (arg7).
+  The `jalr` at 0xd82aff4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82b070 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=?, a2=a3 at entry (arg3), a3=a4 at entry (arg4), a4=a6 at entry (arg6), a5=a7 at entry (arg7), a7=ret(__glXFlushRenderBuffer)+60.
+  The `jalr` at 0xd82b088 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `bne` branch at 0xd82ae20 targets 0xd82ae84, is taken when a0 != at(=0x8064), and falls through when a0 == at(=0x8064).
+  The `beq` branch at 0xd82ae48 targets 0xd82afb4, is taken when a0(=[[[0x1014]+276]+216]) == 0, and falls through when a0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82ae5c targets 0xd82afe4, is taken when t8(=[[[0x1014]+276]+268]) < 0x38 (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= 0x38 (signed).
+  The `beq` branch at 0xd82ae64 targets 0xd82b098, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd82ae7c targets 0xd82aef8 and is always taken.
+  The `beq` branch at 0xd82aecc targets 0xd82afb4, is taken when at(=[[[0x1014]+276]+216]) == 0, and falls through when at(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82aee4 targets 0xd82afec, is taken when t8(=[[[0x1014]+276]+268]) < s7(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s7(?) (signed).
+  The `bne` branch at 0xd82aef0 targets 0xd82ae70, is taken when ra(=[[[0x1014]+276]+12]) < at(?) (unsigned), and falls through when ra(=[[[0x1014]+276]+12]) >= at(?) (unsigned).
+  The `blez` branch at 0xd82af30 targets 0xd82af6c, is taken when s6(?) <= 0 (signed), and falls through when s6(?) > 0 (signed).
+  The `beq` branch at 0xd82af3c targets 0xd82af6c, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd82af64 targets 0xd82af94 and is always taken.
+  The `bne` branch at 0xd82afac targets 0xd82b080, is taken when a4(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when a4(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82b078 targets 0xd82afb8 and is always taken.
+  The `beq` branch at 0xd82b090 targets 0xd82afb8 and is always taken.
+  The `beq` branch at 0xd82b09c targets 0xd82aef8 and is always taken.
+  The return at 0xd82afdc has v0 = one of ?, ret(SendLargeImage), ret(__glXFlushRenderBuffer).
+
+- `__glx_TexImage3D4D` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82b0a4 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82b0a4-0xd82b3f8 (852 bytes).
+  It occupies 852 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1014, including `lw` at 0xd82b128, `lw` at 0xd82b194.
+  2 such `lw` accesses load 4 bytes from [0x1014] +0x114, including `lw` at 0xd82b12c, `lw` at 0xd82b198.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xd8, including `lw` at 0xd82b13c, `lw` at 0xd82b19c.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xc, including `lw` at 0xd82b148, `lw` at 0xd82b1ac.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82b154, `lw` at 0xd82b1b8.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x10c, including `lw` at 0xd82b158, `lw` at 0xd82b1bc.
+  20 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82b1fc, `sw` at 0xd82b204, `sw` at 0xd82b208.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82b220, `sh` at 0xd82b224.
+  The `lw` at 0xd82b260 loads 4 bytes from [[0x1014]+276] +0xac.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82b2b0, `sb` at 0xd82b2b4, `sb` at 0xd82b2b8.
+  The `lw` at 0xd82b2cc loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82b2e0 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82b348 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x50.
+  The `sw` at 0xd82b350 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x44.
+  The `sw` at 0xd82b354 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x40.
+  The `sw` at 0xd82b358 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x3c.
+  The `sw` at 0xd82b35c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x38.
+  The `sw` at 0xd82b360 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x34.
+  The `sw` at 0xd82b364 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82b368 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82b36c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82b370 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x48.
+  The `sw` at 0xd82b378 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4c.
+  The `sw` at 0xd82b384 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  2 such `sw` accesses store 4 bytes to ret(__glXFlushRenderBuffer) +0x54, including `sw` at 0xd82b388, `sw` at 0xd82b3f4.
+  The `jalr` at 0xd82b120 calls __glXImageSize with a0=a4 at entry (arg4), a1=a5 at entry (arg5), a2=a6 at entry (arg6), a3=a7 at entry (arg7).
+  The `jalr` at 0xd82b180 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82b274 calls (unknown callee) with a0=[[0x1014]+276], a1=a4 at entry (arg4), a2=a5 at entry (arg5), a3=a6 at entry (arg6), a4=a7 at entry (arg7).
+  The `jalr` at 0xd82b32c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82b3c4 calls SendLargeImage3D4D [0xd82a708] with a0=[[0x1014]+276], a1=?, a2=a4 at entry (arg4), a3=a5 at entry (arg5), a4=a6 at entry (arg6), a5=a7 at entry (arg7).
+  The `jalr` at 0xd82b3dc calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd82b0f0 targets 0xd82b194, is taken when a1 == at(=0x8070), and falls through when a1 != at(=0x8070).
+  The `beq` branch at 0xd82b0fc targets 0xd82b194, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd82b104 targets 0xd82b194, is taken when a1 == v0(=0x8135), and falls through when a1 != v0(=0x8135).
+  The `beq` branch at 0xd82b150 targets 0xd82b2e4, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82b164 targets 0xd82b324, is taken when t8(=[[[0x1014]+276]+268]) < a0(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= a0(?) (signed).
+  The `beq` branch at 0xd82b170 targets 0xd82b1e8, is taken when a2(=[[[0x1014]+276]+12]) >= a3(?) (unsigned), and falls through when a2(=[[[0x1014]+276]+12]) < a3(?) (unsigned).
+  The `beq` branch at 0xd82b18c targets 0xd82b1e8 and is always taken.
+  The `beq` branch at 0xd82b1b4 targets 0xd82b2e4, is taken when a4(=[[[0x1014]+276]+216]) == 0, and falls through when a4(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82b1c8 targets 0xd82b314, is taken when t8(=[[[0x1014]+276]+268]) < 0x54 (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= 0x54 (signed).
+  The `beq` branch at 0xd82b1d0 targets 0xd82b1e8, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd82b1e0 targets 0xd82b178 and is always taken.
+  The `beq` branch at 0xd82b230 targets 0xd82b284, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `blez` branch at 0xd82b238 targets 0xd82b290, is taken when s8(?) <= 0 (signed), and falls through when s8(?) > 0 (signed).
+  The `beq` branch at 0xd82b240 targets 0xd82b290, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd82b27c targets 0xd82b2c4 and is always taken.
+  The `bgtz` branch at 0xd82b288 targets 0xd82b240, is taken when s8(?) > 0 (signed), and falls through when s8(?) <= 0 (signed).
+  The `bne` branch at 0xd82b2dc targets 0xd82b3d4, is taken when t8(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when t8(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82b380 targets 0xd82b3ec, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd82b3cc targets 0xd82b2e8 and is always taken.
+  The `beq` branch at 0xd82b3e4 targets 0xd82b2e8 and is always taken.
+  The `beq` branch at 0xd82b3f0 targets 0xd82b38c and is always taken.
+  The return at 0xd82b30c has v0 = one of ?, ret(SendLargeImage3D4D), ret(__glXFlushRenderBuffer).
+
+- `__glx_DrawPixels` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82b4ec (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82b4ec-0xd82b704 (536 bytes).
+  It occupies 536 bytes.
+  The `lw` at 0xd82b550 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82b554 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82b564 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82b574 loads 4 bytes from [[0x1014]+276] +0xc.
+  The `lw` at 0xd82b580 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82b584 loads 4 bytes from [[0x1014]+276] +0x10c.
+  8 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82b5a0, `sw` at 0xd82b5a4, `sw` at 0xd82b5a8.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82b5b0, `sh` at 0xd82b5bc.
+  The `lw` at 0xd82b5c8 loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82b600, `sb` at 0xd82b604, `sb` at 0xd82b608.
+  The `lw` at 0xd82b618 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82b62c stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82b6a8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82b6ac stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82b6b0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82b6bc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82b6d4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82b6dc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `jalr` at 0xd82b548 calls __glXImageSize with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=0x1, a3=0x1, a4=a2 at entry (arg2), a5=a3 at entry (arg3).
+  The `jalr` at 0xd82b5e0 calls (unknown callee) with a0=[[0x1014]+276], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4).
+  The `jalr` at 0xd82b664 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82b684 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82b69c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82b6f4 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=ret(__glXImageSize), a2=a0 at entry (arg0), a3=a1 at entry (arg1), a4=a2 at entry (arg2), a5=a3 at entry (arg3), a6=a4 at entry (arg4), a7=ret(__glXFlushRenderBuffer)+44.
+  The `beq` branch at 0xd82b57c targets 0xd82b630, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82b590 targets 0xd82b694, is taken when t8(=[[[0x1014]+276]+268]) < s2(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s2(?) (signed).
+  The `bne` branch at 0xd82b598 targets 0xd82b660, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `blez` branch at 0xd82b5b8 targets 0xd82b5f0, is taken when s3(=ret(__glXImageSize)) <= 0 (signed), and falls through when s3(=ret(__glXImageSize)) > 0 (signed).
+  The `beq` branch at 0xd82b5e8 targets 0xd82b610 and is always taken.
+  The `bne` branch at 0xd82b628 targets 0xd82b67c, is taken when v0(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when v0(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82b674 targets 0xd82b5a0 and is always taken.
+  The `beq` branch at 0xd82b68c targets 0xd82b634 and is always taken.
+  The `beq` branch at 0xd82b6fc targets 0xd82b634 and is always taken.
+  The return at 0xd82b658 has v0 = one of ?, ret(__glXFlushRenderBuffer), ret(SendLargeImage).
+
+- `__glx_TexSubImage3D4DEXT` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82b704 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82b704-0xd82ba6c (872 bytes).
+  It occupies 872 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1014, including `lw` at 0xd82b748, `lw` at 0xd82b7dc.
+  2 such `lw` accesses load 4 bytes from [0x1014] +0x114, including `lw` at 0xd82b74c, `lw` at 0xd82b7e4.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xd8, including `lw` at 0xd82b750, `lw` at 0xd82b7f4.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xc, including `lw` at 0xd82b760, `lw` at 0xd82b7fc.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82b76c, `lw` at 0xd82b808.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x10c, including `lw` at 0xd82b770, `lw` at 0xd82b80c.
+  22 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82b84c, `sw` at 0xd82b854, `sw` at 0xd82b85c.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82b888, `sh` at 0xd82b8a0.
+  The `lw` at 0xd82b8d4 loads 4 bytes from [[0x1014]+276] +0xac.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82b914, `sb` at 0xd82b918, `sb` at 0xd82b91c.
+  The `lw` at 0xd82b92c loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82b940 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82b998 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x58.
+  The `sw` at 0xd82b9a0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x54.
+  The `sw` at 0xd82b9a8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x50.
+  The `sw` at 0xd82b9b0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4c.
+  The `sw` at 0xd82b9b8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82b9bc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82b9c0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x34.
+  The `sw` at 0xd82b9c4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x38.
+  The `sw` at 0xd82b9c8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x3c.
+  The `sw` at 0xd82b9cc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x40.
+  The `sw` at 0xd82b9d0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x44.
+  The `sw` at 0xd82b9d4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82b9d8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x48.
+  The `sw` at 0xd82b9ec stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  2 such `sw` accesses store 4 bytes to ret(__glXFlushRenderBuffer) +0x5c, including `sw` at 0xd82b9f0, `sw` at 0xd82ba68.
+  The `jalr` at 0xd82b7a0 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82b7d4 calls __glXImageSize with a0=a7 at entry (arg7), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82b8dc calls (unknown callee) with a0=[[0x1014]+276], a1=a7 at entry (arg7), a2=?, a3=?.
+  The `jalr` at 0xd82b970 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82ba30 calls SendLargeImage3D4D [0xd82a708] with a0=[[0x1014]+276], a1=?, a2=a7 at entry (arg7), a3=?.
+  The `jalr` at 0xd82ba48 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `bne` branch at 0xd82b740 targets 0xd82b7b8, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd82b768 targets 0xd82b944, is taken when v0(=[[[0x1014]+276]+216]) == 0, and falls through when v0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82b778 targets 0xd82b960, is taken when t8(=[[[0x1014]+276]+268]) < 0x5c (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= 0x5c (signed).
+  The `beq` branch at 0xd82b788 targets 0xd82ba58, is taken when t9(=[[[0x1014]+276]+12]) >= ra(=[[[0x1014]+276]+4]+92) (unsigned), and falls through when t9(=[[[0x1014]+276]+12]) < ra(=[[[0x1014]+276]+4]+92) (unsigned).
+  The `beq` branch at 0xd82b7b0 targets 0xd82b82c and is always taken.
+  The `beq` branch at 0xd82b804 targets 0xd82b944, is taken when v0(=[[[0x1014]+276]+216]) == 0, and falls through when v0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82b818 targets 0xd82b968, is taken when t8(=[[[0x1014]+276]+268]) < a0(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= a0(?) (signed).
+  The `bne` branch at 0xd82b824 targets 0xd82b798, is taken when a1(=[[[0x1014]+276]+12]) < a2(?) (unsigned), and falls through when a1(=[[[0x1014]+276]+12]) >= a2(?) (unsigned).
+  The `beq` branch at 0xd82b89c targets 0xd82b8ec, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `blez` branch at 0xd82b8a4 targets 0xd82b8f4, is taken when s3(?) <= 0 (signed), and falls through when s3(?) > 0 (signed).
+  The `beq` branch at 0xd82b8e4 targets 0xd82b924 and is always taken.
+  The `bgtz` branch at 0xd82b8ec targets 0xd82b8ac, is taken when s3(?) > 0 (signed), and falls through when s3(?) <= 0 (signed).
+  The `bne` branch at 0xd82b93c targets 0xd82ba40, is taken when t8(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when t8(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82b9e8 targets 0xd82ba60, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd82ba38 targets 0xd82b948 and is always taken.
+  The `beq` branch at 0xd82ba50 targets 0xd82b948 and is always taken.
+  The `beq` branch at 0xd82ba58 targets 0xd82b830 and is always taken.
+  The `beq` branch at 0xd82ba64 targets 0xd82b9f4 and is always taken.
+  The return at 0xd82b958 has v0 = one of ?, ret(SendLargeImage3D4D), ret(__glXFlushRenderBuffer).
+
+- `__glx_TexSubImage1D2DEXT` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82bb78 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82bb78-0xd82be70 (760 bytes).
+  It occupies 760 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1014, including `lw` at 0xd82bbc4, `lw` at 0xd82bc54.
+  2 such `lw` accesses load 4 bytes from [0x1014] +0x114, including `lw` at 0xd82bbc8, `lw` at 0xd82bc5c.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xd8, including `lw` at 0xd82bbcc, `lw` at 0xd82bc6c.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82bbe4, `lw` at 0xd82bc80.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x10c, including `lw` at 0xd82bbe8, `lw` at 0xd82bc84.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xc, including `lw` at 0xd82bbf8, `lw` at 0xd82bc74.
+  14 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82bca8, `sw` at 0xd82bcac, `sw` at 0xd82bcb0.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82bcdc, `sh` at 0xd82bcf0.
+  The `lw` at 0xd82bd00 loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82bd44, `sb` at 0xd82bd48, `sb` at 0xd82bd4c.
+  The `lw` at 0xd82bd5c loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82bd70 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82bdb4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82bdb8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82bdbc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x34.
+  The `sw` at 0xd82bdd4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82bdd8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82bddc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82bde0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82bde4 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x38.
+  The `sw` at 0xd82bde8 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82bdfc stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  2 such `sw` accesses store 4 bytes to ret(__glXFlushRenderBuffer) +0x3c, including `sw` at 0xd82be00, `sw` at 0xd82be6c.
+  The `jalr` at 0xd82bc18 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?, a7=-0x4.
+  The `jalr` at 0xd82bc4c calls __glXImageSize with a0=a5 at entry (arg5), a1=a6 at entry (arg6), a2=0x1, a3=0x1, a4=a7 at entry (arg7).
+  The `jalr` at 0xd82bd1c calls (unknown callee) with a0=[[0x1014]+276], a1=a5 at entry (arg5), a2=a6 at entry (arg6), a3=a7 at entry (arg7).
+  The `jalr` at 0xd82bda8 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?, a7=-0x4.
+  The `bgezall` at 0xd82be34 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=?, a2=a5 at entry (arg5), a3=a6 at entry (arg6), a4=a7 at entry (arg7), a7=ret(__glXFlushRenderBuffer)+64.
+  The `jalr` at 0xd82be4c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?, a7=-0x4.
+  The `bne` branch at 0xd82bbbc targets 0xd82bc30, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd82bbe0 targets 0xd82bd74, is taken when v0(=[[[0x1014]+276]+216]) == 0, and falls through when v0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82bbf0 targets 0xd82bd98, is taken when t8(=[[[0x1014]+276]+268]) < 0x3c (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= 0x3c (signed).
+  The `beq` branch at 0xd82bc00 targets 0xd82be5c, is taken when t9(=[[[0x1014]+276]+12]) >= ra(=[[[0x1014]+276]+4]+60) (unsigned), and falls through when t9(=[[[0x1014]+276]+12]) < ra(=[[[0x1014]+276]+4]+60) (unsigned).
+  The `beq` branch at 0xd82bc28 targets 0xd82bca4 and is always taken.
+  The `beq` branch at 0xd82bc7c targets 0xd82bd74, is taken when v0(=[[[0x1014]+276]+216]) == 0, and falls through when v0(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82bc90 targets 0xd82bda0, is taken when t8(=[[[0x1014]+276]+268]) < a0(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= a0(?) (signed).
+  The `bne` branch at 0xd82bc9c targets 0xd82bc10, is taken when a1(=[[[0x1014]+276]+12]) < a2(?) (unsigned), and falls through when a1(=[[[0x1014]+276]+12]) >= a2(?) (unsigned).
+  The `beq` branch at 0xd82bcec targets 0xd82bd2c, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `blez` branch at 0xd82bcf4 targets 0xd82bd34, is taken when s5(?) <= 0 (signed), and falls through when s5(?) > 0 (signed).
+  The `beq` branch at 0xd82bd24 targets 0xd82bd54 and is always taken.
+  The `bgtz` branch at 0xd82bd2c targets 0xd82bcfc, is taken when s5(?) > 0 (signed), and falls through when s5(?) <= 0 (signed).
+  The `bne` branch at 0xd82bd6c targets 0xd82be44, is taken when t9(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when t9(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82bdf8 targets 0xd82be64, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xd82be3c targets 0xd82bd78 and is always taken.
+  The `beq` branch at 0xd82be54 targets 0xd82bd78 and is always taken.
+  The `beq` branch at 0xd82be5c targets 0xd82bca8 and is always taken.
+  The `beq` branch at 0xd82be68 targets 0xd82be04 and is always taken.
+  The return at 0xd82bd90 has v0 = one of ?, ret(SendLargeImage), ret(__glXFlushRenderBuffer).
+
+- `__glx_ConvolutionFilter1D2D` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82bf40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82bf40-0xd82c188 (584 bytes).
+  It occupies 584 bytes.
+  The `lw` at 0xd82bfb8 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82bfbc loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82bfcc loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82bfd8 loads 4 bytes from [[0x1014]+276] +0xc.
+  The `lw` at 0xd82bfe4 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82bfe8 loads 4 bytes from [[0x1014]+276] +0x10c.
+  10 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82c004, `sw` at 0xd82c008, `sw` at 0xd82c00c.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82c014, `sh` at 0xd82c030.
+  The `lw` at 0xd82c03c loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82c078, `sb` at 0xd82c07c, `sb` at 0xd82c080.
+  The `lw` at 0xd82c090 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82c0a4 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82c11c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82c120 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82c124 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82c128 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82c130 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82c140 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82c158 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82c160 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `jalr` at 0xd82bfb0 calls __glXImageSize with a0=a3 at entry (arg3), a1=a4 at entry (arg4), a2=0x1, a3=0x1, a4=a5 at entry (arg5), a5=a6 at entry (arg6).
+  The `jalr` at 0xd82c054 calls (unknown callee) with a0=[[0x1014]+276], a1=a3 at entry (arg3), a2=a4 at entry (arg4), a3=a5 at entry (arg5), a4=a6 at entry (arg6), a5=a7 at entry (arg7).
+  The `jalr` at 0xd82c0dc calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82c0f8 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82c110 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82c178 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=ret(__glXImageSize), a2=a3 at entry (arg3), a3=a4 at entry (arg4), a4=a5 at entry (arg5), a5=a6 at entry (arg6), a6=a7 at entry (arg7), a7=ret(__glXFlushRenderBuffer)+52.
+  The `beq` branch at 0xd82bfe0 targets 0xd82c0a8, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82bff4 targets 0xd82c108, is taken when t8(=[[[0x1014]+276]+268]) < s2(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s2(?) (signed).
+  The `bne` branch at 0xd82bffc targets 0xd82c0d8, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `blez` branch at 0xd82c02c targets 0xd82c064, is taken when s3(=ret(__glXImageSize)) <= 0 (signed), and falls through when s3(=ret(__glXImageSize)) > 0 (signed).
+  The `beq` branch at 0xd82c05c targets 0xd82c088 and is always taken.
+  The `bne` branch at 0xd82c0a0 targets 0xd82c0f0, is taken when a2(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when a2(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82c0e8 targets 0xd82c004 and is always taken.
+  The `beq` branch at 0xd82c100 targets 0xd82c0ac and is always taken.
+  The `beq` branch at 0xd82c180 targets 0xd82c0ac and is always taken.
+  The return at 0xd82c0d0 has v0 = one of ?, ret(__glXFlushRenderBuffer), ret(SendLargeImage).
+
+- `__glx_SeparableFilter2DEXT` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82c230 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82c230-0xd82c5d8 (936 bytes).
+  It occupies 936 bytes.
+  The `lw` at 0xd82c2c4 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82c2d4 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82c2e4 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82c2ec loads 4 bytes from [[0x1014]+276] +0xc.
+  3 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82c2f4, `lw` at 0xd82c530, `lw` at 0xd82c5b0.
+  The `lw` at 0xd82c300 loads 4 bytes from [[0x1014]+276] +0x10c.
+  10 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82c334, `sw` at 0xd82c338, `sw` at 0xd82c33c.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82c344, `sh` at 0xd82c348.
+  4 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xa8, including `lw` at 0xd82c368, `lw` at 0xd82c3a4, `lw` at 0xd82c558.
+  The `lw` at 0xd82c3d4 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82c3e0 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82c428 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x30.
+  The `sw` at 0xd82c42c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82c430 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82c434 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82c43c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82c444 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82c450 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82c454 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `lbu` at 0xd82c458 loads 1 byte from [[0x1014]+276] +0xa4.
+  The `lw` at 0xd82c480 loads 4 bytes from [[0x1014]+276] +0xb0.
+  The `sw` at 0xd82c4a0 stores 4 bytes to [[0x1014]+276] +0xb0.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82c514, `sb` at 0xd82c518, `sb` at 0xd82c51c.
+  The `jalr` at 0xd82c28c calls __glXImageSize with a0=a2 at entry (arg2), a1=0x1, a2=0x1, a3=0x1.
+  The `jalr` at 0xd82c2bc calls __glXImageSize with a0=a3 at entry (arg3), a1=0x1, a2=0x1, a3=0x1.
+  The `jalr` at 0xd82c384 calls (unknown callee) with a0=[[0x1014]+276], a1=a2 at entry (arg2), a2=0x1, a3=a4 at entry (arg4), a4=a5 at entry (arg5), a5=a6 at entry (arg6).
+  The `jalr` at 0xd82c3bc calls (unknown callee) with a0=[[0x1014]+276], a1=a3 at entry (arg3), a2=0x1, a3=a4 at entry (arg4), a4=a5 at entry (arg5), a5=a7 at entry (arg7), a7=0x0.
+  The `jalr` at 0xd82c420 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=ret(__glXImageSize)+3, a3=?, a4=0x100d.
+  The `jalr` at 0xd82c470 calls malloc with a0=?, a1=?, a2=?, a3=?, a4=[[[0x1014]+276]+164]:1, a5=ret(__glXFlushRenderBuffer)+8, a6=a1 at entry (arg1), a7=a0 at entry (arg0).
+  The `jalr` at 0xd82c4cc calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=ret(__glXImageSize)+3, a3=?, a4=0x100d.
+  The `jalr` at 0xd82c4e8 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82c544 calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=ret(__glXFlushRenderBuffer)+52, a5=ret(__glXFlushRenderBuffer)+8, a6=a1 at entry (arg1), a7=a0 at entry (arg0).
+  The `jalr` at 0xd82c574 calls (unknown callee) with a0=[[0x1014]+276], a1=a2 at entry (arg2), a2=0x1, a3=a4 at entry (arg4), a4=a5 at entry (arg5), a5=a6 at entry (arg6), a6=ret(malloc), a7=ret(__glXFlushRenderBuffer)+8.
+  The `jalr` at 0xd82c5a0 calls (unknown callee) with a0=[[0x1014]+276], a1=a3 at entry (arg3), a2=0x1, a3=a4 at entry (arg4), a4=a5 at entry (arg5), a5=a7 at entry (arg7), a7=ret(__glXFlushRenderBuffer)+8.
+  The `jalr` at 0xd82c5bc calls __glXSendLargeCommand with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=ret(malloc).
+  The `jalr` at 0xd82c5c8 calls free with a0=ret(malloc), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd82c2f8 targets 0xd82c3e4, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82c318 targets 0xd82c414, is taken when t8(=[[[0x1014]+276]+268]) < s5(?) (unsigned), and falls through when t8(=[[[0x1014]+276]+268]) >= s5(?) (unsigned).
+  The `bne` branch at 0xd82c324 targets 0xd82c4c4, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `beq` branch at 0xd82c35c targets 0xd82c394, is taken when s4(=ret(__glXImageSize)) == 0, and falls through when s4(=ret(__glXImageSize)) != 0.
+  The `beq` branch at 0xd82c398 targets 0xd82c3cc, is taken when a1(=ret(__glXImageSize)) == 0, and falls through when a1(=ret(__glXImageSize)) != 0.
+  The `beq` branch at 0xd82c3cc targets 0xd82c4f8, is taken when s4(=ret(__glXImageSize)) == 0, and falls through when s4(=ret(__glXImageSize)) != 0.
+  The `bne` branch at 0xd82c3dc targets 0xd82c4e0, is taken when a3(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when a3(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `bne` branch at 0xd82c464 targets 0xd82c528, is taken when a4(=[[[0x1014]+276]+164]:1) != 0, and falls through when a4(=[[[0x1014]+276]+164]:1) == 0.
+  The `bne` branch at 0xd82c478 targets 0xd82c554, is taken when v0(=ret(malloc)) != 0, and falls through when v0(=ret(malloc)) == 0.
+  The `bne` branch at 0xd82c484 targets 0xd82c3e8, is taken when t2(=[[[0x1014]+276]+176]) != 0, and falls through when t2(=[[[0x1014]+276]+176]) == 0.
+  The `beq` branch at 0xd82c4d8 targets 0xd82c32c and is always taken.
+  The `beq` branch at 0xd82c4f0 targets 0xd82c3e8 and is always taken.
+  The `bne` branch at 0xd82c4f8 targets 0xd82c3d4, is taken when t8(=ret(__glXImageSize)) != 0, and falls through when t8(=ret(__glXImageSize)) == 0.
+  The `beq` branch at 0xd82c520 targets 0xd82c3d4 and is always taken.
+  The `beq` branch at 0xd82c54c targets 0xd82c3e8 and is always taken.
+  The `beq` branch at 0xd82c5d0 targets 0xd82c3e8 and is always taken.
+  The return at 0xd82c40c has v0 = one of ?, ret(malloc), ret(__glXFlushRenderBuffer), ret(__glXSendLargeCommand), ret(free).
+  The return at 0xd82c4bc has v0 = ret(malloc).
+
+- `__glx_ColorTableSGI` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82c5d8 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82c5d8-0xd82c89c (708 bytes).
+  It occupies 708 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1014, including `lw` at 0xd82c66c, `lw` at 0xd82c6dc.
+  2 such `lw` accesses load 4 bytes from [0x1014] +0x114, including `lw` at 0xd82c670, `lw` at 0xd82c6e0.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xd8, including `lw` at 0xd82c674, `lw` at 0xd82c6e4.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xc, including `lw` at 0xd82c67c, `lw` at 0xd82c6f0.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x4, including `lw` at 0xd82c688, `lw` at 0xd82c6fc.
+  2 such `lw` accesses load 4 bytes from [[0x1014]+276] +0x10c, including `lw` at 0xd82c68c, `lw` at 0xd82c700.
+  9 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82c728, `sw` at 0xd82c72c, `sw` at 0xd82c730.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82c73c, `sh` at 0xd82c740.
+  The `lw` at 0xd82c760 loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82c79c, `sb` at 0xd82c7a0, `sb` at 0xd82c7a4.
+  The `lw` at 0xd82c7b4 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82c7c8 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82c814 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82c818 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82c81c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82c820 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82c828 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82c830 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `sw` at 0xd82c85c stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `jalr` at 0xd82c664 calls __glXImageSize with a0=a2 at entry (arg2), a1=0x1, a2=0x1, a3=0x1, a4=a3 at entry (arg3), a5=a4 at entry (arg4).
+  The `jalr` at 0xd82c6c4 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=-0x4, a3=?.
+  The `jalr` at 0xd82c778 calls (unknown callee) with a0=[[0x1014]+276], a1=a2 at entry (arg2), a2=0x1, a3=a3 at entry (arg3).
+  The `jalr` at 0xd82c80c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=-0x4, a3=?.
+  The `bgezall` at 0xd82c874 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=?, a2=a2 at entry (arg2), a3=0x1, a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=ret(__glXFlushRenderBuffer)+48.
+  The `jalr` at 0xd82c88c calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=-0x4, a3=?.
+  The `beq` branch at 0xd82c62c targets 0xd82c6dc, is taken when a0 == at(=0x80bd), and falls through when a0 != at(=0x80bd).
+  The `beq` branch at 0xd82c638 targets 0xd82c6dc, is taken when a0 == v1(=0x80d3), and falls through when a0 != v1(=0x80d3).
+  The `beq` branch at 0xd82c640 targets 0xd82c6dc, is taken when s1(=a0) == a0(=0x80d4), and falls through when s1(=a0) != a0(=0x80d4).
+  The `beq` branch at 0xd82c648 targets 0xd82c6dc, is taken when s1(=a0) == a1(=0x80d5), and falls through when s1(=a0) != a1(=0x80d5).
+  The `beq` branch at 0xd82c684 targets 0xd82c7cc, is taken when a2(=[[[0x1014]+276]+216]) == 0, and falls through when a2(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82c6a8 targets 0xd82c804, is taken when t8(=[[[0x1014]+276]+268]) < a0(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= a0(?) (signed).
+  The `beq` branch at 0xd82c6b4 targets 0xd82c728, is taken when a1(=[[[0x1014]+276]+12]) >= a3(?) (unsigned), and falls through when a1(=[[[0x1014]+276]+12]) < a3(?) (unsigned).
+  The `beq` branch at 0xd82c6d4 targets 0xd82c728 and is always taken.
+  The `beq` branch at 0xd82c6f8 targets 0xd82c7cc, is taken when a4(=[[[0x1014]+276]+216]) == 0, and falls through when a4(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82c70c targets 0xd82c7f8, is taken when t8(=[[[0x1014]+276]+268]) < 0x2c (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= 0x2c (signed).
+  The `beq` branch at 0xd82c714 targets 0xd82c724, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd82c71c targets 0xd82c6bc and is always taken.
+  The `blez` branch at 0xd82c748 targets 0xd82c788, is taken when s6(?) <= 0 (signed), and falls through when s6(?) > 0 (signed).
+  The `beq` branch at 0xd82c754 targets 0xd82c788, is taken when a0(=a5) == 0, and falls through when a0(=a5) != 0.
+  The `beq` branch at 0xd82c780 targets 0xd82c7ac and is always taken.
+  The `bne` branch at 0xd82c7c4 targets 0xd82c884, is taken when a3(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when a3(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82c87c targets 0xd82c7d0 and is always taken.
+  The `beq` branch at 0xd82c894 targets 0xd82c7d0 and is always taken.
+  The return at 0xd82c7f0 has v0 = one of ?, ret(SendLargeImage), ret(__glXFlushRenderBuffer).
+
+- `__glx_ColorSubTable` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82c89c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82c89c-0xd82cae0 (580 bytes).
+  It occupies 580 bytes.
+  The `lw` at 0xd82c908 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82c90c loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82c91c loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82c92c loads 4 bytes from [[0x1014]+276] +0xc.
+  The `lw` at 0xd82c938 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `lw` at 0xd82c93c loads 4 bytes from [[0x1014]+276] +0x10c.
+  9 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd82c958, `sw` at 0xd82c95c, `sw` at 0xd82c960.
+  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd82c964, `sh` at 0xd82c968.
+  The `lw` at 0xd82c994 loads 4 bytes from [[0x1014]+276] +0xa8.
+  4 such `sb` accesses store 1 byte to ?, including `sb` at 0xd82c9d0, `sb` at 0xd82c9d4, `sb` at 0xd82c9d8.
+  The `lw` at 0xd82c9e8 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82c9fc stores 4 bytes to [[0x1014]+276] +0x4.
+  The `sw` at 0xd82ca70 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x2c.
+  The `sw` at 0xd82ca74 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x28.
+  The `sw` at 0xd82ca78 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x24.
+  The `sw` at 0xd82ca80 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x4.
+  The `sw` at 0xd82ca88 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x0.
+  The `sw` at 0xd82ca98 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x1c.
+  The `sw` at 0xd82cab0 stores 4 bytes to ret(__glXFlushRenderBuffer) +0x20.
+  The `jalr` at 0xd82c900 calls __glXImageSize with a0=a2 at entry (arg2), a1=0x1, a2=0x1, a3=0x1, a4=a3 at entry (arg3), a5=a4 at entry (arg4).
+  The `jalr` at 0xd82c9ac calls (unknown callee) with a0=[[0x1014]+276], a1=a2 at entry (arg2), a2=0x1, a3=a3 at entry (arg3).
+  The `jalr` at 0xd82ca30 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `jalr` at 0xd82ca50 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd82ca68 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4], a2=?, a3=?.
+  The `bgezall` at 0xd82cad0 calls SendLargeImage [0xd82a5d4] with a0=[[0x1014]+276], a1=ret(__glXImageSize), a2=a2 at entry (arg2), a3=0x1, a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=ret(__glXFlushRenderBuffer)+48.
+  The `beq` branch at 0xd82c934 targets 0xd82ca00, is taken when v1(=[[[0x1014]+276]+216]) == 0, and falls through when v1(=[[[0x1014]+276]+216]) != 0.
+  The `bne` branch at 0xd82c948 targets 0xd82ca60, is taken when t8(=[[[0x1014]+276]+268]) < s2(?) (signed), and falls through when t8(=[[[0x1014]+276]+268]) >= s2(?) (signed).
+  The `bne` branch at 0xd82c950 targets 0xd82ca2c, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `blez` branch at 0xd82c978 targets 0xd82c9bc, is taken when s3(=ret(__glXImageSize)) <= 0 (signed), and falls through when s3(=ret(__glXImageSize)) > 0 (signed).
+  The `beq` branch at 0xd82c984 targets 0xd82c9c0, is taken when v1(=a5) == 0, and falls through when v1(=a5) != 0.
+  The `beq` branch at 0xd82c9b4 targets 0xd82c9e0 and is always taken.
+  The `bne` branch at 0xd82c9f8 targets 0xd82ca48, is taken when a2(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when a2(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd82ca40 targets 0xd82c958 and is always taken.
+  The `beq` branch at 0xd82ca58 targets 0xd82ca04 and is always taken.
+  The `beq` branch at 0xd82cad8 targets 0xd82ca04 and is always taken.
+  The return at 0xd82ca24 has v0 = one of ?, ret(__glXFlushRenderBuffer), ret(SendLargeImage).
+
+- `__glx_Disable` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82cae0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82cae0-0xd82cbf8 (280 bytes).
+  It occupies 280 bytes.
+  The `lw` at 0xd82cae0 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82cae8 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82cafc loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82cb1c loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sw` at 0xd82cb58 stores 4 bytes to [[[0x1014]+276]+4] +0x4.
+  The `sh` at 0xd82cb5c stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd82cb60 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd82cb64 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82cb70 stores 4 bytes to [[0x1014]+276] +0x4.
+  6 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xb4, including `lw` at 0xd82cb98, `lw` at 0xd82cbac, `lw` at 0xd82cbc0.
+  The `sb` at 0xd82cba8 stores 1 byte to [[[0x1014]+276]+180] +0x0.
+  The `sb` at 0xd82cbbc stores 1 byte to [[[0x1014]+276]+180] +0x20.
+  The `sb` at 0xd82cbd0 stores 1 byte to [[[0x1014]+276]+180] +0x98.
+  The `sb` at 0xd82cbdc stores 1 byte to [[[0x1014]+276]+180] +0x3c.
+  The `sb` at 0xd82cbe8 stores 1 byte to [[[0x1014]+276]+180] +0x5c.
+  The `sb` at 0xd82cbf4 stores 1 byte to [[[0x1014]+276]+180] +0x78.
+  The `jalr` at 0xd82cb88 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+8, a2=a2 at entry (arg2), a3=[[0x1014]+276], a4=[[[0x1014]+276]+4], a5=0x8074, a6=0x8075, a7=0x8076.
+  The `beq` branch at 0xd82cb18 targets 0xd82cb74, is taken when at(=[[[0x1014]+276]+216]) == 0, and falls through when at(=[[[0x1014]+276]+216]) != 0.
+  The `beq` branch at 0xd82cb24 targets 0xd82cb98, is taken when a0 == a5(=0x8074), and falls through when a0 != a5(=0x8074).
+  The `beq` branch at 0xd82cb30 targets 0xd82cbac, is taken when a0 == a6(=0x8075), and falls through when a0 != a6(=0x8075).
+  The `beq` branch at 0xd82cb38 targets 0xd82cbd4, is taken when a0 == a7(=0x8076), and falls through when a0 != a7(=0x8076).
+  The `beq` branch at 0xd82cb40 targets 0xd82cbe0, is taken when a0 == t0(=0x8077), and falls through when a0 != t0(=0x8077).
+  The `beq` branch at 0xd82cb48 targets 0xd82cbec, is taken when a0 == t1(=0x8078), and falls through when a0 != t1(=0x8078).
+  The `beq` branch at 0xd82cb50 targets 0xd82cbc0, is taken when a0 == t2(=0x8079), and falls through when a0 != t2(=0x8079).
+  The `bne` branch at 0xd82cb6c targets 0xd82cb80, is taken when t3(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+8) (unsigned), and falls through when t3(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+8) (unsigned).
+  The `beq` branch at 0xd82cb90 targets 0xd82cb74 and is always taken.
+  The `beq` branch at 0xd82cbd8 targets 0xd82cb74 and is always taken.
+  The `beq` branch at 0xd82cbe4 targets 0xd82cb74 and is always taken.
+  The `beq` branch at 0xd82cbf0 targets 0xd82cb74 and is always taken.
+  The return at 0xd82cb78 has v0 = one of 0x216f0, ret(__glXFlushRenderBuffer).
+  The return at 0xd82cba4 has v0 = 0x216f0.
+  The return at 0xd82cbb8 has v0 = [[[0x1014]+276]+180].
+  The return at 0xd82cbcc has v0 = 0x216f0.
+
+- `__glx_Enable` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd82cbf8 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd82cbf8-0xd82cd28 (304 bytes).
+  It occupies 304 bytes.
+  The `lw` at 0xd82cbf8 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd82cc00 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd82cc14 loads 4 bytes from [[0x1014]+276] +0xd8.
+  The `lw` at 0xd82cc34 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sw` at 0xd82cc70 stores 4 bytes to [[[0x1014]+276]+4] +0x4.
+  The `sh` at 0xd82cc74 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sh` at 0xd82cc78 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd82cc7c loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd82cc88 stores 4 bytes to [[0x1014]+276] +0x4.
+  6 such `lw` accesses load 4 bytes from [[0x1014]+276] +0xb4, including `lw` at 0xd82ccb0, `lw` at 0xd82ccc8, `lw` at 0xd82cce0.
+  The `sb` at 0xd82ccc4 stores 1 byte to [[[0x1014]+276]+180] +0x0.
+  The `sb` at 0xd82ccdc stores 1 byte to [[[0x1014]+276]+180] +0x20.
+  The `sb` at 0xd82ccf4 stores 1 byte to [[[0x1014]+276]+180] +0x98.
+  The `sb` at 0xd82cd04 stores 1 byte to [[[0x1014]+276]+180] +0x3c.
+  The `sb` at 0xd82cd14 stores 1 byte to [[[0x1014]+276]+180] +0x5c.
+  The `sb` at 0xd82cd24 stores 1 byte to [[[0x1014]+276]+180] +0x78.
+  The `jalr` at 0xd82cca0 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=[[[0x1014]+276]+4]+8, a2=a2 at entry (arg2), a3=[[0x1014]+276], a4=[[[0x1014]+276]+4], a5=0x8074, a6=0x8075, a7=0x8076.
+  The `beq` branch at 0xd82cc30 targets 0xd82cc8c, is taken when at(=[[[0x1014]+276]+216]) == 0, and falls through when at(=[[[0x1014]+276]+216]) != 0.
+  The `beq` branch at 0xd82cc3c targets 0xd82ccb0, is taken when a0 == a5(=0x8074), and falls through when a0 != a5(=0x8074).
+  The `beq` branch at 0xd82cc48 targets 0xd82ccc8, is taken when a0 == a6(=0x8075), and falls through when a0 != a6(=0x8075).
+  The `beq` branch at 0xd82cc50 targets 0xd82ccf8, is taken when a0 == a7(=0x8076), and falls through when a0 != a7(=0x8076).
+  The `beq` branch at 0xd82cc58 targets 0xd82cd08, is taken when a0 == t0(=0x8077), and falls through when a0 != t0(=0x8077).
+  The `beq` branch at 0xd82cc60 targets 0xd82cd18, is taken when a0 == t1(=0x8078), and falls through when a0 != t1(=0x8078).
+  The `beq` branch at 0xd82cc68 targets 0xd82cce0, is taken when a0 == t2(=0x8079), and falls through when a0 != t2(=0x8079).
+  The `bne` branch at 0xd82cc84 targets 0xd82cc98, is taken when t3(=[[[0x1014]+276]+8]) < a1(=[[[0x1014]+276]+4]+8) (unsigned), and falls through when t3(=[[[0x1014]+276]+8]) >= a1(=[[[0x1014]+276]+4]+8) (unsigned).
+  The `beq` branch at 0xd82cca8 targets 0xd82cc8c and is always taken.
+  The `beq` branch at 0xd82cd00 targets 0xd82cc8c and is always taken.
+  The `beq` branch at 0xd82cd10 targets 0xd82cc8c and is always taken.
+  The `beq` branch at 0xd82cd20 targets 0xd82cc8c and is always taken.
+  The return at 0xd82cc90 has v0 = one of 0x215d8, ret(__glXFlushRenderBuffer).
+  The return at 0xd82ccc0 has v0 = [[[0x1014]+276]+180].
+  The return at 0xd82ccd8 has v0 = 0x215d8.
+  The return at 0xd82ccf0 has v0 = 0x215d8.
+
+- `__glx_TexFilterFuncSGIS` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd84067c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd84067c-0xd840740 (196 bytes).
+  It occupies 196 bytes.
+  The `lw` at 0xd840688 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd84069c loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd8406b4 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sw` at 0xd8406b8 stores 4 bytes to [[[0x1014]+276]+4] +0x8.
+  The `sw` at 0xd8406bc stores 4 bytes to [[[0x1014]+276]+4] +0x4.
+  The `sh` at 0xd8406c4 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sw` at 0xd8406d4 stores 4 bytes to [[[0x1014]+276]+4] +0xc.
+  The `sh` at 0xd8406f4 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd840700 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd840710 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd8406f0 calls memcpy with a0=[[[0x1014]+276]+4]+16, a1=a3 at entry (arg3), a2=(a2 << 0x2), a3=a3 at entry (arg3), a5=a0 at entry (arg0), a6=a2 at entry (arg2), a7=a1 at entry (arg1).
+  The `jalr` at 0xd840730 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xd8406b0 targets 0xd840714, is taken when a2 < 0 (signed), and falls through when a2 >= 0 (signed).
+  The `bne` branch at 0xd84070c targets 0xd840728, is taken when v0(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when v0(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd840738 targets 0xd840718 and is always taken.
+  The return at 0xd840720 has v0 = one of ?, ret(__glXFlushRenderBuffer).
+
+- `__glx_FogFuncSGIS` in `usr/gfx/arch/IP32CRM32/libGL.so` at 0xd84087c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGL.so`.
+  Range: 0xd84087c-0xd840930 (180 bytes).
+  It occupies 180 bytes.
+  The `lw` at 0xd840888 loads 4 bytes from abs 0x1014.
+  The `lw` at 0xd840898 loads 4 bytes from [0x1014] +0x114.
+  The `lw` at 0xd8408b0 loads 4 bytes from [[0x1014]+276] +0x4.
+  The `sh` at 0xd8408b8 stores 2 bytes to [[[0x1014]+276]+4] +0x2.
+  The `sw` at 0xd8408c8 stores 4 bytes to [[[0x1014]+276]+4] +0x4.
+  The `sh` at 0xd8408e4 stores 2 bytes to [[[0x1014]+276]+4] +0x0.
+  The `lw` at 0xd8408f0 loads 4 bytes from [[0x1014]+276] +0x8.
+  The `sw` at 0xd840900 stores 4 bytes to [[0x1014]+276] +0x4.
+  The `jalr` at 0xd8408e0 calls memcpy with a0=[[[0x1014]+276]+4]+8, a1=a1 at entry (arg1), a2=(a0 << 0x3), a3=a3 at entry (arg3), a4=a0 at entry (arg0).
+  The `jalr` at 0xd840920 calls __glXFlushRenderBuffer with a0=[[0x1014]+276], a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xd8408ac targets 0xd840904, is taken when at(=(a0 + a0)) < 0 (signed), and falls through when at(=(a0 + a0)) >= 0 (signed).
+  The `bne` branch at 0xd8408fc targets 0xd840918, is taken when v0(=[[[0x1014]+276]+8]) < s0(?) (unsigned), and falls through when v0(=[[[0x1014]+276]+8]) >= s0(?) (unsigned).
+  The `beq` branch at 0xd840928 targets 0xd840908 and is always taken.
+  The return at 0xd840910 has v0 = one of ?, ret(__glXFlushRenderBuffer).
+
+## Byte-checked families
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Begin, __glx_BlendEquationEXT, __glx_CallList, __glx_Clear, __glx_ClearStencil, __glx_CullFace, __glx_DepthFunc, __glx_DrawBuffer, __glx_EvalPoint1, __glx_FrameZoomSGIX, __glx_FrontFace, __glx_IndexMask, __glx_Indexi, __glx_ListBase, __glx_LoadName, __glx_LogicOp, __glx_MatrixMode, __glx_PixelTexGenSGIX, __glx_PushAttrib, __glx_PushName, __glx_ReadBuffer, __glx_ReadInstrumentsSGIX, __glx_ResetHistogramEXT, __glx_ResetMinmaxEXT, __glx_SamplePatternSGIS, __glx_ShadeModel, __glx_StencilMask, __glx_StopInstrumentsSGIX, __glx_TexCoord1i
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 ac a4 00 04 24 06 .. .. a4 a6 00 02 24 08 00 08 a4 a8 00 00 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const4 = u32be@16 & 0xffff
+field: hi11 = u32be@44 & 0xff
+field: imm14 = u32be@56 & 0xffff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const4, a small constant loaded with an immediate add at byte 16; hi11, the high half of a constant built with lui at byte 44; imm14, an immediate at byte 56
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Begin at 0xd827b08 (108 bytes); 29 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_ColorTableParameterfvSGI, __glx_ColorTableParameterivSGI, __glx_ConvolutionParameterfvEXT, __glx_ConvolutionParameterivEXT, __glx_Lightfv, __glx_Lightiv, __glx_Materialfv, __glx_Materialiv, __glx_TexEnvfv, __glx_TexEnviv, __glx_TexGendv, __glx_TexGenfv, __glx_TexGeniv, __glx_TexParameterfv, __glx_TexParameteriv
+match: 27 bd ff c0 ff b0 00 30 ff bf 00 00 3c 01 00 04 ff be 00 18 24 21 .. .. ff bc 00 20 03 21 e0 21 8f 99 83 .. 00 c0 f0 25 ff b7 00 10 00 a0 b8 25 ff b5 00 08 00 80 a8 25 00 a0 20 25 03 20 f8 09 ff b1 00 38 8c 11 10 14 8e 31 01 14 8e 30 00 04 8f 99 81 e8 00 02 10 .. ae 17 00 08 24 03 .. .. 00 40 30 25 ae 15 00 04 24 42 00 0f a6 03 00 02 24 03 ff fc 03 c0 28 25 00 43 10 24 ff a2 00 28 26 04 00 0c 03 20 f8 09 a6 02 00 00 df b9 00 28 8e 38 00 08 df b5 00 08 03 30 80 21 df b7 00 10 03 10 c0 2b df be 00 18 17 00 00 07 ae 30 00 04 df bf 00 00 df b0 00 30 df b1 00 38 df bc 00 20 03 e0 00 08 27 bd 00 40 8f 99 84 38 02 20 20 25 03 20 f8 09 02 00 28 25 10 00 ff f6 df bf 00 00
+field: imm5 = u32be@20 & 0xffff
+field: slot8 = u32be@32 & 0xff
+field: w21 = u32be@84 & 0xff
+field: const23 = u32be@92 & 0xffff
+shape: A 224-byte routine of 56 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: imm5, an immediate at byte 20; slot8, the global offset table slot loaded at byte 32; w21, an instruction field at byte 84; const23, a small constant loaded with an immediate add at byte 92
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glX<cmd>_size`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ColorTableParameterfvSGI at 0xd8149e4 (224 bytes); 15 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3i, __glx_Color3ui, __glx_ConvolutionParameteriEXT, __glx_EvalMesh1, __glx_Lighti, __glx_Materiali, __glx_Normal3i, __glx_RasterPos3i, __glx_StencilFunc, __glx_StencilOp, __glx_TexCoord3i, __glx_TexEnvi, __glx_TexGeni, __glx_TexParameteri, __glx_Vertex3i
+match: 8c 09 10 14 8d 29 01 14 8d 28 00 04 ad 06 00 0c ad 05 00 08 ad 04 00 04 24 0a .. .. a5 0a 00 02 24 0b 00 10 a5 0b 00 00 8d 21 00 08 27 bd ff f0 25 08 00 10 3c 02 00 .. 00 28 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 28 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 20 20 25 ff bf 00 08 03 20 f8 09 01 00 28 25 10 00 ff f7 df bf 00 08
+field: const6 = u32be@24 & 0xffff
+field: hi13 = u32be@52 & 0xff
+field: imm16 = u32be@64 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const6, a small constant loaded with an immediate add at byte 24; hi13, the high half of a constant built with lui at byte 52; imm16, an immediate at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3i at 0xd827f30 (120 bytes); 15 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_BindTextureEXT, __glx_BlendFunc, __glx_ColorMaterial, __glx_EvalPoint2, __glx_Fogi, __glx_Hint, __glx_LightModeli, __glx_PixelTransferi, __glx_PolygonMode, __glx_RasterPos2i, __glx_SpriteParameteriSGIX, __glx_TexCoord2i, __glx_Vertex2i
+match: 8c 08 10 14 8d 08 01 14 8d 07 00 04 ac e5 00 08 ac e4 00 04 24 09 .. .. a4 e9 00 02 24 0a 00 0c a4 ea 00 00 8d 01 00 08 27 bd ff f0 24 e7 00 0c 3c 02 00 .. 00 27 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 07 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 00 20 25 ff bf 00 08 03 20 f8 09 00 e0 28 25 10 00 ff f7 df bf 00 08
+field: const5 = u32be@20 & 0xffff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 116-byte routine of 29 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const5, a small constant loaded with an immediate add at byte 20; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_BindTextureEXT at 0xd815030 (116 bytes); 13 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_End, __glx_InitNames, __glx_LoadIdentity, __glx_PopAttrib, __glx_PopMatrix, __glx_PopName, __glx_PushMatrix, __glx_StartInstrumentsSGIX, __glx_TagSampleBufferSGIX
+match: 8c 04 10 14 8c 84 01 14 8c 85 00 04 24 06 .. .. a4 a6 00 02 24 07 00 04 a4 a7 00 00 8c 81 00 08 27 bd ff f0 24 a5 00 04 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac 85 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 00 00 00 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xffff
+field: hi10 = u32be@40 & 0xff
+field: imm13 = u32be@52 & 0xffff
+shape: A 104-byte routine of 26 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi10, the high half of a constant built with lui at byte 40; imm13, an immediate at byte 52
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_End at 0xd828940 (104 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_BlendColorEXT, __glx_ClearAccum, __glx_ClearColor, __glx_Color4f, __glx_RasterPos4f, __glx_Rectf, __glx_Rotatef, __glx_TexCoord4f, __glx_Vertex4f
+match: 8c 04 10 14 8c 84 01 14 8c 85 00 04 e4 af 00 10 e4 ae 00 0c e4 ad 00 08 e4 ac 00 04 24 06 .. .. a4 a6 00 02 24 07 00 14 a4 a7 00 00 8c 81 00 08 27 bd ff f0 24 a5 00 14 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac 85 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 00 00 00 10 00 ff f8 df bf 00 08
+field: const7 = u32be@28 & 0xffff
+field: hi14 = u32be@56 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const7, a small constant loaded with an immediate add at byte 28; hi14, the high half of a constant built with lui at byte 56; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_BlendColorEXT at 0xd819668 (120 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4i, __glx_RasterPos4i, __glx_Recti, __glx_Scissor, __glx_TexCoord4i, __glx_Vertex4i, __glx_Viewport
+match: 8c 0a 10 14 8d 4a 01 14 8d 49 00 04 ad 27 00 10 ad 26 00 0c ad 25 00 08 ad 24 00 04 24 0b 00 .. a5 2b 00 02 24 0c 00 14 a5 2c 00 00 8d 41 00 08 27 bd ff f0 25 29 00 14 3c 02 00 .. 00 29 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 49 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 40 20 25 ff bf 00 08 03 20 f8 09 01 20 28 25 10 00 ff f7 df bf 00 08
+field: const7 = u32be@28 & 0xff
+field: hi14 = u32be@56 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const7, a small constant loaded with an immediate add at byte 28; hi14, the high half of a constant built with lui at byte 56; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4i at 0xd827694 (124 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_ClearIndex, __glx_EvalCoord1f, __glx_Indexf, __glx_LineWidth, __glx_PassThrough, __glx_PointSize, __glx_TexCoord1f
+match: 8c 04 10 14 8c 84 01 14 8c 85 00 04 e4 ac 00 04 24 06 00 .. a4 a6 00 02 24 07 00 08 a4 a7 00 00 8c 81 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac 85 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 00 00 00 10 00 ff f8 df bf 00 08
+field: const4 = u32be@16 & 0xff
+field: hi11 = u32be@44 & 0xff
+field: imm14 = u32be@56 & 0xffff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const4, a small constant loaded with an immediate add at byte 16; hi11, the high half of a constant built with lui at byte 44; imm14, an immediate at byte 56
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ClearIndex at 0xd8189f0 (108 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Accum, __glx_AlphaFunc, __glx_Fogf, __glx_LightModelf, __glx_PixelTransferf, __glx_PointParameterfSGIS, __glx_SpriteParameterfSGIX
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 e4 ad 00 08 ac a4 00 04 24 06 .. .. a4 a6 00 02 24 08 00 0c a4 a8 00 00 8c e1 00 08 27 bd ff f0 24 a5 00 0c 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const5 = u32be@20 & 0xffff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const5, a small constant loaded with an immediate add at byte 20; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Accum at 0xd818d80 (112 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Fogfv, __glx_Fogiv, __glx_LightModelfv, __glx_LightModeliv, __glx_PointParameterfvSGIS, __glx_SpriteParameterfvSGIX, __glx_SpriteParameterivSGIX
+match: 27 bd ff c0 ff b0 00 20 ff b1 00 28 3c 01 00 .. ff bf 00 00 24 21 .. .. ff bc 00 18 03 21 e0 21 8f 99 83 .. ff b7 00 10 00 a0 b8 25 ff b5 00 08 00 80 a8 25 03 20 f8 09 ff be 00 30 8c 11 10 14 8e 31 01 14 02 e0 28 25 8e 30 00 04 24 1f .. .. 00 02 f0 80 8f 99 81 e8 03 c0 30 25 27 de 00 0b ae 15 00 04 26 04 00 08 a6 1f 00 02 24 1f ff fc 03 df f0 24 03 20 f8 09 a6 1e 00 00 8e 38 00 08 03 d0 80 21 df b5 00 08 03 10 c0 2b df b7 00 10 17 00 00 08 ae 30 00 04 df b0 00 20 df bf 00 00 df b1 00 28 df be 00 30 df bc 00 18 03 e0 00 08 27 bd 00 40 8f 99 84 38 02 20 20 25 03 20 f8 09 02 00 28 25 10 00 ff f5 df b0 00 20
+field: hi3 = u32be@12 & 0xff
+field: imm5 = u32be@20 & 0xffff
+field: slot8 = u32be@32 & 0xff
+field: const19 = u32be@76 & 0xffff
+shape: A 204-byte routine of 51 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm5, an immediate at byte 20; slot8, the global offset table slot loaded at byte 32; const19, a small constant loaded with an immediate add at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glX<cmd>_size`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Fogfv at 0xd810270 (204 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3d, __glx_Normal3d, __glx_RasterPos3d, __glx_Scaled, __glx_TexCoord3d, __glx_Translated, __glx_Vertex3d
+match: 27 bd ff c0 ff b0 00 00 f7 ae 00 30 f7 ad 00 28 f7 ac 00 20 ff b1 00 08 3c 18 00 .. 8c 11 10 14 ff bc 00 18 27 18 .. .. 03 38 e0 21 8e 31 01 14 8f 99 81 e8 8e 30 00 04 24 06 00 08 24 01 00 1c ff bf 00 10 24 02 00 .. 27 a5 00 20 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 27 a5 00 28 03 20 f8 09 26 04 00 0c 8f 99 81 e8 24 06 00 08 27 a5 00 30 03 20 f8 09 26 04 00 14 8e 39 00 08 26 05 00 1c 03 25 c8 2b 17 20 00 07 ae 25 00 04 df bf 00 10 df b0 00 00 df b1 00 08 df bc 00 18 03 e0 00 08 27 bd 00 40 8f 99 84 38 03 20 f8 09 02 20 20 25 10 00 ff f7 df bf 00 10
+field: hi6 = u32be@24 & 0xff
+field: imm9 = u32be@36 & 0xffff
+field: const17 = u32be@68 & 0xff
+shape: A 196-byte routine of 49 instructions with 4 calls, the same in every member except for the fields listed under varies.
+varies: hi6, the high half of a constant built with lui at byte 24; imm9, an immediate at byte 36; const17, a small constant loaded with an immediate add at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3d at 0xd82794c (196 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_EvalCoord1dv, __glx_Indexdv, __glx_LoadMatrixd, __glx_LoadMatrixf, __glx_MultMatrixd, __glx_MultMatrixf, __glx_TexCoord1dv
+match: 27 bd ff e0 ff be 00 10 ff b0 00 00 3c 18 00 .. 8c 10 10 14 ff bc 00 18 27 18 .. .. 03 38 e0 21 8e 10 01 14 8f 99 81 e8 8e 1e 00 04 24 06 00 .. 24 01 00 .. ff bf 00 08 00 80 28 25 24 02 00 .. a7 c2 00 02 27 c4 00 04 03 20 f8 09 a7 c1 00 00 8e 19 00 08 27 c5 00 .. 03 25 c8 2b 17 20 00 07 ae 05 00 04 df bf 00 08 df b0 00 00 df be 00 10 df bc 00 18 03 e0 00 08 27 bd 00 20 8f 99 84 38 03 20 f8 09 02 00 20 25 10 00 ff f7 df bf 00 08
+field: hi3 = u32be@12 & 0xff
+field: imm6 = u32be@24 & 0xffff
+field: const11 = u32be@44 & 0xff
+field: const12 = u32be@48 & 0xff
+field: const15 = u32be@60 & 0xff
+field: imm21 = u32be@84 & 0xff
+shape: A 144-byte routine of 36 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi3, the high half of a constant built with lui at byte 12; imm6, an immediate at byte 24; const11, a small constant loaded with an immediate add at byte 44; const12, a small constant loaded with an immediate add at byte 48; const15, a small constant loaded with an immediate add at byte 60; imm21, an immediate at byte 84
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord1dv at 0xd81815c (144 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3f, __glx_Normal3f, __glx_RasterPos3f, __glx_Scalef, __glx_TexCoord3f, __glx_Translatef, __glx_Vertex3f
+match: 8c 04 10 14 8c 84 01 14 8c 85 00 04 e4 ae 00 0c e4 ad 00 08 e4 ac 00 04 24 06 00 .. a4 a6 00 02 24 07 00 10 a4 a7 00 00 8c 81 00 08 27 bd ff f0 24 a5 00 10 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac 85 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 00 00 00 10 00 ff f8 df bf 00 08
+field: const6 = u32be@24 & 0xff
+field: hi13 = u32be@52 & 0xff
+field: imm16 = u32be@64 & 0xffff
+shape: A 116-byte routine of 29 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const6, a small constant loaded with an immediate add at byte 24; hi13, the high half of a constant built with lui at byte 52; imm16, an immediate at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3f at 0xd827c4c (116 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_EvalCoord2f, __glx_PixelZoom, __glx_PolygonOffset, __glx_PolygonOffsetEXT, __glx_RasterPos2f, __glx_TexCoord2f, __glx_Vertex2f
+match: 8c 04 10 14 8c 84 01 14 8c 85 00 04 e4 ad 00 08 e4 ac 00 04 24 06 .. .. a4 a6 00 02 24 07 00 0c a4 a7 00 00 8c 81 00 08 27 bd ff f0 24 a5 00 0c 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac 85 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 00 00 00 10 00 ff f8 df bf 00 08
+field: const5 = u32be@20 & 0xffff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const5, a small constant loaded with an immediate add at byte 20; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord2f at 0xd8187e0 (112 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4s, __glx_Color4us, __glx_RasterPos4s, __glx_Rects, __glx_TexCoord4s, __glx_Vertex4s
+match: 8c 0a 10 14 8d 4a 01 14 8d 49 00 04 a5 27 00 0a a5 26 00 08 a5 25 00 06 a5 24 00 04 24 0b 00 .. a5 2b 00 02 24 0c 00 0c a5 2c 00 00 8d 41 00 08 27 bd ff f0 25 29 00 0c 3c 02 00 .. 00 29 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 49 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 40 20 25 ff bf 00 08 03 20 f8 09 01 20 28 25 10 00 ff f7 df bf 00 08
+field: const7 = u32be@28 & 0xff
+field: hi14 = u32be@56 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const7, a small constant loaded with an immediate add at byte 28; hi14, the high half of a constant built with lui at byte 56; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4s at 0xd827590 (124 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_ConvolutionParameterfEXT, __glx_Lightf, __glx_Materialf, __glx_TexEnvf, __glx_TexGenf, __glx_TexParameterf
+match: 8c 08 10 14 8d 08 01 14 8d 07 00 04 e4 ee 00 0c ac e5 00 08 ac e4 00 04 24 09 .. .. a4 e9 00 02 24 0a 00 10 a4 ea 00 00 8d 01 00 08 27 bd ff f0 24 e7 00 10 3c 02 00 04 00 27 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 07 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 00 20 25 ff bf 00 08 03 20 f8 09 00 e0 28 25 10 00 ff f7 df bf 00 08
+field: const6 = u32be@24 & 0xffff
+field: imm16 = u32be@64 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const6, a small constant loaded with an immediate add at byte 24; imm16, an immediate at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ConvolutionParameterfEXT at 0xd814e00 (120 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4d, __glx_RasterPos4d, __glx_Rectd, __glx_Rotated, __glx_TexCoord4d, __glx_Vertex4d
+match: 27 bd ff c0 ff b0 00 00 f7 af 00 38 f7 ae 00 30 f7 ad 00 28 f7 ac 00 20 ff b1 00 08 3c 18 00 .. 8c 11 10 14 ff bc 00 18 27 18 .. .. 03 38 e0 21 8e 31 01 14 8f 99 81 e8 8e 30 00 04 24 06 00 08 24 01 00 24 ff bf 00 10 24 02 00 .. 27 a5 00 20 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 27 a5 00 28 03 20 f8 09 26 04 00 0c 8f 99 81 e8 24 06 00 08 27 a5 00 30 03 20 f8 09 26 04 00 14 8f 99 81 e8 24 06 00 08 27 a5 00 38 03 20 f8 09 26 04 00 1c 8e 39 00 08 26 05 00 24 03 25 c8 2b 17 20 00 07 ae 25 00 04 df bf 00 10 df b0 00 00 df b1 00 08 df bc 00 18 03 e0 00 08 27 bd 00 40 8f 99 84 38 03 20 f8 09 02 20 20 25 10 00 ff f7 df bf 00 10
+field: hi7 = u32be@28 & 0xff
+field: imm10 = u32be@40 & 0xffff
+field: const18 = u32be@72 & 0xff
+shape: A 220-byte routine of 55 instructions with 5 calls, the same in every member except for the fields listed under varies.
+varies: hi7, the high half of a constant built with lui at byte 28; imm10, an immediate at byte 40; const18, a small constant loaded with an immediate add at byte 72
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4d at 0xd82705c (220 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3s, __glx_Color3us, __glx_Normal3s, __glx_RasterPos3s, __glx_TexCoord3s, __glx_Vertex3s
+match: 8c 09 10 14 8d 29 01 14 8d 28 00 04 a5 06 00 08 a5 05 00 06 a5 04 00 04 24 0a 00 .. a5 0a 00 02 24 0b 00 0c a5 0b 00 00 8d 21 00 08 27 bd ff f0 25 08 00 0c 3c 02 00 .. 00 28 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 28 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 20 20 25 ff bf 00 08 03 20 f8 09 01 00 28 25 10 00 ff f7 df bf 00 08
+field: const6 = u32be@24 & 0xff
+field: hi13 = u32be@52 & 0xff
+field: imm16 = u32be@64 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const6, a small constant loaded with an immediate add at byte 24; hi13, the high half of a constant built with lui at byte 52; imm16, an immediate at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3s at 0xd827e38 (120 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3iv, __glx_Color3uiv, __glx_Normal3iv, __glx_RasterPos3iv, __glx_TexCoord3iv, __glx_Vertex3iv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 0a 00 .. a4 aa 00 02 24 0b 00 10 a4 ab 00 00 8c 89 00 00 ac a9 00 04 8c 88 00 04 ac a8 00 08 8c 86 00 08 ac a6 00 0c 8c e1 00 08 27 bd ff f0 24 a5 00 10 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi16 = u32be@64 & 0xff
+field: imm19 = u32be@76 & 0xffff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi16, the high half of a constant built with lui at byte 64; imm19, an immediate at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3iv at 0xd827eb0 (128 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4dv, __glx_RasterPos4dv, __glx_ReferencePlaneSGIX, __glx_TexCoord4dv, __glx_Vertex4dv
+match: 27 bd ff d0 ff bf 00 10 ff b0 00 08 ff b2 00 00 3c 18 00 .. 8c 12 10 14 ff bc 00 20 27 18 .. .. 03 38 e0 21 8e 52 01 14 8f 99 81 e8 24 06 00 08 8e 50 00 04 24 01 00 24 00 80 28 25 ff b1 00 18 24 02 .. .. 00 80 88 25 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 26 25 00 08 03 20 f8 09 26 04 00 0c 8f 99 81 e8 24 06 00 08 26 25 00 10 03 20 f8 09 26 04 00 14 8f 99 81 e8 24 06 00 08 26 25 00 18 03 20 f8 09 26 04 00 1c 8e 59 00 08 26 05 00 24 03 25 c8 2b df b1 00 18 17 20 00 07 ae 45 00 04 df bf 00 10 df b2 00 00 df b0 00 08 df bc 00 20 03 e0 00 08 27 bd 00 30 8f 99 84 38 03 20 f8 09 02 40 20 25 10 00 ff f7 df bf 00 10
+field: hi4 = u32be@16 & 0xff
+field: imm7 = u32be@28 & 0xffff
+field: const16 = u32be@64 & 0xffff
+shape: A 216-byte routine of 54 instructions with 5 calls, the same in every member except for the fields listed under varies.
+varies: hi4, the high half of a constant built with lui at byte 16; imm7, an immediate at byte 28; const16, a small constant loaded with an immediate add at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4dv at 0xd8273b4 (216 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_DepthRange, __glx_EvalCoord2d, __glx_RasterPos2d, __glx_TexCoord2d, __glx_Vertex2d
+match: 27 bd ff d0 ff b0 00 00 f7 ad 00 28 f7 ac 00 20 ff b1 00 08 3c 18 00 .. 8c 11 10 14 ff bc 00 18 27 18 .. .. 03 38 e0 21 8e 31 01 14 8f 99 81 e8 8e 30 00 04 24 06 00 08 24 01 00 14 ff bf 00 10 24 02 00 .. 27 a5 00 20 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 27 a5 00 28 03 20 f8 09 26 04 00 0c 8e 39 00 08 26 05 00 14 03 25 c8 2b 17 20 00 07 ae 25 00 04 df bf 00 10 df b0 00 00 df b1 00 08 df bc 00 18 03 e0 00 08 27 bd 00 30 8f 99 84 38 03 20 f8 09 02 20 20 25 10 00 ff f7 df bf 00 10
+field: hi5 = u32be@20 & 0xff
+field: imm8 = u32be@32 & 0xffff
+field: const16 = u32be@64 & 0xff
+shape: A 172-byte routine of 43 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi5, the high half of a constant built with lui at byte 20; imm8, an immediate at byte 32; const16, a small constant loaded with an immediate add at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_DepthRange at 0xd819fac (172 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3fv, __glx_Normal3fv, __glx_RasterPos3fv, __glx_TexCoord3fv, __glx_Vertex3fv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 06 00 .. a4 a6 00 02 24 08 00 10 a4 a8 00 00 c4 82 00 00 e4 a2 00 04 c4 81 00 04 e4 a1 00 08 c4 80 00 08 e4 a0 00 0c 8c e1 00 08 27 bd ff f0 24 a5 00 10 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi16 = u32be@64 & 0xff
+field: imm19 = u32be@76 & 0xffff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi16, the high half of a constant built with lui at byte 64; imm19, an immediate at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3fv at 0xd827fa8 (128 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3dv, __glx_Normal3dv, __glx_RasterPos3dv, __glx_TexCoord3dv, __glx_Vertex3dv
+match: 27 bd ff d0 ff bf 00 10 ff b0 00 08 ff b2 00 00 3c 18 00 .. 8c 12 10 14 ff bc 00 20 27 18 .. .. 03 38 e0 21 8e 52 01 14 8f 99 81 e8 24 06 00 08 8e 50 00 04 24 01 00 1c 00 80 28 25 ff b1 00 18 24 02 00 .. 00 80 88 25 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 26 25 00 08 03 20 f8 09 26 04 00 0c 8f 99 81 e8 24 06 00 08 26 25 00 10 03 20 f8 09 26 04 00 14 8e 59 00 08 26 05 00 1c 03 25 c8 2b df b1 00 18 17 20 00 07 ae 45 00 04 df bf 00 10 df b2 00 00 df b0 00 08 df bc 00 20 03 e0 00 08 27 bd 00 30 8f 99 84 38 03 20 f8 09 02 40 20 25 10 00 ff f7 df bf 00 10
+field: hi4 = u32be@16 & 0xff
+field: imm7 = u32be@28 & 0xffff
+field: const16 = u32be@64 & 0xff
+shape: A 196-byte routine of 49 instructions with 4 calls, the same in every member except for the fields listed under varies.
+varies: hi4, the high half of a constant built with lui at byte 16; imm7, an immediate at byte 28; const16, a small constant loaded with an immediate add at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3dv at 0xd827888 (196 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3sv, __glx_Normal3sv, __glx_RasterPos3sv, __glx_TexCoord3sv, __glx_Vertex3sv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 0a 00 .. a4 aa 00 02 24 0b 00 0c a4 ab 00 00 84 89 00 00 a4 a9 00 04 84 88 00 02 a4 a8 00 06 84 86 00 04 a4 a6 00 08 8c e1 00 08 27 bd ff f0 24 a5 00 0c 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi16 = u32be@64 & 0xff
+field: imm19 = u32be@76 & 0xffff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi16, the high half of a constant built with lui at byte 64; imm19, an immediate at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3sv at 0xd827db8 (128 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_CopyColorSubTable, __glx_CopyColorTableSGI, __glx_CopyConvolutionFilter1DEXT, __glx_CopyPixels, __glx_EvalMesh2
+match: 8c 0b 10 14 8d 6b 01 14 8d 6a 00 04 ad 48 00 14 ad 47 00 10 ad 46 00 0c ad 45 00 08 ad 44 00 04 24 0c .. .. a5 4c 00 02 24 0d 00 18 a5 4d 00 00 8d 61 00 08 27 bd ff f0 25 4a 00 18 3c 02 00 .. 00 2a 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 6a 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 60 20 25 ff bf 00 08 03 20 f8 09 01 40 28 25 10 00 ff f7 df bf 00 08
+field: const8 = u32be@32 & 0xffff
+field: hi15 = u32be@60 & 0xff
+field: imm18 = u32be@72 & 0xffff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const8, a small constant loaded with an immediate add at byte 32; hi15, the high half of a constant built with lui at byte 60; imm18, an immediate at byte 72
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_CopyColorSubTable at 0xd840bb4 (128 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4sv, __glx_RasterPos4sv, __glx_TexCoord4sv, __glx_Vertex4sv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 0b 00 .. a4 ab 00 02 24 0c 00 0c a4 ac 00 00 84 8a 00 00 a4 aa 00 04 84 89 00 02 a4 a9 00 06 84 88 00 04 a4 a8 00 08 84 86 00 06 a4 a6 00 0a 8c e1 00 08 27 bd ff f0 24 a5 00 0c 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi18 = u32be@72 & 0xff
+field: imm21 = u32be@84 & 0xffff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi18, the high half of a constant built with lui at byte 72; imm21, an immediate at byte 84
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4sv at 0xd827508 (136 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4iv, __glx_RasterPos4iv, __glx_TexCoord4iv, __glx_Vertex4iv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 0b 00 .. a4 ab 00 02 24 0c 00 14 a4 ac 00 00 8c 8a 00 00 ac aa 00 04 8c 89 00 04 ac a9 00 08 8c 88 00 08 ac a8 00 0c 8c 86 00 0c ac a6 00 10 8c e1 00 08 27 bd ff f0 24 a5 00 14 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi18 = u32be@72 & 0xff
+field: imm21 = u32be@84 & 0xffff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi18, the high half of a constant built with lui at byte 72; imm21, an immediate at byte 84
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4iv at 0xd82760c (136 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4fv, __glx_RasterPos4fv, __glx_TexCoord4fv, __glx_Vertex4fv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 06 00 .. a4 a6 00 02 24 08 00 14 a4 a8 00 00 c4 83 00 00 e4 a3 00 04 c4 82 00 04 e4 a2 00 08 c4 81 00 08 e4 a1 00 0c c4 80 00 0c e4 a0 00 10 8c e1 00 08 27 bd ff f0 24 a5 00 14 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi18 = u32be@72 & 0xff
+field: imm21 = u32be@84 & 0xffff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi18, the high half of a constant built with lui at byte 72; imm21, an immediate at byte 84
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4fv at 0xd827710 (136 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_ClearDepth, __glx_EvalCoord1d, __glx_Indexd, __glx_TexCoord1d
+match: 27 bd ff d0 ff be 00 10 f7 ac 00 20 ff b0 00 00 3c 18 00 .. 8c 10 10 14 ff bc 00 18 27 18 .. .. 03 38 e0 21 8e 10 01 14 8f 99 81 e8 8e 1e 00 04 24 06 00 08 24 01 00 0c ff bf 00 08 24 02 00 .. 27 a5 00 20 a7 c2 00 02 27 c4 00 04 03 20 f8 09 a7 c1 00 00 8e 19 00 08 27 c5 00 0c 03 25 c8 2b 17 20 00 07 ae 05 00 04 df bf 00 08 df b0 00 00 df be 00 10 df bc 00 18 03 e0 00 08 27 bd 00 30 8f 99 84 38 03 20 f8 09 02 00 20 25 10 00 ff f7 df bf 00 08
+field: hi4 = u32be@16 & 0xff
+field: imm7 = u32be@28 & 0xffff
+field: const15 = u32be@60 & 0xff
+shape: A 148-byte routine of 37 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi4, the high half of a constant built with lui at byte 16; imm7, an immediate at byte 28; const15, a small constant loaded with an immediate add at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ClearDepth at 0xd818c18 (148 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_EvalCoord2dv, __glx_RasterPos2dv, __glx_TexCoord2dv, __glx_Vertex2dv
+match: 27 bd ff d0 ff b0 00 00 ff b1 00 08 8c 11 10 14 ff b5 00 18 3c 15 00 .. ff bc 00 20 26 b5 .. .. 8e 31 01 14 03 35 e0 21 8f 99 81 e8 24 06 00 08 8e 30 00 04 24 01 00 14 00 80 28 25 ff bf 00 10 24 02 00 .. 00 80 a8 25 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 26 a5 00 08 03 20 f8 09 26 04 00 0c 8e 38 00 08 26 05 00 14 03 05 c0 2b df b5 00 18 17 00 00 07 ae 25 00 04 df bf 00 10 df b0 00 00 df b1 00 08 df bc 00 20 03 e0 00 08 27 bd 00 30 8f 99 84 38 03 20 f8 09 02 20 20 25 10 00 ff f7 df bf 00 10
+field: hi5 = u32be@20 & 0xff
+field: imm7 = u32be@28 & 0xffff
+field: const16 = u32be@64 & 0xff
+shape: A 176-byte routine of 44 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi5, the high half of a constant built with lui at byte 20; imm7, an immediate at byte 28; const16, a small constant loaded with an immediate add at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord2dv at 0xd818470 (176 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_EvalCoord2fv, __glx_RasterPos2fv, __glx_TexCoord2fv, __glx_Vertex2fv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 06 00 .. a4 a6 00 02 24 08 00 0c a4 a8 00 00 c4 81 00 00 e4 a1 00 04 c4 80 00 04 e4 a0 00 08 8c e1 00 08 27 bd ff f0 24 a5 00 0c 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi14 = u32be@56 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi14, the high half of a constant built with lui at byte 56; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord2fv at 0xd818768 (120 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color4b, __glx_Color4ub, __glx_ColorMask, __glx_TextureColorMaskSGIS
+match: 8c 0a 10 14 8d 4a 01 14 8d 49 00 04 a1 27 00 07 a1 26 00 06 a1 25 00 05 a1 24 00 04 24 0b .. .. a5 2b 00 02 24 0c 00 08 a5 2c 00 00 8d 41 00 08 27 bd ff f0 25 29 00 08 3c 02 00 .. 00 29 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 49 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 40 20 25 ff bf 00 08 03 20 f8 09 01 20 28 25 10 00 ff f7 df bf 00 08
+field: const7 = u32be@28 & 0xffff
+field: hi14 = u32be@56 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const7, a small constant loaded with an immediate add at byte 28; hi14, the high half of a constant built with lui at byte 56; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4b at 0xd8271c0 (124 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_EvalCoord1fv, __glx_Indexfv, __glx_TexCoord1fv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 06 00 .. a4 a6 00 02 24 08 00 08 a4 a8 00 00 c4 80 00 00 e4 a0 00 04 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord1fv at 0xd813c8c (112 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_RasterPos2sv, __glx_TexCoord2sv, __glx_Vertex2sv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 09 00 .. a4 a9 00 02 24 0a 00 08 a4 aa 00 00 84 88 00 00 a4 a8 00 04 84 86 00 02 a4 a6 00 06 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 04 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_RasterPos2sv at 0xd812130 (120 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_RasterPos2iv, __glx_TexCoord2iv, __glx_Vertex2iv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 09 00 .. a4 a9 00 02 24 0a 00 0c a4 aa 00 00 8c 88 00 00 ac a8 00 04 8c 86 00 04 ac a6 00 08 8c e1 00 08 27 bd ff f0 24 a5 00 0c 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi14 = u32be@56 & 0xff
+field: imm17 = u32be@68 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi14, the high half of a constant built with lui at byte 56; imm17, an immediate at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_RasterPos2iv at 0xd828590 (120 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_RasterPos2s, __glx_TexCoord2s, __glx_Vertex2s
+match: 8c 08 10 14 8d 08 01 14 8d 07 00 04 a4 e5 00 06 a4 e4 00 04 24 09 00 .. a4 e9 00 02 24 0a 00 08 a4 ea 00 00 8d 01 00 08 27 bd ff f0 24 e7 00 08 3c 02 00 .. 00 27 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 07 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 00 20 25 ff bf 00 08 03 20 f8 09 00 e0 28 25 10 00 ff f7 df bf 00 08
+field: const5 = u32be@20 & 0xff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 116-byte routine of 29 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const5, a small constant loaded with an immediate add at byte 20; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_RasterPos2s at 0xd82851c (116 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_DepthMask, __glx_EdgeFlag, __glx_Indexub
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 a0 a4 00 04 24 06 00 .. a4 a6 00 02 24 08 00 08 a4 a8 00 00 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const4 = u32be@16 & 0xff
+field: hi11 = u32be@44 & 0xff
+field: imm14 = u32be@56 & 0xffff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const4, a small constant loaded with an immediate add at byte 16; hi11, the high half of a constant built with lui at byte 44; imm14, an immediate at byte 56
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_DepthMask at 0xd818e5c (108 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3b, __glx_Color3ub, __glx_Normal3b
+match: 8c 09 10 14 8d 29 01 14 8d 28 00 04 a1 06 00 06 a1 05 00 05 a1 04 00 04 24 0a 00 .. a5 0a 00 02 24 0b 00 08 a5 0b 00 00 8d 21 00 08 27 bd ff f0 25 08 00 08 3c 02 00 02 00 28 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 28 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 20 20 25 ff bf 00 08 03 20 f8 09 01 00 28 25 10 00 ff f7 df bf 00 08
+field: const6 = u32be@24 & 0xff
+field: imm16 = u32be@64 & 0xffff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const6, a small constant loaded with an immediate add at byte 24; imm16, an immediate at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3b at 0xd827a90 (120 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Indexsv, __glx_TexCoord1sv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 08 00 .. a4 a8 00 02 24 09 00 08 a4 a9 00 00 84 86 00 00 a4 a6 00 04 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Indexsv at 0xd828d90 (112 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Indexs, __glx_TexCoord1s
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 a4 a4 00 04 24 06 00 .. a4 a6 00 02 24 08 00 08 a4 a8 00 00 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const4 = u32be@16 & 0xff
+field: hi11 = u32be@44 & 0xff
+field: imm14 = u32be@56 & 0xffff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const4, a small constant loaded with an immediate add at byte 16; hi11, the high half of a constant built with lui at byte 44; imm14, an immediate at byte 56
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Indexs at 0xd828e00 (108 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Indexiv, __glx_TexCoord1iv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 08 00 .. a4 a8 00 02 24 09 00 08 a4 a9 00 00 8c 86 00 00 ac a6 00 04 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Indexiv at 0xd828e6c (112 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_CopyTexImage2DEXT, __glx_CopyTexSubImage2DEXT
+match: 8c 0e 10 14 8d ce 01 14 8d cd 00 04 ad ab 00 20 ad aa 00 1c ad a9 00 18 ad a8 00 14 ad a7 00 10 ad a6 00 0c ad a5 00 08 ad a4 00 04 24 0f 10 .. a5 af 00 02 24 18 00 24 a5 b8 00 00 8d c1 00 08 27 bd ff f0 25 ad 00 24 3c 02 00 04 00 2d 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad cd 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 c0 20 25 ff bf 00 08 03 20 f8 09 01 a0 28 25 10 00 ff f7 df bf 00 08
+field: const11 = u32be@44 & 0xff
+field: imm21 = u32be@84 & 0xffff
+shape: A 140-byte routine of 35 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const11, a small constant loaded with an immediate add at byte 44; imm21, an immediate at byte 84
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_CopyTexImage2DEXT at 0xd813e0c (140 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_CopyConvolutionFilter2DEXT, __glx_CopyTexSubImage1DEXT
+match: 8c 0c 10 14 8d 8c 01 14 8d 8b 00 04 ad 69 00 18 ad 68 00 14 ad 67 00 10 ad 66 00 0c ad 65 00 08 ad 64 00 04 24 0d 10 .. a5 6d 00 02 24 0e 00 1c a5 6e 00 00 8d 81 00 08 27 bd ff f0 25 6b 00 1c 3c 02 00 04 00 2b 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ad 8b 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 01 80 20 25 ff bf 00 08 03 20 f8 09 01 60 28 25 10 00 ff f7 df bf 00 08
+field: const9 = u32be@36 & 0xff
+field: imm19 = u32be@76 & 0xffff
+shape: A 132-byte routine of 33 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const9, a small constant loaded with an immediate add at byte 36; imm19, an immediate at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_CopyConvolutionFilter2DEXT at 0xd814ac4 (132 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_DetailTexFuncSGIS, __glx_SharpenTexFuncSGIS
+match: 27 bd ff d0 ff bf 00 20 ff b0 00 10 8c 10 10 14 00 c0 48 25 00 a0 50 25 ff bc 00 18 00 a5 08 21 3c 18 00 04 8e 10 01 14 00 80 40 25 27 18 .. .. ff b0 00 08 03 38 e0 21 04 20 00 17 8e 10 00 04 ae 0a 00 08 24 1f 08 .. a6 1f 00 02 24 1f ff fc 00 c0 28 25 00 0a c0 c0 8f 99 81 e8 ae 08 00 04 03 00 30 25 27 18 00 0f 03 1f c0 24 ff b8 00 00 26 04 00 0c 03 20 f8 09 a6 18 00 00 df a1 00 08 df a3 00 00 8c 22 00 08 00 70 80 21 00 50 10 2b 14 40 00 06 ac 30 00 04 df bf 00 20 df b0 00 10 df bc 00 18 03 e0 00 08 27 bd 00 30 8f 99 84 38 df a4 00 08 03 20 f8 09 02 00 28 25 10 00 ff f7 df bf 00 20
+field: imm11 = u32be@44 & 0xffff
+field: const17 = u32be@68 & 0xff
+shape: A 196-byte routine of 49 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm11, an immediate at byte 44; const17, a small constant loaded with an immediate add at byte 68
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_DetailTexFuncSGIS at 0xd815168 (196 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Frustum, __glx_Ortho
+match: 27 bd ff b0 ff b0 00 00 f7 b1 00 48 f7 b0 00 40 f7 af 00 38 f7 ae 00 30 f7 ad 00 28 f7 ac 00 20 ff b1 00 08 3c 18 00 03 8c 11 10 14 ff bc 00 18 27 18 .. .. 03 38 e0 21 8e 31 01 14 8f 99 81 e8 8e 30 00 04 24 06 00 08 24 01 00 34 ff bf 00 10 24 02 00 .. 27 a5 00 20 a6 02 00 02 26 04 00 04 03 20 f8 09 a6 01 00 00 8f 99 81 e8 24 06 00 08 27 a5 00 28 03 20 f8 09 26 04 00 0c 8f 99 81 e8 24 06 00 08 27 a5 00 30 03 20 f8 09 26 04 00 14 8f 99 81 e8 24 06 00 08 27 a5 00 38 03 20 f8 09 26 04 00 1c 8f 99 81 e8 24 06 00 08 27 a5 00 40 03 20 f8 09 26 04 00 24 8f 99 81 e8 24 06 00 08 27 a5 00 48 03 20 f8 09 26 04 00 2c 8e 39 00 08 26 05 00 34 03 25 c8 2b 17 20 00 07 ae 25 00 04 df bf 00 10 df b0 00 00 df b1 00 08 df bc 00 18 03 e0 00 08 27 bd 00 50 8f 99 84 38 03 20 f8 09 02 20 20 25 10 00 ff f7 df bf 00 10
+field: imm12 = u32be@48 & 0xffff
+field: const20 = u32be@80 & 0xff
+shape: A 268-byte routine of 67 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: imm12, an immediate at byte 48; const20, a small constant loaded with an immediate add at byte 80
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Frustum at 0xd819ea0 (268 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_Color3bv, __glx_Normal3bv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 0a 00 .. a4 aa 00 02 24 0b 00 08 a4 ab 00 00 80 89 00 00 a0 a9 00 04 80 88 00 01 a0 a8 00 05 80 86 00 02 a0 a6 00 06 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 02 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: imm19 = u32be@76 & 0xffff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; imm19, an immediate at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3bv at 0xd827a10 (128 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_EdgeFlagv, __glx_Indexubv
+match: 8c 07 10 14 8c e7 01 14 8c e5 00 04 24 08 00 .. a4 a8 00 02 24 09 00 08 a4 a9 00 00 90 86 00 00 a0 a6 00 04 8c e1 00 08 27 bd ff f0 24 a5 00 08 3c 02 00 .. 00 25 08 2b ff bc 00 00 24 42 .. .. 03 22 e0 21 14 20 00 04 ac e5 00 04 df bc 00 00 03 e0 00 08 27 bd 00 10 8f 99 84 38 ff bf 00 08 03 20 f8 09 00 e0 20 25 10 00 ff f8 df bf 00 08
+field: const3 = u32be@12 & 0xff
+field: hi12 = u32be@48 & 0xff
+field: imm15 = u32be@60 & 0xffff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: const3, a small constant loaded with an immediate add at byte 12; hi12, the high half of a constant built with lui at byte 48; imm15, an immediate at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EdgeFlagv at 0xd8289a8 (112 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glx_PixelMapfv, __glx_PixelMapuiv
+match: 27 bd ff b0 ff bf 00 38 ff b1 00 28 ff b0 00 20 8c 10 10 14 ff b3 00 18 24 0b 00 .. 3c 01 00 02 8e 10 01 14 00 a0 98 25 ff bc 00 30 24 21 .. .. 03 21 e0 21 04 a0 00 2c 8e 11 00 04 8e 18 00 d8 13 00 00 21 ff b2 00 40 8e 19 01 0c 00 05 90 80 24 18 ff fc ff b2 00 00 26 52 00 0f 02 58 90 24 03 32 c8 2a ff a4 00 10 17 20 00 38 ff a6 00 08 00 12 cc 3c 8e 18 00 0c 00 19 cc 3f 02 39 c8 21 03 19 c0 2b 17 00 00 25 8f 99 84 38 ae 33 00 08 df a6 00 00 df a5 00 08 a6 2b 00 02 8f 99 81 e8 df bf 00 10 ae 3f 00 04 26 24 00 0c 03 20 f8 09 a6 32 00 00 8e 01 00 08 02 51 88 21 00 31 08 2b 14 20 00 1c ae 11 00 04 df b3 00 18 df b0 00 20 df bf 00 38 df b2 00 40 df b1 00 28 df bc 00 30 03 e0 00 08 27 bd 00 50 8e 02 00 b0 14 40 ff f6 ff b2 00 40 df bc 00 30 24 03 05 01 ae 03 00 b0 df b0 00 20 03 e0 f8 25 02 40 90 25 df b1 00 28 df b3 00 18 03 e0 00 08 27 bd 00 50 02 00 20 25 03 20 f8 09 02 20 28 25 24 0b 00 .. 10 00 ff d7 00 40 88 25 8f 99 84 38 02 00 20 25 03 20 f8 09 02 20 28 25 10 00 ff e1 df b3 00 18 8f 99 84 38 02 00 20 25 03 20 f8 09 02 20 28 25 ac 53 00 0c df a8 00 00 df a7 00 08 24 0a 00 .. ac 4a 00 04 8f 99 84 3c 26 49 00 04 ac 49 00 00 00 40 28 25 24 06 00 10 df ab 00 10 02 00 20 25 03 20 f8 09 ac 4b 00 08 10 00 ff cd df b3 00 18
+field: const6 = u32be@24 & 0xff
+field: imm11 = u32be@44 & 0xffff
+field: const74 = u32be@296 & 0xff
+field: const90 = u32be@360 & 0xff
+shape: A 412-byte routine of 103 instructions with 5 calls, the same in every member except for the fields listed under varies.
+varies: const6, a small constant loaded with an immediate add at byte 24; imm11, an immediate at byte 44; const74, a small constant loaded with an immediate add at byte 296; const90, a small constant loaded with an immediate add at byte 360
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer`, `memcpy`, `__glXFlushRenderBuffer`, `__glXFlushRenderBuffer`, `__glXSendLargeCommand` (`<cmd>` is the command name of the member). Representative member __glx_PixelMapfv at 0xd8294e8 (412 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM32/libGL.so
+members: __glXColorTableParameterivSGI_size, __glXConvolutionParameterivEXT_size, __glXFogfv_size, __glXLightModeliv_size, __glXLightiv_size, __glXMaterialiv_size, __glXPixelTransformParameterivSGI_size, __glXSpriteParameterivSGIX_size, __glXTexEnviv_size, __glXTexGenfv_size, __glXTexGeniv_size, __glXTexParameteriv_size
+match: 3c 01 00 .. 27 bd ff f0 24 21 .. .. ff bc 00 08 03 21 e0 21 8f 99 83 .. ff bf 00 00 03 20 f8 09 00 00 00 00 df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
+field: hi0 = u32be@0 & 0xff
+field: imm2 = u32be@8 & 0xffff
+field: slot5 = u32be@20 & 0xff
+shape: A 52-byte routine of 13 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm2, an immediate at byte 8; slot5, the global offset table slot loaded at byte 20
+role: Inferred. Forwarder for the byte-count routine of one GL parameter command: it makes one call through the global offset table, to the size routine `__glXColorTableParameterfvSGI_size` for `__glXColorTableParameterivSGI_size`, passing its own argument unchanged and returning that result. The callee is a size routine of a related command in every member. Representative member __glXColorTableParameterivSGI_size at 0xd8260ac (52 bytes); 12 members share this body. No hardware access.
+```

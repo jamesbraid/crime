@@ -2533,20 +2533,6 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x200a388 targets 0x200a338 and is always taken.
   The return at 0x200a370 has v0 = one of 0x9de8, ret(SetOneControl).
 
-## One-control wrapper family
-
-```family
-binaries: usr/lib64/libXsgivc.so
-members: XSGIvc*
-match: 3c 01 00 01 67 bd ff f0 24 21 .. .. ff bc 00 08 03 21 e0 2d df 99 80 20 ff bf 00 00 24 1f .. .. 03 3f c8 2d 00 e0 40 25 04 13 .. .. 24 07 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 67 bd 00 10
-field: gp_disp = u32be@8 & 0xffff
-field: helper = u32be@28 & 0xffff
-field: branch = u32be@40 & 0xffff
-field: control = u32be@44 & 0xff
-shape: Sets gp from t9, builds the address of a shared routine from a global offset table base plus an offset, moves the fourth argument into a4, loads a control number into a3 and branches to the routine with a link.
-varies: gp_disp, the gp displacement; helper, the offset that picks which of the two shared routines is called; branch, the branch distance where the build has one; control, the control number loaded into a3.
-role: Established. Thin wrapper for one video output attribute of the X video-control library. The Set names jump to the shared routine SetOneControl (0x2009730) and the Query names to QueryOneControl (0x2009250), with a fixed control number in a3 and the caller's fourth argument passed on: 6 for OutputPedestal, 7 for OutputPhaseH, 8 for OutputPhaseSCH, 9 for OutputPhaseV, 10 for ChannelGammaMap and 11 for OutputBlanking, the same numbers in both directions. Representative member XSGIvcSetOutputPedestal at 0x2003940. No hardware access.
-```
 
 - `_stub` in `usr/lib64/libXsgivc.so` at 0x2003120 (n64).
   Evidence grade: inferred.
@@ -2571,3 +2557,30 @@ role: Established. Thin wrapper for one video output attribute of the X video-co
   The `jalr` at 0x200321c calls (unnamed) [0xfb6032c] with a0=?, a1=?, a2=?, a3=?.
   The `jalr` at 0x200322c calls (unnamed) [0xfb6032c] with a0=?, a1=?, a2=?, a3=?.
   The `jalr` at 0x200323c calls (unnamed) [0xfb6032c] with a0=?, a1=?, a2=?, a3=?.
+
+
+## Byte-checked families
+
+```family
+binaries: usr/lib64/libXsgivc.so
+members: XSGIvcQueryChannelGammaMap, XSGIvcQueryOutputBlanking, XSGIvcQueryOutputPedestal, XSGIvcQueryOutputPhaseH, XSGIvcQueryOutputPhaseSCH, XSGIvcQueryOutputPhaseV
+match: 3c 01 00 01 67 bd ff f0 24 21 .. .. ff bc 00 08 03 21 e0 2d df 99 80 20 ff bf 00 00 24 1f 92 50 03 3f c8 2d 00 e0 40 25 04 13 .. .. 24 07 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 67 bd 00 10
+field: imm2 = u32be@8 & 0xffff
+field: branch10 = u32be@40 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 64-byte routine of 16 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: imm2, an immediate at byte 8; branch10, a branch distance at byte 40; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Thin wrapper for one video output attribute of the X video-control library: it calls the shared routine SetOneControl (Set names) or QueryOneControl (Query names), passing a fixed control number in a3 (6 pedestal, 7 horizontal phase, 8 subcarrier phase, 9 vertical phase, 10 gamma map, 11 blanking) and the caller's fourth argument. Representative member XSGIvcQueryChannelGammaMap at 0x20086c0 (64 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/lib64/libXsgivc.so
+members: XSGIvcSetChannelGammaMap, XSGIvcSetOutputBlanking, XSGIvcSetOutputPedestal, XSGIvcSetOutputPhaseH, XSGIvcSetOutputPhaseSCH, XSGIvcSetOutputPhaseV
+match: 3c 01 00 01 67 bd ff f0 24 21 .. .. ff bc 00 08 03 21 e0 2d df 99 80 20 ff bf 00 00 24 1f 97 30 03 3f c8 2d 00 e0 40 25 04 13 .. .. 24 07 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 67 bd 00 10
+field: imm2 = u32be@8 & 0xffff
+field: branch10 = u32be@40 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 64-byte routine of 16 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: imm2, an immediate at byte 8; branch10, a branch distance at byte 40; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Thin wrapper for one video output attribute of the X video-control library: it calls the shared routine SetOneControl (Set names) or QueryOneControl (Query names), passing a fixed control number in a3 (6 pedestal, 7 horizontal phase, 8 subcarrier phase, 9 vertical phase, 10 gamma map, 11 blanking) and the caller's fourth argument. Representative member XSGIvcSetChannelGammaMap at 0x2006050 (64 bytes); 6 members share this body. No hardware access.
+```

@@ -5207,16 +5207,6 @@ One entry per routine, filed here from the reading batches by binary.
   It occupies 20 bytes.
   The return at 0xa00247d4 has v0 = ?.
 
-## Empty routines
-
-```family
-binaries: sbin/stand/symmon.IP32
-members: sigignore, flashFlush, check_gpdas
-match: 03 e0 00 08 00 00 00 00
-shape: Two words: jump to the return address and an empty delay slot.
-varies: Nothing; all eight bytes are fixed.
-role: Established. Returns at once with no register or memory change, so the caller's argument registers and v0 are untouched. Inferred: each is a hook or stub of the debugger that has no work to do on this board. Representative member sigignore at 0xa00249d8, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
-```
 
 - `_r4600sc_enable_scache` in `sbin/stand/symmon.IP32` at 0xa002169c (n32).
   Evidence grade: inferred.
@@ -5232,3 +5222,15 @@ role: Established. Returns at once with no register or memory change, so the cal
   The `bne` branch at 0xa002170c targets 0xa002182c, is taken when (t2(?) & 0x1000) != 0, and falls through when (t2(?) & 0x1000) == 0.
   The return at 0xa0021838 has v0 = ?.
   The instructions from 0xa002173c to 0xa0021828 are not reached by any path from the entry, and their branches are not listed.
+
+
+## Byte-checked families
+
+```family
+binaries: sbin/stand/symmon.IP32
+members: _init_mbufs, _init_sockets, _m_freem, businfo, check_gpdas, cpu_reset, dump_gpda, exceptnorm, exceptutlb, flashFlush, freesplock, guiCheckMouse, initGfxGui, initlock, initnlock, load_init, logoOff, run_cached, scsiinit, sigignore, txSetJumpbuf, txSetString
+match: 03 e0 00 08 00 00 00 00
+shape: A 8-byte routine of 2 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: Nothing; all bytes are fixed.
+role: Inferred. Returns at once with no register or memory change: the first word is the jump to ra (0x03e00008) and the delay slot is zero, so each member is 8 bytes. The slot is one the build fills with an empty routine, such as an extension entry point this board does not implement or an empty hook. Representative member _init_mbufs at 0xa001bec4 (8 bytes); 22 members share this body. No hardware access.
+```

@@ -19354,27 +19354,593 @@ One entry per routine, filed here from the reading batches by binary.
   The `beql` branch at 0xd841154 targets 0xd84116c, is taken when v0(=[[[[0x1014]+276]+216]+124]) == 0, and falls through when v0(=[[[[0x1014]+276]+216]+124]) != 0; its branch-likely delay slot `lw ra,28(sp)` at 0xd841158 runs only when taken and is annulled on fall-through.
   The return at 0xd841174 has v0 = one of ?, [[[[0x1014]+276]+216]+124], ret(?).
 
-## Render-command encoder family
+
+## Byte-checked families
 
 ```family
-admit: binary
 binaries: usr/gfx/arch/IP32CRM/libGL.so
-members: __glx_Vertex4sv, __glx_ClipPlane, __glx_PolygonMode, __glx_Vertex4s, __glx_Vertex4iv, __glx_Vertex4i, __glx_ColorMaterial, __glx_PointSize, __glx_InitNames, __glx_LoadName, __glx_Fogf, __glx_CullFace, __glx_Vertex4fv, __glx_TexParameterf, __glx_TexParameterfv, __glx_TexParameteri, __glx_TexParameteriv, __glx_TexGeni, __glx_ShadeModel, __glx_PassThrough, __glx_Vertex4f, __glx_Scissor, __glx_Vertex4dv, __glx_PopName, __glx_Vertex4d, __glx_Fogfv, __glx_LightModelf, __glx_Materialfv, __glx_Lightiv, __glx_Lighti, __glx_Lightfv, __glx_TexEnvfv, __glx_Materialf, __glx_LineWidth, __glx_LineStipple, __glx_LightModeliv, __glx_LightModeli, __glx_LightModelfv, __glx_TexEnvf, __glx_TexEnvi, __glx_Lightf, __glx_Hint, __glx_TexGeniv, __glx_FrontFace, __glx_Fogiv, __glx_Fogi, __glx_Materialiv, __glx_TexEnviv, __glx_TexGend, __glx_TexGendv, __glx_TexGenf, __glx_TexGenfv, __glx_Materiali, __glx_Vertex3d, __glx_TexCoord1d, __glx_Rectsv, __glx_Rects, __glx_Rectiv, __glx_Rectdv, __glx_Rectf, __glx_Rectfv, __glx_Recti, __glx_TexCoord1dv, __glx_TexCoord2dv, __glx_TexCoord2d, __glx_TexCoord1sv, __glx_TexCoord1s, __glx_TexCoord1f, __glx_TexCoord1fv, __glx_TexCoord1i, __glx_TexCoord1iv, __glx_Rectd, __glx_RasterPos3s, __glx_RasterPos3iv, __glx_RasterPos3i, __glx_RasterPos3fv, __glx_RasterPos2sv, __glx_RasterPos3d, __glx_RasterPos3dv, __glx_RasterPos3f, __glx_RasterPos3sv, __glx_RasterPos4sv, __glx_RasterPos4s, __glx_RasterPos4iv, __glx_RasterPos4i, __glx_RasterPos4d, __glx_RasterPos4dv, __glx_RasterPos4f, __glx_RasterPos4fv, __glx_TexCoord2f, __glx_Vertex2iv, __glx_Vertex2i, __glx_Vertex2fv, __glx_Vertex2f, __glx_TexCoord4s, __glx_TexCoord4sv, __glx_Vertex2d, __glx_Vertex2dv, __glx_Vertex2s, __glx_Vertex3sv, __glx_Vertex3s, __glx_Vertex3iv, __glx_Vertex3i, __glx_Vertex2sv, __glx_Vertex3dv, __glx_Vertex3f, __glx_Vertex3fv, __glx_TexCoord4iv, __glx_TexCoord3f, __glx_TexCoord3dv, __glx_TexCoord3d, __glx_TexCoord2sv, __glx_TexCoord2fv, __glx_TexCoord2i, __glx_TexCoord2iv, __glx_TexCoord2s, __glx_TexCoord3fv, __glx_TexCoord4dv, __glx_TexCoord4f, __glx_TexCoord4fv, __glx_TexCoord4i, __glx_TexCoord4d, __glx_TexCoord3i, __glx_TexCoord3iv, __glx_TexCoord3s, __glx_TexCoord3sv, __glx_EvalCoord1fv, __glx_CopyTexSubImage2DEXT, __glx_CopyTexSubImage1DEXT, __glx_CopyTexImage2DEXT, __glx_CopyTexImage1DEXT, __glx_CopyColorTableSGI, __glx_ColorTableParameterivSGI, __glx_CopyTexSubImage3DEXT, __glx_ColorTableParameterfvSGI, __glx_CopyConvolutionFilter2DEXT, __glx_CopyConvolutionFilter1DEXT, __glx_ConvolutionParameterivEXT, __glx_ConvolutionParameteriEXT, __glx_ConvolutionParameterfvEXT, __glx_ConvolutionParameterfEXT, __glx_TagSampleBufferSGIX, __glx_HistogramEXT, __glx_PrioritizeTexturesEXT, __glx_BindTextureEXT, __glx_SharpenTexFuncSGIS, __glx_DetailTexFuncSGIS, __glx_ResetMinmaxEXT, __glx_ResetHistogramEXT, __glx_MinmaxEXT, __glx_SamplePatternSGIS, __glx_EvalCoord2d, __glx_EvalCoord1f, __glx_EvalCoord1dv, __glx_EvalCoord1d, __glx_MapGrid2f, __glx_MapGrid2d, __glx_MapGrid1f, __glx_EvalCoord2dv, __glx_AlphaFunc, __glx_EvalPoint2, __glx_EvalMesh2, __glx_EvalPoint1, __glx_EvalMesh1, __glx_EvalCoord2fv, __glx_EvalCoord2f, __glx_MapGrid1d, __glx_ClearStencil, __glx_ClearColor, __glx_ClearIndex, __glx_ClearAccum, __glx_Clear, __glx_DrawBuffer, __glx_PushName, __glx_ClearDepth, __glx_PushAttrib, __glx_PopAttrib, __glx_Accum, __glx_IndexMask, __glx_DepthMask, __glx_ColorMask, __glx_StencilMask, __glx_BlendFunc, __glx_Scaled, __glx_Rotatef, __glx_Rotated, __glx_PushMatrix, __glx_PopMatrix, __glx_Ortho, __glx_MultMatrixd, __glx_Scalef, __glx_SampleMaskSGIS, __glx_PolygonOffsetEXT, __glx_BlendEquationEXT, __glx_BlendColorEXT, __glx_Viewport, __glx_Translatef, __glx_Translated, __glx_MultMatrixf, __glx_PixelTransferi, __glx_PixelTransferf, __glx_PixelZoom, __glx_DepthFunc, __glx_StencilOp, __glx_StencilFunc, __glx_LogicOp, __glx_ReadBuffer, __glx_MatrixMode, __glx_LoadMatrixd, __glx_LoadMatrixf, __glx_LoadIdentity, __glx_Frustum, __glx_DepthRange, __glx_CopyPixels, __glx_Indexdv, __glx_Color4d, __glx_Color4bv, __glx_Color4b, __glx_Color3usv, __glx_Color3us, __glx_Color3uiv, __glx_Color4dv, __glx_Color4ub, __glx_Color4sv, __glx_Color4s, __glx_Color4iv, __glx_Color4i, __glx_Color4fv, __glx_Color4f, __glx_Color3ui, __glx_Color3dv, __glx_Color3d, __glx_Color3bv, __glx_Color3b, __glx_Begin, __glx_ListBase, __glx_CallList, __glx_Color3f, __glx_Color3ubv, __glx_Color3ub, __glx_Color3sv, __glx_Color3s, __glx_Color3iv, __glx_Color3i, __glx_Color3fv, __glx_Color4ubv, __glx_Normal3s, __glx_Normal3iv, __glx_Normal3i, __glx_Normal3fv, __glx_Normal3f, __glx_Normal3dv, __glx_Normal3d, __glx_Normal3sv, __glx_RasterPos2s, __glx_RasterPos2iv, __glx_RasterPos2i, __glx_RasterPos2fv, __glx_RasterPos2f, __glx_RasterPos2dv, __glx_RasterPos2d, __glx_Normal3bv, __glx_End, __glx_EdgeFlagv, __glx_EdgeFlag, __glx_Color4usv, __glx_Color4us, __glx_Color4uiv, __glx_Color4ui, __glx_Indexd, __glx_Normal3b, __glx_Indexsv, __glx_Indexs, __glx_Indexiv, __glx_Indexi, __glx_Indexfv, __glx_Indexf, __glx_TexSubImage3D4DEXT, __glx_DrawPixels, __glx_TexImage3D4D, __glx_ColorTableSGI, __glx_SeparableFilter2DEXT, __glx_TexImage2D, __glx_PixelMapuiv, __glx_PixelMapfv, __glx_Map2f, __glx_Map2d, __glx_Map1f, __glx_Map1d, __glx_CallLists, __glx_PixelMapusv, __glx_TexImage1D, __glx_Bitmap, __glx_PolygonStipple, __glx_Disable, __glx_Enable, __glx_ColorSubTable, __glx_PolygonOffset, __glx_Indexub, __glx_Indexubv, __glx_PixelTexGenSGIX, __glx_SpriteParameterfSGIX, __glx_SpriteParameterfvSGIX, __glx_SpriteParameteriSGIX, __glx_SpriteParameterivSGIX, __glx_TexFilterFuncSGIS, __glx_PointParameterfSGIS, __glx_PointParameterfvSGIS, __glx_FogFuncSGIS, __glx_ReadInstrumentsSGIX, __glx_StartInstrumentsSGIX, __glx_StopInstrumentsSGIX, __glx_ReferencePlaneSGIX, __glx_FrameZoomSGIX, __glx_CopyColorSubTable, __glx_TextureColorMaskSGIS
-read: __glx_Begin in usr/gfx/arch/IP32CRM/libGL.so at 0xd829abc; __glx_Accum in usr/gfx/arch/IP32CRM/libGL.so at 0xd81d554; __glx_Fogfv in usr/gfx/arch/IP32CRM/libGL.so at 0xd8139dc; __glx_Vertex3f in usr/gfx/arch/IP32CRM/libGL.so at 0xd816cb4; __glx_LoadName in usr/gfx/arch/IP32CRM/libGL.so at 0xd813048
-cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
-role: Established. Client-side encoder for one GLX render command: it reads the current context from the fixed word at 0x1014, takes the render buffer descriptor at offset 276 of it, and at the buffer's write pointer (offset 4 of the descriptor) stores a halfword length at offset 0 and a halfword opcode at offset 2, then the command's arguments (for vector commands, a memcpy of the array after sizing it with the matching size routine). It advances the write pointer by the rounded length and, when the pointer passes the limit at offset 8 of the descriptor, calls __glXFlushRenderBuffer. The opcodes read (Begin 4, Vertex3f 70, Fogfv 81, LoadName 122, Accum 137) are the render-request numbers of the published GLX protocol encoding. Members listed here pass a mechanical check for both halfword stores and the flush call; the Get, Gen, Delete and Is commands, which wait for a reply, are not listed. No hardware access.
+members: __glx_Begin, __glx_BlendEquationEXT, __glx_CallList, __glx_Clear, __glx_ClearStencil, __glx_CullFace, __glx_DepthFunc, __glx_DrawBuffer, __glx_EvalPoint1, __glx_FrameZoomSGIX, __glx_FrontFace, __glx_IndexMask, __glx_Indexi, __glx_ListBase, __glx_LoadName, __glx_LogicOp, __glx_MatrixMode, __glx_PixelTexGenSGIX, __glx_PushAttrib, __glx_PushName, __glx_ReadBuffer, __glx_ReadInstrumentsSGIX, __glx_ResetHistogramEXT, __glx_ResetMinmaxEXT, __glx_SamplePatternSGIS, __glx_ShadeModel, __glx_StencilMask, __glx_StopInstrumentsSGIX, __glx_TexCoord1i
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 .. .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 ac a4 00 04 8c d9 00 08 24 a5 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xffff
+shape: A 116-byte routine of 29 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Begin at 0xd829abc (116 bytes); 29 members share this body. No hardware access.
 ```
 
-## Size-routine forwarder family
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_ColorTableParameterfvSGI, __glx_ColorTableParameterivSGI, __glx_ConvolutionParameterfvEXT, __glx_ConvolutionParameterivEXT, __glx_Lightfv, __glx_Lightiv, __glx_Materialfv, __glx_Materialiv, __glx_TexEnvfv, __glx_TexEnviv, __glx_TexGendv, __glx_TexGenfv, __glx_TexGeniv, __glx_TexParameterfv, __glx_TexParameteriv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 83 .. af bf 00 1c af a4 00 30 af bc 00 18 af b0 00 14 af a5 00 34 af a6 00 38 03 20 f8 09 00 a0 20 25 00 02 30 .. 8c 0e 10 14 24 c8 00 0f 24 01 ff fc 01 01 40 24 af a8 00 20 8d d0 01 14 8f bc 00 18 24 0f .. .. 8e 07 00 04 a4 e8 00 00 a4 ef 00 02 8f b8 00 30 24 e4 00 0c ac f8 00 04 8f b9 00 34 ac f9 00 08 8f 99 81 e4 8f a5 00 38 af a7 00 28 03 20 f8 09 00 00 00 00 8f a7 00 28 8f a9 00 20 8e 0a 00 08 8f bc 00 18 00 e9 38 21 01 47 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: slot4 = u32be@16 & 0xff
+field: w13 = u32be@52 & 0xff
+field: const21 = u32be@84 & 0xffff
+shape: A 216-byte routine of 54 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; slot4, the global offset table slot loaded at byte 16; w13, an instruction field at byte 52; const21, a small constant loaded with an immediate add at byte 84
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glX<cmd>_size`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ColorTableParameterfvSGI at 0xd818920 (216 bytes); 15 members share this body. No hardware access.
+```
 
 ```family
 binaries: usr/gfx/arch/IP32CRM/libGL.so
-members: __glX*_size
+members: __glx_Color3i, __glx_Color3ui, __glx_ConvolutionParameteriEXT, __glx_EvalMesh1, __glx_Lighti, __glx_Materiali, __glx_Normal3i, __glx_RasterPos3i, __glx_StencilFunc, __glx_StencilOp, __glx_TexCoord3i, __glx_TexEnvi, __glx_TexGeni, __glx_TexParameteri, __glx_Vertex3i
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 8d d0 01 14 24 0f 00 10 24 18 .. .. 8e 07 00 04 a4 ef 00 00 a4 f8 00 02 ac e4 00 04 ac e5 00 08 ac e6 00 0c 8e 19 00 08 24 e7 00 10 ae 07 00 04 03 27 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const10 = u32be@40 & 0xffff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const10, a small constant loaded with an immediate add at byte 40
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3i at 0xd829f70 (136 bytes); 15 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_BindTextureEXT, __glx_BlendFunc, __glx_ColorMaterial, __glx_EvalPoint2, __glx_Fogi, __glx_Hint, __glx_LightModeli, __glx_PixelTransferi, __glx_PolygonMode, __glx_RasterPos2i, __glx_SpriteParameteriSGIX, __glx_TexCoord2i, __glx_Vertex2i
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c7 01 14 24 0f 00 0c 24 18 .. .. 8c e6 00 04 a4 cf 00 00 a4 d8 00 02 ac c4 00 04 ac c5 00 08 8c f9 00 08 24 c6 00 0c ac e6 00 04 03 26 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 00 e0 20 25 00 c0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xffff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_BindTextureEXT at 0xd818fd8 (124 bytes); 13 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_End, __glx_InitNames, __glx_LoadIdentity, __glx_PopAttrib, __glx_PopMatrix, __glx_PopName, __glx_PushMatrix, __glx_StartInstrumentsSGIX, __glx_TagSampleBufferSGIX
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c4 01 14 24 0f 00 04 24 18 .. .. 8c 85 00 04 a4 af 00 00 a4 b8 00 02 8c 99 00 08 24 a5 00 04 ac 85 00 04 03 25 08 2b 50 20 00 06 8f bf 00 1c 8f 99 84 38 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xffff
+shape: A 108-byte routine of 27 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_End at 0xd82aaa8 (108 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_BlendColorEXT, __glx_ClearAccum, __glx_ClearColor, __glx_Color4f, __glx_RasterPos4f, __glx_Rectf, __glx_Rotatef, __glx_TexCoord4f, __glx_Vertex4f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af a6 00 28 af a7 00 2c 8d c4 01 14 24 0f 00 14 24 18 .. .. 8c 85 00 04 a4 af 00 00 a4 b8 00 02 e4 ac 00 04 e4 ae 00 08 c7 a4 00 28 24 a5 00 14 e4 a4 ff f8 c7 a6 00 2c e4 a6 ff fc 8c 99 00 08 ac 85 00 04 03 25 08 2b 50 20 00 06 8f bf 00 1c 8f 99 84 38 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xffff
+shape: A 140-byte routine of 35 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_BlendColorEXT at 0xd81df30 (140 bytes); 9 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4i, __glx_RasterPos4i, __glx_Recti, __glx_Scissor, __glx_TexCoord4i, __glx_Vertex4i, __glx_Viewport
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 8d d1 01 14 24 0f 00 14 24 18 00 .. 8e 30 00 04 a6 0f 00 00 a6 18 00 02 ae 04 00 04 ae 05 00 08 ae 06 00 0c ae 07 00 10 8e 39 00 08 26 10 00 14 ae 30 00 04 03 30 08 2b 50 20 00 08 8f bf 00 24 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 144-byte routine of 36 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4i at 0xd829594 (144 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_ClearIndex, __glx_EvalCoord1f, __glx_Indexf, __glx_LineWidth, __glx_PassThrough, __glx_PointSize, __glx_TexCoord1f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c4 01 14 24 0f 00 08 24 18 00 .. 8c 85 00 04 a4 af 00 00 a4 b8 00 02 e4 ac 00 04 8c 99 00 08 24 a5 00 08 ac 85 00 04 03 25 08 2b 50 20 00 06 8f bf 00 1c 8f 99 84 38 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 112-byte routine of 28 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ClearIndex at 0xd81d17c (112 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Accum, __glx_AlphaFunc, __glx_Fogf, __glx_LightModelf, __glx_PixelTransferf, __glx_PointParameterfSGIS, __glx_SpriteParameterfSGIX
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 44 85 60 00 24 0f 00 0c 8c c5 00 04 24 18 .. .. a4 b8 00 02 a4 af 00 00 ac a4 00 04 e4 ac 00 08 8c d9 00 08 24 a5 00 0c ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xffff
+shape: A 124-byte routine of 31 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Accum at 0xd81d554 (124 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Fogfv, __glx_Fogiv, __glx_LightModelfv, __glx_LightModeliv, __glx_PointParameterfvSGIS, __glx_SpriteParameterfvSGIX, __glx_SpriteParameterivSGIX
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 83 .. af bf 00 1c af bc 00 18 af b0 00 14 af a4 00 30 03 20 f8 09 af a5 00 34 00 02 30 80 8c 0e 10 14 24 c8 00 0b 24 01 ff fc 01 01 40 24 af a8 00 20 8d d0 01 14 8f bc 00 18 24 0f .. .. 8e 07 00 04 a4 e8 00 00 a4 ef 00 02 8f b8 00 30 24 e4 00 08 ac f8 00 04 8f 99 81 e4 8f a5 00 34 af a7 00 28 03 20 f8 09 00 00 00 00 8f a7 00 28 8f b9 00 20 8e 09 00 08 8f bc 00 18 00 f9 38 21 01 27 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: slot4 = u32be@16 & 0xff
+field: const19 = u32be@76 & 0xffff
+shape: A 200-byte routine of 50 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; slot4, the global offset table slot loaded at byte 16; const19, a small constant loaded with an immediate add at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glX<cmd>_size`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Fogfv at 0xd8139dc (200 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3d, __glx_Normal3d, __glx_RasterPos3d, __glx_Scaled, __glx_TexCoord3d, __glx_Translated, __glx_Vertex3d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 f7 ac 00 28 f7 ae 00 30 8d c7 01 14 24 0f 00 1c 24 18 00 .. 8c f0 00 04 27 a5 00 28 24 06 00 08 a6 0f 00 00 a6 18 00 02 8f 99 81 e4 af a7 00 24 26 04 00 04 03 20 f8 09 00 00 00 00 8f bc 00 18 26 04 00 0c 27 a5 00 30 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 18 26 04 00 14 27 a5 00 38 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f a7 00 24 26 10 00 1c 8f bc 00 18 8c f9 00 08 ac f0 00 04 03 30 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 00 e0 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const12 = u32be@48 & 0xff
+shape: A 224-byte routine of 56 instructions with 4 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const12, a small constant loaded with an immediate add at byte 48
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3d at 0xd8298a8 (224 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_EvalCoord1dv, __glx_Indexdv, __glx_LoadMatrixd, __glx_LoadMatrixf, __glx_MultMatrixd, __glx_MultMatrixf, __glx_TexCoord1dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 8d d0 01 14 24 0f 00 .. 24 18 00 .. 8e 07 00 04 00 80 28 25 24 06 00 .. a4 ef 00 00 a4 f8 00 02 8f 99 81 e4 af a7 00 20 24 e4 00 04 03 20 f8 09 00 00 00 00 8f a7 00 20 8e 19 00 08 8f bc 00 18 24 e7 00 .. 03 27 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+field: const10 = u32be@40 & 0xff
+field: const13 = u32be@52 & 0xff
+field: imm24 = u32be@96 & 0xff
+shape: A 156-byte routine of 39 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36; const10, a small constant loaded with an immediate add at byte 40; const13, a small constant loaded with an immediate add at byte 52; imm24, an immediate at byte 96
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord1dv at 0xd81c808 (156 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3f, __glx_Normal3f, __glx_RasterPos3f, __glx_Scalef, __glx_TexCoord3f, __glx_Translatef, __glx_Vertex3f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af a6 00 28 8d c4 01 14 24 0f 00 10 24 18 00 .. 8c 85 00 04 a4 af 00 00 a4 b8 00 02 e4 ac 00 04 e4 ae 00 08 c7 a4 00 28 24 a5 00 10 e4 a4 ff fc 8c 99 00 08 ac 85 00 04 03 25 08 2b 50 20 00 06 8f bf 00 1c 8f 99 84 38 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const10 = u32be@40 & 0xff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const10, a small constant loaded with an immediate add at byte 40
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3f at 0xd829c18 (128 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_EvalCoord2f, __glx_PixelZoom, __glx_PolygonOffset, __glx_PolygonOffsetEXT, __glx_RasterPos2f, __glx_TexCoord2f, __glx_Vertex2f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c4 01 14 24 0f 00 0c 24 18 .. .. 8c 85 00 04 a4 af 00 00 a4 b8 00 02 e4 ac 00 04 e4 ae 00 08 8c 99 00 08 24 a5 00 0c ac 85 00 04 03 25 08 2b 50 20 00 06 8f bf 00 1c 8f 99 84 38 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xffff
+shape: A 116-byte routine of 29 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord2f at 0xd81cf34 (116 bytes); 7 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_ConvolutionParameterfEXT, __glx_Lightf, __glx_Materialf, __glx_TexEnvf, __glx_TexGenf, __glx_TexParameterf
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c7 01 14 44 86 60 00 24 0f 00 10 8c e6 00 04 24 18 .. .. a4 d8 00 02 a4 cf 00 00 ac c4 00 04 ac c5 00 08 e4 cc 00 0c 8c f9 00 08 24 c6 00 10 ac e6 00 04 03 26 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 00 e0 20 25 00 c0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xffff
+shape: A 132-byte routine of 33 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ConvolutionParameterfEXT at 0xd818d68 (132 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4d, __glx_RasterPos4d, __glx_Rectd, __glx_Rotated, __glx_TexCoord4d, __glx_Vertex4d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 f7 ac 00 28 f7 ae 00 30 8d d1 01 14 24 0f 00 24 24 18 00 .. 8e 30 00 04 27 a5 00 28 24 06 00 08 a6 0f 00 00 a6 18 00 02 8f 99 81 e4 26 04 00 04 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 0c 27 a5 00 30 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 14 27 a5 00 38 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 1c 27 a5 00 40 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8e 39 00 08 26 10 00 24 8f bc 00 20 03 30 08 2b 10 20 00 07 ae 30 00 04 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const13 = u32be@52 & 0xff
+shape: A 244-byte routine of 61 instructions with 5 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const13, a small constant loaded with an immediate add at byte 52
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4d at 0xd828e30 (244 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3iv, __glx_Color3uiv, __glx_Normal3iv, __glx_RasterPos3iv, __glx_TexCoord3iv, __glx_Vertex3iv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 10 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 8c 99 00 00 24 a5 00 10 ac b9 ff f4 8c 88 00 04 ac a8 ff f8 8c 89 00 08 ac a9 ff fc 8c ca 00 08 ac c5 00 04 01 45 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3iv at 0xd829ee8 (136 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4s, __glx_RasterPos4s, __glx_Rects, __glx_TexCoord4s, __glx_Vertex4s
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 af a4 00 28 af a5 00 2c af a6 00 30 af a7 00 34 8d d1 01 14 00 07 3c 00 00 06 34 00 8e 30 00 04 00 05 2c 00 00 04 24 00 00 04 24 03 00 05 2c 03 00 06 34 03 00 07 3c 03 24 0f 00 0c 24 18 00 .. a6 18 00 02 a6 0f 00 00 a6 04 00 04 a6 05 00 06 a6 06 00 08 a6 07 00 0a 8e 39 00 08 26 10 00 0c ae 30 00 04 03 30 08 2b 50 20 00 08 8f bf 00 24 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const24 = u32be@96 & 0xff
+shape: A 192-byte routine of 48 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const24, a small constant loaded with an immediate add at byte 96
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4s at 0xd829444 (192 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4dv, __glx_RasterPos4dv, __glx_ReferencePlaneSGIX, __glx_TexCoord4dv, __glx_Vertex4dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 af a4 00 28 8d d1 01 14 24 0f 00 24 24 18 .. .. 8e 30 00 04 24 06 00 08 a6 0f 00 00 a6 18 00 02 8f 99 81 e4 8f a5 00 28 26 04 00 04 03 20 f8 09 00 00 00 00 8f bc 00 20 8f a5 00 28 26 04 00 0c 8f 99 81 e4 24 06 00 08 24 a5 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 8f a5 00 28 26 04 00 14 8f 99 81 e4 24 06 00 08 24 a5 00 10 03 20 f8 09 00 00 00 00 8f bc 00 20 8f a5 00 28 26 04 00 1c 8f 99 81 e4 24 06 00 08 24 a5 00 18 03 20 f8 09 00 00 00 00 8e 39 00 08 26 10 00 24 8f bc 00 20 03 30 08 2b 10 20 00 07 ae 30 00 04 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const12 = u32be@48 & 0xffff
+shape: A 252-byte routine of 63 instructions with 5 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const12, a small constant loaded with an immediate add at byte 48
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4dv at 0xd829218 (252 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_DepthRange, __glx_EvalCoord2d, __glx_RasterPos2d, __glx_TexCoord2d, __glx_Vertex2d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 f7 ac 00 28 f7 ae 00 30 8d d0 01 14 24 0f 00 14 24 18 00 .. 8e 07 00 04 27 a5 00 28 24 06 00 08 a4 ef 00 00 a4 f8 00 02 8f 99 81 e4 af a7 00 20 24 e4 00 04 03 20 f8 09 00 00 00 00 8f bc 00 18 8f a7 00 20 27 a5 00 30 8f 99 81 e4 24 06 00 08 24 e4 00 0c 03 20 f8 09 00 00 00 00 8f a7 00 20 8e 19 00 08 8f bc 00 18 24 e7 00 14 03 27 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const12 = u32be@48 & 0xff
+shape: A 196-byte routine of 49 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const12, a small constant loaded with an immediate add at byte 48
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_DepthRange at 0xd81e964 (196 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3s, __glx_Normal3s, __glx_RasterPos3s, __glx_TexCoord3s, __glx_Vertex3s
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 af a4 00 20 af a5 00 24 af a6 00 28 8d d0 01 14 00 06 34 00 00 05 2c 00 8e 07 00 04 00 04 24 00 00 04 24 03 00 05 2c 03 00 06 34 03 24 0f 00 0c 24 18 00 .. a4 f8 00 02 a4 ef 00 00 a4 e4 00 04 a4 e5 00 06 a4 e6 00 08 8e 19 00 08 24 e7 00 0c ae 07 00 04 03 27 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const20 = u32be@80 & 0xff
+shape: A 172-byte routine of 43 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const20, a small constant loaded with an immediate add at byte 80
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3s at 0xd829e3c (172 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3fv, __glx_Normal3fv, __glx_RasterPos3fv, __glx_TexCoord3fv, __glx_Vertex3fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 10 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 c4 84 00 00 24 a5 00 10 e4 a4 ff f4 c4 86 00 04 e4 a6 ff f8 c4 88 00 08 e4 a8 ff fc 8c d9 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3fv at 0xd829ff8 (136 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3dv, __glx_Normal3dv, __glx_RasterPos3dv, __glx_TexCoord3dv, __glx_Vertex3dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 af a4 00 28 8d c7 01 14 24 0f 00 1c 24 18 00 .. 8c f0 00 04 24 06 00 08 a6 0f 00 00 a6 18 00 02 8f 99 81 e4 8f a5 00 28 af a7 00 24 03 20 f8 09 26 04 00 04 8f bc 00 18 8f a5 00 28 26 04 00 0c 8f 99 81 e4 24 06 00 08 24 a5 00 08 03 20 f8 09 00 00 00 00 8f bc 00 18 8f a5 00 28 26 04 00 14 8f 99 81 e4 24 06 00 08 24 a5 00 10 03 20 f8 09 00 00 00 00 8f a7 00 24 26 10 00 1c 8f bc 00 18 8c f9 00 08 ac f0 00 04 03 30 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 00 e0 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 224-byte routine of 56 instructions with 4 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3dv at 0xd8297c8 (224 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3sv, __glx_Normal3sv, __glx_RasterPos3sv, __glx_TexCoord3sv, __glx_Vertex3sv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 0c 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 84 99 00 00 24 a5 00 0c a4 b9 ff f8 84 88 00 02 a4 a8 ff fa 84 89 00 04 a4 a9 ff fc 8c ca 00 08 ac c5 00 04 01 45 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3sv at 0xd829db4 (136 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_CopyColorSubTable, __glx_CopyColorTableSGI, __glx_CopyConvolutionFilter1DEXT, __glx_CopyPixels, __glx_EvalMesh2
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 8d d1 01 14 24 0f 00 18 24 18 .. .. 8e 30 00 04 a6 0f 00 00 a6 18 00 02 ae 04 00 04 ae 05 00 08 ae 06 00 0c ae 07 00 10 8f b9 00 38 26 10 00 18 ae 19 ff fc 8e 28 00 08 ae 30 00 04 01 10 08 2b 50 20 00 08 8f bf 00 24 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xffff
+shape: A 152-byte routine of 38 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_CopyColorSubTable at 0xd83f524 (152 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4sv, __glx_RasterPos4sv, __glx_TexCoord4sv, __glx_Vertex4sv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 0c 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 84 99 00 00 24 a5 00 0c a4 b9 ff f8 84 88 00 02 a4 a8 ff fa 84 89 00 04 a4 a9 ff fc 84 8a 00 06 a4 aa ff fe 8c cb 00 08 ac c5 00 04 01 65 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 144-byte routine of 36 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4sv at 0xd8293b4 (144 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4iv, __glx_RasterPos4iv, __glx_TexCoord4iv, __glx_Vertex4iv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 14 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 8c 99 00 00 24 a5 00 14 ac b9 ff f0 8c 88 00 04 ac a8 ff f4 8c 89 00 08 ac a9 ff f8 8c 8a 00 0c ac aa ff fc 8c cb 00 08 ac c5 00 04 01 65 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 144-byte routine of 36 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4iv at 0xd829504 (144 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4fv, __glx_RasterPos4fv, __glx_TexCoord4fv, __glx_Vertex4fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 14 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 c4 84 00 00 24 a5 00 14 e4 a4 ff f0 c4 86 00 04 e4 a6 ff f4 c4 88 00 08 e4 a8 ff f8 c4 8a 00 0c e4 aa ff fc 8c d9 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 144-byte routine of 36 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4fv at 0xd829624 (144 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_ClearDepth, __glx_EvalCoord1d, __glx_Indexd, __glx_TexCoord1d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 f7 ac 00 28 8d d0 01 14 24 0f 00 0c 24 18 00 .. 8e 07 00 04 27 a5 00 28 24 06 00 08 a4 ef 00 00 a4 f8 00 02 8f 99 81 e4 af a7 00 20 24 e4 00 04 03 20 f8 09 00 00 00 00 8f a7 00 20 8e 19 00 08 8f bc 00 18 24 e7 00 0c 03 27 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 160-byte routine of 40 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_ClearDepth at 0xd81d3d4 (160 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_EvalCoord2dv, __glx_RasterPos2dv, __glx_TexCoord2dv, __glx_Vertex2dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 af a4 00 28 8d d0 01 14 24 0f 00 14 24 18 00 .. 8e 07 00 04 24 06 00 08 a4 ef 00 00 a4 f8 00 02 8f 99 81 e4 8f a5 00 28 af a7 00 20 03 20 f8 09 24 e4 00 04 8f bc 00 18 8f a7 00 20 8f a5 00 28 8f 99 81 e4 24 06 00 08 24 e4 00 0c 03 20 f8 09 24 a5 00 08 8f a7 00 20 8e 19 00 08 8f bc 00 18 24 e7 00 14 03 27 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 188-byte routine of 47 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord2dv at 0xd81cb6c (188 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_EvalCoord2fv, __glx_RasterPos2fv, __glx_TexCoord2fv, __glx_Vertex2fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 0c 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 c4 84 00 00 24 a5 00 0c e4 a4 ff f8 c4 86 00 04 e4 a6 ff fc 8c d9 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord2fv at 0xd81ceb4 (128 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_EvalCoord1fv, __glx_Indexfv, __glx_TexCoord1fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 c4 84 00 00 24 a5 00 08 e4 a4 ff fc 8c d9 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EvalCoord1fv at 0xd817984 (120 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_RasterPos2sv, __glx_TexCoord2sv, __glx_Vertex2sv
+match: 3c 1c 00 03 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 84 99 00 00 24 a5 00 08 a4 b9 ff fc 84 88 00 02 a4 a8 ff fe 8c c9 00 08 ac c5 00 04 01 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_RasterPos2sv at 0xd815a84 (128 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_RasterPos2iv, __glx_TexCoord2iv, __glx_Vertex2iv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 0c 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 8c 99 00 00 24 a5 00 0c ac b9 ff f8 8c 88 00 04 ac a8 ff fc 8c c9 00 08 ac c5 00 04 01 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_RasterPos2iv at 0xd82a6b0 (128 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_RasterPos2s, __glx_TexCoord2s, __glx_Vertex2s
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af a4 00 20 af a5 00 24 8d c7 01 14 00 05 2c 00 00 04 24 00 8c e6 00 04 00 04 24 03 00 05 2c 03 24 0f 00 08 24 18 00 .. a4 d8 00 02 a4 cf 00 00 a4 c4 00 04 a4 c5 00 06 8c f9 00 08 24 c6 00 08 ac e6 00 04 03 26 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 00 e0 20 25 00 c0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+shape: A 148-byte routine of 37 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_RasterPos2s at 0xd82a61c (148 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_DepthMask, __glx_EdgeFlag, __glx_Indexub
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af a4 00 20 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 a0 a4 00 04 8c d9 00 08 24 a5 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const10 = u32be@40 & 0xff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const10, a small constant loaded with an immediate add at byte 40
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_DepthMask at 0xd81d644 (120 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color4ub, __glx_ColorMask, __glx_TextureColorMaskSGIS
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 af a4 00 28 af a5 00 2c af a6 00 30 af a7 00 34 8d d1 01 14 24 0f 00 08 24 18 .. .. 8e 30 00 04 a6 0f 00 00 a6 18 00 02 a2 04 00 04 a2 05 00 05 a2 06 00 06 a2 07 00 07 8e 39 00 08 26 10 00 08 ae 30 00 04 03 30 08 2b 50 20 00 08 8f bf 00 24 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const15 = u32be@60 & 0xffff
+shape: A 160-byte routine of 40 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const15, a small constant loaded with an immediate add at byte 60
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color4ub at 0xd829314 (160 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_PixelMapfv, __glx_PixelMapuiv, __glx_PixelMapusv
+match: 3c 1c 00 02 27 9c .. .. 03 99 e0 21 27 bd ff c0 8c 0e 10 14 af bf 00 24 af bc 00 20 af b0 00 1c af a4 00 40 af a5 00 44 af a6 00 48 8d d0 01 14 04 a1 00 07 8e 07 00 04 8e 18 00 b0 57 00 00 56 8f bf 00 24 24 19 05 01 10 00 00 52 ae 19 00 b0 8e 09 00 d8 8f a8 00 44 24 01 ff fc 11 20 00 4d 00 08 40 .. 8e 0a 01 0c 25 03 00 0f 00 61 18 24 01 43 08 2a 14 20 00 2e 02 00 20 25 8e 0b 00 0c 00 03 64 00 00 0c 6c 03 01 a7 70 21 01 6e 08 2b 10 20 00 0a 02 00 20 25 8f 99 84 38 00 e0 28 25 af a3 00 28 03 20 f8 09 af a8 00 2c 8f bc 00 20 8f a3 00 28 8f a8 00 2c 00 40 38 25 24 0f 00 .. a4 ef 00 02 a4 e3 00 00 8f b8 00 40 24 e4 00 0c 01 00 30 25 ac f8 00 04 8f b9 00 44 ac f9 00 08 8f 99 81 e4 af a7 00 38 af a3 00 28 03 20 f8 09 8f a5 00 48 8f a3 00 28 8f a7 00 38 8e 09 00 08 8f bc 00 20 00 e3 38 21 01 27 08 2b 10 20 00 21 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 10 00 00 1a 8f bc 00 20 8f 99 84 38 00 e0 28 25 af a3 00 28 03 20 f8 09 af a8 00 2c 8f a3 00 28 8f bc 00 20 8f a8 00 2c 24 0c 00 .. 24 6a 00 04 ac 4a 00 00 ac 4c 00 04 8f ad 00 40 02 00 20 25 00 40 28 25 ac 4d 00 08 8f ab 00 44 24 06 00 10 ac 4b 00 0c 8f 99 84 3c 8f a7 00 48 af a8 00 10 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 1c 27 bd 00 40 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: w24 = u32be@96 & 0xff
+field: const47 = u32be@188 & 0xff
+field: const84 = u32be@336 & 0xff
+shape: A 424-byte routine of 106 instructions with 5 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; w24, an instruction field at byte 96; const47, a small constant loaded with an immediate add at byte 188; const84, a small constant loaded with an immediate add at byte 336
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer`, `memcpy`, `__glXFlushRenderBuffer`, `__glXFlushRenderBuffer`, `__glXSendLargeCommand` (`<cmd>` is the command name of the member). Representative member __glx_PixelMapfv at 0xd82d1f0 (424 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Indexsv, __glx_TexCoord1sv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 84 99 00 00 24 a5 00 08 a4 b9 ff fc 8c c8 00 08 ac c5 00 04 01 05 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Indexsv at 0xd82af98 (120 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Indexs, __glx_TexCoord1s
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af a4 00 20 8d c6 01 14 00 04 24 00 00 04 24 03 8c c5 00 04 24 0f 00 08 24 18 00 .. a4 b8 00 02 a4 af 00 00 a4 a4 00 04 8c d9 00 08 24 a5 00 08 ac c5 00 04 03 25 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const13 = u32be@52 & 0xff
+shape: A 128-byte routine of 32 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const13, a small constant loaded with an immediate add at byte 52
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Indexs at 0xd82b010 (128 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Indexiv, __glx_TexCoord1iv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 8c 99 00 00 24 a5 00 08 ac b9 ff fc 8c c8 00 08 ac c5 00 04 01 05 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Indexiv at 0xd82b090 (120 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_CopyTexImage2DEXT, __glx_CopyTexSubImage2DEXT
+match: 3c 1c 00 03 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 8d d1 01 14 24 0f 00 24 24 18 10 .. 8e 30 00 04 a6 0f 00 00 a6 18 00 02 ae 04 00 04 ae 05 00 08 ae 06 00 0c ae 07 00 10 8f b9 00 38 26 10 00 24 ae 19 ff f0 8f a8 00 3c ae 08 ff f4 8f a9 00 40 ae 09 ff f8 8f aa 00 44 ae 0a ff fc 8e 2b 00 08 ae 30 00 04 01 70 08 2b 50 20 00 08 8f bf 00 24 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 176-byte routine of 44 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_CopyTexImage2DEXT at 0xd817b4c (176 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_CopyConvolutionFilter2DEXT, __glx_CopyTexSubImage1DEXT
+match: 3c 1c 00 03 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 8d d1 01 14 24 0f 00 1c 24 18 10 .. 8e 30 00 04 a6 0f 00 00 a6 18 00 02 ae 04 00 04 ae 05 00 08 ae 06 00 0c ae 07 00 10 8f b9 00 38 26 10 00 1c ae 19 ff f8 8f a8 00 3c ae 08 ff fc 8e 29 00 08 ae 30 00 04 01 30 08 2b 50 20 00 08 8f bf 00 24 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: imm1 = u32be@4 & 0xffff
+field: const11 = u32be@44 & 0xff
+shape: A 160-byte routine of 40 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const11, a small constant loaded with an immediate add at byte 44
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_CopyConvolutionFilter2DEXT at 0xd8189f8 (160 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_DetailTexFuncSGIS, __glx_SharpenTexFuncSGIS
+match: 3c 1c 00 03 27 9c .. .. 03 99 e0 21 27 bd ff c8 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 af a4 00 38 af a5 00 3c af a6 00 40 8d d0 01 14 00 05 10 40 04 40 00 22 8e 07 00 04 00 02 18 80 24 63 00 0f 24 01 ff fc 00 61 18 24 24 0f 08 .. a4 ef 00 02 a4 e3 00 00 8f b8 00 38 24 e4 00 0c ac f8 00 04 8f b9 00 3c ac f9 00 08 8f 99 81 e4 8f a6 00 3c af a7 00 30 af a3 00 24 8f a5 00 40 03 20 f8 09 00 06 30 c0 8f a3 00 24 8f a7 00 30 8e 08 00 08 8f bc 00 18 00 e3 38 21 01 07 08 2b 10 20 00 07 ae 07 00 04 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 38 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+shape: A 212-byte routine of 53 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_DetailTexFuncSGIS at 0xd819128 (212 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Frustum, __glx_Ortho
+match: 3c 1c 00 03 27 9c .. .. 03 99 e0 21 27 bd ff d8 8c 0e 10 14 af bf 00 24 af bc 00 20 af b1 00 1c af b0 00 18 f7 ac 00 28 f7 ae 00 30 8d d1 01 14 24 0f 00 34 24 18 00 .. 8e 30 00 04 27 a5 00 28 24 06 00 08 a6 0f 00 00 a6 18 00 02 8f 99 81 e4 26 04 00 04 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 0c 27 a5 00 30 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 14 27 a5 00 38 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 1c 27 a5 00 40 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 24 27 a5 00 48 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8f bc 00 20 26 04 00 2c 27 a5 00 50 8f 99 81 e4 24 06 00 08 03 20 f8 09 00 00 00 00 8e 39 00 08 26 10 00 34 8f bc 00 20 03 30 08 2b 10 20 00 07 ae 30 00 04 8f 99 84 38 02 20 20 25 02 00 28 25 03 20 f8 09 00 00 00 00 8f bc 00 20 8f bf 00 24 8f b0 00 18 8f b1 00 1c 03 e0 00 08 27 bd 00 28
+field: imm1 = u32be@4 & 0xffff
+field: const13 = u32be@52 & 0xff
+shape: A 300-byte routine of 75 instructions with 7 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const13, a small constant loaded with an immediate add at byte 52
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `memcpy`, `memcpy`, `memcpy`, `memcpy`, `memcpy`, `memcpy`, `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Frustum at 0xd81e838 (300 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3bv, __glx_Normal3bv
+match: 3c 1c 00 02 27 9c .. .. 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 80 99 00 00 24 a5 00 08 a0 b9 ff fc 80 88 00 01 a0 a8 ff fd 80 89 00 02 a0 a9 ff fe 8c ca 00 08 ac c5 00 04 01 45 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const9 = u32be@36 & 0xff
+shape: A 136-byte routine of 34 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3bv at 0xd829988 (136 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_Color3b, __glx_Normal3b
+match: 3c 1c 00 02 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 0e 10 14 af bf 00 1c af bc 00 18 af b0 00 14 af a4 00 20 af a5 00 24 af a6 00 28 8d d0 01 14 00 06 36 00 00 05 2e 00 8e 07 00 04 00 04 26 00 00 04 26 03 00 05 2e 03 00 06 36 03 24 0f 00 08 24 18 00 .. a4 f8 00 02 a4 ef 00 00 a0 e4 00 04 a0 e5 00 05 a0 e6 00 06 8e 19 00 08 24 e7 00 08 ae 07 00 04 03 27 08 2b 50 20 00 08 8f bf 00 1c 8f 99 84 38 02 00 20 25 00 e0 28 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 8f b0 00 14 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const20 = u32be@80 & 0xff
+shape: A 172-byte routine of 43 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const20, a small constant loaded with an immediate add at byte 80
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_Color3b at 0xd829a10 (172 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glx_EdgeFlagv, __glx_Indexubv
+match: 3c 1c 00 .. 27 9c .. bc 03 99 e0 21 8c 0e 10 14 27 bd ff e0 af bf 00 1c af bc 00 18 8d c6 01 14 24 0f 00 08 24 18 00 .. 8c c5 00 04 a4 af 00 00 a4 b8 00 02 90 99 00 00 24 a5 00 08 a0 b9 ff fc 8c c8 00 08 ac c5 00 04 01 05 08 2b 50 20 00 07 8f bf 00 1c 8f 99 84 38 00 c0 20 25 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xff00
+field: const9 = u32be@36 & 0xff
+shape: A 120-byte routine of 30 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const9, a small constant loaded with an immediate add at byte 36
+role: Inferred. Client-side encoder for one GLX render command. It reads the current context from the word at absolute 0x1014, takes the render buffer descriptor at offset 276 of it, and stores a halfword at offsets 0 and 2 of the buffer write pointer (the length and opcode of the GLX encoding), writes the command arguments after them, advances the pointer and calls `__glXFlushRenderBuffer` when it passes the limit. Calls through the global offset table, in code order: `__glXFlushRenderBuffer` (`<cmd>` is the command name of the member). Representative member __glx_EdgeFlagv at 0xd82ab14 (120 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glXColorTableParameterivSGI_size, __glXConvolutionParameterivEXT_size, __glXFogfv_size, __glXLightModeliv_size, __glXLightiv_size, __glXMaterialiv_size, __glXPixelTransformParameterivSGI_size, __glXSpriteParameterivSGIX_size, __glXTexEnviv_size, __glXTexGenfv_size, __glXTexGeniv_size, __glXTexParameteriv_size
 match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8f 99 83 .. 27 bd ff e0 af bf 00 1c 03 20 f8 09 af bc 00 18 8f bf 00 1c 8f bc 00 18 27 bd 00 20 03 e0 00 08 00 00 00 00
-field: gp_hi = u32be@0 & 0xff
-field: gp_lo = u32be@4 & 0xffff
-field: slot = u32be@12 & 0xff
-shape: Sets gp from t9, loads a function address from a global offset table slot, calls it with the caller's arguments in a0 unchanged, restores gp and ra and returns the callee's result in v0.
-varies: gp_hi and gp_lo, the two halves of the gp displacement, and slot, the global offset table slot the callee address comes from.
-role: Established. Forwarder for the byte-count routine of one GL parameter command: it passes its argument straight to the size routine of a related command and returns that result, so the count for the integer-vector form is taken from the float-vector routine or the other way round (__glXMaterialiv_size calls __glXMaterialfv_size, __glXFogfv_size calls __glXFogiv_size and __glXTexGenfv_size calls __glXTexGendv_size). The forwarding target is a size routine of the same family in every member checked, and each member is 52 bytes with one call through t9. Representative member __glXMaterialiv_size at 0xd827a08. No hardware access.
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: slot3 = u32be@12 & 0xff
+shape: A 52-byte routine of 13 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; slot3, the global offset table slot loaded at byte 12
+role: Inferred. Forwarder for the byte-count routine of one GL parameter command: it makes one call through the global offset table, to the size routine `__glXColorTableParameterfvSGI_size` for `__glXColorTableParameterivSGI_size`, passing its own argument unchanged and returning that result. The callee is a size routine of a related command in every member. Representative member __glXColorTableParameterivSGI_size at 0xd827eac (52 bytes); 12 members share this body. No hardware access.
 ```

@@ -40460,24 +40460,987 @@ varies: The gp displacement (low half of the addiu) and the gp-relative slot the
 role: Inferred. Immediate-mode glMultiTexCoord entry for the SGIS vector forms: it drops its first argument (the texture target in the published API), passes its second as the first to the glTexCoord stub of the same dimension and type (`glTexCoord1sv` for `glMultiTexCoord1svSGIS`), which it reaches through the global offset table slot, and returns that call's result. Representative member glMultiTexCoord1svSGIS at 0xda32c68.
 ```
 
-## No-op entry stubs
+
+## Byte-checked families
 
 ```family
 binaries: usr/gfx/arch/IP32CRM/libGLcore.so
 members: __glNop, glApplyTextureSGIX, glBinormal3bSGIX, glBinormal3bvSGIX, glBinormal3dSGIX, glBinormal3dvSGIX, glBinormal3fSGIX, glBinormal3fvSGIX, glBinormal3iSGIX, glBinormal3ivSGIX, glBinormal3sSGIX, glBinormal3svSGIX, glFogLayersSGIX, glFragmentLightSpaceSGIX, glGetPixelTransformParameterfvSGI, glGetPixelTransformParameterivSGI, glMultiTexCoord1dSGIS, glMultiTexCoord1fSGIS, glMultiTexCoord1iSGIS, glMultiTexCoord1sSGIS, glMultiTexCoord2dSGIS, glMultiTexCoord2fSGIS, glMultiTexCoord2iSGIS, glMultiTexCoord2sSGIS, glMultiTexCoord3dSGIS, glMultiTexCoord3fSGIS, glMultiTexCoord3iSGIS, glMultiTexCoord3sSGIS, glMultiTexCoord4dSGIS, glMultiTexCoord4fSGIS, glMultiTexCoord4iSGIS, glMultiTexCoord4sSGIS, glMultiTexCoordPointerSGIS, glNurbsKnots1dSGIX, glNurbsKnots1fSGIX, glNurbsKnots2dSGIX, glNurbsKnots2fSGIX, glPixelTransformParameterfSGI, glPixelTransformParameterfvSGI, glPixelTransformParameteriSGI, glPixelTransformParameterivSGI, glPixelTransformSGI, glSelectTextureSGIS, glSubdivPatchParameterfSGIX, glSubdivPatchParameteriSGIX, glSubdivPatchSGIX, glTangent3bSGIX, glTangent3bvSGIX, glTangent3dSGIX, glTangent3dvSGIX, glTangent3fSGIX, glTangent3fvSGIX, glTangent3iSGIX, glTangent3ivSGIX, glTangent3sSGIX, glTangent3svSGIX, glTextureLightSGIX, glTextureMaterialSGIX
 match: 03 e0 00 08 00 00 00 00
-shape: Two words: jump to the return address and an empty delay slot.
-varies: Nothing; all eight bytes are fixed.
-role: Established. Returns at once with no register or memory change, so the caller's a0 to a3 and v0 are untouched. Inferred: the table slot belongs to a feature this board's build does not implement (the SGIX and SGIS extension entry points, the empty list-free and list-execute hooks) and is filled with an empty routine so a call through it is harmless. Representative member __glNop at 0xda014f4, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
+shape: A 8-byte routine of 2 instructions with 0 calls, the same in every member except for the fields listed under varies.
+varies: Nothing; all bytes are fixed.
+role: Inferred. Returns at once with no register or memory change: the first word is the jump to ra (0x03e00008) and the delay slot is zero, so each member is 8 bytes. The slot is one the build fills with an empty routine, such as an extension entry point this board does not implement or an empty hook. Representative member __glNop at 0xda014f4 (8 bytes); 58 members share this body. No hardware access.
 ```
 
-## Display-list compile wrapper family
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_AsyncMarkerSGIX, __gllc_BlendEquationEXT, __gllc_Clear, __gllc_ClearStencil, __gllc_CullFace, __gllc_DeformSGIX, __gllc_DepthFunc, __gllc_DrawBuffer, __gllc_EvalPoint1, __gllc_FrameZoomSGIX, __gllc_FrontFace, __gllc_IndexMask, __gllc_ListBase, __gllc_LoadIdentityDeformationMapSGIX, __gllc_LoadName, __gllc_LogicOp, __gllc_MatrixMode, __gllc_PixelTexGenSGIX, __gllc_PushAttrib, __gllc_PushName, __gllc_ReadBuffer, __gllc_ReadInstrumentsSGIX, __gllc_ResetHistogramEXT, __gllc_ResetMinmaxEXT, __gllc_SamplePatternSGIS, __gllc_ShadeModel, __gllc_StencilMask, __gllc_StopInstrumentsSGIX
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0a 00 40 28 25 24 0e .. .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xffff
+field: slot19 = u32be@76 & 0xffff
+shape: A 116-byte routine of 29 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot19, the global offset table slot loaded at byte 76
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_AsyncMarkerSGIX at 0xd9895c4 (116 bytes); 28 members share this body. No hardware access.
+```
 
 ```family
-admit: binary
 binaries: usr/gfx/arch/IP32CRM/libGLcore.so
-members: __gllc_CallList, __gllc_CallLists, __gllc_InvalidValue, __gllc_InvalidEnum, __gllc_InvalidOperation, __gllc_TableTooLarge, __gllc_UnimplementedExtension, __gllc_ListBase, __gllc_Color3b, __gllc_Color3bv, __gllc_Color3d, __gllc_Color3dv, __gllc_Color3f, __gllc_Color3fv, __gllc_Color3i, __gllc_Color3iv, __gllc_Color3s, __gllc_Color3sv, __gllc_Color3ub, __gllc_Color3ubv, __gllc_Color3ui, __gllc_Color3uiv, __gllc_Color3us, __gllc_Color3usv, __gllc_Color4b, __gllc_Color4bv, __gllc_Color4d, __gllc_Color4dv, __gllc_Color4f, __gllc_Color4fv, __gllc_Color4i, __gllc_Color4iv, __gllc_Color4s, __gllc_Color4sv, __gllc_Color4ub, __gllc_Color4ubv, __gllc_Color4ui, __gllc_Color4uiv, __gllc_Color4us, __gllc_Color4usv, __gllc_EdgeFlag, __gllc_EdgeFlagv, __gllc_End, __gllc_Indexd, __gllc_Indexdv, __gllc_Indexf, __gllc_Indexfv, __gllc_Indexi, __gllc_Indexiv, __gllc_Indexs, __gllc_Indexsv, __gllc_Normal3b, __gllc_Normal3bv, __gllc_Normal3d, __gllc_Normal3dv, __gllc_Normal3f, __gllc_Normal3fv, __gllc_Normal3i, __gllc_Normal3iv, __gllc_Normal3s, __gllc_Normal3sv, __gllc_RasterPos2d, __gllc_RasterPos2dv, __gllc_RasterPos2f, __gllc_RasterPos2fv, __gllc_RasterPos2i, __gllc_RasterPos2iv, __gllc_RasterPos2s, __gllc_RasterPos2sv, __gllc_RasterPos3d, __gllc_RasterPos3dv, __gllc_RasterPos3f, __gllc_RasterPos3fv, __gllc_RasterPos3i, __gllc_RasterPos3iv, __gllc_RasterPos3s, __gllc_RasterPos3sv, __gllc_RasterPos4d, __gllc_RasterPos4dv, __gllc_RasterPos4f, __gllc_RasterPos4fv, __gllc_RasterPos4i, __gllc_RasterPos4iv, __gllc_RasterPos4s, __gllc_RasterPos4sv, __gllc_Rectd, __gllc_Rectdv, __gllc_Rectf, __gllc_Rectfv, __gllc_Recti, __gllc_Rectiv, __gllc_Rects, __gllc_Rectsv, __gllc_TexCoord1d, __gllc_TexCoord1dv, __gllc_TexCoord1f, __gllc_TexCoord1fv, __gllc_TexCoord1i, __gllc_TexCoord1iv, __gllc_TexCoord1s, __gllc_TexCoord1sv, __gllc_TexCoord2d, __gllc_TexCoord2dv, __gllc_TexCoord2f, __gllc_TexCoord2fv, __gllc_TexCoord2i, __gllc_TexCoord2iv, __gllc_TexCoord2s, __gllc_TexCoord2sv, __gllc_TexCoord3d, __gllc_TexCoord3dv, __gllc_TexCoord3f, __gllc_TexCoord3fv, __gllc_TexCoord3i, __gllc_TexCoord3iv, __gllc_TexCoord3s, __gllc_TexCoord3sv, __gllc_TexCoord4d, __gllc_TexCoord4dv, __gllc_TexCoord4f, __gllc_TexCoord4fv, __gllc_TexCoord4i, __gllc_TexCoord4iv, __gllc_TexCoord4s, __gllc_TexCoord4sv, __gllc_Vertex2d, __gllc_Vertex2dv, __gllc_Vertex2f, __gllc_Vertex2fv, __gllc_Vertex2i, __gllc_Vertex2iv, __gllc_Vertex2s, __gllc_Vertex2sv, __gllc_Vertex3d, __gllc_Vertex3dv, __gllc_Vertex3f, __gllc_Vertex3fv, __gllc_Vertex3i, __gllc_Vertex3iv, __gllc_Vertex3s, __gllc_Vertex3sv, __gllc_Vertex4d, __gllc_Vertex4dv, __gllc_Vertex4f, __gllc_Vertex4fv, __gllc_Vertex4i, __gllc_Vertex4iv, __gllc_Vertex4s, __gllc_Vertex4sv, __gllc_ClipPlane, __gllc_ColorMaterial, __gllc_CullFace, __gllc_Fogf, __gllc_Fogfv, __gllc_Fogi, __gllc_Fogiv, __gllc_FrontFace, __gllc_Hint, __gllc_Lightfv, __gllc_Lightiv, __gllc_LightModelfv, __gllc_LightModeliv, __gllc_LineStipple, __gllc_LineWidth, __gllc_Materialfv, __gllc_Materialiv, __gllc_PointSize, __gllc_PolygonMode, __gllc_Scissor, __gllc_ShadeModel, __gllc_TexParameterfv, __gllc_TexParameteriv, __gllc_TexEnvfv, __gllc_TexEnviv, __gllc_TexGendv, __gllc_TexGenfv, __gllc_TexGeniv, __gllc_InitNames, __gllc_LoadName, __gllc_PassThrough, __gllc_PopName, __gllc_PushName, __gllc_DrawBuffer, __gllc_Clear, __gllc_ClearAccum, __gllc_ClearIndex, __gllc_ClearColor, __gllc_ClearStencil, __gllc_ClearDepth, __gllc_StencilMask, __gllc_ColorMask, __gllc_DepthMask, __gllc_IndexMask, __gllc_Accum, __gllc_PopAttrib, __gllc_PushAttrib, __gllc_MapGrid1d, __gllc_MapGrid1f, __gllc_MapGrid2d, __gllc_MapGrid2f, __gllc_EvalCoord1d, __gllc_EvalCoord1dv, __gllc_EvalCoord1f, __gllc_EvalCoord1fv, __gllc_EvalCoord2d, __gllc_EvalCoord2dv, __gllc_EvalCoord2f, __gllc_EvalCoord2fv, __gllc_EvalMesh1, __gllc_EvalPoint1, __gllc_EvalMesh2, __gllc_EvalPoint2, __gllc_AlphaFunc, __gllc_BlendFunc, __gllc_LogicOp, __gllc_StencilFunc, __gllc_StencilOp, __gllc_DepthFunc, __gllc_PixelZoom, __gllc_PixelTransferf, __gllc_PixelTransferi, __gllc_PixelMapfv, __gllc_PixelMapuiv, __gllc_PixelMapusv, __gllc_ReadBuffer, __gllc_CopyPixels, __gllc_DepthRange, __gllc_Frustum, __gllc_LoadIdentity, __gllc_LoadMatrixf, __gllc_LoadMatrixd, __gllc_MatrixMode, __gllc_MultMatrixf, __gllc_MultMatrixd, __gllc_Ortho, __gllc_PopMatrix, __gllc_PushMatrix, __gllc_Rotated, __gllc_Rotatef, __gllc_Scaled, __gllc_Scalef, __gllc_Translated, __gllc_Translatef, __gllc_Viewport, __gllc_BlendColorEXT, __gllc_BlendEquationEXT, __gllc_PolygonOffsetEXT, __gllc_ConvolutionParameterfEXT, __gllc_ConvolutionParameterfvEXT, __gllc_ConvolutionParameteriEXT, __gllc_ConvolutionParameterivEXT, __gllc_CopyConvolutionFilter1DEXT, __gllc_CopyConvolutionFilter2DEXT, __gllc_HistogramEXT, __gllc_MinmaxEXT, __gllc_ResetHistogramEXT, __gllc_ResetMinmaxEXT, __gllc_BindTextureEXT, __gllc_PrioritizeTexturesEXT, __gllc_CopyTexImage1DEXT, __gllc_CopyTexImage2DEXT, __gllc_CopyTexSubImage1DEXT, __gllc_CopyTexSubImage2DEXT, __gllc_CopyTexSubImage3DEXT, __gllc_PolygonOffset, __gllc_Indexub, __gllc_Indexubv, __gllc_SampleMaskSGIS, __gllc_SamplePatternSGIS, __gllc_TagSampleBufferSGIX, __gllc_DetailTexFuncSGIS, __gllc_SharpenTexFuncSGIS, __gllc_ColorTableParameterfvSGI, __gllc_ColorTableParameterivSGI, __gllc_CopyColorTableSGI, __gllc_PixelTexGenSGIX, __gllc_SpriteParameterfSGIX, __gllc_SpriteParameterfvSGIX, __gllc_SpriteParameteriSGIX, __gllc_SpriteParameterivSGIX, __gllc_TexFilterFuncSGIS, __gllc_PointParameterfSGIS, __gllc_PointParameterfvSGIS, __gllc_FogFuncSGIS, __gllc_ReadInstrumentsSGIX, __gllc_StartInstrumentsSGIX, __gllc_StopInstrumentsSGIX, __gllc_ReferencePlaneSGIX, __gllc_FrameZoomSGIX, __gllc_DeformSGIX, __gllc_LoadIdentityDeformationMapSGIX, __gllc_CopyColorSubTable, __gllc_PixelTexGenParameteriSGIS, __gllc_PixelTexGenParameterivSGIS, __gllc_PixelTexGenParameterfSGIS, __gllc_PixelTexGenParameterfvSGIS, __gllc_AsyncMarkerSGIX, __gllc_FragmentColorMaterialSGIX, __gllc_FragmentLightfSGIX, __gllc_FragmentLightfvSGIX, __gllc_FragmentLightiSGIX, __gllc_FragmentLightivSGIX, __gllc_FragmentLightModelfSGIX, __gllc_FragmentLightModelfvSGIX, __gllc_FragmentLightModeliSGIX, __gllc_FragmentLightModelivSGIX, __gllc_FragmentMaterialfSGIX, __gllc_FragmentMaterialfvSGIX, __gllc_FragmentMaterialiSGIX, __gllc_FragmentMaterialivSGIX, __gllc_LightEnviSGIX, __gllc_TextureColorMaskSGIS, __gllc_Bitmap, __gllc_PolygonStipple, __gllc_DrawPixels, __gllc_TexImage1D, __gllc_TexImage2D, __gllc_TexImage3DEXT, __gllc_TexSubImage1DEXT, __gllc_TexSubImage2DEXT, __gllc_TexSubImage3DEXT, __gllc_ConvolutionFilter1DEXT, __gllc_ConvolutionFilter2DEXT, __gllc_SeparableFilter2DEXT, __gllc_Disable, __gllc_Enable, __gllc_ColorTableSGI, __gllc_ColorSubTable
-read: __gllc_ShadeModel in usr/gfx/arch/IP32CRM/libGLcore.so at 0xd98490c; __gllc_PolygonMode in usr/gfx/arch/IP32CRM/libGLcore.so at 0xd9847f4; __gllc_Color3f in usr/gfx/arch/IP32CRM/libGLcore.so at 0xd97e810; __gllc_Clear in usr/gfx/arch/IP32CRM/libGLcore.so at 0xd985594; __gllc_Accum in usr/gfx/arch/IP32CRM/libGLcore.so at 0xd985a90
-cite: OpenGL Graphics System: A Specification, version 1.2
-role: Established. Display-list compile wrapper for one GL command. It calls the list allocator (__glDlistAllocOp or __glDlistAllocOp2) with the size of the command's argument bytes (4 for ShadeModel and Clear, 8 for PolygonMode and Accum, 12 for Color3f) and returns at once if it gets no node. Otherwise it stores a halfword opcode at offset 12 of the node (7 for Color3f, 100 for PolygonMode, 103 for ShadeModel, 126 for Clear, 136 for Accum), copies the arguments to offset 16 onward, and passes the node and the address of the list-execute routine __glle_ plus the command name (the vector form for scalar commands such as Color3f) to __glDlistAppendOp. Members listed here passed a mechanical check for the allocator call, the halfword store at offset 12, the append call and a global offset table load of the matching list-execute routine; commands that validate an enumerant first (Lightf, Materialf, TexParameterf and their relatives, which call the vector compile routine), Begin and Error are not listed. No hardware access.
+members: __gllc_BindTextureEXT, __gllc_BlendFunc, __gllc_ColorMaterial, __gllc_EvalPoint2, __gllc_Fogi, __gllc_FragmentColorMaterialSGIX, __gllc_FragmentLightModeliSGIX, __gllc_Hint, __gllc_LightEnviSGIX, __gllc_PixelTexGenParameteriSGIS, __gllc_PixelTransferi, __gllc_PolygonMode, __gllc_SpriteParameteriSGIX
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0c 00 40 28 25 24 0e .. .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xffff
+field: slot20 = u32be@80 & 0xffff
+shape: A 128-byte routine of 32 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot20, the global offset table slot loaded at byte 80
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_BindTextureEXT at 0xd987dd4 (128 bytes); 13 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_End, __gllc_InitNames, __gllc_LoadIdentity, __gllc_PopAttrib, __gllc_PopMatrix, __gllc_PopName, __gllc_PushMatrix, __gllc_StartInstrumentsSGIX, __gllc_TagSampleBufferSGIX, __gllc_UnimplementedExtension
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8f 99 86 58 27 bd ff d8 8c 04 10 10 af bf 00 1c af bc 00 18 00 00 28 25 03 20 f8 09 af a4 00 20 8f bc 00 18 8f a4 00 20 10 40 00 08 00 40 28 25 24 0e .. .. a4 4e 00 0c 8f 99 86 60 8f 86 .. .. 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 28 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const15 = u32be@60 & 0xffff
+field: slot18 = u32be@72 & 0xffff
+shape: A 104-byte routine of 26 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const15, a small constant loaded with an immediate add at byte 60; slot18, the global offset table slot loaded at byte 72
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glDlistAppendOp`, `__glle_<cmd>` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_End at 0xd97fa44 (104 bytes); 10 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Accum, __gllc_AlphaFunc, __gllc_Fogf, __gllc_FragmentLightModelfSGIX, __gllc_PixelTexGenParameterfSGIS, __gllc_PixelTransferf, __gllc_PointParameterfSGIS, __gllc_SpriteParameterfSGIX
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0c 00 40 28 25 24 0e .. .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 c7 a4 00 34 e4 44 00 14 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xffff
+field: slot20 = u32be@80 & 0xffff
+shape: A 128-byte routine of 32 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot20, the global offset table slot loaded at byte 80
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Accum at 0xd985a90 (128 bytes); 8 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3i, __gllc_Color3ui, __gllc_Normal3i, __gllc_RasterPos3i, __gllc_TexCoord3i, __gllc_Vertex3i
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8c 88 13 84 35 09 00 .. ac 89 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3i at 0xd97e940 (152 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3iv, __gllc_Color3uiv, __gllc_Normal3iv, __gllc_RasterPos3iv, __gllc_TexCoord3iv, __gllc_Vertex3iv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8c ef 00 00 8f 86 .. .. ac 4f 00 10 8c f8 00 04 ac 58 00 14 8c f9 00 08 ac 59 00 18 8c 88 13 84 35 09 00 .. ac 89 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3iv at 0xd97e9d8 (152 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4i, __gllc_Color4ui, __gllc_RasterPos4i, __gllc_Recti, __gllc_TexCoord4i, __gllc_Vertex4i
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 13 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8f a8 00 3c ac 48 00 1c 8c 89 13 84 35 2a 00 .. ac 8a 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot22 = u32be@88 & 0xffff
+field: w31 = u32be@124 & 0xff
+shape: A 164-byte routine of 41 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88; w31, an instruction field at byte 124
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4i at 0xd97f304 (164 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_ConvolutionParameteriEXT, __gllc_EvalMesh1, __gllc_FragmentLightiSGIX, __gllc_FragmentMaterialiSGIX, __gllc_StencilFunc, __gllc_StencilOp
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e .. .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xffff
+field: slot21 = u32be@84 & 0xffff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_ConvolutionParameteriEXT at 0xd9878f4 (140 bytes); 6 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3d, __gllc_Normal3d, __gllc_RasterPos3d, __gllc_TexCoord3d, __gllc_Vertex3d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 f7 ae 00 38 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 18 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 13 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d7 a4 00 30 f4 44 00 10 d7 a6 00 38 f4 46 00 18 d7 a8 00 40 f4 48 00 20 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w29 = u32be@116 & 0xff
+shape: A 156-byte routine of 39 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84; w29, an instruction field at byte 116
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3d at 0xd97e6d4 (156 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3dv, __gllc_Normal3dv, __gllc_RasterPos3dv, __gllc_TexCoord3dv, __gllc_Vertex3dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 18 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 13 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d4 e4 00 00 f4 44 00 10 d4 e6 00 08 f4 46 00 18 d4 e8 00 10 f4 48 00 20 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot22 = u32be@88 & 0xffff
+field: w30 = u32be@120 & 0xff
+shape: A 160-byte routine of 40 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot22, the global offset table slot loaded at byte 88; w30, an instruction field at byte 120
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3dv at 0xd97e770 (160 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3f, __gllc_Normal3f, __gllc_RasterPos3f, __gllc_TexCoord3f, __gllc_Vertex3f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 e7 ae 00 34 8c 04 10 10 af bf 00 1c af bc 00 18 af a6 00 38 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c7 a4 00 30 e4 44 00 10 c7 a6 00 34 e4 46 00 14 c7 a8 00 38 e4 48 00 18 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot20, the global offset table slot loaded at byte 80; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3f at 0xd97e810 (152 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3fv, __gllc_Normal3fv, __gllc_RasterPos3fv, __gllc_TexCoord3fv, __gllc_Vertex3fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c4 e4 00 00 e4 44 00 10 c4 e6 00 04 e4 46 00 14 c4 e8 00 08 e4 48 00 18 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot20, the global offset table slot loaded at byte 80; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3fv at 0xd97e8a8 (152 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3s, __gllc_Normal3s, __gllc_RasterPos3s, __gllc_TexCoord3s, __gllc_Vertex3s
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 87 af 00 32 8f 86 .. .. a4 4f 00 10 87 b8 00 36 a4 58 00 12 87 b9 00 3a a4 59 00 14 8c 88 13 84 35 09 00 .. ac 89 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3s at 0xd97ea70 (152 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3sv, __gllc_Normal3sv, __gllc_RasterPos3sv, __gllc_TexCoord3sv, __gllc_Vertex3sv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 84 ef 00 00 8f 86 .. .. a4 4f 00 10 84 f8 00 02 a4 58 00 12 84 f9 00 04 a4 59 00 14 8c 88 13 84 35 09 00 .. ac 89 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3sv at 0xd97eb08 (152 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4d, __gllc_RasterPos4d, __gllc_Rectd, __gllc_TexCoord4d, __gllc_Vertex4d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 f7 ae 00 38 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 20 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 15 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d7 a4 00 30 f4 44 00 10 d7 a6 00 38 f4 46 00 18 d7 a8 00 40 f4 48 00 20 d7 aa 00 48 f4 4a 00 28 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w31 = u32be@124 & 0xff
+shape: A 164-byte routine of 41 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84; w31, an instruction field at byte 124
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4d at 0xd97f074 (164 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4f, __gllc_RasterPos4f, __gllc_Rectf, __gllc_TexCoord4f, __gllc_Vertex4f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 e7 ae 00 34 8c 04 10 10 af bf 00 1c af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 13 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c7 a4 00 30 e4 44 00 10 c7 a6 00 34 e4 46 00 14 c7 a8 00 38 e4 48 00 18 c7 aa 00 3c e4 4a 00 1c 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w31 = u32be@124 & 0xff
+shape: A 164-byte routine of 41 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot21, the global offset table slot loaded at byte 84; w31, an instruction field at byte 124
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4f at 0xd97f1c0 (164 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4iv, __gllc_Color4uiv, __gllc_RasterPos4iv, __gllc_TexCoord4iv, __gllc_Vertex4iv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 13 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8c ef 00 00 8f 86 .. .. ac 4f 00 10 8c f8 00 04 ac 58 00 14 8c f9 00 08 ac 59 00 18 8c e8 00 0c ac 48 00 1c 8c 89 13 84 35 2a 00 .. ac 8a 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w30 = u32be@120 & 0xff
+shape: A 160-byte routine of 40 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w30, an instruction field at byte 120
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4iv at 0xd97f3a8 (160 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4s, __gllc_RasterPos4s, __gllc_Rects, __gllc_TexCoord4s, __gllc_Vertex4s
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 13 00 40 28 25 24 0e 00 .. a4 4e 00 0c 87 af 00 32 8f 86 .. .. a4 4f 00 10 87 b8 00 36 a4 58 00 12 87 b9 00 3a a4 59 00 14 87 a8 00 3e a4 48 00 16 8c 89 13 84 35 2a 00 .. ac 8a 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot22 = u32be@88 & 0xffff
+field: w31 = u32be@124 & 0xff
+shape: A 164-byte routine of 41 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88; w31, an instruction field at byte 124
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4s at 0xd97f448 (164 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_ClearIndex, __gllc_EvalCoord1f, __gllc_LineWidth, __gllc_PassThrough, __gllc_PointSize
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0a 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c7 a4 00 30 e4 44 00 10 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot18 = u32be@72 & 0xffff
+shape: A 116-byte routine of 29 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot18, the global offset table slot loaded at byte 72
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_ClearIndex at 0xd9856a0 (116 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_CopyColorSubTable, __gllc_CopyColorTableSGI, __gllc_CopyConvolutionFilter1DEXT, __gllc_CopyPixels, __gllc_EvalMesh2
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 14 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 12 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8f a8 00 3c ac 48 00 1c 8f a9 00 40 ac 49 00 20 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot22 = u32be@88 & 0xffff
+shape: A 160-byte routine of 40 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_CopyColorSubTable at 0xd98929c (160 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_InvalidEnum, __gllc_InvalidOperation, __gllc_InvalidValue, __gllc_TableTooLarge
+match: 3c 1c 00 0e 27 9c .. .. 03 99 e0 21 8f 99 86 58 27 bd ff e0 af bf 00 1c af bc 00 18 af a4 00 20 03 20 f8 09 00 00 28 25 8f bc 00 18 10 40 00 08 00 40 28 25 24 0e 03 .. a4 4e 00 0c 8f 99 86 60 8f a4 00 20 03 20 f8 09 8f 86 86 .. 8f bc 00 18 8f bf 00 1c 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const13 = u32be@52 & 0xff
+field: slot18 = u32be@72 & 0xff
+shape: A 96-byte routine of 24 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const13, a small constant loaded with an immediate add at byte 52; slot18, the global offset table slot loaded at byte 72
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glDlistAppendOp`, `__glle_<cmd>` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_InvalidEnum at 0xd97d88c (96 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4dv, __gllc_RasterPos4dv, __gllc_TexCoord4dv, __gllc_Vertex4dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 20 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 15 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d4 e4 00 00 f4 44 00 10 d4 e6 00 08 f4 46 00 18 d4 e8 00 10 f4 48 00 20 d4 ea 00 18 f4 4a 00 28 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot22 = u32be@88 & 0xffff
+field: w32 = u32be@128 & 0xff
+shape: A 168-byte routine of 42 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot22, the global offset table slot loaded at byte 88; w32, an instruction field at byte 128
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4dv at 0xd97f118 (168 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4fv, __gllc_RasterPos4fv, __gllc_TexCoord4fv, __gllc_Vertex4fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 13 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c4 e4 00 00 e4 44 00 10 c4 e6 00 04 e4 46 00 14 c4 e8 00 08 e4 48 00 18 c4 ea 00 0c e4 4a 00 1c 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w30 = u32be@120 & 0xff
+shape: A 160-byte routine of 40 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot20, the global offset table slot loaded at byte 80; w30, an instruction field at byte 120
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4fv at 0xd97f264 (160 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color4sv, __gllc_RasterPos4sv, __gllc_TexCoord4sv, __gllc_Vertex4sv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 13 00 40 28 25 24 0e 00 .. a4 4e 00 0c 84 ef 00 00 8f 86 .. .. a4 4f 00 10 84 f8 00 02 a4 58 00 12 84 f9 00 04 a4 59 00 14 84 e8 00 06 a4 48 00 16 8c 89 13 84 35 2a 00 .. ac 8a 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w30 = u32be@120 & 0xff
+shape: A 160-byte routine of 40 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w30, an instruction field at byte 120
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color4sv at 0xd97f4ec (160 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_BlendColorEXT, __gllc_ClearAccum, __gllc_ClearColor, __gllc_Rotatef
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 e7 ae 00 34 8c 04 10 10 af bf 00 1c af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 10 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c7 a4 00 30 e4 44 00 10 c7 a6 00 34 e4 46 00 14 c7 a8 00 38 e4 48 00 18 c7 aa 00 3c e4 4a 00 1c 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot21 = u32be@84 & 0xffff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot21, the global offset table slot loaded at byte 84
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_BlendColorEXT at 0xd987608 (152 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_EvalCoord2f, __gllc_PixelZoom, __gllc_PolygonOffset, __gllc_PolygonOffsetEXT
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 e7 ae 00 34 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0c 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c7 a4 00 30 e4 44 00 10 c7 a6 00 34 e4 46 00 14 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot19 = u32be@76 & 0xffff
+shape: A 128-byte routine of 32 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot19, the global offset table slot loaded at byte 76
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_EvalCoord2f at 0xd986158 (128 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_DetailTexFuncSGIS, __gllc_PixelMapfv, __gllc_PixelMapuiv, __gllc_SharpenTexFuncSGIS
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff c8 00 05 10 .. af bf 00 1c af bc 00 18 af a4 00 38 af a5 00 3c af a6 00 40 04 41 00 07 8c 07 10 10 8f 99 86 9c 00 e0 20 25 03 20 f8 09 00 00 00 00 10 00 00 1c 8f bc 00 18 8f 99 86 58 00 e0 20 25 24 45 00 08 af a2 00 20 03 20 f8 09 af a7 00 24 10 40 00 14 8f bc 00 18 24 0e 00 .. a4 4e 00 0c 8f af 00 38 24 44 00 18 ac 4f 00 10 8f b8 00 3c ac 58 00 14 8f 99 a6 9c af a2 00 34 8f a6 00 20 03 20 f8 09 8f a5 00 40 8f bc 00 18 8f a5 00 34 8f 99 86 60 8f a4 00 24 03 20 f8 09 8f 86 .. .. 8f bc 00 18 8f bf 00 1c 27 bd 00 38 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: w4 = u32be@16 & 0xff
+field: const26 = u32be@104 & 0xff
+field: slot43 = u32be@172 & 0xffff
+shape: A 196-byte routine of 49 instructions with 4 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; w4, an instruction field at byte 16; const26, a small constant loaded with an immediate add at byte 104; slot43, the global offset table slot loaded at byte 172
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__gllc_InvalidValue`, `__glDlistAllocOp2`, `memcpy`, `__glDlistAppendOp`, `__glle_<cmd>` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_DetailTexFuncSGIS at 0xd9885bc (196 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2d, __gllc_TexCoord2d, __gllc_Vertex2d
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 f7 ae 00 38 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 11 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d7 a4 00 30 f4 44 00 10 d7 a6 00 38 f4 46 00 18 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w27 = u32be@108 & 0xff
+shape: A 148-byte routine of 37 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84; w27, an instruction field at byte 108
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2d at 0xd9804c8 (148 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2dv, __gllc_TexCoord2dv, __gllc_Vertex2dv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a3 00 30 8f a4 00 24 10 40 00 11 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d4 64 00 00 f4 44 00 10 d4 66 00 08 f4 46 00 18 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xffff
+field: w27 = u32be@108 & 0xff
+shape: A 148-byte routine of 37 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84; w27, an instruction field at byte 108
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2dv at 0xd98055c (148 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2f, __gllc_TexCoord2f, __gllc_Vertex2f
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 e7 ae 00 34 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c7 a4 00 30 e4 44 00 10 c7 a6 00 34 e4 46 00 14 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot19 = u32be@76 & 0xffff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot19, the global offset table slot loaded at byte 76; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2f at 0xd9805f0 (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2fv, __gllc_TexCoord2fv, __gllc_Vertex2fv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a3 00 30 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 .. .. c4 64 00 00 e4 44 00 10 c4 66 00 04 e4 46 00 14 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot19 = u32be@76 & 0xffff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot19, the global offset table slot loaded at byte 76; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2fv at 0xd98067c (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2i, __gllc_TexCoord2i, __gllc_Vertex2i
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot20, the global offset table slot loaded at byte 80; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2i at 0xd980708 (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2iv, __gllc_TexCoord2iv, __gllc_Vertex2iv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a3 00 30 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8c 6f 00 00 8f 86 .. .. ac 4f 00 10 8c 78 00 04 ac 58 00 14 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot20, the global offset table slot loaded at byte 80; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2iv at 0xd980794 (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2s, __gllc_TexCoord2s, __gllc_Vertex2s
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. a4 4e 00 0c 87 af 00 32 8f 86 .. .. a4 4f 00 10 87 b8 00 36 a4 58 00 12 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot20, the global offset table slot loaded at byte 80; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2s at 0xd980820 (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_RasterPos2sv, __gllc_TexCoord2sv, __gllc_Vertex2sv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a3 00 30 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. a4 4e 00 0c 84 6f 00 00 8f 86 .. .. a4 4f 00 10 84 78 00 02 a4 58 00 12 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot20 = u32be@80 & 0xffff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot20, the global offset table slot loaded at byte 80; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_RasterPos2sv at 0xd9808ac (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_ConvolutionParameterfEXT, __gllc_FragmentLightfSGIX, __gllc_FragmentMaterialfSGIX
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e .. .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 c7 a4 00 38 e4 44 00 18 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xffff
+field: slot21 = u32be@84 & 0xffff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_ConvolutionParameterfEXT at 0xd987794 (140 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3b, __gllc_Normal3b
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 83 af 00 33 8f 86 8b .. a0 4f 00 10 83 b8 00 37 a0 58 00 11 83 b9 00 3b a0 59 00 12 8c 88 13 84 35 09 00 .. ac 89 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3b at 0xd97e5a4 (152 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Color3bv, __gllc_Normal3bv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 00 80 38 25 8c 04 10 10 af bf 00 1c af bc 00 18 af a7 00 30 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 8f a7 00 30 10 40 00 11 00 40 28 25 24 0e 00 .. a4 4e 00 0c 80 ef 00 00 8f 86 8b .. a0 4f 00 10 80 f8 00 01 a0 58 00 11 80 f9 00 02 a0 59 00 12 8c 88 13 84 35 09 00 .. ac 89 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot21 = u32be@84 & 0xff
+field: w28 = u32be@112 & 0xff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot21, the global offset table slot loaded at byte 84; w28, an instruction field at byte 112
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Color3bv at 0xd97e63c (152 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_DepthMask, __gllc_EdgeFlag
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0a 00 40 28 25 24 0e 00 .. a4 4e 00 0c 93 af 00 33 8f 86 .. .. a0 4f 00 10 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot19 = u32be@76 & 0xffff
+shape: A 116-byte routine of 29 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot19, the global offset table slot loaded at byte 76
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_DepthMask at 0xd9859a8 (116 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexd, __gllc_TexCoord1d
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0f 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 8b .. d7 a4 00 30 f4 44 00 10 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot20 = u32be@80 & 0xff
+field: w24 = u32be@96 & 0xff
+shape: A 136-byte routine of 34 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot20, the global offset table slot loaded at byte 80; w24, an instruction field at byte 96
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexd at 0xd97faac (136 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexdv, __gllc_TexCoord1dv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 10 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f b8 00 30 d7 04 00 00 8f 86 8b .. f4 44 00 10 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot22 = u32be@88 & 0xff
+field: w25 = u32be@100 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot22, the global offset table slot loaded at byte 88; w25, an instruction field at byte 100
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexdv at 0xd97fb34 (140 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexf, __gllc_TexCoord1f
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0d 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 8b .. c7 a4 00 30 e4 44 00 10 8c 8f 13 84 35 f8 00 .. ac 98 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot18 = u32be@72 & 0xff
+field: w22 = u32be@88 & 0xff
+shape: A 128-byte routine of 32 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot18, the global offset table slot loaded at byte 72; w22, an instruction field at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexf at 0xd97fbc0 (128 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexfv, __gllc_TexCoord1fv
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 c5 e4 00 00 8f 86 8b .. e4 44 00 10 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot20 = u32be@80 & 0xff
+field: w23 = u32be@92 & 0xff
+shape: A 132-byte routine of 33 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot20, the global offset table slot loaded at byte 80; w23, an instruction field at byte 92
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexfv at 0xd97fc40 (132 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexi, __gllc_TexCoord1i
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0d 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 8b .. ac 4f 00 10 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot19 = u32be@76 & 0xff
+field: w22 = u32be@88 & 0xff
+shape: A 128-byte routine of 32 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot19, the global offset table slot loaded at byte 76; w22, an instruction field at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexi at 0xd97fcc4 (128 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexiv, __gllc_TexCoord1iv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 8b .. 8d f8 00 00 ac 58 00 10 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot19 = u32be@76 & 0xff
+field: w23 = u32be@92 & 0xff
+shape: A 132-byte routine of 33 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot19, the global offset table slot loaded at byte 76; w23, an instruction field at byte 92
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexiv at 0xd97fd44 (132 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexs, __gllc_TexCoord1s
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0d 00 40 28 25 24 0e 00 .. a4 4e 00 0c 87 af 00 32 8f 86 8b .. a4 4f 00 10 8c 98 13 84 37 19 00 .. ac 99 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot19 = u32be@76 & 0xff
+field: w22 = u32be@88 & 0xff
+shape: A 128-byte routine of 32 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot19, the global offset table slot loaded at byte 76; w22, an instruction field at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexs at 0xd97fdc8 (128 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Indexsv, __gllc_TexCoord1sv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 8b .. 85 f8 00 00 a4 58 00 10 8c 99 13 84 37 28 00 .. ac 88 13 84 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot19 = u32be@76 & 0xff
+field: w23 = u32be@92 & 0xff
+shape: A 132-byte routine of 33 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot19, the global offset table slot loaded at byte 76; w23, an instruction field at byte 92
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Indexsv at 0xd97fe48 (132 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Scissor, __gllc_Viewport
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 10 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8f a8 00 3c ac 48 00 1c 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot22 = u32be@88 & 0xffff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Scissor at 0xd984874 (152 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_ClearDepth, __gllc_EvalCoord1d
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 08 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0c 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 .. .. d7 a4 00 30 f4 44 00 10 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const16 = u32be@64 & 0xff
+field: slot20 = u32be@80 & 0xffff
+shape: A 124-byte routine of 31 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const16, a small constant loaded with an immediate add at byte 64; slot20, the global offset table slot loaded at byte 80
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_ClearDepth at 0xd985820 (124 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_ColorMask, __gllc_TextureColorMaskSGIS
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 04 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 10 00 40 28 25 24 0e .. .. a4 4e 00 0c 93 af 00 33 8f 86 .. .. a0 4f 00 10 93 b8 00 37 a0 58 00 11 93 b9 00 3b a0 59 00 12 93 a8 00 3f a0 48 00 13 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xffff
+field: slot22 = u32be@88 & 0xffff
+shape: A 152-byte routine of 38 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_ColorMask at 0xd985910 (152 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_DepthRange, __gllc_EvalCoord2d
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 f7 ae 00 38 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 10 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 8d .. d7 a4 00 30 f4 44 00 10 d7 a6 00 38 f4 46 00 18 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xff
+shape: A 136-byte routine of 34 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_DepthRange at 0xd986c64 (136 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Frustum, __gllc_Ortho
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 f7 ae 00 38 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 30 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 16 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 8d .. d7 a4 00 30 f4 44 00 10 d7 a6 00 38 f4 46 00 18 d7 a8 00 40 f4 48 00 20 d7 aa 00 48 f4 4a 00 28 d7 b0 00 50 f4 50 00 30 d7 b2 00 58 f4 52 00 38 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xff
+shape: A 168-byte routine of 42 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Frustum at 0xd986cec (168 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_LoadMatrixf, __gllc_MultMatrixf
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 40 03 20 f8 09 af a4 00 24 10 40 00 10 8f bc 00 18 24 0e 00 .. a4 4e 00 0c 8f 99 a6 9c af a2 00 2c 8f a5 00 30 24 44 00 10 03 20 f8 09 24 06 00 40 8f bc 00 18 8f a5 00 2c 8f 99 86 60 8f a4 00 24 03 20 f8 09 8f 86 8d .. 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const14 = u32be@56 & 0xff
+field: slot27 = u32be@108 & 0xff
+shape: A 132-byte routine of 33 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const14, a small constant loaded with an immediate add at byte 56; slot27, the global offset table slot loaded at byte 108
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `memcpy`, `__glDlistAppendOp`, `__glle_<cmd>` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_LoadMatrixf at 0xd986dfc (132 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_LoadMatrixd, __gllc_MultMatrixd
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 80 03 20 f8 09 af a4 00 24 10 40 00 12 8f bc 00 18 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 99 a6 9c af a2 00 2c 8f a5 00 30 24 44 00 10 03 20 f8 09 24 06 00 80 8f bc 00 18 8f a5 00 2c 8f 99 86 60 8f a4 00 24 03 20 f8 09 8f 86 8d .. 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const14 = u32be@56 & 0xff
+field: slot29 = u32be@116 & 0xff
+shape: A 140-byte routine of 35 instructions with 3 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const14, a small constant loaded with an immediate add at byte 56; slot29, the global offset table slot loaded at byte 116
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `memcpy`, `__glDlistAppendOp`, `__glle_<cmd>` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_LoadMatrixd at 0xd986e80 (140 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Scaled, __gllc_Translated
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 f7 ac 00 30 8f 99 86 58 f7 ae 00 38 8c 04 10 10 af bf 00 1c af bc 00 18 24 05 00 18 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 10 00 40 28 25 24 0e 00 .. 24 0f 00 01 a4 4e 00 0c a0 4f 00 0e 8f 86 8d .. d7 a4 00 30 f4 44 00 10 d7 a6 00 38 f4 46 00 18 d7 a8 00 40 f4 48 00 20 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const17 = u32be@68 & 0xff
+field: slot21 = u32be@84 & 0xff
+shape: A 144-byte routine of 36 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const17, a small constant loaded with an immediate add at byte 68; slot21, the global offset table slot loaded at byte 84
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Scaled at 0xd987338 (144 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_Scalef, __gllc_Translatef
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 e7 ac 00 30 8f 99 86 58 e7 ae 00 34 8c 04 10 10 af bf 00 1c af bc 00 18 af a6 00 38 24 05 00 0c 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 0e 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f 86 8d .. c7 a4 00 30 e4 44 00 10 c7 a6 00 34 e4 46 00 14 c7 a8 00 38 e4 48 00 18 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const18 = u32be@72 & 0xff
+field: slot20 = u32be@80 & 0xff
+shape: A 140-byte routine of 35 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const18, a small constant loaded with an immediate add at byte 72; slot20, the global offset table slot loaded at byte 80
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_Scalef at 0xd9873c8 (140 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_CopyConvolutionFilter2DEXT, __gllc_CopyTexSubImage1DEXT
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 18 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 14 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 .. .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8f a8 00 3c ac 48 00 1c 8f a9 00 40 ac 49 00 20 8f aa 00 44 ac 4a 00 24 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot22 = u32be@88 & 0xffff
+shape: A 168-byte routine of 42 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_CopyConvolutionFilter2DEXT at 0xd987af4 (168 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __gllc_CopyTexImage2DEXT, __gllc_CopyTexSubImage2DEXT
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 8f 99 86 58 af a4 00 30 8c 04 10 10 af bf 00 1c af a5 00 34 af bc 00 18 af a6 00 38 af a7 00 3c 24 05 00 20 03 20 f8 09 af a4 00 24 8f bc 00 18 8f a4 00 24 10 40 00 18 00 40 28 25 24 0e 00 .. a4 4e 00 0c 8f af 00 30 8f 86 8e .. ac 4f 00 10 8f b8 00 34 ac 58 00 14 8f b9 00 38 ac 59 00 18 8f a8 00 3c ac 48 00 1c 8f a9 00 40 ac 49 00 20 8f aa 00 44 ac 4a 00 24 8f ab 00 48 ac 4b 00 28 8f ac 00 4c ac 4c 00 2c 8f 99 86 60 03 20 f8 09 00 00 00 00 8f bc 00 18 8f bf 00 1c 27 bd 00 30 03 e0 00 08 00 00 00 00
+field: imm1 = u32be@4 & 0xffff
+field: const19 = u32be@76 & 0xff
+field: slot22 = u32be@88 & 0xff
+shape: A 184-byte routine of 46 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; const19, a small constant loaded with an immediate add at byte 76; slot22, the global offset table slot loaded at byte 88
+role: Inferred. Display-list compile wrapper. Through the global offset table it calls, in code order: `__glDlistAllocOp2`, `__glle_<cmd>`, `__glDlistAppendOp` (`<cmd>` is the command name). It stores a halfword opcode at offset 12 of the node it allocates, the arguments from offset 16, and hands the node and the `__glle_` execute routine to `__glDlistAppendOp`. Representative member __gllc_CopyTexImage2DEXT at 0xd988004 (184 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Color3bv, __glle_Color3dv, __glle_Color3fv, __glle_Color3iv, __glle_Color3sv, __glle_Color3ubv, __glle_Color3uiv, __glle_Color3usv, __glle_Color4bv, __glle_Color4dv, __glle_Color4fv, __glle_Color4iv, __glle_Color4sv, __glle_Color4ubv, __glle_Color4uiv, __glle_Color4usv, __glle_EdgeFlagv, __glle_EvalCoord1dv, __glle_EvalCoord1fv, __glle_EvalCoord2dv, __glle_EvalCoord2fv, __glle_Indexdv, __glle_Indexfv, __glle_Indexiv, __glle_Indexsv, __glle_Indexubv, __glle_LoadMatrixd, __glle_LoadMatrixf, __glle_MultMatrixd, __glle_MultMatrixf, __glle_Normal3bv, __glle_Normal3dv, __glle_Normal3fv, __glle_Normal3iv, __glle_Normal3sv, __glle_RasterPos2dv, __glle_RasterPos2fv, __glle_RasterPos2iv, __glle_RasterPos2sv, __glle_RasterPos3dv, __glle_RasterPos3fv, __glle_RasterPos3iv, __glle_RasterPos3sv, __glle_RasterPos4dv, __glle_RasterPos4fv, __glle_RasterPos4iv, __glle_RasterPos4sv, __glle_ReferencePlaneSGIX, __glle_TexCoord1dv, __glle_TexCoord1fv, __glle_TexCoord1iv, __glle_TexCoord1sv, __glle_TexCoord2dv, __glle_TexCoord2fv, __glle_TexCoord2iv, __glle_TexCoord2sv, __glle_TexCoord3dv, __glle_TexCoord3fv, __glle_TexCoord3iv, __glle_TexCoord3sv, __glle_TexCoord4dv, __glle_TexCoord4fv, __glle_TexCoord4iv, __glle_TexCoord4sv, __glle_Vertex2dv, __glle_Vertex2fv, __glle_Vertex2iv, __glle_Vertex2sv, __glle_Vertex3dv, __glle_Vertex3fv, __glle_Vertex3iv, __glle_Vertex3sv, __glle_Vertex4dv, __glle_Vertex4fv, __glle_Vertex4iv, __glle_Vertex4sv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 8c 19 .. .. 27 bd ff e0 af bf 00 1c af bc 00 18 03 20 f8 09 af a4 00 20 8f bf 00 1c 8f a2 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 42 00 ..
+field: imm1 = u32be@4 & 0xffff
+field: off3 = u32be@12 & 0xffff
+field: imm14 = u32be@56 & 0xff
+shape: A 60-byte routine of 15 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off3, the displacement of a load or store at byte 12; imm14, an immediate at byte 56
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x15dc, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Color3bv at 0xd98a090 (60 bytes); 76 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_AsyncMarkerSGIX, __glle_BlendEquationEXT, __glle_Clear, __glle_ClearStencil, __glle_CullFace, __glle_DeformSGIX, __glle_DepthFunc, __glle_Disable, __glle_DrawBuffer, __glle_Enable, __glle_EvalPoint1, __glle_FrameZoomSGIX, __glle_FrontFace, __glle_IndexMask, __glle_ListBase, __glle_LoadIdentityDeformationMapSGIX, __glle_LoadName, __glle_LogicOp, __glle_MatrixMode, __glle_PixelTexGenSGIX, __glle_PushAttrib, __glle_PushName, __glle_ReadBuffer, __glle_ReadInstrumentsSGIX, __glle_ResetHistogramEXT, __glle_ResetMinmaxEXT, __glle_SamplePatternSGIS, __glle_ShadeModel, __glle_StencilMask, __glle_StopInstrumentsSGIX
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 19 .. .. af bf 00 1c af bc 00 18 af a4 00 20 03 20 f8 09 8c 84 00 00 8f bf 00 1c 8f a2 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 42 00 04
+field: hi0 = u32be@0 & 0xff
+field: imm1 = u32be@4 & 0xffff
+field: off4 = u32be@16 & 0xffff
+shape: A 64-byte routine of 16 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: hi0, the high half of a constant built with lui at byte 0; imm1, an immediate at byte 4; off4, the displacement of a load or store at byte 16
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x14cc, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_AsyncMarkerSGIX at 0xd98dd24 (64 bytes); 30 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Accum, __glle_AlphaFunc, __glle_BindTextureEXT, __glle_BlendFunc, __glle_ColorMaterial, __glle_EvalPoint2, __glle_Fogf, __glle_Fogi, __glle_FragmentColorMaterialSGIX, __glle_FragmentLightModelfSGIX, __glle_FragmentLightModeliSGIX, __glle_Hint, __glle_LightEnviSGIX, __glle_PixelTexGenParameterfSGIS, __glle_PixelTexGenParameteriSGIS, __glle_PixelTransferf, __glle_PixelTransferi, __glle_PointParameterfSGIS, __glle_PolygonMode, __glle_SpriteParameterfSGIX, __glle_SpriteParameteriSGIX
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 00 80 30 25 8c 19 .. .. 8c c5 00 04 8c 84 00 00 03 20 f8 09 af a6 00 20 8f bf 00 1c 8f a6 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 c2 00 08
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xffff
+shape: A 72-byte routine of 18 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x117c, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Accum at 0xd98bf34 (72 bytes); 21 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_ColorTableParameterfvSGI, __glle_ColorTableParameterivSGI, __glle_ConvolutionParameterfvEXT, __glle_ConvolutionParameterivEXT, __glle_FragmentLightfvSGIX, __glle_FragmentLightivSGIX, __glle_FragmentMaterialfvSGIX, __glle_FragmentMaterialivSGIX, __glle_Lightfv, __glle_Lightiv, __glle_Materialfv, __glle_Materialiv, __glle_TexEnvfv, __glle_TexEnviv, __glle_TexGendv, __glle_TexGenfv, __glle_TexGeniv, __glle_TexParameterfv, __glle_TexParameteriv
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 00 80 38 25 8c 19 .. .. 8c e5 00 04 8c 84 00 00 af a7 00 20 03 20 f8 09 24 e6 00 08 8f bc 00 18 8f a7 00 20 8f 99 .. .. 8c e4 00 04 03 20 f8 09 00 00 00 00 8f a7 00 20 8f bf 00 1c 00 02 70 .. 8f bc 00 18 00 ee 10 21 24 42 00 08 03 e0 00 08 27 bd 00 20
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xffff
+field: slot15 = u32be@60 & 0xffff
+field: w21 = u32be@84 & 0xff
+shape: A 108-byte routine of 27 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28; slot15, the global offset table slot loaded at byte 60; w21, an instruction field at byte 84
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x140c, the slot the public stub of the same name jumps through and also calls, through the global offset table, `__gl<cmd>_size`, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_ColorTableParameterfvSGI at 0xd98d588 (108 bytes); 19 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Fogfv, __glle_Fogiv, __glle_FragmentLightModelfvSGIX, __glle_FragmentLightModelivSGIX, __glle_LightModelfv, __glle_LightModeliv, __glle_PixelTexGenParameterfvSGIS, __glle_PixelTexGenParameterivSGIS, __glle_PointParameterfvSGIS, __glle_SpriteParameterfvSGIX, __glle_SpriteParameterivSGIX
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 19 .. .. af bf 00 1c af bc 00 18 00 80 30 25 8c 84 00 00 af a6 00 20 03 20 f8 09 24 c5 00 04 8f bc 00 18 8f ae 00 20 8f 99 9f .. 8d c4 00 00 03 20 f8 09 00 00 00 00 8f af 00 20 8f bf 00 1c 00 02 c0 80 8f bc 00 18 01 f8 10 21 24 42 00 04 03 e0 00 08 27 bd 00 20
+field: imm1 = u32be@4 & 0xffff
+field: off4 = u32be@16 & 0xffff
+field: slot14 = u32be@56 & 0xff
+shape: A 104-byte routine of 26 instructions with 2 calls, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off4, the displacement of a load or store at byte 16; slot14, the global offset table slot loaded at byte 56
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x1090, the slot the public stub of the same name jumps through and also calls, through the global offset table, `__gl<cmd>_size`, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Fogfv at 0xd98b254 (104 bytes); 11 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_ConvolutionParameterfEXT, __glle_ConvolutionParameteriEXT, __glle_EvalMesh1, __glle_FragmentLightfSGIX, __glle_FragmentLightiSGIX, __glle_FragmentMaterialfSGIX, __glle_FragmentMaterialiSGIX, __glle_MapGrid1f, __glle_StencilFunc, __glle_StencilOp
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 00 80 38 25 8c 19 .. .. 8c e5 00 04 8c e6 00 08 8c 84 00 00 03 20 f8 09 af a7 00 20 8f bf 00 1c 8f a7 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 e2 00 0c
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xffff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x130c, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_ConvolutionParameterfEXT at 0xd98cd84 (76 bytes); 10 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_CopyColorSubTable, __glle_CopyColorTableSGI, __glle_CopyConvolutionFilter1DEXT, __glle_CopyPixels, __glle_EvalMesh2
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d8 af b0 00 1c 00 80 80 25 af bf 00 24 af bc 00 20 8c 19 .. .. 8e 0e 00 10 8e 07 00 0c 8e 06 00 08 8e 05 00 04 8c 84 00 00 03 20 f8 09 af ae 00 10 8f bf 00 24 26 02 00 14 8f bc 00 20 8f b0 00 1c 03 e0 00 08 27 bd 00 28
+field: imm1 = u32be@4 & 0xffff
+field: off8 = u32be@32 & 0xffff
+shape: A 88-byte routine of 22 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off8, the displacement of a load or store at byte 32
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x14a8, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_CopyColorSubTable at 0xd98db6c (88 bytes); 5 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Rectdv, __glle_Rectfv, __glle_Rectiv, __glle_Rectsv
+match: 3c 1c 00 0d 27 9c d2 .. 03 99 e0 21 8c 19 17 .. 27 bd ff e0 af bf 00 1c af bc 00 18 af a4 00 20 03 20 f8 09 24 85 00 .. 8f bf 00 1c 8f a4 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 82 00 ..
+field: imm1 = u32be@4 & 0xff
+field: off3 = u32be@12 & 0xff
+field: imm9 = u32be@36 & 0xff
+field: imm15 = u32be@60 & 0xff
+shape: A 64-byte routine of 16 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off3, the displacement of a load or store at byte 12; imm9, an immediate at byte 36; imm15, an immediate at byte 60
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x178c, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Rectdv at 0xd98a9b0 (64 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_ClearIndex, __glle_LineWidth, __glle_PassThrough, __glle_PointSize
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 8c 19 .. .. af bf 00 1c af bc 00 18 af a4 00 20 c4 8c 00 00 03 20 f8 09 00 00 00 00 8f bf 00 1c 8f a2 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 42 00 04
+field: imm1 = u32be@4 & 0xffff
+field: off4 = u32be@16 & 0xffff
+shape: A 68-byte routine of 17 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off4, the displacement of a load or store at byte 16
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x115c, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_ClearIndex at 0xd98bd10 (68 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_BlendColorEXT, __glle_ClearAccum, __glle_ClearColor, __glle_Rotatef
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 c4 8e 00 04 8c 19 .. .. c4 8c 00 00 8c 87 00 0c 8c 86 00 08 03 20 f8 09 af a4 00 20 8f bf 00 1c 8f a4 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 82 00 10
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xffff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x12f0, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_BlendColorEXT at 0xd98ccb4 (76 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_DetailTexFuncSGIS, __glle_PixelMapfv, __glle_PixelMapuiv, __glle_SharpenTexFuncSGIS
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 00 80 38 25 8c 19 .. .. 8c e5 00 04 8c 84 00 00 af a7 00 20 03 20 f8 09 24 e6 00 08 8f a7 00 20 8f bf 00 1c 8c ee 00 04 8f bc 00 18 00 0e 78 .. 00 ef 10 21 24 42 00 08 03 e0 00 08 27 bd 00 20
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xffff
+field: w17 = u32be@68 & 0xff
+shape: A 88-byte routine of 22 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28; w17, an instruction field at byte 68
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x13f8, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_DetailTexFuncSGIS at 0xd98d4d8 (88 bytes); 4 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_PixelZoom, __glle_PolygonOffset, __glle_PolygonOffsetEXT
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 c4 8e 00 04 8c 19 .. .. c4 8c 00 00 03 20 f8 09 af a4 00 20 8f bf 00 1c 8f a4 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 82 00 08
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xffff
+shape: A 68-byte routine of 17 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x1200, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_PixelZoom at 0xd98c538 (68 bytes); 3 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Scissor, __glle_Viewport
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af b0 00 14 00 80 80 25 af bc 00 18 8c 19 .. .. 8e 07 00 0c 8e 06 00 08 8e 05 00 04 03 20 f8 09 8c 84 00 00 8f bf 00 1c 26 02 00 10 8f bc 00 18 8f b0 00 14 03 e0 00 08 27 bd 00 20
+field: imm1 = u32be@4 & 0xffff
+field: off8 = u32be@32 & 0xffff
+shape: A 80-byte routine of 20 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off8, the displacement of a load or store at byte 32
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x10e8, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Scissor at 0xd98b78c (80 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_ColorMask, __glle_TextureColorMaskSGIS
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af b0 00 14 00 80 80 25 af bc 00 18 8c 19 .. .. 92 07 00 03 92 06 00 02 92 05 00 01 03 20 f8 09 90 84 00 00 8f bf 00 1c 26 02 00 04 8f bc 00 18 8f b0 00 14 03 e0 00 08 27 bd 00 20
+field: imm1 = u32be@4 & 0xffff
+field: off8 = u32be@32 & 0xffff
+shape: A 80-byte routine of 20 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off8, the displacement of a load or store at byte 32
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x1170, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_ColorMask at 0xd98be64 (80 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Frustum, __glle_Ortho
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff c0 af bf 00 3c af bc 00 38 d4 84 00 10 8c 19 12 .. d4 8e 00 08 d4 8c 00 00 f7 a4 00 10 d4 86 00 18 f7 a6 00 18 d4 88 00 20 f7 a8 00 20 d4 8a 00 28 f7 aa 00 28 03 20 f8 09 af a4 00 40 8f bf 00 3c 8f a4 00 40 8f bc 00 38 27 bd 00 40 03 e0 00 08 24 82 00 30
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xff
+shape: A 100-byte routine of 25 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x12ac, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Frustum at 0xd98c7fc (100 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Scaled, __glle_Translated
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d8 af bf 00 24 af bc 00 20 d4 84 00 10 8c 19 12 .. d4 8e 00 08 d4 8c 00 00 f7 a4 00 10 03 20 f8 09 af a4 00 28 8f bf 00 24 8f a4 00 28 8f bc 00 20 27 bd 00 28 03 e0 00 08 24 82 00 18
+field: imm1 = u32be@4 & 0xffff
+field: off7 = u32be@28 & 0xff
+shape: A 76-byte routine of 19 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x12dc, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Scaled at 0xd98cb3c (76 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_Scalef, __glle_Translatef
+match: 3c 1c 00 0d 27 9c b0 .. 03 99 e0 21 27 bd ff e0 af bf 00 1c af bc 00 18 c4 8e 00 04 8c 19 12 .. c4 8c 00 00 8c 86 00 08 03 20 f8 09 af a4 00 20 8f bf 00 1c 8f a4 00 20 8f bc 00 18 27 bd 00 20 03 e0 00 08 24 82 00 0c
+field: imm1 = u32be@4 & 0xff
+field: off7 = u32be@28 & 0xff
+shape: A 72-byte routine of 18 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off7, the displacement of a load or store at byte 28
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x12e0, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_Scalef at 0xd98cb88 (72 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_CopyConvolutionFilter2DEXT, __glle_CopyTexSubImage1DEXT
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d8 af b0 00 1c 00 80 80 25 af bf 00 24 af bc 00 20 8e 0e 00 10 8e 07 00 0c 8e 06 00 08 8e 05 00 04 8c 84 00 00 8c 19 13 .. af ae 00 10 8e 0f 00 14 03 20 f8 09 af af 00 14 8f bf 00 24 26 02 00 18 8f bc 00 20 8f b0 00 1c 03 e0 00 08 27 bd 00 28
+field: imm1 = u32be@4 & 0xffff
+field: off13 = u32be@52 & 0xff
+shape: A 96-byte routine of 24 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off13, the displacement of a load or store at byte 52
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x1320, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_CopyConvolutionFilter2DEXT at 0xd98cf4c (96 bytes); 2 members share this body. No hardware access.
+```
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glle_CopyTexImage2DEXT, __glle_CopyTexSubImage2DEXT
+match: 3c 1c 00 0d 27 9c .. .. 03 99 e0 21 27 bd ff d0 af b0 00 24 00 80 80 25 af bf 00 2c af bc 00 28 8e 0e 00 10 8e 07 00 0c 8e 06 00 08 8e 05 00 04 8c 84 00 00 af ae 00 10 8e 0f 00 14 af af 00 14 8e 18 00 18 af b8 00 18 8e 19 00 1c af b9 00 1c 8c 19 13 .. 03 20 f8 09 00 00 00 00 8f bf 00 2c 26 02 00 20 8f bc 00 28 8f b0 00 24 03 e0 00 08 27 bd 00 30
+field: imm1 = u32be@4 & 0xffff
+field: off20 = u32be@80 & 0xff
+shape: A 116-byte routine of 29 instructions with 1 call, the same in every member except for the fields listed under varies.
+varies: imm1, an immediate at byte 4; off20, the displacement of a load or store at byte 80
+role: Inferred. Display-list execute wrapper; a0 points at the recorded arguments. It calls the jump-table slot at absolute offset 0x13a8, the slot the public stub of the same name jumps through, with arguments loaded from the record, and returns a0 advanced past the words it consumed. Representative member __glle_CopyTexImage2DEXT at 0xd98d1dc (116 bytes); 2 members share this body. No hardware access.
 ```
