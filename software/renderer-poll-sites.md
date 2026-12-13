@@ -139,6 +139,28 @@ Nothing was found that **panics**: no path reaches `panic` on a status value, on
 
 Not covered by any site: how long the engine takes for real work. No shipped software depends on the figure beyond the bounds above (unknown: no shipped software depends on it, routes: the sites in this page).
 
+## Direct answers: is strict completion required, and what does a drained register read do
+
+- **Must the engine finish work as it is queued? No (software expectation).** Completion may be asynchronous, provided
+  the status word's idle bit and level field track the stores the engine has already accepted (verdict items 1 to 3),
+  idle arrives within the bounded waits (item 2) and input 25 fires when the drain is slow (item 4). The code that
+  would notice a violation is `__glCrmFlushAndConfirm` and `crmIdleWait`, which read status straight after a store, and
+  the pixel-DMA, swap and context-switch waits, which give up after their bounds and reset the engine. Whether the
+  silicon itself needs strict completion for correctness is unknown: no shipped software or published source
+  depends on it, and the CRIME hardware description would settle it.
+- **Draining queued engine work on any CRIME register read (software expectation: harmless except in one path).**
+  Every shipped wait reads the status word, so a drain on that read is consistent with all of them. A drain on every
+  other register read would still not break the interrupt path or the DMA paths that wait on the status word. The one
+  exception is the boot-time memory zeroing through the transfer engine, which waits on nothing after its last chunk
+  (verdict item 7): the model must finish that transfer before the CPU's next access to RAM, with or without a drain.
+  A PIO read flushing pending memory writes does not by itself imply that the engine queue drains; the specification
+  does not say.
+- **Unified-memory interaction (established for software, unknown for the R5000 cache).** Engine, scan-out and VICE
+  reach RAM through the memory controller, not the processor bus, and IRIX flushes and invalidates around
+  them ([memory.md](../devices/re/memory.md#who-keeps-the-cpu-caches-coherent-with-rendering-and-display-writes)).
+  How an R5000's cached and uncached views of the same RAM interact with that is unknown: the specification covers the
+  R10000 family only, and a CRIME 1.1 specification would settle it.
+
 ## Still unknown, and what would settle it
 
 - Whether the empty interrupt (input 25) asserts below or at the programmed threshold. That it is level-triggered is established by the CRIME specification's interrupt table (pp. 106-112: renderer causes 22-24 edge, 25-27 level, all on IP2), as recorded in the QEMU CRIME manual page. No shipped code depends on the threshold detail beyond the sleep in `crmFifoWait`.
