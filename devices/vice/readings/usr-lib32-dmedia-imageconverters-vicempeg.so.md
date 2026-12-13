@@ -340,3 +340,46 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x401f74 targets 0x401f08, is taken when v0(=ret(VerifyDstParams)) == 0, and falls through when v0(=ret(VerifyDstParams)) != 0.
   The `beq` branch at 0x401f7c targets 0x401f30 and is always taken.
   The return at 0x401f40 has v0 = one of -0x1, 0x0.
+
+- `_stub` in `usr/lib32/dmedia/imageconverters/vicempeg.so` at 0x400e10 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/lib32/dmedia/imageconverters/vicempeg.so`.
+  Range: 0x400e10-0x40101c (524 bytes).
+  It occupies 524 bytes.
+  The `jalr` at 0x400e1c calls (unnamed) [0xfb602ac] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0x400e30 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400e44 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400e58 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400e6c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400e80 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400e94 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400ea8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400ebc calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400ed0 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400ee4 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400ef8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f0c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f20 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f34 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f48 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f5c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f70 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f84 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400f98 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400fac calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400fc0 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400fd4 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400fe8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x400ffc calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401010 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+
+- `Close` in `usr/lib32/dmedia/imageconverters/vicempeg.so` at 0x40124c (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/lib32/dmedia/imageconverters/vicempeg.so`.
+  Range: 0x40124c-0x4012ac (96 bytes).
+  It occupies 96 bytes.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x0, including `lw` at 0x401270, `lw` at 0x401288.
+  The `jalr` at 0x401278 calls vice_event_uninit with a0=[a0], a1=a0+232, a2=a0+272, a3=a3 at entry (arg3).
+  The `jalr` at 0x401284 calls vice_close with a0=[a0], a1=?, a2=?, a3=?.
+  The `jalr` at 0x401290 calls free with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The return at 0x4012a4 has v0 = ret(free).

@@ -8853,3 +8853,20 @@ One entry per routine, filed here from the reading batches by binary.
   The `bne` branch at 0x20ec8 targets 0x20eb0, is taken when v0(=ret(get_host_id)) != 0, and falls through when v0(=ret(get_host_id)) == 0.
   The `beq` branch at 0x20ed4 targets 0x20eb0 and is always taken.
   The return at 0x20eb0 has v0 = one of ?, ret(get_host_id).
+
+- `add_vice` in `usr/cpu/sysgen/IP32boot/kernel.o` at 0x8168 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/cpu/sysgen/IP32boot/kernel.o`.
+  Range: 0x8168-0x81e4 (124 bytes).
+  It occupies 124 bytes.
+  The `sw` at 0x8184 stores 4 bytes to abs 0xffffffffb700e014.
+  The `sw` at 0x8194 stores 4 bytes to abs 0xffffffffb70001bc.
+  The `ld` at 0x81a0 loads 8 bytes from abs 0xffffffffb4000010.
+  The `lw` at 0x81bc loads 4 bytes from abs 0xffffffffb7000164.
+  The `sw` at 0x81c8 stores 4 bytes to abs 0xffffffffb700e00c.
+  The `lw` at 0x81d4 loads 4 bytes from abs 0xffffffffb700000c.
+  The `jal` at 0x8180 calls us_delay with a0=0xa, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jal` at 0x8190 calls us_delay with a0=0xa, a1=?, a2=?, a3=?.
+  The `jal` at 0x81d0 calls add_to_inventory with a0=0xf, a1=0x3, a2=0x0, a3=0x0, a4=[0xffffffffb700000c], a5=[0xffffffffb7000164], a6=0xffffffffb700e00c.
+  The `beq` branch at 0x81ac targets 0x81d8, is taken when (a0(=[0xffffffffb4000010]:8) & a1(=0x80000000)) == 0, and falls through when (a0(=[0xffffffffb4000010]:8) & a1(=0x80000000)) != 0.
+  The return at 0x81dc has v0 = one of ret(us_delay), ret(add_to_inventory).

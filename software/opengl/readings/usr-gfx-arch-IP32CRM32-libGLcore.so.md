@@ -28764,3 +28764,9084 @@ read: __gllc_ShadeModel in usr/gfx/arch/IP32CRM32/libGLcore.so at 0xd984090; __g
 cite: OpenGL Graphics System: A Specification, version 1.2
 role: Established. Display-list compile wrapper for one GL command. It calls the list allocator (__glDlistAllocOp or __glDlistAllocOp2) with the size of the command's argument bytes (4 for ShadeModel and Clear, 8 for PolygonMode and Accum, 12 for Color3f) and returns at once if it gets no node. Otherwise it stores a halfword opcode at offset 12 of the node (7 for Color3f, 100 for PolygonMode, 103 for ShadeModel, 126 for Clear, 136 for Accum), copies the arguments to offset 16 onward, and passes the node and the address of the list-execute routine __glle_ plus the command name (the vector form for scalar commands such as Color3f) to __glDlistAppendOp. Members listed here passed a mechanical check for the allocator call, the halfword store at offset 12, the append call and a global offset table load of the matching list-execute routine; commands that validate an enumerant first (Lightf, Materialf, TexParameterf and their relatives, which call the vector compile routine), Begin and Error are not listed. No hardware access.
 ```
+
+- `__glCrmInitCI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9428e0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9428e0-0xd942a98 (440 bytes).
+  It occupies 440 bytes.
+  3 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xcb4, including `lw` at 0xd942928, `lw` at 0xd9429f0, `lw` at 0xd942a10.
+  The `sw` at 0xd942930 stores 4 bytes to a0 (arg0 at entry) +0xc.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x18, including `sw` at 0xd942940, `sw` at 0xd942994.
+  The `lbu` at 0xd94294c loads 1 byte from a1 (arg1 at entry) +0xc96.
+  2 such `sb` accesses store 1 byte to a1 (arg1 at entry) +0x80bc, including `sb` at 0xd942970, `sb` at 0xd942a94.
+  The `lw` at 0xd942974 loads 4 bytes from a1 (arg1 at entry) +0x7d38.
+  The `lw` at 0xd942978 loads 4 bytes from [a1+32056] +0x0.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x18, including `lw` at 0xd94298c, `lw` at 0xd942a3c, `lw` at 0xd942a7c.
+  The `sw` at 0xd94299c stores 4 bytes to a0 (arg0 at entry) +0xb8.
+  The `sw` at 0xd9429a0 stores 4 bytes to a0 (arg0 at entry) +0xc8.
+  The `sw` at 0xd9429a4 stores 4 bytes to a0 (arg0 at entry) +0xcc.
+  The `sw` at 0xd9429a8 stores 4 bytes to a0 (arg0 at entry) +0x40.
+  The `sw` at 0xd9429ac stores 4 bytes to a0 (arg0 at entry) +0xbc.
+  The `sw` at 0xd9429b0 stores 4 bytes to a0 (arg0 at entry) +0xa0.
+  The `sw` at 0xd9429b4 stores 4 bytes to a0 (arg0 at entry) +0xa4.
+  The `sw` at 0xd9429b8 stores 4 bytes to a0 (arg0 at entry) +0xac.
+  The `sw` at 0xd9429bc stores 4 bytes to a0 (arg0 at entry) +0xa8.
+  The `sw` at 0xd9429c0 stores 4 bytes to a0 (arg0 at entry) +0x2c.
+  The `sw` at 0xd9429c8 stores 4 bytes to a0 (arg0 at entry) +0xb0.
+  The `sw` at 0xd9429d0 stores 4 bytes to a0 (arg0 at entry) +0xb4.
+  The `sw` at 0xd9429e0 stores 4 bytes to a0 (arg0 at entry) +0xd8.
+  The `sw` at 0xd9429e8 stores 4 bytes to a0 (arg0 at entry) +0x34.
+  The `sw` at 0xd9429ec stores 4 bytes to a0 (arg0 at entry) +0x38.
+  The `swc1` at 0xd9429f4 stores 4 bytes to a0 (arg0 at entry) +0x58.
+  The `swc1` at 0xd9429f8 stores 4 bytes to a0 (arg0 at entry) +0x5c.
+  The `swc1` at 0xd9429fc stores 4 bytes to a0 (arg0 at entry) +0x60.
+  The `swc1` at 0xd942a00 stores 4 bytes to a0 (arg0 at entry) +0x80.
+  The `sw` at 0xd942a0c stores 4 bytes to a0 (arg0 at entry) +0x48.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x98, including `sw` at 0xd942a1c, `sw` at 0xd942a4c.
+  The `lbu` at 0xd942a20 loads 1 byte from a1 (arg1 at entry) +0x80bc.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x70, including `sw` at 0xd942a44, `sw` at 0xd942a64.
+  The `lbu` at 0xd942a78 loads 1 byte from a1 (arg1 at entry) +0x7b47.
+  The `jalr` at 0xd94290c calls __glInitBuffer [0xd9c8470] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd94296c targets 0xd942998, is taken when a2(=[a1+3222]:1) == 0, and falls through when a2(=[a1+3222]:1) != 0.
+  The `beq` branch at 0xd94297c targets 0xd942a78, is taken when a4(=[[a1+32056]]) == a3(=0x1), and falls through when a4(=[[a1+32056]]) != a3(=0x1).
+  The `beq` branch at 0xd942984 targets 0xd94299c, is taken when a2(=[a1+3222]:1) == 0, and falls through when a2(=[a1+3222]:1) != 0.
+  The `beq` branch at 0xd942a2c targets 0xd942a5c, is taken when a6(=[a1+32956]:1) == 0, and falls through when a6(=[a1+32956]:1) != 0.
+  The `bne` branch at 0xd942a34 targets 0xd942a60, is taken when s0(=a0) != at(=a1+30884), and falls through when s0(=a0) == at(=a1+30884).
+  The `beq` branch at 0xd942a88 targets 0xd942984, is taken when v1(?) >= a0(=[a0+24]) (unsigned), and falls through when v1(?) < a0(=[a0+24]) (unsigned).
+  The `beq` branch at 0xd942a90 targets 0xd942998 and is always taken.
+  The return at 0xd942a54 has v0 = ?.
+  The return at 0xd942a70 has v0 = ret(__glInitBuffer).
+
+- `__glCrmUnlayerColorProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd943100 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd943100-0xd9432b0 (432 bytes).
+  It occupies 432 bytes.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x807c, including `lw` at 0xd94311c, `lw` at 0xd943164.
+  The `lw` at 0xd94314c loads 4 bytes from a0 (arg0 at entry) +0x808c.
+  The `sw` at 0xd943150 stores 4 bytes to a0 (arg0 at entry) +0x3148.
+  The `lw` at 0xd943154 loads 4 bytes from a0 (arg0 at entry) +0x8090.
+  The `sw` at 0xd943158 stores 4 bytes to a0 (arg0 at entry) +0x314c.
+  The `lw` at 0xd94315c loads 4 bytes from a0 (arg0 at entry) +0x8094.
+  The `sw` at 0xd943160 stores 4 bytes to a0 (arg0 at entry) +0x3150.
+  The `lbu` at 0xd94317c loads 1 byte from a0 (arg0 at entry) +0xc94.
+  The `lw` at 0xd943188 loads 4 bytes from a0 (arg0 at entry) +0x8098.
+  The `sw` at 0xd94318c stores 4 bytes to a0 (arg0 at entry) +0x2ee0.
+  The `lw` at 0xd943190 loads 4 bytes from abs 0xda4b338.
+  The `lw` at 0xd943194 loads 4 bytes from a0 (arg0 at entry) +0x17b8.
+  The `lw` at 0xd9431c8 loads 4 bytes from ?.
+  9 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9431d4, `sw` at 0xd943210, `sw` at 0xd943220.
+  The `lw` at 0xd943208 loads 4 bytes from table(0xda458e8) +0x0.
+  The `lw` at 0xd943218 loads 4 bytes from table(0xda458ec) +0x0.
+  The `lw` at 0xd943228 loads 4 bytes from table(0xda458f0) +0x0.
+  The `lw` at 0xd943238 loads 4 bytes from table(0xda458f4) +0x0.
+  The `lw` at 0xd943248 loads 4 bytes from table(0xda458f8) +0x0.
+  The `lw` at 0xd943258 loads 4 bytes from table(0xda458fc) +0x0.
+  The `lw` at 0xd943268 loads 4 bytes from table(0xda45900) +0x0.
+  The `lw` at 0xd94327c loads 4 bytes from table(0xda45904) +0x0.
+  The `beq` branch at 0xd943138 targets 0xd94328c, is taken when a3(=[a0+32892]) == 0, and falls through when a3(=[a0+32892]) != 0.
+  The `beq` branch at 0xd943144 targets 0xd94316c, is taken when (a3(=[a0+32892]) & 0x1) == 0, and falls through when (a3(=[a0+32892]) & 0x1) != 0.
+  The `beq` branch at 0xd943174 targets 0xd94328c, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd943180 targets 0xd943190, is taken when t3(=[a0+3220]:1) == 0, and falls through when t3(=[a0+3220]:1) != 0.
+  The `bne` branch at 0xd9431d0 targets 0xd9431b8, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `bgtz` branch at 0xd943284 targets 0xd943200, is taken when a0(?) > 0 (signed), and falls through when a0(?) <= 0 (signed).
+  The return at 0xd9432a8 has v0 = one of 0x10dc8c, entry(0xda45904).
+
+- `__glCrmLayerColorProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9432b0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9432b0-0xd9435a8 (760 bytes).
+  It occupies 760 bytes.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x807c, including `lw` at 0xd9432c4, `lw` at 0xd94333c.
+  4 such `lw` accesses load 4 bytes from abs 0xda48da4, including `lw` at 0xd943300, `lw` at 0xd943304, `lw` at 0xd943308.
+  The `lw` at 0xd94330c loads 4 bytes from a0 (arg0 at entry) +0x3148.
+  The `sw` at 0xd943310 stores 4 bytes to a0 (arg0 at entry) +0x808c.
+  The `lw` at 0xd943314 loads 4 bytes from a0 (arg0 at entry) +0x314c.
+  The `sw` at 0xd94331c stores 4 bytes to a0 (arg0 at entry) +0x3148.
+  The `sw` at 0xd943320 stores 4 bytes to a0 (arg0 at entry) +0x8090.
+  The `sw` at 0xd943328 stores 4 bytes to a0 (arg0 at entry) +0x314c.
+  The `lw` at 0xd94332c loads 4 bytes from a0 (arg0 at entry) +0x3150.
+  The `sw` at 0xd943330 stores 4 bytes to a0 (arg0 at entry) +0x8094.
+  The `sw` at 0xd943338 stores 4 bytes to a0 (arg0 at entry) +0x3150.
+  The `lw` at 0xd943340 loads 4 bytes from abs 0xda4b340.
+  The `lbu` at 0xd943354 loads 1 byte from a0 (arg0 at entry) +0xc94.
+  The `lw` at 0xd94335c loads 4 bytes from a0 (arg0 at entry) +0x17b8.
+  The `lw` at 0xd94336c loads 4 bytes from a0 (arg0 at entry) +0x2ee0.
+  The `sw` at 0xd94337c stores 4 bytes to a0 (arg0 at entry) +0x8098.
+  The `sw` at 0xd943384 stores 4 bytes to a0 (arg0 at entry) +0x2ee0.
+  2 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd94339c, `lw` at 0xd9434c8.
+  18 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9433a8, `sw` at 0xd9433f0, `sw` at 0xd943400.
+  The `lw` at 0xd9433e8 loads 4 bytes from table(0xda45a38) +0x0.
+  The `lw` at 0xd9433f8 loads 4 bytes from table(0xda45a3c) +0x0.
+  The `lw` at 0xd943408 loads 4 bytes from table(0xda45a40) +0x0.
+  The `lw` at 0xd943418 loads 4 bytes from table(0xda45a44) +0x0.
+  The `lw` at 0xd943428 loads 4 bytes from table(0xda45a48) +0x0.
+  The `lw` at 0xd943438 loads 4 bytes from table(0xda45a4c) +0x0.
+  The `lw` at 0xd943448 loads 4 bytes from table(0xda45a50) +0x0.
+  The `lw` at 0xd94345c loads 4 bytes from table(0xda45a54) +0x0.
+  The `sw` at 0xd943488 stores 4 bytes to a0 (arg0 at entry) +0x8080.
+  The `lw` at 0xd9434ac loads 4 bytes from abs 0xda4b33c.
+  The `lw` at 0xd94351c loads 4 bytes from table(0xda45990) +0x0.
+  The `lw` at 0xd94352c loads 4 bytes from table(0xda45994) +0x0.
+  The `lw` at 0xd94353c loads 4 bytes from table(0xda45998) +0x0.
+  The `lw` at 0xd94354c loads 4 bytes from table(0xda4599c) +0x0.
+  The `lw` at 0xd94355c loads 4 bytes from table(0xda459a0) +0x0.
+  The `lw` at 0xd94356c loads 4 bytes from table(0xda459a4) +0x0.
+  The `lw` at 0xd94357c loads 4 bytes from table(0xda459a8) +0x0.
+  The `lw` at 0xd943590 loads 4 bytes from table(0xda459ac) +0x0.
+  The `beq` branch at 0xd9432d8 targets 0xd943498, is taken when a3(=[a0+32892]) == 0, and falls through when a3(=[a0+32892]) != 0.
+  The `beq` branch at 0xd9432f8 targets 0xd943340, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xd94334c targets 0xd94346c, is taken when (a3(=[a0+32892]) & 0x2) == 0, and falls through when (a3(=[a0+32892]) & 0x2) != 0.
+  The `beq` branch at 0xd943358 targets 0xd9434a4, is taken when a3(=[a0+3220]:1) == 0, and falls through when a3(=[a0+3220]:1) != 0.
+  The `bne` branch at 0xd9433a4 targets 0xd94338c, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `bgtz` branch at 0xd943464 targets 0xd9433e0, is taken when a0(?) > 0 (signed), and falls through when a0(?) <= 0 (signed).
+  The `bne` branch at 0xd9434d0 targets 0xd9434b8, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `bgtz` branch at 0xd943598 targets 0xd943514, is taken when a0(?) > 0 (signed), and falls through when a0(?) <= 0 (signed).
+  The `beq` branch at 0xd9435a0 targets 0xd943470 and is always taken.
+  The return at 0xd943490 has v0 = one of ?, entry(0xda459ac).
+  The return at 0xd94349c has v0 = 0x10dadc.
+
+- `crmGetBufMode` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd943f10 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd943f10-0xd94440c (1276 bytes).
+  It occupies 1276 bytes.
+  The `lw` at 0xd943f28 loads 4 bytes from a0 (arg0 at entry) +0x7d38.
+  The `lw` at 0xd943f2c loads 4 bytes from [a0+32056] +0x0.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d3c, including `lw` at 0xd943f3c, `lw` at 0xd9441c0.
+  The `lw` at 0xd943f40 loads 4 bytes from [a0+32060] +0x0.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x77c0, including `lw` at 0xd943f4c, `lw` at 0xd9441d4.
+  7 such `lbu` accesses load 1 byte from ?, including `lbu` at 0xd943f5c, `lbu` at 0xd944054, `lbu` at 0xd944090.
+  3 such `lw` accesses load 4 bytes from a3 (arg3 at entry) +0x0, including `lw` at 0xd943f60, `lw` at 0xd94410c, `lw` at 0xd9443b8.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd943f70, `lw` at 0xd943f74, `lw` at 0xd943f78.
+  23 such `sw` accesses store 4 bytes to a3 (arg3 at entry) +0x0, including `sw` at 0xd943fa0, `sw` at 0xd943fbc, `sw` at 0xd944050.
+  The `lw` at 0xd943fa4 loads 4 bytes from a0 (arg0 at entry) +0x77c4.
+  The `lbu` at 0xd94401c loads 1 byte from a0 (arg0 at entry) +0x7b47.
+  4 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xdd0, including `lbu` at 0xd944040, `lbu` at 0xd9440bc, `lbu` at 0xd9440fc.
+  The `lw` at 0xd944068 loads 4 bytes from a0 (arg0 at entry) +0x764.
+  The `lw` at 0xd9440a4 loads 4 bytes from a0 (arg0 at entry) +0x7d30.
+  The `lw` at 0xd9441b0 loads 4 bytes from a0 (arg0 at entry) +0xce4.
+  The `lw` at 0xd9441c4 loads 4 bytes from a0 (arg0 at entry) +0xd84.
+  The `lbu` at 0xd9441f4 loads 1 byte from a0 (arg0 at entry) +0xd36.
+  The `lw` at 0xd94428c loads 4 bytes from a0 (arg0 at entry) +0x7d34.
+  The `beq` branch at 0xd943f14 targets 0xd9441d8, is taken when t3(=0xc01) == a1, and falls through when t3(=0xc01) != a1.
+  The `beq` branch at 0xd943f20 targets 0xd944208, is taken when a1 == at(=0xc02), and falls through when a1 != at(=0xc02).
+  The `beq` branch at 0xd943f34 targets 0xd9441b0, is taken when v0(=[[a0+32056]]) == t8(=0x1), and falls through when v0(=[[a0+32056]]) != t8(=0x1).
+  The `beq` branch at 0xd943f44 targets 0xd9441c4, is taken when v1(=[[a0+32060]]) == t8(=0x1), and falls through when v1(=[[a0+32060]]) != t8(=0x1).
+  The `bne` branch at 0xd943f50 targets 0xd943fa4, is taken when a4(=[a0+30656]) != a2, and falls through when a4(=[a0+30656]) == a2.
+  The `beq` branch at 0xd943f68 targets 0xd9442c0, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bne` branch at 0xd943f94 targets 0xd943fb8, is taken when a6(?) < 0x9 (signed), and falls through when a6(?) >= 0x9 (signed).
+  The `beq` branch at 0xd943f9c targets 0xd943fc0 and is always taken.
+  The `bne` branch at 0xd943fa8 targets 0xd9440ec, is taken when a7(=[a0+30660]) != a2, and falls through when a7(=[a0+30660]) == a2.
+  The `beq` branch at 0xd943fb0 targets 0xd943f58 and is always taken.
+  The `beq` branch at 0xd943fc4 targets 0xd9441a0, is taken when a6(?) == t2(=0x18), and falls through when a6(?) != t2(=0x18).
+  The `beq` branch at 0xd943fd0 targets 0xd94419c, is taken when a6(?) == t9(=0x20), and falls through when a6(?) != t9(=0x20).
+  The `beq` branch at 0xd943fd8 targets 0xd94418c, is taken when a6(?) == at(=0xc), and falls through when a6(?) != at(=0xc).
+  The `beq` branch at 0xd943fe4 targets 0xd94418c, is taken when a6(?) == v1(=0xf), and falls through when a6(?) != v1(=0xf).
+  The `beq` branch at 0xd943ff0 targets 0xd944188, is taken when a6(?) == a4(=0x10), and falls through when a6(?) != a4(=0x10).
+  The `beq` branch at 0xd943ff8 targets 0xd944398, is taken when a6(?) == a5(=0x8), and falls through when a6(?) != a5(=0x8).
+  The `beq` branch at 0xd944014 targets 0xd944230, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd944024 targets 0xd9442d0, is taken when a6(=[a0+31559]:1) == v1(=0x20), and falls through when a6(=[a0+31559]:1) != v1(=0x20).
+  The `beq` branch at 0xd944030 targets 0xd944314, is taken when a6(=[a0+31559]:1) == a4(=0x10), and falls through when a6(=[a0+31559]:1) != a4(=0x10).
+  The `beq` branch at 0xd944038 targets 0xd94404c, is taken when t3(=0xc01) == a1, and falls through when t3(=0xc01) != a1.
+  The `beq` branch at 0xd944044 targets 0xd944210, is taken when a5(=[a0+3536]:1) == 0, and falls through when a5(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd944058 targets 0xd944090, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd944070 targets 0xd94417c, is taken when a6(=[a0+1892]) == t1(=0x400), and falls through when a6(=[a0+1892]) != t1(=0x400).
+  The `beq` branch at 0xd944078 targets 0xd94417c, is taken when a6(=[a0+1892]) == t3(=0x402), and falls through when a6(=[a0+1892]) != t3(=0x402).
+  The `beq` branch at 0xd944080 targets 0xd94417c, is taken when a6(=[a0+1892]) == t8(=0x406), and falls through when a6(=[a0+1892]) != t8(=0x406).
+  The `beq` branch at 0xd944094 targets 0xd944160, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd94409c targets 0xd94427c, is taken when a1 == a4(=0xc02), and falls through when a1 != a4(=0xc02).
+  The `beq` branch at 0xd9440ac targets 0xd944290, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `bne` branch at 0xd9440b4 targets 0xd944160, is taken when v0(=one of 0x404, 0x405) != a6(=0x405), and falls through when v0(=one of 0x404, 0x405) == a6(=0x405).
+  The `bne` branch at 0xd9440c0 targets 0xd9440d8, is taken when a7(=[a0+3536]:1) != 0, and falls through when a7(=[a0+3536]:1) == 0.
+  The `beq` branch at 0xd9440c8 targets 0xd944160, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd9440d0 targets 0xd944160, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `bne` branch at 0xd9440ec targets 0xd944168, is taken when a2 != t2(=a0+31228), and falls through when a2 == t2(=a0+31228).
+  The `beq` branch at 0xd9440f4 targets 0xd94410c, is taken when t3(=0xc01) == a1, and falls through when t3(=0xc01) != a1.
+  The `beq` branch at 0xd944104 targets 0xd9443a8, is taken when t3(=[a0+3536]:1) == 0, and falls through when t3(=[a0+3536]:1) != 0.
+  The `bne` branch at 0xd94416c targets 0xd9441e4, is taken when a2 != a6(=a0+31108), and falls through when a2 == a6(=a0+31108).
+  The `beq` branch at 0xd944174 targets 0xd9440f4 and is always taken.
+  The `beq` branch at 0xd944180 targets 0xd944090 and is always taken.
+  The `beq` branch at 0xd944194 targets 0xd943ffc and is always taken.
+  The `beq` branch at 0xd9441a8 targets 0xd943ffc and is always taken.
+  The `bne` branch at 0xd9441b4 targets 0xd943f38, is taken when a5(=[a0+3300]) != 0, and falls through when a5(=[a0+3300]) == 0.
+  The `beq` branch at 0xd9441bc targets 0xd943f40 and is always taken.
+  The `bne` branch at 0xd9441c8 targets 0xd943f48, is taken when a6(=[a0+3460]) != 0, and falls through when a6(=[a0+3460]) == 0.
+  The `beq` branch at 0xd9441d0 targets 0xd943f50 and is always taken.
+  The `beq` branch at 0xd9441dc targets 0xd943f28 and is always taken.
+  The `bne` branch at 0xd9441e4 targets 0xd94438c, is taken when a2 != 0, and falls through when a2 == 0.
+  The `bne` branch at 0xd9441ec targets 0xd944380, is taken when a1 != t2(=0xc02), and falls through when a1 == t2(=0xc02).
+  The `beq` branch at 0xd9441f8 targets 0xd944400, is taken when t9(=[a0+3382]:1) == 0, and falls through when t9(=[a0+3382]:1) != 0.
+  The `beq` branch at 0xd944200 targets 0xd943f5c and is always taken.
+  The `beq` branch at 0xd944208 targets 0xd943f28 and is always taken.
+  The `beq` branch at 0xd944210 targets 0xd944220, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bne` branch at 0xd944218 targets 0xd944048, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `beq` branch at 0xd944228 targets 0xd944054 and is always taken.
+  The `beq` branch at 0xd944234 targets 0xd94435c, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xd944248 targets 0xd94435c, is taken when a5(?) >= 0x2 (unsigned), and falls through when a5(?) < 0x2 (unsigned).
+  The `beq` branch at 0xd944274 targets 0xd944038 and is always taken.
+  The `bne` branch at 0xd944280 targets 0xd9440a4, is taken when a5(=[a0+3536]:1) != 0, and falls through when a5(=[a0+3536]:1) == 0.
+  The `beq` branch at 0xd944288 targets 0xd9440a8 and is always taken.
+  The `bgez` branch at 0xd944294 targets 0xd9440b0, is taken when a6(?) >= 0 (signed), and falls through when a6(?) < 0 (signed).
+  The `beq` branch at 0xd94429c targets 0xd9443f0, is taken when v0(=one of 0x404, 0x405) == a7(=0x404), and falls through when v0(=one of 0x404, 0x405) != a7(=0x404).
+  The `beq` branch at 0xd9442a4 targets 0xd9443e0, is taken when v0(=one of 0x404, 0x405) == t0(=0x405), and falls through when v0(=one of 0x404, 0x405) != t0(=0x405).
+  The `beq` branch at 0xd9442c8 targets 0xd943fc0 and is always taken.
+  The `beq` branch at 0xd9442e0 targets 0xd9442f8, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xd9442f0 targets 0xd9443d0, is taken when t8(=0x1) == a5(?), and falls through when t8(=0x1) != a5(?).
+  The `beq` branch at 0xd94430c targets 0xd944038 and is always taken.
+  The `beq` branch at 0xd944324 targets 0xd94433c, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd944334 targets 0xd9443d8, is taken when (a5(?) & 0x3) == 0, and falls through when (a5(?) & 0x3) != 0.
+  The `beq` branch at 0xd944350 targets 0xd944038 and is always taken.
+  The `beq` branch at 0xd944378 targets 0xd944038 and is always taken.
+  The `beq` branch at 0xd9443a0 targets 0xd943ffc and is always taken.
+  The `beq` branch at 0xd9443a8 targets 0xd9443b8, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd9443b0 targets 0xd94410c, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `beq` branch at 0xd9443c8 targets 0xd944120 and is always taken.
+  The `beq` branch at 0xd9443d0 targets 0xd9442f8 and is always taken.
+  The `beq` branch at 0xd9443d8 targets 0xd94433c and is always taken.
+  The `bne` branch at 0xd9443e0 targets 0xd9442ac, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd9443e8 targets 0xd9443f8 and is always taken.
+  The `beq` branch at 0xd9443f0 targets 0xd9442a0, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd9443f8 targets 0xd9442b4 and is always taken.
+  The return at 0xd9440e4 has v0 = one of 0x404, 0x405.
+  The return at 0xd944158 has v0 = 0x1801.
+  The return at 0xd944160 has v0 = one of 0x404, 0x405.
+  The return at 0xd9442b8 has v0 = 0x408.
+  The return at 0xd944384 has v0 = 0x0.
+  The return at 0xd944390 has v0 = 0x0.
+  The return at 0xd944404 has v0 = 0x0.
+  The instructions from 0xd944358 to 0xd944358 are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmCreateContext` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9474f0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9474f0-0xd948158 (3176 bytes).
+  It occupies 3176 bytes.
+  The `lw` at 0xd947508 loads 4 bytes from a0 (arg0 at entry) +0x4.
+  32 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd947598, `lw` at 0xd9475a8, `lw` at 0xd9475b8.
+  32 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9475a0, `sw` at 0xd9475b0, `sw` at 0xd9475c4.
+  4 such `ld` accesses load 8 bytes from ?, including `ld` at 0xd947618, `ld` at 0xd947628, `ld` at 0xd947638.
+  4 such `sd` accesses store 8 bytes to ?, including `sd` at 0xd947620, `sd` at 0xd947630, `sd` at 0xd947644.
+  The `sw` at 0xd94767c stores 4 bytes to ret(?) +0xa8.
+  The `sw` at 0xd947688 stores 4 bytes to ret(?) +0x68.
+  The `sw` at 0xd947694 stores 4 bytes to ret(?) +0x64.
+  The `sw` at 0xd9476a0 stores 4 bytes to ret(?) +0x5c.
+  The `sw` at 0xd9476ac stores 4 bytes to ret(?) +0x60.
+  The `lw` at 0xd947728 loads 4 bytes from table(0xda45bfc) +0x0.
+  The `lw` at 0xd947730 loads 4 bytes from table(0xda45bf8) +0x0.
+  The `lw` at 0xd947738 loads 4 bytes from table(0xda45bf4) +0x0.
+  The `lw` at 0xd947740 loads 4 bytes from table(0xda45bf0) +0x0.
+  The `lw` at 0xd947744 loads 4 bytes from table(0xda45bec) +0x0.
+  The `lw` at 0xd94774c loads 4 bytes from table(0xda45be8) +0x0.
+  The `lw` at 0xd947760 loads 4 bytes from table(0xda45be0) +0x0.
+  The `sw` at 0xd947764 stores 4 bytes to table(0xda4b978) +0x0.
+  The `lw` at 0xd947770 loads 4 bytes from table(0xda45be4) +0x0.
+  The `sw` at 0xd947778 stores 4 bytes to table(0xda4b97c) +0x0.
+  The `sw` at 0xd947780 stores 4 bytes to table(0xda4b980) +0x0.
+  The `sw` at 0xd947784 stores 4 bytes to table(0xda4b984) +0x0.
+  The `sw` at 0xd947790 stores 4 bytes to table(0xda4b988) +0x0.
+  The `sw` at 0xd94779c stores 4 bytes to table(0xda4b98c) +0x0.
+  The `sw` at 0xd9477a4 stores 4 bytes to table(0xda4b990) +0x0.
+  The `sw` at 0xd9477b0 stores 4 bytes to table(0xda4b994) +0x0.
+  The `lw` at 0xd9478c8 loads 4 bytes from table(0xda461ac) +0x0.
+  The `lw` at 0xd9478d0 loads 4 bytes from table(0xda461a8) +0x0.
+  The `lw` at 0xd9478d8 loads 4 bytes from table(0xda461a4) +0x0.
+  The `lw` at 0xd9478dc loads 4 bytes from table(0xda461a0) +0x0.
+  The `lw` at 0xd9478e4 loads 4 bytes from table(0xda46198) +0x0.
+  The `lw` at 0xd9478f4 loads 4 bytes from table(0xda46190) +0x0.
+  The `sw` at 0xd947900 stores 4 bytes to table(0xda4bf00) +0x0.
+  The `lw` at 0xd947908 loads 4 bytes from table(0xda4619c) +0x0.
+  The `lw` at 0xd947914 loads 4 bytes from table(0xda46194) +0x0.
+  The `sw` at 0xd94791c stores 4 bytes to table(0xda4bf04) +0x0.
+  The `sw` at 0xd947924 stores 4 bytes to table(0xda4bf08) +0x0.
+  The `sw` at 0xd947928 stores 4 bytes to table(0xda4bf0c) +0x0.
+  The `sw` at 0xd947934 stores 4 bytes to table(0xda4bf10) +0x0.
+  The `sw` at 0xd947940 stores 4 bytes to table(0xda4bf14) +0x0.
+  The `sw` at 0xd947948 stores 4 bytes to table(0xda4bf18) +0x0.
+  The `sw` at 0xd947954 stores 4 bytes to table(0xda4bf1c) +0x0.
+  The `lw` at 0xd947960 loads 4 bytes from abs 0xda46188 (__glcrmlc_normalDispatchTable+32).
+  The `lw` at 0xd947964 loads 4 bytes from abs 0xda4618c (__glcrmlc_normalDispatchTable+36).
+  The `lw` at 0xd947968 loads 4 bytes from abs 0xda46184 (__glcrmlc_normalDispatchTable+28).
+  The `lw` at 0xd94796c loads 4 bytes from abs 0xda46180 (__glcrmlc_normalDispatchTable+24).
+  The `lw` at 0xd947970 loads 4 bytes from abs 0xda4617c (__glcrmlc_normalDispatchTable+20).
+  The `lw` at 0xd947974 loads 4 bytes from abs 0xda46178 (__glcrmlc_normalDispatchTable+16).
+  The `lw` at 0xd947978 loads 4 bytes from abs 0xda46174 (__glcrmlc_normalDispatchTable+12).
+  The `lw` at 0xd94797c loads 4 bytes from abs 0xda46170 (__glcrmlc_normalDispatchTable+8).
+  The `lw` at 0xd947980 loads 4 bytes from abs 0xda4616c (__glcrmlc_normalDispatchTable+4).
+  The `lw` at 0xd947984 loads 4 bytes from abs 0xda46168 (__glcrmlc_normalDispatchTable).
+  The `sw` at 0xd947988 stores 4 bytes to abs 0xda4bfa8.
+  The `sw` at 0xd94798c stores 4 bytes to abs 0xda4bfac.
+  The `sw` at 0xd947990 stores 4 bytes to abs 0xda4bfb0.
+  The `sw` at 0xd947994 stores 4 bytes to abs 0xda4bfb4.
+  The `sw` at 0xd947998 stores 4 bytes to abs 0xda4bfb8.
+  The `sw` at 0xd94799c stores 4 bytes to abs 0xda4bfbc.
+  The `sw` at 0xd9479a0 stores 4 bytes to abs 0xda4bfc0.
+  The `sw` at 0xd9479a4 stores 4 bytes to abs 0xda4bfc4.
+  The `sw` at 0xd9479a8 stores 4 bytes to abs 0xda4bfcc.
+  The `sw` at 0xd9479ac stores 4 bytes to abs 0xda4bfc8.
+  The `lw` at 0xd947ab0 loads 4 bytes from abs 0xda46318 (__glcrmlc_rectDispatchTable).
+  The `lw` at 0xd947ab4 loads 4 bytes from abs 0xda4631c (__glcrmlc_rectDispatchTable+4).
+  The `lw` at 0xd947ab8 loads 4 bytes from abs 0xda46320 (__glcrmlc_rectDispatchTable+8).
+  The `lw` at 0xd947abc loads 4 bytes from abs 0xda46324 (__glcrmlc_rectDispatchTable+12).
+  The `lw` at 0xd947ac0 loads 4 bytes from abs 0xda46328 (__glcrmlc_rectDispatchTable+16).
+  The `lw` at 0xd947ac4 loads 4 bytes from abs 0xda4632c (__glcrmlc_rectDispatchTable+20).
+  The `lw` at 0xd947ac8 loads 4 bytes from abs 0xda46330 (__glcrmlc_rectDispatchTable+24).
+  The `lw` at 0xd947acc loads 4 bytes from abs 0xda46334 (__glcrmlc_rectDispatchTable+28).
+  The `sw` at 0xd947ad0 stores 4 bytes to abs 0xda4c0cc.
+  The `sw` at 0xd947ad4 stores 4 bytes to abs 0xda4c0c8.
+  The `sw` at 0xd947ad8 stores 4 bytes to abs 0xda4c0c4.
+  The `sw` at 0xd947adc stores 4 bytes to abs 0xda4c0c0.
+  The `sw` at 0xd947ae0 stores 4 bytes to abs 0xda4c0bc.
+  The `sw` at 0xd947ae4 stores 4 bytes to abs 0xda4c0b8.
+  The `sw` at 0xd947ae8 stores 4 bytes to abs 0xda4c0b4.
+  The `sw` at 0xd947aec stores 4 bytes to abs 0xda4c0b0.
+  The `lw` at 0xd947b78 loads 4 bytes from table(0xda451d4) +0x0.
+  The `lw` at 0xd947b80 loads 4 bytes from table(0xda451d0) +0x0.
+  The `lw` at 0xd947b88 loads 4 bytes from table(0xda451cc) +0x0.
+  The `lw` at 0xd947b8c loads 4 bytes from table(0xda451c8) +0x0.
+  The `lw` at 0xd947b94 loads 4 bytes from table(0xda451c4) +0x0.
+  The `lw` at 0xd947b9c loads 4 bytes from table(0xda451bc) +0x0.
+  The `lw` at 0xd947ba4 loads 4 bytes from table(0xda451b8) +0x0.
+  The `sw` at 0xd947bb4 stores 4 bytes to table(0xda4c0d8) +0x0.
+  The `sw` at 0xd947bb8 stores 4 bytes to table(0xda4c0dc) +0x0.
+  The `lw` at 0xd947bc4 loads 4 bytes from table(0xda451c0) +0x0.
+  The `sw` at 0xd947bcc stores 4 bytes to table(0xda4c0e0) +0x0.
+  The `sw` at 0xd947bd4 stores 4 bytes to table(0xda4c0e4) +0x0.
+  The `sw` at 0xd947bdc stores 4 bytes to table(0xda4c0e8) +0x0.
+  The `sw` at 0xd947be0 stores 4 bytes to table(0xda4c0ec) +0x0.
+  The `sw` at 0xd947bf4 stores 4 bytes to table(0xda4c0f0) +0x0.
+  The `sw` at 0xd947bf8 stores 4 bytes to table(0xda4c0f4) +0x0.
+  The `lw` at 0xd947d18 loads 4 bytes from table(0xda45904) +0x0.
+  The `lw` at 0xd947d20 loads 4 bytes from table(0xda45900) +0x0.
+  The `lw` at 0xd947d28 loads 4 bytes from table(0xda458fc) +0x0.
+  The `lw` at 0xd947d30 loads 4 bytes from table(0xda458f8) +0x0.
+  The `lw` at 0xd947d34 loads 4 bytes from table(0xda458f4) +0x0.
+  The `lw` at 0xd947d3c loads 4 bytes from table(0xda458f0) +0x0.
+  The `lw` at 0xd947d50 loads 4 bytes from table(0xda458e8) +0x0.
+  The `sw` at 0xd947d54 stores 4 bytes to table(0xda4c660) +0x0.
+  The `lw` at 0xd947d64 loads 4 bytes from table(0xda458ec) +0x0.
+  The `sw` at 0xd947d6c stores 4 bytes to table(0xda4c664) +0x0.
+  The `sw` at 0xd947d70 stores 4 bytes to table(0xda4c668) +0x0.
+  The `sw` at 0xd947d7c stores 4 bytes to table(0xda4c66c) +0x0.
+  The `sw` at 0xd947d84 stores 4 bytes to table(0xda4c670) +0x0.
+  The `sw` at 0xd947d90 stores 4 bytes to table(0xda4c674) +0x0.
+  The `sw` at 0xd947d98 stores 4 bytes to table(0xda4c678) +0x0.
+  The `sw` at 0xd947da4 stores 4 bytes to table(0xda4c67c) +0x0.
+  The `lw` at 0xd947db4 loads 4 bytes from abs 0xda458e0 (__glcrmim_normalDispatchTable+32).
+  The `lw` at 0xd947db8 loads 4 bytes from abs 0xda458e4 (__glcrmim_normalDispatchTable+36).
+  The `lw` at 0xd947dbc loads 4 bytes from abs 0xda458dc (__glcrmim_normalDispatchTable+28).
+  The `lw` at 0xd947dc0 loads 4 bytes from abs 0xda458d8 (__glcrmim_normalDispatchTable+24).
+  The `lw` at 0xd947dc4 loads 4 bytes from abs 0xda458d4 (__glcrmim_normalDispatchTable+20).
+  The `lw` at 0xd947dc8 loads 4 bytes from abs 0xda458d0 (__glcrmim_normalDispatchTable+16).
+  The `lw` at 0xd947dcc loads 4 bytes from abs 0xda458cc (__glcrmim_normalDispatchTable+12).
+  The `lw` at 0xd947dd0 loads 4 bytes from abs 0xda458c8 (__glcrmim_normalDispatchTable+8).
+  The `lw` at 0xd947dd4 loads 4 bytes from abs 0xda458c4 (__glcrmim_normalDispatchTable+4).
+  The `lw` at 0xd947dd8 loads 4 bytes from abs 0xda458c0 (__glcrmim_normalDispatchTable).
+  The `sw` at 0xd947ddc stores 4 bytes to abs 0xda4c708.
+  The `sw` at 0xd947de0 stores 4 bytes to abs 0xda4c70c.
+  The `sw` at 0xd947de4 stores 4 bytes to abs 0xda4c710.
+  The `sw` at 0xd947de8 stores 4 bytes to abs 0xda4c714.
+  The `sw` at 0xd947dec stores 4 bytes to abs 0xda4c718.
+  The `sw` at 0xd947df0 stores 4 bytes to abs 0xda4c71c.
+  The `sw` at 0xd947df4 stores 4 bytes to abs 0xda4c720.
+  The `sw` at 0xd947df8 stores 4 bytes to abs 0xda4c724.
+  The `sw` at 0xd947dfc stores 4 bytes to abs 0xda4c72c.
+  The `sw` at 0xd947e00 stores 4 bytes to abs 0xda4c728.
+  The `lw` at 0xd947f04 loads 4 bytes from abs 0xda45bc0 (__glcrmim_rectDispatchTable).
+  The `lw` at 0xd947f08 loads 4 bytes from abs 0xda45bc4 (__glcrmim_rectDispatchTable+4).
+  The `lw` at 0xd947f0c loads 4 bytes from abs 0xda45bc8 (__glcrmim_rectDispatchTable+8).
+  The `lw` at 0xd947f10 loads 4 bytes from abs 0xda45bcc (__glcrmim_rectDispatchTable+12).
+  The `lw` at 0xd947f14 loads 4 bytes from abs 0xda45bd0 (__glcrmim_rectDispatchTable+16).
+  The `lw` at 0xd947f18 loads 4 bytes from abs 0xda45bd4 (__glcrmim_rectDispatchTable+20).
+  The `lw` at 0xd947f1c loads 4 bytes from abs 0xda45bd8 (__glcrmim_rectDispatchTable+24).
+  The `lw` at 0xd947f20 loads 4 bytes from abs 0xda45bdc (__glcrmim_rectDispatchTable+28).
+  The `sw` at 0xd947f24 stores 4 bytes to abs 0xda4c82c.
+  The `sw` at 0xd947f28 stores 4 bytes to abs 0xda4c828.
+  The `sw` at 0xd947f2c stores 4 bytes to abs 0xda4c824.
+  The `sw` at 0xd947f30 stores 4 bytes to abs 0xda4c820.
+  The `sw` at 0xd947f34 stores 4 bytes to abs 0xda4c81c.
+  The `sw` at 0xd947f38 stores 4 bytes to abs 0xda4c818.
+  The `sw` at 0xd947f3c stores 4 bytes to abs 0xda4c814.
+  The `sw` at 0xd947f40 stores 4 bytes to abs 0xda4c810.
+  The `sw` at 0xd947f48 stores 4 bytes to ret(?) +0x1358.
+  The `sw` at 0xd947f4c stores 4 bytes to ret(?) +0x1354.
+  The `sw` at 0xd947f54 stores 4 bytes to ret(?) +0xe38.
+  The `sw` at 0xd947f58 stores 4 bytes to ret(?) +0xe34.
+  The `sw` at 0xd947f5c stores 4 bytes to ret(?) +0xe30.
+  The `sw` at 0xd947f60 stores 4 bytes to ret(?) +0xe2c.
+  The `sw` at 0xd947f64 stores 4 bytes to ret(?) +0xe28.
+  The `sw` at 0xd947f6c stores 4 bytes to ret(?) +0xed8.
+  The `sw` at 0xd947f74 stores 4 bytes to ret(?) +0xebc.
+  The `sw` at 0xd947f7c stores 4 bytes to ret(?) +0xeb8.
+  The `sw` at 0xd947f84 stores 4 bytes to ret(?) +0xe9c.
+  The `sw` at 0xd947f88 stores 4 bytes to ret(?) +0xe94.
+  The `sw` at 0xd947f90 stores 4 bytes to ret(?) +0xe8c.
+  The `sw` at 0xd947f98 stores 4 bytes to ret(?) +0xe18.
+  The `sw` at 0xd947f9c stores 4 bytes to ret(?) +0xe14.
+  The `sw` at 0xd947fa4 stores 4 bytes to ret(?) +0xe10.
+  The `sw` at 0xd947fac stores 4 bytes to ret(?) +0xe04.
+  The `sw` at 0xd947fb4 stores 4 bytes to ret(?) +0xe98.
+  The `sw` at 0xd947fbc stores 4 bytes to ret(?) +0xe24.
+  The `sw` at 0xd947fc0 stores 4 bytes to ret(?) +0xe20.
+  The `swc1` at 0xd947fc4 stores 4 bytes to ret(?) +0xea0.
+  The `swc1` at 0xd947fc8 stores 4 bytes to ret(?) +0xeb0.
+  The `swc1` at 0xd947fcc stores 4 bytes to ret(?) +0xea4.
+  The `sw` at 0xd947fd4 stores 4 bytes to ret(?) +0xecc.
+  The `sw` at 0xd947fe0 stores 4 bytes to ret(?) +0xec8.
+  The `sw` at 0xd947fe8 stores 4 bytes to ret(?) +0xed4.
+  The `sw` at 0xd947fec stores 4 bytes to ret(?) +0xed0.
+  The `sw` at 0xd948004 stores 4 bytes to ret(?) +0x6e44.
+  The `sw` at 0xd948008 stores 4 bytes to ret(?) +0x1364.
+  The `sw` at 0xd94800c stores 4 bytes to ret(?) +0x135c.
+  The `sw` at 0xd948010 stores 4 bytes to ret(?) +0x1360.
+  The `sw` at 0xd948014 stores 4 bytes to ret(?) +0x134c.
+  The `sw` at 0xd94801c stores 4 bytes to ret(?) +0x1350.
+  The `sw` at 0xd948024 stores 4 bytes to ret(?) +0xe50.
+  The `sw` at 0xd948028 stores 4 bytes to ret(?) +0xe4c.
+  The `sw` at 0xd948038 stores 4 bytes to ret(?) +0xec4.
+  The `sw` at 0xd94803c stores 4 bytes to ret(?) +0xec0.
+  The `swc1` at 0xd948044 stores 4 bytes to ret(?) +0xeb4.
+  The `swc1` at 0xd948048 stores 4 bytes to ret(?) +0xea8.
+  The `swc1` at 0xd948050 stores 4 bytes to ret(?) +0xeac.
+  The `lw` at 0xd9480bc loads 4 bytes from ret(?) +0x4.
+  2 such `sw` accesses store 4 bytes to ret(?) +0x7f30, including `sw` at 0xd9480d0, `sw` at 0xd9480f0.
+  The `sw` at 0xd9480d8 stores 4 bytes to ret(?) +0x0.
+  The `lw` at 0xd9480ec loads 4 bytes from a2 (arg2 at entry) +0x7f30.
+  The `lw` at 0xd9480f4 loads 4 bytes from [a2+32560] +0x0.
+  The `sw` at 0xd948100 stores 4 bytes to [a2+32560] +0x0.
+  The `jalr` at 0xd947524 calls (unknown callee) with a0=0x0, a1=0x1, a2=0x8130, a3=a3 at entry (arg3).
+  The `jalr` at 0xd948064 calls __glShareDlist [0xd97a2b0] with a0=ret(?), a1=a2 at entry (arg2), a2=a2 at entry (arg2), a3=?.
+  The `jalr` at 0xd948098 calls __glEarlyInitContext [0xd9cda20] with a0=ret(?), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9480c8 calls (unknown callee) with a0=ret(?), a1=0x1, a2=0x40c, a3=?.
+  The `jalr` at 0xd9480e0 calls __glShareTextureObjects [0xda1e680] with a0=ret(?), a1=a2 at entry (arg2), a2=?, a3=[0xda4b92c].
+  The `jalr` at 0xd94810c calls getenv with a0=0xda41c08, a1=0xd97c630, a2=0xda46448, a3=0xda46488, a4=0xda46338, a5=0xd96fd30, a6=0x800, a7=0xda02a90.
+  The `beq` branch at 0xd947548 targets 0xd948120, is taken when v0(=ret(?)) == 0, and falls through when v0(=ret(?)) != 0.
+  The `bgtz` branch at 0xd9475d4 targets 0xd947590, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947654 targets 0xd947610, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `bne` branch at 0xd9476c8 targets 0xd9476b0, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `bgtz` branch at 0xd9477ac targets 0xd947720, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947834 targets 0xd9477f0, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bne` branch at 0xd947868 targets 0xd947850, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `bgtz` branch at 0xd947950 targets 0xd9478c0, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947a24 targets 0xd9479e0, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947aa4 targets 0xd947a60, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bne` branch at 0xd947b1c targets 0xd947b04, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `bgtz` branch at 0xd947bfc targets 0xd947b70, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947c84 targets 0xd947c40, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `bne` branch at 0xd947cc0 targets 0xd947ca8, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `bgtz` branch at 0xd947da0 targets 0xd947d10, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947e74 targets 0xd947e30, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bgtz` branch at 0xd947ef4 targets 0xd947eb0, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `bltz` branch at 0xd94804c targets 0xd948104, is taken when v0(=[0xda4b92c]) < 0 (signed), and falls through when v0(=[0xda4b92c]) >= 0 (signed).
+  The `beq` branch at 0xd948058 targets 0xd9480bc, is taken when a2 == 0, and falls through when a2 != 0.
+  The `beq` branch at 0xd948070 targets 0xd9480dc, is taken when a3(=[0xda4b92c]) == 0, and falls through when a3(=[0xda4b92c]) != 0.
+  The `beq` branch at 0xd9480d4 targets 0xd948078 and is always taken.
+  The `beq` branch at 0xd9480fc targets 0xd948078 and is always taken.
+  The `beq` branch at 0xd948118 targets 0xd948054 and is always taken.
+  The return at 0xd9480b4 has v0 = ret(?).
+  The return at 0xd948150 has v0 = 0x0.
+
+- `__glCrmFillSlowTriangle` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd949390 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd949390-0xd94a044 (3252 bytes).
+  It occupies 3252 bytes.
+  The `lwc1` at 0xd949390 loads 4 bytes from a0 (arg0 at entry) +0x75e8.
+  The `lw` at 0xd949394 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `lw` at 0xd9493a4 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xd9493ac loads 4 bytes from a0 (arg0 at entry) +0x75f0.
+  The `lwc1` at 0xd9493b8 loads 4 bytes from a0 (arg0 at entry) +0x75ec.
+  The `lwc1` at 0xd9493c0 loads 4 bytes from a0 (arg0 at entry) +0x75e4.
+  The `lwc1` at 0xd9493e4 loads 4 bytes from a0 (arg0 at entry) +0x75e0.
+  The `lw` at 0xd9493f4 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  The `lwc1` at 0xd949400 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  2 such `lw` accesses load 4 bytes from a3 (arg3 at entry) +0x8, including `lw` at 0xd949434, `lw` at 0xd949d04.
+  2 such `lwc1` accesses load 4 bytes from [a3+8] +0x0, including `lwc1` at 0xd94943c, `lwc1` at 0xd949d0c.
+  2 such `lwc1` accesses load 4 bytes from [a2+8] +0x0, including `lwc1` at 0xd949440, `lwc1` at 0xd949d10.
+  2 such `lwc1` accesses load 4 bytes from [a1+8] +0x0, including `lwc1` at 0xd949448, `lwc1` at 0xd949d00.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x765c, including `swc1` at 0xd949470, `swc1` at 0xd949d3c.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x764c, including `swc1` at 0xd949474, `swc1` at 0xd949d44.
+  The `lwc1` at 0xd949478 loads 4 bytes from [a3+8] +0x4.
+  The `lwc1` at 0xd94947c loads 4 bytes from [a2+8] +0x4.
+  The `lwc1` at 0xd949480 loads 4 bytes from [a1+8] +0x4.
+  The `swc1` at 0xd94949c stores 4 bytes to a0 (arg0 at entry) +0x7660.
+  The `swc1` at 0xd9494a0 stores 4 bytes to a0 (arg0 at entry) +0x7650.
+  The `lwc1` at 0xd9494a4 loads 4 bytes from [a3+8] +0x8.
+  The `lwc1` at 0xd9494a8 loads 4 bytes from [a2+8] +0x8.
+  The `lwc1` at 0xd9494ac loads 4 bytes from [a1+8] +0x8.
+  The `swc1` at 0xd9494c8 stores 4 bytes to a0 (arg0 at entry) +0x7664.
+  The `swc1` at 0xd9494cc stores 4 bytes to a0 (arg0 at entry) +0x7654.
+  The `lwc1` at 0xd9494d0 loads 4 bytes from [a3+8] +0xc.
+  The `lwc1` at 0xd9494d4 loads 4 bytes from [a1+8] +0xc.
+  The `lwc1` at 0xd9494d8 loads 4 bytes from [a2+8] +0xc.
+  The `swc1` at 0xd9494f4 stores 4 bytes to a0 (arg0 at entry) +0x7668.
+  The `swc1` at 0xd9494f8 stores 4 bytes to a0 (arg0 at entry) +0x7658.
+  The `lwc1` at 0xd949508 loads 4 bytes from a1 (arg1 at entry) +0x3c.
+  The `lwc1` at 0xd949518 loads 4 bytes from a3 (arg3 at entry) +0x3c.
+  The `lwc1` at 0xd94951c loads 4 bytes from a2 (arg2 at entry) +0x3c.
+  The `lw` at 0xd949524 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  3 such `lw` accesses load 4 bytes from [a0+28208] +0xe8, including `lw` at 0xd9495c0, `lw` at 0xd949e48, `lw` at 0xd949f68.
+  2 such `lwc1` accesses load 4 bytes from a3 (arg3 at entry) +0x8c, including `lwc1` at 0xd9495c4, `lwc1` at 0xd949f60.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8c, including `lwc1` at 0xd9495c8, `lwc1` at 0xd949f64.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8c, including `lwc1` at 0xd9495cc, `lwc1` at 0xd949f5c.
+  2 such `lwc1` accesses load 4 bytes from a3 (arg3 at entry) +0x30, including `lwc1` at 0xd9495d4, `lwc1` at 0xd949f6c.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x30, including `lwc1` at 0xd9495dc, `lwc1` at 0xd949f74.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x30, including `lwc1` at 0xd9495e4, `lwc1` at 0xd949f7c.
+  2 such `lwc1` accesses load 4 bytes from a3 (arg3 at entry) +0x34, including `lwc1` at 0xd94960c, `lwc1` at 0xd949f94.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x34, including `lwc1` at 0xd949610, `lwc1` at 0xd949f8c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x34, including `lwc1` at 0xd949614, `lwc1` at 0xd949f98.
+  The `lw` at 0xd949630 loads 4 bytes from [a0+28208] +0x4.
+  The `lw` at 0xd9496c4 loads 4 bytes from [a0+28208] +0x8.
+  The `sw` at 0xd94991c stores 4 bytes to a0 (arg0 at entry) +0x7ef0.
+  The `sw` at 0xd949928 stores 4 bytes to a0 (arg0 at entry) +0x7ef4.
+  The `sdc1` at 0xd949950 stores 8 bytes to a0 (arg0 at entry) +0x7eb8.
+  The `sdc1` at 0xd949958 stores 8 bytes to a0 (arg0 at entry) +0x7eb0.
+  The `sdc1` at 0xd94995c stores 8 bytes to a0 (arg0 at entry) +0x7ea8.
+  The `sdc1` at 0xd949960 stores 8 bytes to a0 (arg0 at entry) +0x7ea0.
+  The `sdc1` at 0xd949964 stores 8 bytes to a0 (arg0 at entry) +0x7e98.
+  The `sdc1` at 0xd949968 stores 8 bytes to a0 (arg0 at entry) +0x7e90.
+  The `lwc1` at 0xd949978 loads 4 bytes from a3 (arg3 at entry) +0x88.
+  The `lwc1` at 0xd94997c loads 4 bytes from a1 (arg1 at entry) +0x88.
+  The `lwc1` at 0xd949984 loads 4 bytes from a2 (arg2 at entry) +0x88.
+  The `swc1` at 0xd9499b0 stores 4 bytes to a0 (arg0 at entry) +0x767c.
+  The `swc1` at 0xd9499b4 stores 4 bytes to a0 (arg0 at entry) +0x7680.
+  The `swc1` at 0xd9499bc stores 4 bytes to a0 (arg0 at entry) +0x7674.
+  The `sw` at 0xd9499c4 stores 4 bytes to a0 (arg0 at entry) +0x7678.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x778, including `lw` at 0xd9499d4, `lw` at 0xd949d58.
+  The `lwc1` at 0xd9499e4 loads 4 bytes from a3 (arg3 at entry) +0x68.
+  The `lwc1` at 0xd9499e8 loads 4 bytes from a2 (arg2 at entry) +0x68.
+  The `lwc1` at 0xd9499ec loads 4 bytes from a1 (arg1 at entry) +0x68.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x30f8, including `lw` at 0xd9499fc, `lw` at 0xd949a14, `lw` at 0xd949a2c.
+  The `swc1` at 0xd949a78 stores 4 bytes to a0 (arg0 at entry) +0x76dc.
+  The `swc1` at 0xd949a7c stores 4 bytes to a0 (arg0 at entry) +0x76e0.
+  6 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd4, including `lwc1` at 0xd949a80, `lwc1` at 0xd949b04, `lwc1` at 0xd949bdc.
+  The `lwc1` at 0xd949a84 loads 4 bytes from a1 (arg1 at entry) +0x84.
+  The `lwc1` at 0xd949a88 loads 4 bytes from a3 (arg3 at entry) +0x84.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x84, including `lwc1` at 0xd949a8c, `lwc1` at 0xd949be0, `lwc1` at 0xd949cb8.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x80, including `lwc1` at 0xd949aa4, `lwc1` at 0xd949bf0, `lwc1` at 0xd949c20.
+  5 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x80, including `lwc1` at 0xd949aac, `lwc1` at 0xd949b0c, `lwc1` at 0xd949c74.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x75c4, including `lw` at 0xd949af0, `lw` at 0xd949c04, `lw` at 0xd949fc4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x6da8, including `lw` at 0xd949d64, `lw` at 0xd94a030.
+  2 such `lw` accesses load 4 bytes from [a0+28072] +0x8, including `lw` at 0xd949d68, `lw` at 0xd94a034.
+  2 such `lwc1` accesses load 4 bytes from [[a0+28072]+8] +0x0, including `lwc1` at 0xd949d6c, `lwc1` at 0xd94a038.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7600, including `swc1` at 0xd949d70, `swc1` at 0xd94a040.
+  The `lwc1` at 0xd949d74 loads 4 bytes from [[a0+28072]+8] +0x4.
+  The `swc1` at 0xd949d78 stores 4 bytes to a0 (arg0 at entry) +0x7604.
+  The `lwc1` at 0xd949d7c loads 4 bytes from [[a0+28072]+8] +0x8.
+  The `swc1` at 0xd949d80 stores 4 bytes to a0 (arg0 at entry) +0x7608.
+  The `lwc1` at 0xd949d84 loads 4 bytes from [[a0+28072]+8] +0xc.
+  The `swc1` at 0xd949d8c stores 4 bytes to a0 (arg0 at entry) +0x760c.
+  The `jalr` at 0xd9497ec calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?; fp f15=0x3ff0000000000000.
+  The `jalr` at 0xd949a0c calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=?, a3=?.
+  The `jalr` at 0xd949a24 calls (unknown callee) with a0=a0 at entry (arg0), a1=a2 at entry (arg2), a2=?, a3=?.
+  The `jalr` at 0xd949a3c calls (unknown callee) with a0=a0 at entry (arg0), a1=a3 at entry (arg3), a2=?, a3=?.
+  The `jalr` at 0xd949ae8 calls __glSnapXLeft [0xd9fbfa0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd949b34 calls SetInitialParameters [0xd948da0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=[a1+8], a3=?.
+  The `jalr` at 0xd949bac calls __glSnapXRight [0xd9fc100] with a0=a0+30136, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd949bfc calls __glSnapXLeft [0xd9fbfa0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd949c44 calls SetInitialParameters [0xd948da0] with a0=a0 at entry (arg0), a1=a2 at entry (arg2), a2=[a2+8], a3=?.
+  The `bgezall` at 0xd949c58 calls FillSubTriangle [0xd948810] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd949c7c calls __glSnapXRight [0xd9fc100] with a0=a0+30136, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd949c94 calls FillSubTriangle [0xd948810] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd949cd4 calls __glSnapXRight [0xd9fc100] with a0=a0+30136, a1=?, a2=?, a3=?; fp f17=[a2+132], f18=[a0+3540].
+  The `bgezall` at 0xd949ce8 calls FillSubTriangle [0xd948810] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd949dec calls __glFloor [0xd991d40] with a0=[[a0+28208]+232], a1=?, a2=?, a3=0x1, a5=[[a0+28208]+4], a7=0x2901; fp f15=0x3ff0000000000000, f19=0x3f800000.
+  The `jalr` at 0xd949ed0 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=0x1, a6=[[a0+28208]+8], a7=0x2901; fp f15=0x3ff0000000000000.
+  The `jalr` at 0xd949fbc calls __glSnapXLeft [0xd9fbfa0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd94a008 calls SetInitialParameters [0xd948da0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=[a1+8], a3=?.
+  The `bgezall` at 0xd94a020 calls FillSubTriangle [0xd948810] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd949424 targets 0xd949cf8, is taken when (s4(=[a0+30436]) & 0x1) == 0, and falls through when (s4(=[a0+30436]) & 0x1) != 0.
+  The `beq` branch at 0xd94942c targets 0xd949d64, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd949500 targets 0xd949970, is taken when (s4(=[a0+30436]) & 0x8) == 0, and falls through when (s4(=[a0+30436]) & 0x8) != 0.
+  The `bc1f` branch at 0xd949520 targets 0xd949548, is taken when not (f25 == f15(=0x3ff0000000000000) (c.eq.d at 0xd949514)), and falls through when f25 == f15(=0x3ff0000000000000) (c.eq.d at 0xd949514).
+  The `bc1f` branch at 0xd949530 targets 0xd94954c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1t` branch at 0xd949540 targets 0xd949f5c, is taken when FP condition code 2 is true, and falls through when FP condition code 2 is false.
+  The `bc1f` branch at 0xd949554 targets 0xd94956c, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xd949574 targets 0xd94958c, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xd949594 targets 0xd9495b4, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xd949604 targets 0xd949630, is taken when a4(=[[a0+28208]+232]) == a3(=0x1), and falls through when a4(=[[a0+28208]+232]) != a3(=0x1).
+  The `beq` branch at 0xd949638 targets 0xd949d98, is taken when a7(=0x2901) == a5(=[[a0+28208]+4]), and falls through when a7(=0x2901) != a5(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xd94966c targets 0xd949678, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1t` branch at 0xd949680 targets 0xd9496bc, is taken when FP condition code 3 is true, and falls through when FP condition code 3 is false.
+  The `bc1t` branch at 0xd9496a0 targets 0xd9496ac, is taken when FP condition code 4 is true, and falls through when FP condition code 4 is false.
+  The `bc1f` branch at 0xd9496b4 targets 0xd949d5c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xd9496bc targets 0xd949e78, is taken when a0(=[[a0+28208]+232]) == a3(=0x1), and falls through when a0(=[[a0+28208]+232]) != a3(=0x1).
+  The `beq` branch at 0xd9496d0 targets 0xd949e88, is taken when a7(=0x2901) == a6(=[[a0+28208]+8]), and falls through when a7(=0x2901) != a6(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xd949708 targets 0xd949714, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1t` branch at 0xd94971c targets 0xd949758, is taken when FP condition code 1 is true, and falls through when FP condition code 1 is false.
+  The `bc1t` branch at 0xd94973c targets 0xd949748, is taken when FP condition code 2 is true, and falls through when FP condition code 2 is false.
+  The `bc1f` branch at 0xd949750 targets 0xd949d90, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1t` branch at 0xd949760 targets 0xd949780, is taken when FP condition code 5 is true, and falls through when FP condition code 5 is false.
+  The `bc1t` branch at 0xd94976c targets 0xd949780, is taken when FP condition code 6 is true, and falls through when FP condition code 6 is false.
+  The `bc1f` branch at 0xd949778 targets 0xd94983c, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xd949798 targets 0xd9497c8, is taken when not (f20 < f13 (c.lt.d at 0xd949794)), and falls through when f20 < f13 (c.lt.d at 0xd949794).
+  The `beq` branch at 0xd9497c0 targets 0xd9497e8 and is always taken.
+  The `bc1f` branch at 0xd949854 targets 0xd949860, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1t` branch at 0xd949864 targets 0xd949b98, is taken when FP condition code 4 is true, and falls through when FP condition code 4 is false.
+  The `bc1t` branch at 0xd949870 targets 0xd949894, is taken when FP condition code 5 is true, and falls through when FP condition code 5 is false.
+  The `beq` branch at 0xd94988c targets 0xd94989c and is always taken.
+  The `beq` branch at 0xd949970 targets 0xd9499cc, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xd9499cc targets 0xd949d48, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `bne` branch at 0xd9499dc targets 0xd9499fc, is taken when t8(=[a0+1912]) != t9(=0x1102), and falls through when t8(=[a0+1912]) == t9(=0x1102).
+  The `beq` branch at 0xd9499f4 targets 0xd949a50 and is always taken.
+  The `beq` branch at 0xd949ad8 targets 0xd949ba4, is taken when ra(=a4) == 0, and falls through when ra(=a4) != 0.
+  The `bne` branch at 0xd949b3c targets 0xd949c68, is taken when s5(?) != s4(?), and falls through when s5(?) == s4(?).
+  The `bne` branch at 0xd949b48 targets 0xd949ca4, is taken when s4(?) != s7(?), and falls through when s4(?) == s7(?).
+  The `beq` branch at 0xd949b9c targets 0xd94989c and is always taken.
+  The `bne` branch at 0xd949bb4 targets 0xd949fa8, is taken when s5(?) != s4(?), and falls through when s5(?) == s4(?).
+  The `beq` branch at 0xd949bc4 targets 0xd949b50, is taken when s4(?) == s7(?), and falls through when s4(?) != s7(?).
+  The `beq` branch at 0xd949c60 targets 0xd949b54 and is always taken.
+  The `beq` branch at 0xd949c9c targets 0xd949b48 and is always taken.
+  The `beq` branch at 0xd949cf0 targets 0xd949b54 and is always taken.
+  The `beq` branch at 0xd949cf8 targets 0xd94a030, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd949d40 targets 0xd94996c and is always taken.
+  The `bne` branch at 0xd949d4c targets 0xd949a80, is taken when v0(?) != v1(=0x2008), and falls through when v0(?) == v1(=0x2008).
+  The `beq` branch at 0xd949d54 targets 0xd9499d8 and is always taken.
+  The `beq` branch at 0xd949d5c targets 0xd9496bc and is always taken.
+  The `beq` branch at 0xd949d88 targets 0xd9494fc and is always taken.
+  The `beq` branch at 0xd949d90 targets 0xd949758 and is always taken.
+  The `bc1f` branch at 0xd949db0 targets 0xd949dd4, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xd949dcc targets 0xd949de8 and is always taken.
+  The `bc1f` branch at 0xd949e5c targets 0xd949e68, is taken when not (f10 < f4 (c.lt.s at 0xd949e44)), and falls through when f10 < f4 (c.lt.s at 0xd949e44).
+  The `bne` branch at 0xd949e6c targets 0xd9496c4, is taken when a0(=[[a0+28208]+232]) != a3(=0x1), and falls through when a0(=[[a0+28208]+232]) == a3(=0x1).
+  The `beq` branch at 0xd949e80 targets 0xd949758 and is always taken.
+  The `bc1f` branch at 0xd949eac targets 0xd949ec0, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xd949eb8 targets 0xd949ecc and is always taken.
+  The `bc1t` branch at 0xd949f44 targets 0xd949f50, is taken when FP condition code 5 is true, and falls through when FP condition code 5 is false.
+  The `beq` branch at 0xd949f54 targets 0xd949758 and is always taken.
+  The `beq` branch at 0xd949f84 targets 0xd949630, is taken when a1(=[[a0+28208]+232]) == a3(=0x1), and falls through when a1(=[[a0+28208]+232]) != a3(=0x1).
+  The `beq` branch at 0xd949fa0 targets 0xd949630 and is always taken.
+  The `beq` branch at 0xd94a028 targets 0xd949bbc and is always taken.
+  The `beq` branch at 0xd94a03c targets 0xd94996c and is always taken.
+  The return at 0xd949b90 has v0 = one of ?, ret(FillSubTriangle).
+
+- `__glCrmWideLineRep` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd94b220 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd94b220-0xd94b3dc (444 bytes).
+  It occupies 444 bytes.
+  The `lw` at 0xd94b220 loads 4 bytes from a0 (arg0 at entry) +0x3054.
+  The `lw` at 0xd94b224 loads 4 bytes from a0 (arg0 at entry) +0x74f8.
+  The `lw` at 0xd94b228 loads 4 bytes from a0 (arg0 at entry) +0x3050.
+  The `lw` at 0xd94b2a8 loads 4 bytes from a0 (arg0 at entry) +0x306c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x749c, including `lw` at 0xd94b2b4, `lw` at 0xd94b3a0.
+  The `lw` at 0xd94b2c0 loads 4 bytes from a0 (arg0 at entry) +0x74ac.
+  The `lw` at 0xd94b2c4 loads 4 bytes from a0 (arg0 at entry) +0x7d78.
+  The `lw` at 0xd94b2c8 loads 4 bytes from a0 (arg0 at entry) +0x7d9c.
+  The `lw` at 0xd94b2cc loads 4 bytes from a0 (arg0 at entry) +0x7d94.
+  The `sw` at 0xd94b2d4 stores 4 bytes to a0 (arg0 at entry) +0x7d9c.
+  The `sw` at 0xd94b2dc stores 4 bytes to a0 (arg0 at entry) +0x7d94.
+  The `sw` at 0xd94b2e4 stores 4 bytes to a0 (arg0 at entry) +0x7d78.
+  The `sw` at 0xd94b2ec stores 4 bytes to a0 (arg0 at entry) +0x74ac.
+  2 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd94b310, `lw` at 0xd94b334.
+  The `lbu` at 0xd94b348 loads 1 byte from a0 (arg0 at entry) +0x770c.
+  The `lw` at 0xd94b35c loads 4 bytes from a0 (arg0 at entry) +0x74b0.
+  The `lw` at 0xd94b360 loads 4 bytes from a0 (arg0 at entry) +0x7d7c.
+  The `lw` at 0xd94b364 loads 4 bytes from a0 (arg0 at entry) +0x7da0.
+  The `lw` at 0xd94b368 loads 4 bytes from a0 (arg0 at entry) +0x7d98.
+  The `sw` at 0xd94b370 stores 4 bytes to a0 (arg0 at entry) +0x7da0.
+  The `sw` at 0xd94b378 stores 4 bytes to a0 (arg0 at entry) +0x7d98.
+  The `sw` at 0xd94b380 stores 4 bytes to a0 (arg0 at entry) +0x7d7c.
+  The `sw` at 0xd94b38c stores 4 bytes to a0 (arg0 at entry) +0x74b0.
+  The `lw` at 0xd94b390 loads 4 bytes from a0 (arg0 at entry) +0x3068.
+  The `sb` at 0xd94b3a8 stores 1 byte to a0 (arg0 at entry) +0x770c.
+  The `jalr` at 0xd94b2ac calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd94b314 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd94b338 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd94b394 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xd94b24c targets 0xd94b3c4, is taken when s4(=[a0+29944]-1) < 0 (signed), and falls through when s4(=[a0+29944]-1) >= 0 (signed).
+  The `beq` branch at 0xd94b28c targets 0xd94b2f8 and is always taken.
+  The `beq` branch at 0xd94b2a0 targets 0xd94b390, is taken when s2(=one of 0x0, 0x1) == 0, and falls through when s2(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd94b2b8 targets 0xd94b35c, is taken when t8(=[a0+29852]) == 0, and falls through when t8(=[a0+29852]) != 0.
+  The `beq` branch at 0xd94b2f0 targets 0xd94b3ac, is taken when s4(?) == s7(=-0x1), and falls through when s4(?) != s7(=-0x1).
+  The `beq` branch at 0xd94b2f8 targets 0xd94b390, is taken when s5(?) == 0, and falls through when s5(?) != 0.
+  The `beq` branch at 0xd94b300 targets 0xd94b32c and is always taken.
+  The `bne` branch at 0xd94b31c targets 0xd94b2b4, is taken when v0(=ret(?)) != 0, and falls through when v0(=ret(?)) == 0.
+  The `beq` branch at 0xd94b324 targets 0xd94b2a0, is taken when s0(?) == s3(=(([a0+12372] << 0x2) + a0)), and falls through when s0(?) != s3(=(([a0+12372] << 0x2) + a0)).
+  The `bne` branch at 0xd94b32c targets 0xd94b310, is taken when s2(=one of 0x0, 0x1) != 0, and falls through when s2(=one of 0x0, 0x1) == 0.
+  The `beq` branch at 0xd94b340 targets 0xd94b320, is taken when v0(=ret(?)) == 0, and falls through when v0(=ret(?)) != 0.
+  The `bne` branch at 0xd94b34c targets 0xd94b3a4, is taken when v1(=[a0+30476]:1) != 0, and falls through when v1(=[a0+30476]:1) == 0.
+  The `beq` branch at 0xd94b354 targets 0xd94b324 and is always taken.
+  The `beq` branch at 0xd94b388 targets 0xd94b2f0 and is always taken.
+  The `beq` branch at 0xd94b39c targets 0xd94b2b8 and is always taken.
+  The `beq` branch at 0xd94b3a4 targets 0xd94b2b4 and is always taken.
+  The return at 0xd94b3d4 has v0 = 0x0.
+  The instructions from 0xd94b294 to 0xd94b29c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd94b308 to 0xd94b30c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmWideStippledLineRep` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd94b3e0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd94b3e0-0xd94b604 (548 bytes).
+  It occupies 548 bytes.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7708, including `lw` at 0xd94b3e0, `lw` at 0xd94b540.
+  The `lw` at 0xd94b3e4 loads 4 bytes from a0 (arg0 at entry) +0x1dc.
+  The `lw` at 0xd94b3e8 loads 4 bytes from a0 (arg0 at entry) +0x3054.
+  The `lw` at 0xd94b3ec loads 4 bytes from a0 (arg0 at entry) +0x3050.
+  The `lw` at 0xd94b408 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lw` at 0xd94b450 loads 4 bytes from [a0+30472] +0x0.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd94b470, `lw` at 0xd94b480, `lw` at 0xd94b524.
+  4 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd94b478, `sw` at 0xd94b48c, `sw` at 0xd94b578.
+  The `lw` at 0xd94b4c0 loads 4 bytes from a0 (arg0 at entry) +0x74ac.
+  The `lw` at 0xd94b4c4 loads 4 bytes from a0 (arg0 at entry) +0x7d78.
+  The `lw` at 0xd94b4c8 loads 4 bytes from a0 (arg0 at entry) +0x7d9c.
+  The `lw` at 0xd94b4cc loads 4 bytes from a0 (arg0 at entry) +0x7d94.
+  The `sw` at 0xd94b4d4 stores 4 bytes to a0 (arg0 at entry) +0x7d9c.
+  The `sw` at 0xd94b4dc stores 4 bytes to a0 (arg0 at entry) +0x7d94.
+  The `sw` at 0xd94b4e4 stores 4 bytes to a0 (arg0 at entry) +0x7d78.
+  The `sw` at 0xd94b4ec stores 4 bytes to a0 (arg0 at entry) +0x74ac.
+  The `lw` at 0xd94b50c loads 4 bytes from (([a0+12368] << 0x2) + a0) +0x3010.
+  The `lw` at 0xd94b528 loads 4 bytes from a0 (arg0 at entry) +0x306c.
+  The `sw` at 0xd94b564 stores 4 bytes to [a0+30472] +0x0.
+  The `lw` at 0xd94b590 loads 4 bytes from a0 (arg0 at entry) +0x749c.
+  The `lw` at 0xd94b59c loads 4 bytes from a0 (arg0 at entry) +0x74b0.
+  The `lw` at 0xd94b5a0 loads 4 bytes from a0 (arg0 at entry) +0x7d7c.
+  The `lw` at 0xd94b5a4 loads 4 bytes from a0 (arg0 at entry) +0x7da0.
+  The `lw` at 0xd94b5a8 loads 4 bytes from a0 (arg0 at entry) +0x7d98.
+  The `sw` at 0xd94b5b0 stores 4 bytes to a0 (arg0 at entry) +0x7da0.
+  The `sw` at 0xd94b5b8 stores 4 bytes to a0 (arg0 at entry) +0x7d98.
+  The `sw` at 0xd94b5c0 stores 4 bytes to a0 (arg0 at entry) +0x7d7c.
+  The `sw` at 0xd94b5cc stores 4 bytes to a0 (arg0 at entry) +0x74b0.
+  The `jalr` at 0xd94b510 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd94b52c calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `blez` branch at 0xd94b434 targets 0xd94b490, is taken when s3(?) <= 0 (signed), and falls through when s3(?) > 0 (signed).
+  The `beq` branch at 0xd94b444 targets 0xd94b460, is taken when (s3(?) & 0x1) == 0, and falls through when (s3(?) & 0x1) != 0.
+  The `beq` branch at 0xd94b464 targets 0xd94b490, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `bne` branch at 0xd94b488 targets 0xd94b470, is taken when s3(?) != a4(?), and falls through when s3(?) == a4(?).
+  The `bltz` branch at 0xd94b494 targets 0xd94b5d0, is taken when s4(=[a0+476]-1) < 0 (signed), and falls through when s4(=[a0+476]-1) >= 0 (signed).
+  The `beq` branch at 0xd94b4b4 targets 0xd94b4fc and is always taken.
+  The `beq` branch at 0xd94b4f4 targets 0xd94b5d0, is taken when s4(?) == s7(=-0x1), and falls through when s4(?) != s7(=-0x1).
+  The `beq` branch at 0xd94b4fc targets 0xd94b528, is taken when s5(?) == 0, and falls through when s5(?) != 0.
+  The `bne` branch at 0xd94b518 targets 0xd94b534, is taken when v0(=ret(?)) != 0, and falls through when v0(=ret(?)) == 0.
+  The `bnel` branch at 0xd94b520 targets 0xd94b510, is taken when s0(?) != s2(=(([a0+12372] << 0x2) + a0)), and falls through when s0(?) == s2(=(([a0+12372] << 0x2) + a0)); its branch-likely delay slot `lw t9,12304(s0)` at 0xd94b524 runs only when taken and is annulled on fall-through.
+  The `beq` branch at 0xd94b534 targets 0xd94b4f0, is taken when s4(?) == 0, and falls through when s4(?) != 0.
+  The `blez` branch at 0xd94b53c targets 0xd94b590, is taken when s3(?) <= 0 (signed), and falls through when s3(?) > 0 (signed).
+  The `beq` branch at 0xd94b54c targets 0xd94b568, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd94b568 targets 0xd94b590, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd94b588 targets 0xd94b570, is taken when s3(?) != a4(?), and falls through when s3(?) == a4(?).
+  The `bne` branch at 0xd94b594 targets 0xd94b4c0, is taken when a6(=[a0+29852]) != 0, and falls through when a6(=[a0+29852]) == 0.
+  The `beq` branch at 0xd94b5c8 targets 0xd94b4f0 and is always taken.
+  The return at 0xd94b5fc has v0 = 0x0.
+  The instructions from 0xd94b4bc to 0xd94b4bc are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmScissorLine` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd94b610 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd94b610-0xd94b918 (776 bytes).
+  It occupies 776 bytes.
+  The `lw` at 0xd94b610 loads 4 bytes from a0 (arg0 at entry) +0x7d7c.
+  The `lw` at 0xd94b614 loads 4 bytes from a0 (arg0 at entry) +0x7d78.
+  The `lw` at 0xd94b618 loads 4 bytes from a0 (arg0 at entry) +0x74b0.
+  The `lw` at 0xd94b624 loads 4 bytes from a0 (arg0 at entry) +0x7410.
+  The `lw` at 0xd94b62c loads 4 bytes from a0 (arg0 at entry) +0x7408.
+  The `lw` at 0xd94b634 loads 4 bytes from a0 (arg0 at entry) +0x740c.
+  The `lw` at 0xd94b638 loads 4 bytes from a0 (arg0 at entry) +0x7404.
+  The `lw` at 0xd94b63c loads 4 bytes from a0 (arg0 at entry) +0x74ac.
+  The `lw` at 0xd94b694 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lw` at 0xd94b698 loads 4 bytes from a0 (arg0 at entry) +0x7d90.
+  The `lw` at 0xd94b69c loads 4 bytes from a0 (arg0 at entry) +0x7d8c.
+  The `lw` at 0xd94b6a0 loads 4 bytes from a0 (arg0 at entry) +0x7d88.
+  The `lw` at 0xd94b6a4 loads 4 bytes from a0 (arg0 at entry) +0x7d84.
+  The `lw` at 0xd94b6a8 loads 4 bytes from a0 (arg0 at entry) +0x749c.
+  The `lw` at 0xd94b6b0 loads 4 bytes from a0 (arg0 at entry) +0x7d80.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7628, including `lw` at 0xd94b6b8, `lw` at 0xd94b87c.
+  The `sw` at 0xd94b73c stores 4 bytes to ?.
+  The `sb` at 0xd94b8c0 stores 1 byte to a0 (arg0 at entry) +0x770c.
+  The `bne` branch at 0xd94b650 targets 0xd94b694, is taken when a2(=[a0+29868]) < t2(=[a0+29700]) (signed), and falls through when a2(=[a0+29868]) >= t2(=[a0+29700]) (signed).
+  The `beq` branch at 0xd94b65c targets 0xd94b694, is taken when a2(=[a0+29868]) >= s1(=[a0+29708]) (signed), and falls through when a2(=[a0+29868]) < s1(=[a0+29708]) (signed).
+  The `bne` branch at 0xd94b664 targets 0xd94b694, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd94b66c targets 0xd94b694, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `bne` branch at 0xd94b674 targets 0xd94b694, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd94b67c targets 0xd94b694, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd94b684 targets 0xd94b694, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `bne` branch at 0xd94b68c targets 0xd94b8f4, is taken when t1(?) != 0, and falls through when t1(?) == 0.
+  The `beq` branch at 0xd94b6d8 targets 0xd94b8bc, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xd94b6ec targets 0xd94b748 and is always taken.
+  The `bne` branch at 0xd94b734 targets 0xd94b7ec, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd94b740 targets 0xd94b87c, is taken when s5(?) == 0, and falls through when s5(?) != 0.
+  The `bltz` branch at 0xd94b770 targets 0xd94b73c, is taken when t0(?) < 0 (signed), and falls through when t0(?) >= 0 (signed).
+  The `beq` branch at 0xd94b77c targets 0xd94b730, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bne` branch at 0xd94b784 targets 0xd94b6f4, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd94b78c targets 0xd94b6f8, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bne` branch at 0xd94b794 targets 0xd94b6f8, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `bne` branch at 0xd94b79c targets 0xd94b700, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd94b7a4 targets 0xd94b6f8 and is always taken.
+  The `beq` branch at 0xd94b7e0 targets 0xd94b73c, is taken when t0(?) == s2(=-0x1), and falls through when t0(?) != s2(=-0x1).
+  The `bne` branch at 0xd94b7f8 targets 0xd94b814, is taken when a2(?) < t2(=[a0+29700]) (signed), and falls through when a2(?) >= t2(=[a0+29700]) (signed).
+  The `beq` branch at 0xd94b800 targets 0xd94b818, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `bne` branch at 0xd94b808 targets 0xd94b818, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `bne` branch at 0xd94b810 targets 0xd94b820, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `bne` branch at 0xd94b84c targets 0xd94b7ac, is taken when a2(?) < t2(=[a0+29700]) (signed), and falls through when a2(?) >= t2(=[a0+29700]) (signed).
+  The `beq` branch at 0xd94b85c targets 0xd94b7ac, is taken when a2(?) >= s1(=[a0+29708]) (signed), and falls through when a2(?) < s1(=[a0+29708]) (signed).
+  The `bne` branch at 0xd94b864 targets 0xd94b7b0, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `bne` branch at 0xd94b86c targets 0xd94b7b8, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd94b874 targets 0xd94b7b0 and is always taken.
+  The `beq` branch at 0xd94b880 targets 0xd94b8c0, is taken when a2(=[a0+30248]) == a7(?), and falls through when a2(=[a0+30248]) != a7(?).
+  The return at 0xd94b8b4 has v0 = 0x1.
+  The return at 0xd94b8ec has v0 = 0x1.
+  The return at 0xd94b910 has v0 = 0x0.
+
+- `__glCrmScissorStippledLine` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd94b920 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd94b920-0xd94bca4 (900 bytes).
+  It occupies 900 bytes.
+  The `lw` at 0xd94b920 loads 4 bytes from a0 (arg0 at entry) +0x74b0.
+  The `lw` at 0xd94b924 loads 4 bytes from a0 (arg0 at entry) +0x7d7c.
+  The `lw` at 0xd94b928 loads 4 bytes from a0 (arg0 at entry) +0x7d78.
+  The `lw` at 0xd94b934 loads 4 bytes from a0 (arg0 at entry) +0x7410.
+  The `lw` at 0xd94b93c loads 4 bytes from a0 (arg0 at entry) +0x7408.
+  The `lw` at 0xd94b944 loads 4 bytes from a0 (arg0 at entry) +0x740c.
+  The `lw` at 0xd94b948 loads 4 bytes from a0 (arg0 at entry) +0x74ac.
+  The `lw` at 0xd94b950 loads 4 bytes from a0 (arg0 at entry) +0x7404.
+  The `lw` at 0xd94b9ac loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lw` at 0xd94b9b0 loads 4 bytes from a0 (arg0 at entry) +0x7d90.
+  The `lw` at 0xd94b9b4 loads 4 bytes from a0 (arg0 at entry) +0x7d8c.
+  The `lw` at 0xd94b9b8 loads 4 bytes from a0 (arg0 at entry) +0x7d84.
+  The `lw` at 0xd94b9bc loads 4 bytes from a0 (arg0 at entry) +0x749c.
+  The `lw` at 0xd94b9c4 loads 4 bytes from a0 (arg0 at entry) +0x7d80.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7628, including `lw` at 0xd94b9cc, `lw` at 0xd94bbd8.
+  The `lw` at 0xd94b9d0 loads 4 bytes from a0 (arg0 at entry) +0x7d88.
+  The `sw` at 0xd94ba54 stores 4 bytes to ?.
+  The `lw` at 0xd94ba84 loads 4 bytes from ?.
+  The `bne` branch at 0xd94b968 targets 0xd94b9ac, is taken when a3(=[a0+29868]) < s1(=[a0+29700]) (signed), and falls through when a3(=[a0+29868]) >= s1(=[a0+29700]) (signed).
+  The `beq` branch at 0xd94b974 targets 0xd94b9ac, is taken when a3(=[a0+29868]) >= s2(=[a0+29708]) (signed), and falls through when a3(=[a0+29868]) < s2(=[a0+29708]) (signed).
+  The `bne` branch at 0xd94b97c targets 0xd94b9ac, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd94b984 targets 0xd94b9ac, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd94b98c targets 0xd94b9ac, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd94b994 targets 0xd94b9ac, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd94b99c targets 0xd94b9ac, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `bne` branch at 0xd94b9a4 targets 0xd94bc5c, is taken when t1(?) != 0, and falls through when t1(?) == 0.
+  The `beq` branch at 0xd94b9ec targets 0xd94bc18, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xd94ba04 targets 0xd94bc98 and is always taken.
+  The `bne` branch at 0xd94ba44 targets 0xd94bc90, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd94ba58 targets 0xd94bbd4, is taken when s6(?) == 0, and falls through when s6(?) != 0.
+  The `bltz` branch at 0xd94ba88 targets 0xd94bc54, is taken when t1(?) < 0 (signed), and falls through when t1(?) >= 0 (signed).
+  The `beq` branch at 0xd94ba90 targets 0xd94ba40, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xd94baa4 targets 0xd94bc4c, is taken when (t0(?) & a2(=0xffffffff80000000)) == 0, and falls through when (t0(?) & a2(=0xffffffff80000000)) != 0.
+  The `bne` branch at 0xd94baac targets 0xd94ba0c, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd94bab4 targets 0xd94ba10, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `bne` branch at 0xd94babc targets 0xd94ba10, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `bne` branch at 0xd94bac4 targets 0xd94ba18, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd94bacc targets 0xd94ba10 and is always taken.
+  The `beq` branch at 0xd94bb18 targets 0xd94ba4c, is taken when t1(?) == s3(=-0x1), and falls through when t1(?) != s3(=-0x1).
+  The `beq` branch at 0xd94bb2c targets 0xd94bbc4, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `bne` branch at 0xd94bb34 targets 0xd94bb50, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd94bb3c targets 0xd94bb54, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bne` branch at 0xd94bb44 targets 0xd94bb54, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `bne` branch at 0xd94bb4c targets 0xd94bb5c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd94bb88 targets 0xd94bbcc, is taken when (t0(?) & a2(?)) == 0, and falls through when (t0(?) & a2(?)) != 0.
+  The `bne` branch at 0xd94bb98 targets 0xd94bae0, is taken when a3(?) < s1(=[a0+29700]) (signed), and falls through when a3(?) >= s1(=[a0+29700]) (signed).
+  The `beq` branch at 0xd94bba4 targets 0xd94bae0, is taken when a3(?) >= s2(=[a0+29708]) (signed), and falls through when a3(?) < s2(=[a0+29708]) (signed).
+  The `bne` branch at 0xd94bbac targets 0xd94bae0, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `bne` branch at 0xd94bbb4 targets 0xd94baec, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd94bbbc targets 0xd94bae4 and is always taken.
+  The `beq` branch at 0xd94bbc4 targets 0xd94bb5c and is always taken.
+  The `beq` branch at 0xd94bbcc targets 0xd94baec and is always taken.
+  The `beq` branch at 0xd94bbdc targets 0xd94bc1c, is taken when a0(=[a0+30248]) == a6(?), and falls through when a0(=[a0+30248]) != a6(?).
+  The `beq` branch at 0xd94bc4c targets 0xd94ba18 and is always taken.
+  The `beq` branch at 0xd94bc54 targets 0xd94ba50 and is always taken.
+  The `beq` branch at 0xd94bc90 targets 0xd94bb24 and is always taken.
+  The `beq` branch at 0xd94bc9c targets 0xd94ba64 and is always taken.
+  The return at 0xd94bc10 has v0 = 0x0.
+  The return at 0xd94bc44 has v0 = 0x1.
+  The return at 0xd94bc7c has v0 = 0x0.
+  The instructions from 0xd94bad4 to 0xd94badc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd94bc84 to 0xd94bc8c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmRenderAliasLine` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd94bdc0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd94bdc0-0xd94c044 (644 bytes).
+  It occupies 644 bytes.
+  The `lw` at 0xd94be00 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x74a0, including `lw` at 0xd94be04, `lw` at 0xd94bee4.
+  The `lwc1` at 0xd94be08 loads 4 bytes from a0 (arg0 at entry) +0x74a8.
+  The `lwc1` at 0xd94be20 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lwc1` at 0xd94be24 loads 4 bytes from a0 (arg0 at entry) +0x74a4.
+  The `lwc1` at 0xd94be34 loads 4 bytes from a1 (arg1 at entry) +0x88.
+  The `lwc1` at 0xd94be38 loads 4 bytes from a2 (arg2 at entry) +0x88.
+  The `swc1` at 0xd94be54 stores 4 bytes to a0 (arg0 at entry) +0x7674.
+  The `sw` at 0xd94be5c stores 4 bytes to a0 (arg0 at entry) +0x7678.
+  The `sw` at 0xd94be64 stores 4 bytes to a0 (arg0 at entry) +0x75fc.
+  The `lbu` at 0xd94be70 loads 1 byte from a0 (arg0 at entry) +0x7498.
+  The `lw` at 0xd94be84 loads 4 bytes from a0 (arg0 at entry) +0x778.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x68, including `lwc1` at 0xd94be90, `lwc1` at 0xd94be98.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x74f4, including `swc1` at 0xd94be94, `swc1` at 0xd94bee8.
+  The `lwc1` at 0xd94be9c loads 4 bytes from a2 (arg2 at entry) +0x68.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x76e0, including `swc1` at 0xd94beac, `swc1` at 0xd94bef0.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x30f8, including `lw` at 0xd94beb0, `lw` at 0xd94bec0.
+  The `swc1` at 0xd94bef8 stores 4 bytes to a0 (arg0 at entry) +0x7624.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x30, including `lwc1` at 0xd94bf0c, `lwc1` at 0xd94bf34.
+  The `lwc1` at 0xd94bf10 loads 4 bytes from a2 (arg2 at entry) +0x30.
+  The `swc1` at 0xd94bf1c stores 4 bytes to a0 (arg0 at entry) +0x76ac.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x34, including `lwc1` at 0xd94bf20, `lwc1` at 0xd94bf3c.
+  The `lwc1` at 0xd94bf24 loads 4 bytes from a2 (arg2 at entry) +0x34.
+  The `swc1` at 0xd94bf30 stores 4 bytes to a0 (arg0 at entry) +0x76b0.
+  The `swc1` at 0xd94bf38 stores 4 bytes to a0 (arg0 at entry) +0x7610.
+  The `swc1` at 0xd94bf40 stores 4 bytes to a0 (arg0 at entry) +0x7614.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x3c, including `lwc1` at 0xd94bf44, `lwc1` at 0xd94bf58.
+  The `lwc1` at 0xd94bf48 loads 4 bytes from a2 (arg2 at entry) +0x3c.
+  The `swc1` at 0xd94bf54 stores 4 bytes to a0 (arg0 at entry) +0x76b8.
+  The `swc1` at 0xd94bf5c stores 4 bytes to a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xd94bf60 loads 4 bytes from a1 (arg1 at entry) +0x8c.
+  The `swc1` at 0xd94bf64 stores 4 bytes to a0 (arg0 at entry) +0x7da4.
+  The `lwc1` at 0xd94bf68 loads 4 bytes from a2 (arg2 at entry) +0x8c.
+  The `swc1` at 0xd94bf6c stores 4 bytes to a0 (arg0 at entry) +0x7da8.
+  The `lw` at 0xd94bf74 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lw` at 0xd94bf78, `lw` at 0xd94bfd4.
+  The `lwc1` at 0xd94bf7c loads 4 bytes from [a2+8] +0x0.
+  The `lwc1` at 0xd94bf80 loads 4 bytes from [a1+8] +0x0.
+  The `lwc1` at 0xd94bf84 loads 4 bytes from [a2+8] +0xc.
+  The `lbu` at 0xd94bf88 loads 1 byte from a0 (arg0 at entry) +0xc94.
+  The `lwc1` at 0xd94bf8c loads 4 bytes from [a1+8] +0x4.
+  The `lwc1` at 0xd94bf94 loads 4 bytes from [a1+8] +0x8.
+  The `lwc1` at 0xd94bf98 loads 4 bytes from [a1+8] +0xc.
+  The `lwc1` at 0xd94bfa4 loads 4 bytes from [a2+8] +0x8.
+  The `lwc1` at 0xd94bfa8 loads 4 bytes from [a2+8] +0x4.
+  The `swc1` at 0xd94bfbc stores 4 bytes to a0 (arg0 at entry) +0x7658.
+  The `swc1` at 0xd94bfc8 stores 4 bytes to a0 (arg0 at entry) +0x7654.
+  The `swc1` at 0xd94bfcc stores 4 bytes to a0 (arg0 at entry) +0x7650.
+  The `swc1` at 0xd94bfd0 stores 4 bytes to a0 (arg0 at entry) +0x764c.
+  4 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd94bfd8, `lwc1` at 0xd94bfdc, `lwc1` at 0xd94bfe4.
+  The `swc1` at 0xd94bfec stores 4 bytes to a0 (arg0 at entry) +0x7604.
+  The `swc1` at 0xd94bff0 stores 4 bytes to a0 (arg0 at entry) +0x7608.
+  The `swc1` at 0xd94bff4 stores 4 bytes to a0 (arg0 at entry) +0x760c.
+  The `lw` at 0xd94bff8 loads 4 bytes from a0 (arg0 at entry) +0x305c.
+  The `sw` at 0xd94bffc stores 4 bytes to a0 (arg0 at entry) +0x7628.
+  The `swc1` at 0xd94c008 stores 4 bytes to a0 (arg0 at entry) +0x7600.
+  The `sb` at 0xd94c034 stores 1 byte to a0 (arg0 at entry) +0x7498.
+  The `sw` at 0xd94c038 stores 4 bytes to a0 (arg0 at entry) +0x7494.
+  The `sw` at 0xd94c040 stores 4 bytes to a0 (arg0 at entry) +0x7490.
+  The `jalr` at 0xd94bdfc calls __glInitLineData [0xd9e6330] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd94beb8 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=?, a3=?, a5=[a0+1912], a6=0x1102.
+  The `jalr` at 0xd94bed0 calls (unknown callee) with a0=a0 at entry (arg0), a1=a2 at entry (arg2), a2=?, a3=?.
+  The `jalr` at 0xd94c004 calls (unknown callee) with a0=a0 at entry (arg0), a1=[a0+29856], a2=?, a3=?.
+  The `beq` branch at 0xd94be18 targets 0xd94c00c, is taken when a1(=[a0+29856]) == 0, and falls through when a1(=[a0+29856]) != 0.
+  The `beq` branch at 0xd94be2c targets 0xd94be68, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd94be68 targets 0xd94be7c, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd94be74 targets 0xd94c034, is taken when a3(=[a0+29848]:1) == 0, and falls through when a3(=[a0+29848]:1) != 0.
+  The `beq` branch at 0xd94be7c targets 0xd94bf00, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `bne` branch at 0xd94be88 targets 0xd94beb0, is taken when a5(=[a0+1912]) != a6(=0x1102), and falls through when a5(=[a0+1912]) == a6(=0x1102).
+  The `beq` branch at 0xd94bea8 targets 0xd94bef4 and is always taken.
+  The `beq` branch at 0xd94bf04 targets 0xd94bf70, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd94bf70 targets 0xd94bfd8, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `beq` branch at 0xd94bf9c targets 0xd94bfd0, is taken when t1(=[a0+3220]:1) == 0, and falls through when t1(=[a0+3220]:1) != 0.
+  The `beq` branch at 0xd94bfe0 targets 0xd94bff8, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd94c03c targets 0xd94be7c and is always taken.
+  The return at 0xd94c02c has v0 = one of ?, ret(?).
+
+- `crmlcCheckTexImageArgs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd950220 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd950220-0xd950514 (756 bytes).
+  It occupies 756 bytes.
+  The `jalr` at 0xd950308 calls __gllc_InvalidEnum [0xd97cb20] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9503c0 calls __gllc_InvalidOperation [0xd97cb80] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9503fc calls __gllc_InvalidValue [0xd97cac0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd950430 calls __gllc_InvalidEnum [0xd97cb20] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd950480 calls __gllc_InvalidOperation [0xd97cb80] with a0=a0 at entry (arg0), a1=?, a2=0x1907, a3=?.
+  The `jalr` at 0xd9504b8 calls __gllc_InvalidValue [0xd97cac0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9504f0 calls __gllc_InvalidEnum [0xd97cb20] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xd950224 targets 0xd9503f8, is taken when a3 < 0 (signed), and falls through when a3 >= 0 (signed).
+  The `beq` branch at 0xd950230 targets 0xd9503fc, is taken when a3 >= 0x2 (signed), and falls through when a3 < 0x2 (signed).
+  The `bltz` branch at 0xd950238 targets 0xd9504b8, is taken when a1 < 0 (signed), and falls through when a1 >= 0 (signed).
+  The `bltz` branch at 0xd950240 targets 0xd9504b4, is taken when a2 < 0 (signed), and falls through when a2 >= 0 (signed).
+  The `bne` branch at 0xd950248 targets 0xd950288, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `bne` branch at 0xd950254 targets 0xd9502cc, is taken when a4 < 0x1908 (signed), and falls through when a4 >= 0x1908 (signed).
+  The `bne` branch at 0xd950260 targets 0xd950410, is taken when a4 < 0x190a (signed), and falls through when a4 >= 0x190a (signed).
+  The `bne` branch at 0xd95026c targets 0xd9502cc, is taken when a4 < 0x190b (signed), and falls through when a4 >= 0x190b (signed).
+  The `beq` branch at 0xd950278 targets 0xd9502cc, is taken when a4 == a1(=0x8000), and falls through when a4 != a1(=0x8000).
+  The `beq` branch at 0xd950280 targets 0xd950430 and is always taken.
+  The `bne` branch at 0xd950288 targets 0xd9502b8, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `bne` branch at 0xd950294 targets 0xd9502cc, is taken when a4 < 0x1905 (signed), and falls through when a4 >= 0x1905 (signed).
+  The `bne` branch at 0xd9502a0 targets 0xd9504a4, is taken when a4 < 0x1906 (signed), and falls through when a4 >= 0x1906 (signed).
+  The `bne` branch at 0xd9502a8 targets 0xd9502cc, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd9502b0 targets 0xd950430 and is always taken.
+  The `bne` branch at 0xd9502b8 targets 0xd950364, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd9502c0 targets 0xd950430, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `bne` branch at 0xd9502cc targets 0xd950324, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `bne` branch at 0xd9502d8 targets 0xd95034c, is taken when a5 < 0x1407 (signed), and falls through when a5 >= 0x1407 (signed).
+  The `beq` branch at 0xd9502e4 targets 0xd950388, is taken when a5 >= v0(=0x8034) (signed), and falls through when a5 < v0(=0x8034) (signed).
+  The `beq` branch at 0xd9502f4 targets 0xd95046c, is taken when a5 >= v0(=0x8032) (signed), and falls through when a5 < v0(=0x8032) (signed).
+  The `beq` branch at 0xd950300 targets 0xd9504ec, is taken when a5 == t3(=0x1a00), and falls through when a5 != t3(=0x1a00).
+  The `bne` branch at 0xd950324 targets 0xd9503d4, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `bne` branch at 0xd950330 targets 0xd95034c, is taken when a5 < 0x1404 (signed), and falls through when a5 >= 0x1404 (signed).
+  The `bne` branch at 0xd950338 targets 0xd950494, is taken when ra(?) != 0, and falls through when ra(?) == 0.
+  The `beq` branch at 0xd950344 targets 0xd950308, is taken when a5 >= 0x1406 (signed), and falls through when a5 < 0x1406 (signed).
+  The `bne` branch at 0xd950364 targets 0xd95042c, is taken when a4 != v0(=0x1900), and falls through when a4 == v0(=0x1900).
+  The `bne` branch at 0xd95036c targets 0xd950320, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `bne` branch at 0xd950374 targets 0xd95034c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `bne` branch at 0xd950380 targets 0xd950458, is taken when a5 < v0(=0x8034) (signed), and falls through when a5 >= v0(=0x8034) (signed).
+  The `beq` branch at 0xd950388 targets 0xd9503b0, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xd950398 targets 0xd9504cc, is taken when a5 < v0(=0x8036) (signed), and falls through when a5 >= v0(=0x8036) (signed).
+  The `bne` branch at 0xd9503a4 targets 0xd950308, is taken when v0(=0x8036) < a5 (signed), and falls through when v0(=0x8036) >= a5 (signed).
+  The `beq` branch at 0xd9503b0 targets 0xd95034c, is taken when a4 == t0(=0x1908), and falls through when a4 != t0(=0x1908).
+  The `beq` branch at 0xd9503b8 targets 0xd95034c, is taken when a4 == t1(=0x8000), and falls through when a4 != t1(=0x8000).
+  The `beq` branch at 0xd9503cc targets 0xd95035c and is always taken.
+  The `bne` branch at 0xd9503d4 targets 0xd950448, is taken when t2(?) != 0, and falls through when t2(?) == 0.
+  The `bne` branch at 0xd9503e0 targets 0xd95034c, is taken when a5 < 0x1402 (signed), and falls through when a5 >= 0x1402 (signed).
+  The `beq` branch at 0xd9503e8 targets 0xd950350, is taken when a5 == t8(=0x1402), and falls through when a5 != t8(=0x1402).
+  The `beq` branch at 0xd9503f0 targets 0xd950308 and is always taken.
+  The `beq` branch at 0xd950408 targets 0xd95035c and is always taken.
+  The `bne` branch at 0xd950410 targets 0xd950428, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `bne` branch at 0xd950418 targets 0xd9502cc, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd950420 targets 0xd950430 and is always taken.
+  The `beq` branch at 0xd950428 targets 0xd9502c8, is taken when a4 == ra(=0x1908), and falls through when a4 != ra(=0x1908).
+  The `beq` branch at 0xd950448 targets 0xd950350, is taken when a5 == at(=0x1400), and falls through when a5 != at(=0x1400).
+  The `beq` branch at 0xd950450 targets 0xd950308 and is always taken.
+  The `bne` branch at 0xd950460 targets 0xd950504, is taken when a5 < v0(=0x8032) (signed), and falls through when a5 >= v0(=0x8032) (signed).
+  The `bne` branch at 0xd950470 targets 0xd9504dc, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd950478 targets 0xd95034c, is taken when a4 == a2(=0x1907), and falls through when a4 != a2(=0x1907).
+  The `beq` branch at 0xd95048c targets 0xd95035c and is always taken.
+  The `beq` branch at 0xd950494 targets 0xd950350, is taken when a5 == a3(=0x1404), and falls through when a5 != a3(=0x1404).
+  The `beq` branch at 0xd95049c targets 0xd950308 and is always taken.
+  The `beq` branch at 0xd9504a4 targets 0xd9502cc, is taken when a4 == a6(=0x1905), and falls through when a4 != a6(=0x1905).
+  The `beq` branch at 0xd9504ac targets 0xd950430 and is always taken.
+  The `beq` branch at 0xd9504c4 targets 0xd95035c and is always taken.
+  The `beq` branch at 0xd9504cc targets 0xd9503b0, is taken when a5 == a7(=0x8035), and falls through when a5 != a7(=0x8035).
+  The `beq` branch at 0xd9504d4 targets 0xd950308 and is always taken.
+  The `beq` branch at 0xd9504dc targets 0xd9503b0, is taken when a5 == t0(=0x8033), and falls through when a5 != t0(=0x8033).
+  The `beq` branch at 0xd9504e4 targets 0xd950308 and is always taken.
+  The `beq` branch at 0xd9504fc targets 0xd95035c and is always taken.
+  The `bne` branch at 0xd950504 targets 0xd950308, is taken when a5 != t1(=0x1a00), and falls through when a5 == t1(=0x1a00).
+  The `beq` branch at 0xd95050c targets 0xd950350 and is always taken.
+  The return at 0xd950318 has v0 = 0x1.
+  The return at 0xd950354 has v0 = 0x0.
+  The return at 0xd95035c has v0 = 0x1.
+  The return at 0xd950440 has v0 = 0x1.
+
+- `__glCrmPickSpanProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd951350 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd951350-0xd9514c0 (368 bytes).
+  It occupies 368 bytes.
+  The `lw` at 0xd951354 loads 4 bytes from a0 (arg0 at entry) +0x700.
+  The `lw` at 0xd95135c loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  The `lw` at 0xd951380 loads 4 bytes from a0 (arg0 at entry) +0x7dc0.
+  The `sw` at 0xd951388 stores 4 bytes to a0 (arg0 at entry) +0x7dc0.
+  The `lbu` at 0xd95138c loads 1 byte from a0 (arg0 at entry) +0x7d0b.
+  The `sw` at 0xd9513c4 stores 4 bytes to a0 (arg0 at entry) +0x2f48.
+  The `sw` at 0xd9513d0 stores 4 bytes to a0 (arg0 at entry) +0x2f84.
+  The `sw` at 0xd9513e0 stores 4 bytes to (a0 + one of 0x2f48, 0x2f4c) +0x0.
+  The `sw` at 0xd9513e8 stores 4 bytes to (a0 + one of 0x2f84, 0x2f88) +0x0.
+  The `sw` at 0xd951408 stores 4 bytes to a0 (arg0 at entry) +0x2fc0.
+  2 such `sw` accesses store 4 bytes to (a0 + one of 0x2f48, 0x2f4c, 0x2f50) +0x0, including `sw` at 0xd951414, `sw` at 0xd951484.
+  5 such `sw` accesses store 4 bytes to (a0 + one of 0x2f84, 0x2f88, 0x2f8c) +0x0, including `sw` at 0xd951418, `sw` at 0xd9514a0, `sw` at 0xd9514ac.
+  The `sw` at 0xd951420 stores 4 bytes to a0 (arg0 at entry) +0x2fc8.
+  The `sw` at 0xd951438 stores 4 bytes to a0 (arg0 at entry) +0x2fc4.
+  The `lbu` at 0xd951448 loads 1 byte from a0 (arg0 at entry) +0x6e38.
+  The `lw` at 0xd951454 loads 4 bytes from a0 (arg0 at entry) +0x7d58.
+  The `jalr` at 0xd9513a8 calls __glGenericPickSpanProcs [0xd9f4c70] with a0=a0 at entry (arg0), a1=[a0+32011]:1, a2=?, a3=[a0+30436], a4=a0+12164, a5=0xd9ff080, a7=([a0+30436] << 0x2d).
+  The `beq` branch at 0xd951378 targets 0xd95138c, is taken when (v0(=[a0+1792]) & 0xa00) == 0, and falls through when (v0(=[a0+1792]) & 0xa00) != 0.
+  The `beq` branch at 0xd951398 targets 0xd9513b8, is taken when a1(=[a0+32011]:1) == 0, and falls through when a1(=[a0+32011]:1) != 0.
+  The `beq` branch at 0xd9513b0 targets 0xd95143c and is always taken.
+  The `beq` branch at 0xd9513b8 targets 0xd9513d4, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bgez` branch at 0xd9513d4 targets 0xd9513f0, is taken when a7(=([a0+30436] << 0x2d)) >= 0 (signed), and falls through when a7(=([a0+30436] << 0x2d)) < 0 (signed).
+  The `beq` branch at 0xd951404 targets 0xd951448, is taken when (a3(=[a0+30436]) & 0x1000) == 0, and falls through when (a3(=[a0+30436]) & 0x1000) != 0.
+  The `beq` branch at 0xd95144c targets 0xd951464, is taken when v0(=[a0+28216]:1) == 0, and falls through when v0(=[a0+28216]:1) != 0.
+  The `bgez` branch at 0xd95145c targets 0xd951410, is taken when v1(=([a0+32088] << 0x10)) >= 0 (signed), and falls through when v1(=([a0+32088] << 0x10)) < 0 (signed).
+  The `beq` branch at 0xd951480 targets 0xd9514a4, is taken when (a3(=[a0+30436]) & 0x1) == 0, and falls through when (a3(=[a0+30436]) & 0x1) != 0.
+  The `beq` branch at 0xd95148c targets 0xd9514b8, is taken when (a3(=[a0+30436]) & a7(=0x20008)) == 0, and falls through when (a3(=[a0+30436]) & a7(=0x20008)) != 0.
+  The `beq` branch at 0xd951494 targets 0xd9514b0, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `beq` branch at 0xd95149c targets 0xd95141c and is always taken.
+  The `beq` branch at 0xd9514a8 targets 0xd95141c and is always taken.
+  The `beq` branch at 0xd9514b0 targets 0xd95141c and is always taken.
+  The `beq` branch at 0xd9514b8 targets 0xd95141c and is always taken.
+  The return at 0xd951434 has v0 = one of ?, [a0+28216]:1.
+  The return at 0xd951440 has v0 = ret(__glGenericPickSpanProcs).
+
+- `__glCrmPickTriangleProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9514c0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9514c0-0xd9517a0 (736 bytes).
+  It occupies 736 bytes.
+  The `lw` at 0xd9514ec loads 4 bytes from a0 (arg0 at entry) +0x1e4.
+  The `lw` at 0xd9514f0 loads 4 bytes from a0 (arg0 at entry) +0x1e8.
+  The `lw` at 0xd9514fc loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2ec0, including `sw` at 0xd951510, `sw` at 0xd951650.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2ec4, including `sw` at 0xd951518, `sw` at 0xd95165c.
+  The `lw` at 0xd95151c loads 4 bytes from a0 (arg0 at entry) +0xc84.
+  The `lw` at 0xd95152c loads 4 bytes from a0 (arg0 at entry) +0x700.
+  The `lw` at 0xd95153c loads 4 bytes from a0 (arg0 at entry) +0x7dc0.
+  The `sw` at 0xd951544 stores 4 bytes to a0 (arg0 at entry) +0x7dc0.
+  The `lbu` at 0xd951548 loads 1 byte from a0 (arg0 at entry) +0x7d0b.
+  10 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2f30, including `sw` at 0xd951568, `sw` at 0xd9515ac, `sw` at 0xd9515cc.
+  The `sb` at 0xd951574 stores 1 byte to a0 (arg0 at entry) +0x80e0.
+  The `lbu` at 0xd951578 loads 1 byte from a0 (arg0 at entry) +0xc94.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xc95, including `lbu` at 0xd951594, `lbu` at 0xd9515f8.
+  The `sw` at 0xd9515b4 stores 4 bytes to a0 (arg0 at entry) +0x7d68.
+  The `lbu` at 0xd9515b8 loads 1 byte from a0 (arg0 at entry) +0x812d.
+  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x2f30, including `lw` at 0xd9515c4, `lw` at 0xd9515e4, `lw` at 0xd95161c.
+  The `sw` at 0xd9515c8 stores 4 bytes to a0 (arg0 at entry) +0x8118.
+  The `lbu` at 0xd9515d0 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `sw` at 0xd9515e8 stores 4 bytes to a0 (arg0 at entry) +0x8104.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2f34, including `sw` at 0xd951624, `sw` at 0xd95168c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x80a0, including `lw` at 0xd951670, `lw` at 0xd951778.
+  The `lw` at 0xd9516e0 loads 4 bytes from table(0xda46358) +0x0.
+  The `lbu` at 0xd9516ec loads 1 byte from a0 (arg0 at entry) +0x6e38.
+  The `lw` at 0xd9516f8 loads 4 bytes from a0 (arg0 at entry) +0x7d58.
+  The `lw` at 0xd951758 loads 4 bytes from a0 (arg0 at entry) +0xcc4.
+  The `jalr` at 0xd9514e4 calls __glGenericPickTriangleProcs [0xd9f5a10] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bne` branch at 0xd9514f8 targets 0xd95150c, is taken when v0(=[a0+488]) != a1(=[a0+484]), and falls through when v0(=[a0+488]) == a1(=[a0+484]).
+  The `beq` branch at 0xd951504 targets 0xd951644, is taken when a1(=[a0+484]) == v1(=0x1b02), and falls through when a1(=[a0+484]) != v1(=0x1b02).
+  The `bne` branch at 0xd951524 targets 0xd951634, is taken when a3(=[a0+3204]) != a4(=0x1c00), and falls through when a3(=[a0+3204]) == a4(=0x1c00).
+  The `beq` branch at 0xd951534 targets 0xd951548, is taken when (a4(=[a0+1792]) & 0x800) == 0, and falls through when (a4(=[a0+1792]) & 0x800) != 0.
+  The `bne` branch at 0xd95154c targets 0xd951634, is taken when a6(=[a0+32011]:1) != 0, and falls through when a6(=[a0+32011]:1) == 0.
+  The `beq` branch at 0xd951554 targets 0xd9516ec, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd951570 targets 0xd9515b8, is taken when a3(=one of 0x0, 0x1) == 0, and falls through when a3(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd95157c targets 0xd951594, is taken when a6(=[a0+3220]:1) == 0, and falls through when a6(=[a0+3220]:1) != 0.
+  The `beq` branch at 0xd95158c targets 0xd9516a0, is taken when (a2(=[a0+30436]) & a7(=0x42008)) == 0, and falls through when (a2(=[a0+30436]) & a7(=0x42008)) != 0.
+  The `beq` branch at 0xd951598 targets 0xd9515ac, is taken when t0(=[a0+3221]:1) == 0, and falls through when t0(=[a0+3221]:1) != 0.
+  The `bgez` branch at 0xd9515a4 targets 0xd95169c, is taken when t1(=([a0+30436] << 0x2d)) >= 0 (signed), and falls through when t1(=([a0+30436] << 0x2d)) < 0 (signed).
+  The `beq` branch at 0xd9515bc targets 0xd9515d0, is taken when t8(=[a0+33069]:1) == 0, and falls through when t8(=[a0+33069]:1) != 0.
+  The `beq` branch at 0xd9515d8 targets 0xd9515f0, is taken when v0(=[a0+30652]:1) == 0, and falls through when v0(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd9515f0 targets 0xd951604, is taken when a3(=one of 0x0, 0x1) == 0, and falls through when a3(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd9515fc targets 0xd951660, is taken when a4(=[a0+3221]:1) == 0, and falls through when a4(=[a0+3221]:1) != 0.
+  The `beq` branch at 0xd951604 targets 0xd951660, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd951610 targets 0xd951660, is taken when (a6(?) & 0x8) == 0, and falls through when (a6(?) & 0x8) != 0.
+  The `bgez` branch at 0xd951644 targets 0xd951510, is taken when t1(=([a0+30436] << 0x2e)) >= 0 (signed), and falls through when t1(=([a0+30436] << 0x2e)) < 0 (signed).
+  The `beq` branch at 0xd951658 targets 0xd95151c and is always taken.
+  The `bne` branch at 0xd951660 targets 0xd951634, is taken when t8(=0x1) != a3(=one of 0x0, 0x1), and falls through when t8(=0x1) == a3(=one of 0x0, 0x1).
+  The `beq` branch at 0xd951668 targets 0xd951634, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd951678 targets 0xd951634, is taken when (at(=[a0+32928]) & 0x2) == 0, and falls through when (at(=[a0+32928]) & 0x2) != 0.
+  The `beq` branch at 0xd9516cc targets 0xd95174c, is taken when (a4(=[a0+1792]) & 0x2) == 0, and falls through when (a4(=[a0+1792]) & 0x2) != 0.
+  The `beq` branch at 0xd9516e4 targets 0xd9515b0 and is always taken.
+  The `beq` branch at 0xd9516f0 targets 0xd951724, is taken when t8(=[a0+28216]:1) == 0, and falls through when t8(=[a0+28216]:1) != 0.
+  The `bltz` branch at 0xd951700 targets 0xd951724, is taken when t9(=([a0+32088] << 0x10)) < 0 (signed), and falls through when t9(=([a0+32088] << 0x10)) >= 0 (signed).
+  The `beq` branch at 0xd951718 targets 0xd95156c and is always taken.
+  The `beq` branch at 0xd951724 targets 0xd95176c, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd951734 targets 0xd951790, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd951744 targets 0xd95156c and is always taken.
+  The `bne` branch at 0xd951750 targets 0xd9516d4, is taken when (a4(=[a0+1792]) & 0x1) != 0, and falls through when (a4(=[a0+1792]) & 0x1) == 0.
+  The `bne` branch at 0xd95175c targets 0xd9516d4, is taken when t0(=[a0+3268]) != 0, and falls through when t0(=[a0+3268]) == 0.
+  The `beq` branch at 0xd951764 targets 0xd9516dc and is always taken.
+  The `beq` branch at 0xd951770 targets 0xd951798, is taken when (a2(=[a0+30436]) & 0x10) == 0, and falls through when (a2(=[a0+30436]) & 0x10) != 0.
+  The `beq` branch at 0xd951780 targets 0xd951734, is taken when (t2(=[a0+32928]) & 0x2) == 0, and falls through when (t2(=[a0+32928]) & 0x2) != 0.
+  The `beq` branch at 0xd951788 targets 0xd95156c and is always taken.
+  The `beq` branch at 0xd951790 targets 0xd951744 and is always taken.
+  The `beq` branch at 0xd951798 targets 0xd95156c and is always taken.
+  The return at 0xd95162c has v0 = [a0+30652]:1.
+  The return at 0xd95163c has v0 = one of [a0+488], [a0+30652]:1.
+  The return at 0xd951694 has v0 = [a0+12080].
+  The instructions from 0xd951720 to 0xd951720 are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmPickLineProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd951800 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd951800-0xd951d78 (1400 bytes).
+  It occupies 1400 bytes.
+  The `lw` at 0xd951800 loads 4 bytes from a0 (arg0 at entry) +0x700.
+  The `lw` at 0xd95180c loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7dc0, including `lw` at 0xd951824, `lw` at 0xd951a94.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dc0, including `sw` at 0xd95182c, `sw` at 0xd951aa8.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d58, including `lw` at 0xd951834, `lw` at 0xd951968, `lw` at 0xd951a48.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7d58, including `sw` at 0xd951850, `sw` at 0xd951ab8, `sw` at 0xd951be4.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80dd, including `sb` at 0xd951854, `sb` at 0xd9519d4.
+  The `lw` at 0xd951858 loads 4 bytes from a0 (arg0 at entry) +0x6db0.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2eb4, including `sw` at 0xd951870, `sw` at 0xd951a08.
+  The `lw` at 0xd951874 loads 4 bytes from a0 (arg0 at entry) +0xc84.
+  The `sw` at 0xd951880 stores 4 bytes to a0 (arg0 at entry) +0x3074.
+  The `lbu` at 0xd951890 loads 1 byte from a0 (arg0 at entry) +0x7d0b.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x3050, including `sw` at 0xd9518f0, `sw` at 0xd951b1c, `sw` at 0xd951c50.
+  The `sw` at 0xd951908 stores 4 bytes to (a0 + one of 0x2fd0, 0x2fd4) +0x0.
+  The `sw` at 0xd951910 stores 4 bytes to (a0 + one of 0x3010, 0x3014) +0x0.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x3054, including `sw` at 0xd951920, `sw` at 0xd95193c, `sw` at 0xd951b20.
+  The `sw` at 0xd951928 stores 4 bytes to (a0 + one of 0x2fd0, 0x2fd4, 0x2fd8) +0x0.
+  The `sw` at 0xd95192c stores 4 bytes to (a0 + one of 0x3010, 0x3014, 0x3018) +0x0.
+  The `sw` at 0xd951938 stores 4 bytes to a0 (arg0 at entry) +0x3058.
+  The `sw` at 0xd951944 stores 4 bytes to a0 (arg0 at entry) +0x306c.
+  The `sw` at 0xd951948 stores 4 bytes to a0 (arg0 at entry) +0x3068.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x3064, including `sw` at 0xd951950, `sw` at 0xd951b28.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x3060, including `sw` at 0xd951958, `sw` at 0xd951b30.
+  19 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30b8, including `sw` at 0xd951984, `sw` at 0xd9519a4, `sw` at 0xd9519bc.
+  The `sw` at 0xd95198c stores 4 bytes to a0 (arg0 at entry) +0x305c.
+  4 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x812d, including `lbu` at 0xd951990, `lbu` at 0xd951aec, `lbu` at 0xd951bf8.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x811c, including `sw` at 0xd95199c, `sw` at 0xd951af8, `sw` at 0xd951c04.
+  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x77bc, including `lbu` at 0xd9519a8, `lbu` at 0xd951b04, `lbu` at 0xd951c10.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x8108, including `sw` at 0xd9519b4, `sw` at 0xd951b10, `sw` at 0xd951c1c.
+  The `lw` at 0xd9519d8 loads 4 bytes from a0 (arg0 at entry) +0x704.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30c0, including `sw` at 0xd9519f4, `sw` at 0xd951a30.
+  The `lw` at 0xd951a24 loads 4 bytes from a0 (arg0 at entry) +0x30b8.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x6e38, including `lbu` at 0xd951a3c, `lbu` at 0xd951b8c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1dc, including `lw` at 0xd951a58, `lw` at 0xd951b34.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7d74, including `sw` at 0xd951a74, `sw` at 0xd951bd8.
+  The `lh` at 0xd951a88 loads 2 bytes from a0 (arg0 at entry) +0x1e2.
+  The `lhu` at 0xd951a90 loads 2 bytes from a0 (arg0 at entry) +0x1e0.
+  2 such `lbu` accesses load 1 byte from table(0xda47a48) +0x0, including `lbu` at 0xd951ac0, `lbu` at 0xd951ac4.
+  The `sw` at 0xd951adc stores 4 bytes to a0 (arg0 at entry) +0x7d70.
+  The `sw` at 0xd951ae8 stores 4 bytes to a0 (arg0 at entry) +0x7d6c.
+  The `sw` at 0xd951b68 stores 4 bytes to a0 (arg0 at entry) +0x2fd0.
+  The `sw` at 0xd951b74 stores 4 bytes to a0 (arg0 at entry) +0x3010.
+  The `lwc1` at 0xd951ba8 loads 4 bytes from a0 (arg0 at entry) +0x1d8.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xc95, including `lbu` at 0xd951bc0, `lbu` at 0xd951c74.
+  The `sw` at 0xd951c3c stores 4 bytes to a0 (arg0 at entry) +0x30bc.
+  The `lw` at 0xd951cc4 loads 4 bytes from table(0xda46398) +0x0.
+  The `lw` at 0xd951ce0 loads 4 bytes from a0 (arg0 at entry) +0x807c.
+  The `jalr` at 0xd9518a0 calls __glGenericPickLineProcs [0xd9f5520] with a0=a0 at entry (arg0), a1=-0x21, a2=?, a3=[a0+3204], a4=a0+65536, a5=[a0+30436], a6=0xfffffffffff7ffff, a7=[a0+1792].
+  The `beq` branch at 0xd95181c targets 0xd951830, is taken when (a7(=[a0+1792]) & 0x200) == 0, and falls through when (a7(=[a0+1792]) & 0x200) != 0.
+  The `beq` branch at 0xd951864 targets 0xd951a04, is taken when (v1(=[a0+28080]) & a1(=-0x21)) == 0, and falls through when (v1(=[a0+28080]) & a1(=-0x21)) != 0.
+  The `beq` branch at 0xd95187c targets 0xd951a0c, is taken when a3(=[a0+3204]) == t2(=0x1c01), and falls through when a3(=[a0+3204]) != t2(=0x1c01).
+  The `beq` branch at 0xd951888 targets 0xd951a18, is taken when a3(=[a0+3204]) == t3(=0x1c02), and falls through when a3(=[a0+3204]) != t3(=0x1c02).
+  The `beq` branch at 0xd951894 targets 0xd9518b0, is taken when t8(=[a0+32011]:1) == 0, and falls through when t8(=[a0+32011]:1) != 0.
+  The `beq` branch at 0xd9518a8 targets 0xd9519f8 and is always taken.
+  The `beq` branch at 0xd9518b0 targets 0xd951a34, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd9518b8 targets 0xd951b8c, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd9518c0 targets 0xd951b34, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd9518d0 targets 0xd951b78, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd9518ec targets 0xd951918, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd951934 targets 0xd951b1c, is taken when t1(=one of 0x0, 0x1) == 0, and falls through when t1(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd951960 targets 0xd951978, is taken when (a5(=[a0+30436]) & 0x8) == 0, and falls through when (a5(=[a0+30436]) & 0x8) != 0.
+  The `bltz` branch at 0xd951970 targets 0xd951c28, is taken when a1(=([a0+32088] << 0x10)) < 0 (signed), and falls through when a1(=([a0+32088] << 0x10)) >= 0 (signed).
+  The `beq` branch at 0xd951978 targets 0xd951b84, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd951994 targets 0xd9519a8, is taken when a6(=[a0+33069]:1) == 0, and falls through when a6(=[a0+33069]:1) != 0.
+  The `beq` branch at 0xd9519ac targets 0xd9519c4, is taken when t0(=[a0+30652]:1) == 0, and falls through when t0(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd9519c4 targets 0xd9519d4, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xd9519cc targets 0xd951c3c, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd9519e0 targets 0xd951a20, is taken when (t2(=[a0+1796]) & 0x400) == 0, and falls through when (t2(=[a0+1796]) & 0x400) != 0.
+  The `beq` branch at 0xd951a04 targets 0xd951874 and is always taken.
+  The `beq` branch at 0xd951a10 targets 0xd9519d8 and is always taken.
+  The `beq` branch at 0xd951a18 targets 0xd9519d8 and is always taken.
+  The `bne` branch at 0xd951a34 targets 0xd9518c0, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xd951a40 targets 0xd951a58, is taken when v1(=[a0+28216]:1) == 0, and falls through when v1(=[a0+28216]:1) != 0.
+  The `bgez` branch at 0xd951a50 targets 0xd9518c0, is taken when a1(=([a0+32088] << 0x10)) >= 0 (signed), and falls through when a1(=([a0+32088] << 0x10)) < 0 (signed).
+  The `beq` branch at 0xd951a70 targets 0xd951c6c, is taken when (a5(=[a0+30436]) & 0x8) == 0, and falls through when (a5(=[a0+30436]) & 0x8) != 0.
+  The `beq` branch at 0xd951a80 targets 0xd951aec, is taken when (a7(=[a0+1792]) & 0x100) == 0, and falls through when (a7(=[a0+1792]) & 0x100) != 0.
+  The `beq` branch at 0xd951af0 targets 0xd951b04, is taken when t1(=[a0+33069]:1) == 0, and falls through when t1(=[a0+33069]:1) != 0.
+  The `beq` branch at 0xd951b08 targets 0xd9519d8, is taken when t2(=[a0+30652]:1) == 0, and falls through when t2(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd951b14 targets 0xd9519d8 and is always taken.
+  The `beq` branch at 0xd951b2c targets 0xd95195c and is always taken.
+  The `bne` branch at 0xd951b3c targets 0xd9518c4, is taken when t9(=[a0+476]) < 0x2 (signed), and falls through when t9(=[a0+476]) >= 0x2 (signed).
+  The `beq` branch at 0xd951b58 targets 0xd951c4c, is taken when (a7(=[a0+1792]) & 0x100) == 0, and falls through when (a7(=[a0+1792]) & 0x100) != 0.
+  The `beq` branch at 0xd951b70 targets 0xd9518e0 and is always taken.
+  The `beq` branch at 0xd951b7c targets 0xd951b50 and is always taken.
+  The `beq` branch at 0xd951b84 targets 0xd951988 and is always taken.
+  The `beq` branch at 0xd951b90 targets 0xd951ba8, is taken when v1(=[a0+28216]:1) == 0, and falls through when v1(=[a0+28216]:1) != 0.
+  The `bgez` branch at 0xd951ba0 targets 0xd9518c0, is taken when a1(=([a0+32088] << 0x10)) >= 0 (signed), and falls through when a1(=([a0+32088] << 0x10)) < 0 (signed).
+  The `bc1f` branch at 0xd951bb8 targets 0xd9518c0, is taken when not (f0 <= f1(=0x3ff0000000000000) (c.le.d at 0xd951bb4)), and falls through when f0 <= f1(=0x3ff0000000000000) (c.le.d at 0xd951bb4).
+  The `bne` branch at 0xd951bc4 targets 0xd9518c0, is taken when a3(=[a0+3221]:1) != 0, and falls through when a3(=[a0+3221]:1) == 0.
+  The `bne` branch at 0xd951be0 targets 0xd9518c0, is taken when (a7(=[a0+1792]) & 0x100) != 0, and falls through when (a7(=[a0+1792]) & 0x100) == 0.
+  The `beq` branch at 0xd951bec targets 0xd951d24, is taken when (a5(=[a0+30436]) & 0x8) == 0, and falls through when (a5(=[a0+30436]) & 0x8) != 0.
+  The `beq` branch at 0xd951bfc targets 0xd951c10, is taken when t3(=[a0+33069]:1) == 0, and falls through when t3(=[a0+33069]:1) != 0.
+  The `beq` branch at 0xd951c14 targets 0xd9519d8, is taken when t8(=[a0+30652]:1) == 0, and falls through when t8(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd951c20 targets 0xd9519d8 and is always taken.
+  The `beq` branch at 0xd951c28 targets 0xd951c64, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd951c34 targets 0xd951988 and is always taken.
+  The `beq` branch at 0xd951c44 targets 0xd9519d4 and is always taken.
+  The `bne` branch at 0xd951c54 targets 0xd9518f4, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xd951c5c targets 0xd95191c and is always taken.
+  The `beq` branch at 0xd951c64 targets 0xd951988 and is always taken.
+  The `beq` branch at 0xd951c70 targets 0xd951d00, is taken when (a5(=[a0+30436]) & 0x2) == 0, and falls through when (a5(=[a0+30436]) & 0x2) != 0.
+  The `beq` branch at 0xd951c78 targets 0xd951d10, is taken when a2(=[a0+3221]:1) == 0, and falls through when a2(=[a0+3221]:1) != 0.
+  The `beq` branch at 0xd951c8c targets 0xd951c98, is taken when (a5(=[a0+30436]) & 0x2000) == 0, and falls through when (a5(=[a0+30436]) & 0x2000) != 0.
+  The `beq` branch at 0xd951c9c targets 0xd951ca8, is taken when (a5(=[a0+30436]) & 0x4) == 0, and falls through when (a5(=[a0+30436]) & 0x4) != 0.
+  The `beq` branch at 0xd951ca8 targets 0xd951ce0, is taken when t3(=0x1) == a3(?), and falls through when t3(=0x1) != a3(?).
+  The `beq` branch at 0xd951cb0 targets 0xd951ce0, is taken when a3(?) == a2(=0x3), and falls through when a3(?) != a2(=0x3).
+  The `bne` branch at 0xd951cd0 targets 0xd951a88, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xd951cd8 targets 0xd951af0 and is always taken.
+  The `beq` branch at 0xd951ce8 targets 0xd951cb4, is taken when (a5(=[a0+32892]) & 0x2) == 0, and falls through when (a5(=[a0+32892]) & 0x2) != 0.
+  The `beq` branch at 0xd951cf0 targets 0xd951d30, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd951cf8 targets 0xd951cd0 and is always taken.
+  The `beq` branch at 0xd951d00 targets 0xd951d3c, is taken when a2(=[a0+3221]:1) == 0, and falls through when a2(=[a0+3221]:1) != 0.
+  The `beq` branch at 0xd951d08 targets 0xd951c88 and is always taken.
+  The `beq` branch at 0xd951d10 targets 0xd951d50, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd951d1c targets 0xd951c94 and is always taken.
+  The `beq` branch at 0xd951d28 targets 0xd951bf8 and is always taken.
+  The `beq` branch at 0xd951d34 targets 0xd951cd0 and is always taken.
+  The `beq` branch at 0xd951d40 targets 0xd951d60, is taken when (a5(=[a0+30436]) & 0x2000) == 0, and falls through when (a5(=[a0+30436]) & 0x2000) != 0.
+  The `beq` branch at 0xd951d48 targets 0xd951c94 and is always taken.
+  The `beq` branch at 0xd951d50 targets 0xd951d70, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xd951d58 targets 0xd951ca4 and is always taken.
+  The `beq` branch at 0xd951d60 targets 0xd951ce0, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd951d68 targets 0xd951ca4 and is always taken.
+  The `beq` branch at 0xd951d70 targets 0xd951cb4 and is always taken.
+  The return at 0xd9519f0 has v0 = ?.
+  The return at 0xd9519fc has v0 = ret(__glGenericPickLineProcs).
+  The return at 0xd951a2c has v0 = [a0+12472].
+
+- `__glCrmPickRenderBitmapProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd951d80 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd951d80-0xd951e38 (184 bytes).
+  It occupies 184 bytes.
+  The `lw` at 0xd951d80 loads 4 bytes from a0 (arg0 at entry) +0x7dc0.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc84, including `lw` at 0xd951d84, `lw` at 0xd951dcc.
+  The `lw` at 0xd951d90 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  The `sw` at 0xd951d9c stores 4 bytes to a0 (arg0 at entry) +0x7dc0.
+  The `lw` at 0xd951da8 loads 4 bytes from abs 0xda4a460.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30e0, including `sw` at 0xd951dac, `sw` at 0xd951dd4, `sw` at 0xd951dfc.
+  The `lbu` at 0xd951dbc loads 1 byte from a0 (arg0 at entry) +0x812d.
+  The `sw` at 0xd951dc8 stores 4 bytes to a0 (arg0 at entry) +0x8124.
+  The `lw` at 0xd951dd0 loads 4 bytes from abs 0xda490c0.
+  The `lbu` at 0xd951de0 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lw` at 0xd951de4 loads 4 bytes from abs 0xda490bc.
+  The `sw` at 0xd951df4 stores 4 bytes to a0 (arg0 at entry) +0x8110.
+  The `lbu` at 0xd951e14 loads 1 byte from a0 (arg0 at entry) +0xc95.
+  The `sw` at 0xd951e28 stores 4 bytes to a0 (arg0 at entry) +0x7db4.
+  The `lw` at 0xd951e2c loads 4 bytes from abs 0xda490b8.
+  The `beq` branch at 0xd951da0 targets 0xd951e08, is taken when a5(=0x1c00) == a3(=[a0+3204]), and falls through when a5(=0x1c00) != a3(=[a0+3204]).
+  The `bne` branch at 0xd951db0 targets 0xd951e00, is taken when a5(=0x1c00) != a3(=[a0+3204]), and falls through when a5(=0x1c00) == a3(=[a0+3204]).
+  The `beq` branch at 0xd951dc0 targets 0xd951dd8, is taken when a1(=[a0+33069]:1) == 0, and falls through when a1(=[a0+33069]:1) != 0.
+  The `bne` branch at 0xd951dd8 targets 0xd951e00, is taken when a5(=0x1c00) != a3(=[a0+3204]), and falls through when a5(=0x1c00) == a3(=[a0+3204]).
+  The `beq` branch at 0xd951de8 targets 0xd951e00, is taken when a7(=[a0+30652]:1) == 0, and falls through when a7(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd951e0c targets 0xd951e20, is taken when (a4(=[a0+30436]) & 0x2000) == 0, and falls through when (a4(=[a0+30436]) & 0x2000) != 0.
+  The `bne` branch at 0xd951e18 targets 0xd951da8, is taken when t3(=[a0+3221]:1) != 0, and falls through when t3(=[a0+3221]:1) == 0.
+  The `bne` branch at 0xd951e20 targets 0xd951da8, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd951e30 targets 0xd951db0 and is always taken.
+  The return at 0xd951df8 has v0 = 0xff00c.
+  The return at 0xd951e00 has v0 = 0xff00c.
+
+- `__glCrmPickVertexProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd951e40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd951e40-0xd952204 (964 bytes).
+  It occupies 964 bytes.
+  The `lw` at 0xd951e70 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  The `lw` at 0xd951e78 loads 4 bytes from a0 (arg0 at entry) +0x807c.
+  The `lw` at 0xd951e84 loads 4 bytes from a0 (arg0 at entry) +0x73dc.
+  The `lw` at 0xd951ea8 loads 4 bytes from [a0+29660] +0xf0.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x80a4, including `sw` at 0xd951eb8, `sw` at 0xd952080, `sw` at 0xd952130.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x809c, including `sb` at 0xd951ebc, `sb` at 0xd95207c, `sb` at 0xd95211c.
+  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x17b8, including `lw` at 0xd951ec4, `lw` at 0xd952028, `lw` at 0xd95208c.
+  12 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd951ee8, `lw` at 0xd951ef8, `lw` at 0xd951f08.
+  12 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd951ef0, `sw` at 0xd951f00, `sw` at 0xd951f14.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7418, including `lw` at 0xd951f34, `lw` at 0xd9520f8, `lw` at 0xd9521b8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7414, including `lw` at 0xd951f38, `lw` at 0xd9521bc.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7428, including `swc1` at 0xd951f4c, `swc1` at 0xd9521f8.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7424, including `swc1` at 0xd951f50, `swc1` at 0xd952200.
+  The `lw` at 0xd951f70 loads 4 bytes from a0 (arg0 at entry) +0xc84.
+  The `lw` at 0xd951f84 loads 4 bytes from a0 (arg0 at entry) +0x1e4.
+  The `lw` at 0xd951f88 loads 4 bytes from a0 (arg0 at entry) +0x1e8.
+  The `lw` at 0xd951f9c loads 4 bytes from a0 (arg0 at entry) +0x700.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2f44, including `sw` at 0xd951fac, `sw` at 0xd951fc4, `sw` at 0xd951fdc.
+  The `lbu` at 0xd951fb0 loads 1 byte from a0 (arg0 at entry) +0x812d.
+  The `sw` at 0xd951fc0 stores 4 bytes to a0 (arg0 at entry) +0x8128.
+  The `lbu` at 0xd951fc8 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `sw` at 0xd951fd8 stores 4 bytes to a0 (arg0 at entry) +0x8114.
+  The `lw` at 0xd952014 loads 4 bytes from a0 (arg0 at entry) +0x70c.
+  The `lw` at 0xd952020 loads 4 bytes from a0 (arg0 at entry) +0x2e90.
+  3 such `sw` accesses store 4 bytes to [a0+6072] +0x554, including `sw` at 0xd952034, `sw` at 0xd952110, `sw` at 0xd952118.
+  The `lwc1` at 0xd952054 loads 4 bytes from [a0+29660] +0xe8.
+  The `sw` at 0xd9521d0 stores 4 bytes to a0 (arg0 at entry) +0x2ed0.
+  The `sw` at 0xd9521d4 stores 4 bytes to a0 (arg0 at entry) +0x2ecc.
+  The `sw` at 0xd9521dc stores 4 bytes to a0 (arg0 at entry) +0x2ec8.
+  The `sw` at 0xd9521e4 stores 4 bytes to a0 (arg0 at entry) +0x2ea8.
+  The `sw` at 0xd9521e8 stores 4 bytes to a0 (arg0 at entry) +0x2ea4.
+  The `sw` at 0xd9521ec stores 4 bytes to a0 (arg0 at entry) +0x2ea0.
+  The `jalr` at 0xd951e64 calls __glGenericPickVertexProcs [0xda34db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd951ea4 targets 0xd951eb4, is taken when (v0(=[a0+32892]) & 0x2) == 0, and falls through when (v0(=[a0+32892]) & 0x2) != 0.
+  The `beq` branch at 0xd951eac targets 0xd952038, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bgtz` branch at 0xd951f24 targets 0xd951ee0, is taken when a1(?) > 0 (signed), and falls through when a1(?) <= 0 (signed).
+  The `beq` branch at 0xd951f2c targets 0xd952014, is taken when t8(=[[a0+29660]+240]) == 0, and falls through when t8(=[[a0+29660]+240]) != 0.
+  The `bne` branch at 0xd951f68 targets 0xd951fec, is taken when t8(=[[a0+29660]+240]) < 0x3 (unsigned), and falls through when t8(=[[a0+29660]+240]) >= 0x3 (unsigned).
+  The `bne` branch at 0xd951f74 targets 0xd951fec, is taken when a4(=[a0+3204]) != a5(=0x1c00), and falls through when a4(=[a0+3204]) == a5(=0x1c00).
+  The `bne` branch at 0xd951f7c targets 0xd951ff0, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `bne` branch at 0xd951f8c targets 0xd951ff0, is taken when t0(=[a0+488]) != a1(=[a0+484]), and falls through when t0(=[a0+488]) == a1(=[a0+484]).
+  The `bne` branch at 0xd951f94 targets 0xd951ff0, is taken when a1(=[a0+484]) != t1(=0x1b02), and falls through when a1(=[a0+484]) == t1(=0x1b02).
+  The `bne` branch at 0xd951fa4 targets 0xd951fec, is taken when (t2(=[a0+1792]) & 0x40) != 0, and falls through when (t2(=[a0+1792]) & 0x40) == 0.
+  The `beq` branch at 0xd951fb4 targets 0xd951fc8, is taken when t3(=[a0+33069]:1) == 0, and falls through when t3(=[a0+33069]:1) != 0.
+  The `beq` branch at 0xd951fcc targets 0xd952004, is taken when t8(=[a0+30652]:1) == 0, and falls through when t8(=[a0+30652]:1) != 0.
+  The `bne` branch at 0xd952018 targets 0xd951f34, is taken when v1(=[a0+1804]) != 0, and falls through when v1(=[a0+1804]) == 0.
+  The `bne` branch at 0xd952024 targets 0xd9520fc, is taken when a2(=[a0+11920]) != a0(=0xd934320), and falls through when a2(=[a0+11920]) == a0(=0xd934320).
+  The `beq` branch at 0xd952030 targets 0xd951f34 and is always taken.
+  The `bne` branch at 0xd95204c targets 0xd95207c, is taken when t8(=[[a0+29660]+240]) < 0x2 (unsigned), and falls through when t8(=[[a0+29660]+240]) >= 0x2 (unsigned).
+  The `bc1f` branch at 0xd95205c targets 0xd95207c, is taken when not (f2(=0xffffffffbf800000) <= f4(=[[a0+29660]+232]) (c.le.s at 0xd952058)), and falls through when f2(=0xffffffffbf800000) <= f4(=[[a0+29660]+232]) (c.le.s at 0xd952058).
+  The `bc1f` branch at 0xd952068 targets 0xd95207c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xd952074 targets 0xd95211c, is taken when (a5(=[a0+30436]) & 0x4) == 0, and falls through when (a5(=[a0+30436]) & 0x4) != 0.
+  The `bgtz` branch at 0xd9520ec targets 0xd9520a8, is taken when a1(?) > 0 (signed), and falls through when a1(?) <= 0 (signed).
+  The `beq` branch at 0xd9520f4 targets 0xd951f38 and is always taken.
+  The `bne` branch at 0xd952100 targets 0xd952114, is taken when a2(=[a0+11920]) != a3(=0xd93434c), and falls through when a2(=[a0+11920]) == a3(=0xd93434c).
+  The `beq` branch at 0xd95210c targets 0xd951f34 and is always taken.
+  The `beq` branch at 0xd952114 targets 0xd951f34 and is always taken.
+  The `bgtz` branch at 0xd9521a0 targets 0xd95215c, is taken when a1(?) > 0 (signed), and falls through when a1(?) <= 0 (signed).
+  The `beq` branch at 0xd9521fc targets 0xd951f54 and is always taken.
+  The return at 0xd951fe4 has v0 = 0xd962fc0.
+  The return at 0xd951ffc has v0 = 0xd962fc0.
+  The return at 0xd95200c has v0 = 0xd962fc0.
+
+- `__glCrmPickStoreProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd952210 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd952210-0xd95242c (540 bytes).
+  It occupies 540 bytes.
+  The `lw` at 0xd952214 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc84, including `lw` at 0xd952244, `lw` at 0xd9522b0.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x807c, including `sw` at 0xd95225c, `sw` at 0xd9523d8, `sw` at 0xd952428.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d58, including `lw` at 0xd952260, `lw` at 0xd952374.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2f04, including `sw` at 0xd952274, `sw` at 0xd9523f4.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2efc, including `sw` at 0xd95227c, `sw` at 0xd9523e8, `sw` at 0xd952400.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2f20, including `sw` at 0xd952280, `sw` at 0xd9523e0.
+  The `sw` at 0xd9522a0 stores 4 bytes to a0 (arg0 at entry) +0x2f18.
+  The `sw` at 0xd9522a4 stores 4 bytes to a0 (arg0 at entry) +0x2f1c.
+  The `sw` at 0xd9522a8 stores 4 bytes to a0 (arg0 at entry) +0x2f0c.
+  The `sw` at 0xd9522ac stores 4 bytes to a0 (arg0 at entry) +0x2f14.
+  The `sw` at 0xd9522b4 stores 4 bytes to a0 (arg0 at entry) +0x2f10.
+  The `sw` at 0xd9522b8 stores 4 bytes to a0 (arg0 at entry) +0x2f00.
+  The `sw` at 0xd9522c0 stores 4 bytes to a0 (arg0 at entry) +0x2f08.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xc95, including `lbu` at 0xd9522d8, `lbu` at 0xd952384.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x8080, including `sw` at 0xd9522e4, `sw` at 0xd95240c.
+  The `lw` at 0xd9522f8 loads 4 bytes from a0 (arg0 at entry) +0x70c.
+  The `lw` at 0xd9522fc loads 4 bytes from a0 (arg0 at entry) +0x700.
+  The `lwc1` at 0xd952318 loads 4 bytes from a0 (arg0 at entry) +0x1d8.
+  The `lw` at 0xd952340 loads 4 bytes from a0 (arg0 at entry) +0x1e4.
+  The `lw` at 0xd952344 loads 4 bytes from a0 (arg0 at entry) +0x1e8.
+  The `lbu` at 0xd952368 loads 1 byte from a0 (arg0 at entry) +0x6e38.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x714, including `lw` at 0xd95239c, `lw` at 0xd9523b8.
+  The `lbu` at 0xd9523ac loads 1 byte from a0 (arg0 at entry) +0xc94.
+  The `sb` at 0xd9523dc stores 1 byte to a0 (arg0 at entry) +0x8088.
+  The `lw` at 0xd952414 loads 4 bytes from a0 (arg0 at entry) +0x807c.
+  The `jalr` at 0xd95223c calls __glCrmGenericPickStoreProcs [0xd96e2d0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd95224c targets 0xd9522f8, is taken when a2(=0x1c00) == v1(=[a0+3204]), and falls through when a2(=0x1c00) != v1(=[a0+3204]).
+  The `bltz` branch at 0xd952270 targets 0xd9523f8, is taken when a3(=([a0+32088] << 0x10)) < 0 (signed), and falls through when a3(=([a0+32088] << 0x10)) >= 0 (signed).
+  The `bne` branch at 0xd9522bc targets 0xd9522e4, is taken when a2(=0x1c00) != a6(=[a0+3204]), and falls through when a2(=0x1c00) == a6(=[a0+3204]).
+  The `beq` branch at 0xd9522d0 targets 0xd952404, is taken when (t9(=[a0+30436]) & 0x2000) == 0, and falls through when (t9(=[a0+30436]) & 0x2000) != 0.
+  The `beq` branch at 0xd9522dc targets 0xd952404, is taken when at(=[a0+3221]:1) == 0, and falls through when at(=[a0+3221]:1) != 0.
+  The `bne` branch at 0xd952300 targets 0xd952254, is taken when v0(=[a0+1804]) != 0, and falls through when v0(=[a0+1804]) == 0.
+  The `bne` branch at 0xd952308 targets 0xd952254, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd952310 targets 0xd952340, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bc1f` branch at 0xd952328 targets 0xd952254, is taken when not (f0 <= f1(=0x3ff0000000000000) (c.le.d at 0xd952324)), and falls through when f0 <= f1(=0x3ff0000000000000) (c.le.d at 0xd952324).
+  The `beq` branch at 0xd952330 targets 0xd952340, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xd952338 targets 0xd952258, is taken when a4(?) != 0, and falls through when a4(?) == 0.
+  The `bne` branch at 0xd952348 targets 0xd952258, is taken when a5(=[a0+484]) != a6(=[a0+488]), and falls through when a5(=[a0+484]) == a6(=[a0+488]).
+  The `bne` branch at 0xd952360 targets 0xd952258, is taken when (a7(=[a0+30436]) & t0(=0x21000)) != 0, and falls through when (a7(=[a0+30436]) & t0(=0x21000)) == 0.
+  The `beq` branch at 0xd95236c targets 0xd952384, is taken when t1(=[a0+28216]:1) == 0, and falls through when t1(=[a0+28216]:1) != 0.
+  The `bgez` branch at 0xd95237c targets 0xd952258, is taken when t2(=([a0+32088] << 0x10)) >= 0 (signed), and falls through when t2(=([a0+32088] << 0x10)) < 0 (signed).
+  The `beq` branch at 0xd952388 targets 0xd9523ac, is taken when t3(=[a0+3221]:1) == 0, and falls through when t3(=[a0+3221]:1) != 0.
+  The `bne` branch at 0xd952394 targets 0xd952258, is taken when (t8(=[a0+30436]) & 0x2000) != 0, and falls through when (t8(=[a0+30436]) & 0x2000) == 0.
+  The `bne` branch at 0xd9523a4 targets 0xd952258, is taken when (t9(=[a0+1812]) & 0x2) != 0, and falls through when (t9(=[a0+1812]) & 0x2) == 0.
+  The `beq` branch at 0xd9523b0 targets 0xd9523cc, is taken when at(=[a0+3220]:1) == 0, and falls through when at(=[a0+3220]:1) != 0.
+  The `bne` branch at 0xd9523c0 targets 0xd952258, is taken when (v0(=[a0+1812]) & 0x1) != 0, and falls through when (v0(=[a0+1812]) & 0x1) == 0.
+  The `beq` branch at 0xd9523f0 targets 0xd952284 and is always taken.
+  The `beq` branch at 0xd9523fc targets 0xd952280 and is always taken.
+  The `bne` branch at 0xd952404 targets 0xd9522e4, is taken when a4(?) != 0, and falls through when a4(?) == 0.
+  The return at 0xd9522f0 has v0 = ?.
+  The return at 0xd952424 has v0 = ?.
+
+- `crmSetupPrimAdjustment` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd952430 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd952430-0xd95264c (540 bytes).
+  It occupies 540 bytes.
+  The `lw` at 0xd952430 loads 4 bytes from a0 (arg0 at entry) +0xc84.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80e3, including `sb` at 0xd952448, `sb` at 0xd9524e4, `sb` at 0xd952574.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80e4, including `sb` at 0xd95244c, `sb` at 0xd9524e8.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80e0, including `sb` at 0xd952450, `sb` at 0xd9524ec.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80e2, including `sb` at 0xd952454, `sb` at 0xd9524f0.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80e1, including `sb` at 0xd952458, `sb` at 0xd9524f4.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80e5, including `sb` at 0xd95245c, `sb` at 0xd9524f8.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80df, including `sb` at 0xd952460, `sb` at 0xd952500.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x80de, including `sb` at 0xd952464, `sb` at 0xd95250c.
+  The `sb` at 0xd952468 stores 1 byte to a0 (arg0 at entry) +0x80dd.
+  The `sb` at 0xd952474 stores 1 byte to a0 (arg0 at entry) +0x80dc.
+  The `lw` at 0xd952478 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  The `lw` at 0xd952480 loads 4 bytes from a0 (arg0 at entry) +0x1e8.
+  The `lw` at 0xd952488 loads 4 bytes from a0 (arg0 at entry) +0x1e4.
+  The `lw` at 0xd95248c loads 4 bytes from a0 (arg0 at entry) +0x1ec.
+  4 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x80dd, including `lbu` at 0xd9524fc, `lbu` at 0xd9525a8, `lbu` at 0xd952604.
+  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x80e0, including `lbu` at 0xd95259c, `lbu` at 0xd9525c4, `lbu` at 0xd952610.
+  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x80dc, including `lbu` at 0xd9525b4, `lbu` at 0xd95260c, `lbu` at 0xd952638.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x80d8, including `sw` at 0xd9525d8, `sw` at 0xd952648.
+  The `sw` at 0xd9525e0 stores 4 bytes to a0 (arg0 at entry) +0x2f18.
+  The `sw` at 0xd9525e4 stores 4 bytes to a0 (arg0 at entry) +0x2f1c.
+  The `sw` at 0xd9525e8 stores 4 bytes to a0 (arg0 at entry) +0x2f0c.
+  The `sw` at 0xd9525ec stores 4 bytes to a0 (arg0 at entry) +0x2f14.
+  The `sw` at 0xd9525f0 stores 4 bytes to a0 (arg0 at entry) +0x2f10.
+  The `sw` at 0xd9525fc stores 4 bytes to a0 (arg0 at entry) +0x2f20.
+  The `beq` branch at 0xd95243c targets 0xd952478, is taken when at(=[a0+3204]) == v0(=0x1c00), and falls through when at(=[a0+3204]) != v0(=0x1c00).
+  The `bgez` branch at 0xd952484 targets 0xd952510, is taken when a1(=([a0+30436] << 0x2f)) >= 0 (signed), and falls through when a1(=([a0+30436] << 0x2f)) < 0 (signed).
+  The `beq` branch at 0xd952494 targets 0xd952578, is taken when a4(=[a0+492]) == a6(=0x404), and falls through when a4(=[a0+492]) != a6(=0x404).
+  The `beq` branch at 0xd9524a0 targets 0xd952588, is taken when a4(=[a0+492]) == a7(=0x405), and falls through when a4(=[a0+492]) != a7(=0x405).
+  The `beq` branch at 0xd9524ac targets 0xd952594, is taken when a4(=[a0+492]) == t0(=0x408), and falls through when a4(=[a0+492]) != t0(=0x408).
+  The `beq` branch at 0xd9524c0 targets 0xd95259c, is taken when a3(=[a0+484]) == t1(=0x1b02), and falls through when a3(=[a0+484]) != t1(=0x1b02).
+  The `beq` branch at 0xd9524cc targets 0xd9525a8, is taken when a3(=[a0+484]) == t2(=0x1b01), and falls through when a3(=[a0+484]) != t2(=0x1b01).
+  The `beq` branch at 0xd9524d4 targets 0xd9525b4, is taken when a3(=[a0+484]) == t3(=0x1b00), and falls through when a3(=[a0+484]) != t3(=0x1b00).
+  The `beq` branch at 0xd9524dc targets 0xd952544, is taken when a6(=one of 0x0, 0x1) == 0, and falls through when a6(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd95251c targets 0xd952610, is taken when a3(=[a0+484]) == t9(=0x1b02), and falls through when a3(=[a0+484]) != t9(=0x1b02).
+  The `beq` branch at 0xd952524 targets 0xd95262c, is taken when a3(=[a0+484]) == at(=0x1b01), and falls through when a3(=[a0+484]) != at(=0x1b01).
+  The `beq` branch at 0xd95252c targets 0xd952638, is taken when a3(=[a0+484]) == v0(=0x1b00), and falls through when a3(=[a0+484]) != v0(=0x1b00).
+  The `beq` branch at 0xd952534 targets 0xd9524e0, is taken when a3(=[a0+484]) == a5(=[a0+488]), and falls through when a3(=[a0+484]) != a5(=[a0+488]).
+  The `beq` branch at 0xd95253c targets 0xd95254c and is always taken.
+  The `beq` branch at 0xd952544 targets 0xd95261c, is taken when a7(=one of 0x0, 0x1) == 0, and falls through when a7(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd95254c targets 0xd9525c0, is taken when a5(=[a0+488]) == v1(=0x1b02), and falls through when a5(=[a0+488]) != v1(=0x1b02).
+  The `beq` branch at 0xd952558 targets 0xd952600, is taken when a5(=[a0+488]) == a1(=0x1b01), and falls through when a5(=[a0+488]) != a1(=0x1b01).
+  The `beq` branch at 0xd952560 targets 0xd952608, is taken when a5(=[a0+488]) == a2(=0x1b00), and falls through when a5(=[a0+488]) != a2(=0x1b00).
+  The `beq` branch at 0xd952568 targets 0xd9525c8, is taken when a7(=one of 0x0, 0x1) == 0, and falls through when a7(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd952570 targets 0xd9524e8 and is always taken.
+  The `beq` branch at 0xd952580 targets 0xd9524dc and is always taken.
+  The `beq` branch at 0xd95258c targets 0xd9524bc and is always taken.
+  The `beq` branch at 0xd952594 targets 0xd952580 and is always taken.
+  The `beq` branch at 0xd9525a0 targets 0xd9524dc and is always taken.
+  The `beq` branch at 0xd9525ac targets 0xd9524dc and is always taken.
+  The `beq` branch at 0xd9525b8 targets 0xd9524dc and is always taken.
+  The `beq` branch at 0xd9525c0 targets 0xd952568 and is always taken.
+  The `beq` branch at 0xd9525c8 targets 0xd952570, is taken when a2(?) == a6(?), and falls through when a2(?) != a6(?).
+  The `beq` branch at 0xd9525d0 targets 0xd952644, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd9525f8 targets 0xd9524e4 and is always taken.
+  The `beq` branch at 0xd952600 targets 0xd952568 and is always taken.
+  The `beq` branch at 0xd952608 targets 0xd952568 and is always taken.
+  The `beq` branch at 0xd952614 targets 0xd952534 and is always taken.
+  The `bne` branch at 0xd95261c targets 0xd95254c, is taken when a3(=[a0+484]) != a5(=[a0+488]), and falls through when a3(=[a0+484]) == a5(=[a0+488]).
+  The `beq` branch at 0xd952624 targets 0xd9524e4 and is always taken.
+  The `beq` branch at 0xd952630 targets 0xd952534 and is always taken.
+  The `beq` branch at 0xd95263c targets 0xd952534 and is always taken.
+  The `beq` branch at 0xd952644 targets 0xd9525dc and is always taken.
+  The return at 0xd952470 has v0 = 0x1c00.
+  The return at 0xd952508 has v0 = one of 0x1b00, 0x1c00.
+
+- `__glCrmValidateLighting` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9526b0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9526b0-0xd9527a0 (240 bytes).
+  It occupies 240 bytes.
+  The `lw` at 0xd9526c8 loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc84, including `lw` at 0xd9526f4, `lw` at 0xd95271c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x700, including `lw` at 0xd952700, `lw` at 0xd952734.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x812e, including `lbu` at 0xd952710, `lbu` at 0xd95274c.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2ee4, including `sw` at 0xd952758, `sw` at 0xd952768, `sw` at 0xd95277c.
+  The `lw` at 0xd952778 loads 4 bytes from a0 (arg0 at entry) +0x2ee8.
+  The `jalr` at 0xd9526c0 calls __glValidateLighting [0xd9e59c0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd9526e4 targets 0xd952700, is taken when (a1(=[a0+30436]) & 0x2000) == 0, and falls through when (a1(=[a0+30436]) & 0x2000) != 0.
+  The `bgez` branch at 0xd9526ec targets 0xd952700, is taken when v0(=([a0+30436] << 0x2e)) >= 0 (signed), and falls through when v0(=([a0+30436] << 0x2e)) < 0 (signed).
+  The `beq` branch at 0xd9526f8 targets 0xd952734, is taken when v1(=[a0+3204]) == a0(=0x1c00), and falls through when v1(=[a0+3204]) != a0(=0x1c00).
+  The `beq` branch at 0xd952708 targets 0xd952728, is taken when (a1(=[a0+1792]) & 0x40) == 0, and falls through when (a1(=[a0+1792]) & 0x40) != 0.
+  The `beq` branch at 0xd952714 targets 0xd952728, is taken when a2(=[a0+33070]:1) == 0, and falls through when a2(=[a0+33070]:1) != 0.
+  The `beq` branch at 0xd952720 targets 0xd952768, is taken when a3(=[a0+3204]) == a4(=0x1c00), and falls through when a3(=[a0+3204]) != a4(=0x1c00).
+  The `beq` branch at 0xd952744 targets 0xd95278c, is taken when (a5(=[a0+1792]) & 0x40) == 0, and falls through when (a5(=[a0+1792]) & 0x40) != 0.
+  The `beq` branch at 0xd952750 targets 0xd952778, is taken when a6(=[a0+33070]:1) == 0, and falls through when a6(=[a0+33070]:1) != 0.
+  The return at 0xd95272c has v0 = ([a0+30436] << 0x2e).
+  The return at 0xd952760 has v0 = ([a0+30436] << 0x2e).
+  The return at 0xd952770 has v0 = ([a0+30436] << 0x2e).
+  The return at 0xd952784 has v0 = ([a0+30436] << 0x2e).
+  The return at 0xd952798 has v0 = ([a0+30436] << 0x2e).
+
+- `__glCrmPickPixelProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd953600 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd953600-0xd953de4 (2020 bytes).
+  It occupies 2020 bytes.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x2df4, including `lw` at 0xd953630, `lw` at 0xd953694.
+  The `lw` at 0xd95367c loads 4 bytes from a0 (arg0 at entry) +0x4d4.
+  The `sw` at 0xd9536a0 stores 4 bytes to a0 (arg0 at entry) +0x7de4.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de8, including `sw` at 0xd9536a4, `sw` at 0xd953bdc.
+  The `lw` at 0xd9536a8 loads 4 bytes from a0 (arg0 at entry) +0x704.
+  The `lw` at 0xd9536ac loads 4 bytes from a0 (arg0 at entry) +0x76e4.
+  The `lw` at 0xd9536b0 loads 4 bytes from a0 (arg0 at entry) +0x700.
+  The `lbu` at 0xd9536c0 loads 1 byte from a0 (arg0 at entry) +0xc94.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x773c, including `lbu` at 0xd9536cc, `lbu` at 0xd953bc8.
+  The `lbu` at 0xd9536d8 loads 1 byte from a0 (arg0 at entry) +0x7740.
+  The `lw` at 0xd9536ec loads 4 bytes from a0 (arg0 at entry) +0x7de4.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dc4, including `sb` at 0xd953700, `sb` at 0xd953b24, `sb` at 0xd953de0.
+  The `sb` at 0xd953714 stores 1 byte to a0 (arg0 at entry) +0x7dca.
+  The `lwc1` at 0xd95371c loads 4 bytes from a0 (arg0 at entry) +0x2ec.
+  The `lwc1` at 0xd953724 loads 4 bytes from a0 (arg0 at entry) +0x2e8.
+  The `sb` at 0xd953730 stores 1 byte to a0 (arg0 at entry) +0x7dc9.
+  The `sb` at 0xd953744 stores 1 byte to a0 (arg0 at entry) +0x7dcc.
+  The `sb` at 0xd953750 stores 1 byte to a0 (arg0 at entry) +0x7dcb.
+  The `swc1` at 0xd953770 stores 4 bytes to a0 (arg0 at entry) +0x7df4.
+  The `swc1` at 0xd953774 stores 4 bytes to a0 (arg0 at entry) +0x7df0.
+  The `swc1` at 0xd95377c stores 4 bytes to a0 (arg0 at entry) +0x7e00.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e00, including `sw` at 0xd953794, `sw` at 0xd9537b4.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e08, including `sw` at 0xd95379c, `sw` at 0xd9537c4, `sw` at 0xd9537f4.
+  3 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7df8, including `swc1` at 0xd9537a4, `swc1` at 0xd9537b8, `swc1` at 0xd9537fc.
+  The `swc1` at 0xd95380c stores 4 bytes to a0 (arg0 at entry) +0x7e04.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e04, including `sw` at 0xd953824, `sw` at 0xd953840.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e0c, including `sw` at 0xd95382c, `sw` at 0xd953850, `sw` at 0xd953880.
+  3 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7dfc, including `swc1` at 0xd953834, `swc1` at 0xd953844, `swc1` at 0xd953888.
+  The `sb` at 0xd9538ac stores 1 byte to a0 (arg0 at entry) +0x7dcd.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dd1, including `sb` at 0xd9538b4, `sb` at 0xd953b64.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dd2, including `sb` at 0xd9538c4, `sb` at 0xd953b6c.
+  The `lbu` at 0xd9538c8 loads 1 byte from a0 (arg0 at entry) +0x2f9.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dc7, including `sb` at 0xd9538d8, `sb` at 0xd953aa0.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dc8, including `sb` at 0xd9538dc, `sb` at 0xd953ac4.
+  The `lbu` at 0xd9538e0 loads 1 byte from a0 (arg0 at entry) +0x773e.
+  The `lwc1` at 0xd9538ec loads 4 bytes from a0 (arg0 at entry) +0x290.
+  The `lwc1` at 0xd953904 loads 4 bytes from a0 (arg0 at entry) +0x2a4.
+  The `lbu` at 0xd95391c loads 1 byte from a0 (arg0 at entry) +0x664.
+  The `lw` at 0xd953928 loads 4 bytes from a0 (arg0 at entry) +0x760.
+  The `lbu` at 0xd953934 loads 1 byte from a0 (arg0 at entry) +0x75c.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dc6, including `sb` at 0xd953940, `sb` at 0xd953c8c.
+  The `lwc1` at 0xd953944 loads 4 bytes from a0 (arg0 at entry) +0x294.
+  The `lwc1` at 0xd953954 loads 4 bytes from a0 (arg0 at entry) +0x298.
+  The `lwc1` at 0xd953964 loads 4 bytes from a0 (arg0 at entry) +0x29c.
+  The `lwc1` at 0xd953974 loads 4 bytes from a0 (arg0 at entry) +0x280.
+  The `lwc1` at 0xd953978 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lwc1` at 0xd953988 loads 4 bytes from a0 (arg0 at entry) +0x284.
+  The `lwc1` at 0xd953998 loads 4 bytes from a0 (arg0 at entry) +0x288.
+  The `lwc1` at 0xd9539a8 loads 4 bytes from a0 (arg0 at entry) +0x28c.
+  The `lwc1` at 0xd9539ac loads 4 bytes from a0 (arg0 at entry) +0x2a0.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7dec, including `swc1` at 0xd9539cc, `swc1` at 0xd953d1c.
+  The `sb` at 0xd9539d0 stores 1 byte to a0 (arg0 at entry) +0x7dd4.
+  The `sw` at 0xd9539d4 stores 4 bytes to a0 (arg0 at entry) +0x7e58.
+  The `sw` at 0xd9539d8 stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd9539dc stores 4 bytes to a0 (arg0 at entry) +0x7e28.
+  The `sw` at 0xd9539e0 stores 4 bytes to a0 (arg0 at entry) +0x7ddc.
+  The `sw` at 0xd9539e4 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd9539e8 stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  The `sw` at 0xd9539ec stores 4 bytes to a0 (arg0 at entry) +0x7dd8.
+  The `sw` at 0xd9539f4 stores 4 bytes to a0 (arg0 at entry) +0x3114.
+  The `sw` at 0xd9539fc stores 4 bytes to a0 (arg0 at entry) +0x3110.
+  The `lbu` at 0xd953a08 loads 1 byte from a0 (arg0 at entry) +0x7dc4.
+  The `lw` at 0xd953a0c loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd953a10 stores 4 bytes to a0 (arg0 at entry) +0x3118.
+  The `sw` at 0xd953a1c stores 4 bytes to a0 (arg0 at entry) +0x7e44.
+  The `sw` at 0xd953a30 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30ac, including `sw` at 0xd953a58, `sw` at 0xd953b94.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30a8, including `sw` at 0xd953a5c, `sw` at 0xd953b98.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x309c, including `sw` at 0xd953a60, `sw` at 0xd953b9c.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x3098, including `sw` at 0xd953a64, `sw` at 0xd953ba0.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30a4, including `sw` at 0xd953a6c, `sw` at 0xd953ba8.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30a0, including `sw` at 0xd953a70, `sw` at 0xd953bac.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x2f0, including `lw` at 0xd953a80, `lw` at 0xd953aa4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x2f4, including `lw` at 0xd953a90, `lw` at 0xd953ab4.
+  The `lbu` at 0xd953ae8 loads 1 byte from a0 (arg0 at entry) +0xc95.
+  The `lbu` at 0xd953af4 loads 1 byte from a0 (arg0 at entry) +0x6e38.
+  The `lw` at 0xd953b00 loads 4 bytes from a0 (arg0 at entry) +0x7d58.
+  The `lbu` at 0xd953b10 loads 1 byte from a0 (arg0 at entry) +0x7d0b.
+  The `sb` at 0xd953b1c stores 1 byte to a0 (arg0 at entry) +0x7dc5.
+  The `lw` at 0xd953b2c loads 4 bytes from a0 (arg0 at entry) +0x80f4.
+  The `lw` at 0xd953bbc loads 4 bytes from a0 (arg0 at entry) +0x7de8.
+  The `lw` at 0xd953bf4 loads 4 bytes from a0 (arg0 at entry) +0x80cc.
+  The `lbu` at 0xd953c20 loads 1 byte from a0 (arg0 at entry) +0xd36.
+  The `lw` at 0xd953c2c loads 4 bytes from a0 (arg0 at entry) +0x77c4.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2df4, including `sw` at 0xd953c34, `sw` at 0xd953c40, `sw` at 0xd953d28.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x77c0, including `lw` at 0xd953c38, `lw` at 0xd953d20.
+  The `lbu` at 0xd953c44 loads 1 byte from a0 (arg0 at entry) +0x75d.
+  The `lbu` at 0xd953c50 loads 1 byte from a0 (arg0 at entry) +0x75e.
+  The `lbu` at 0xd953c5c loads 1 byte from a0 (arg0 at entry) +0x75f.
+  The `lw` at 0xd953c78 loads 4 bytes from a0 (arg0 at entry) +0x660.
+  The `lw` at 0xd953d34 loads 4 bytes from a0 (arg0 at entry) +0x1508.
+  The `lw` at 0xd953d40 loads 4 bytes from a0 (arg0 at entry) +0x2fc.
+  The `lw` at 0xd953d44 loads 4 bytes from [a0+764] +0x0.
+  The `lw` at 0xd953d58 loads 4 bytes from a0 (arg0 at entry) +0x15a8.
+  The `lw` at 0xd953d64 loads 4 bytes from a0 (arg0 at entry) +0x77ac.
+  The `lbu` at 0xd953d74 loads 1 byte from a0 (arg0 at entry) +0x77b5.
+  The `lw` at 0xd953d88 loads 4 bytes from a0 (arg0 at entry) +0x1648.
+  The `lw` at 0xd953da4 loads 4 bytes from a0 (arg0 at entry) +0x4e0.
+  The `lbu` at 0xd953dbc loads 1 byte from a0 (arg0 at entry) +0x554.
+  The `lbu` at 0xd953dd0 loads 1 byte from a0 (arg0 at entry) +0x7d0c.
+  The `jalr` at 0xd95362c calls __glGenericPickPixelProcs [0xd9f68c0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9536e4 calls viceCheckRequest [0xda40c20] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a6=[a0+1792], a7=[a0+3220]:1.
+  The `jalr` at 0xd953ac8 calls __glCrmSetReadBuffer [0xd944650] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a4=0x404, a5=0x405.
+  The `jalr` at 0xd953b3c calls getenv with a0=0xda41e50, a1=?, a2=?, a3=[0xda4b950], a5=[a0+33012].
+  The `jalr` at 0xd953c98 calls getenv with a0=0xda41df8, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd953cb0 calls getenv with a0=0xda41e08, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd953cc8 calls getenv with a0=0xda41e18, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd953ce0 calls getenv with a0=0xda41e28, a1=[0xda4b948], a2=?, a3=?.
+  The `jalr` at 0xd953cf8 calls getenv with a0=0xda41e40, a1=?, a2=[0xda4b94c], a3=?.
+  The `bltz` branch at 0xd953638 targets 0xd953c90, is taken when v0(=[0xda4b93c]) < 0 (signed), and falls through when v0(=[0xda4b93c]) >= 0 (signed).
+  The `bltz` branch at 0xd953644 targets 0xd953cac, is taken when v1(=[0xda4b940]) < 0 (signed), and falls through when v1(=[0xda4b940]) >= 0 (signed).
+  The `bltz` branch at 0xd953650 targets 0xd953cc4, is taken when a0(=[0xda4b944]) < 0 (signed), and falls through when a0(=[0xda4b944]) >= 0 (signed).
+  The `bltz` branch at 0xd95365c targets 0xd953cdc, is taken when a1(=[0xda4b948]) < 0 (signed), and falls through when a1(=[0xda4b948]) >= 0 (signed).
+  The `bltz` branch at 0xd953668 targets 0xd953cf4, is taken when a2(=[0xda4b94c]) < 0 (signed), and falls through when a2(=[0xda4b94c]) >= 0 (signed).
+  The `bltz` branch at 0xd953674 targets 0xd953b28, is taken when a3(=[0xda4b950]) < 0 (signed), and falls through when a3(=[0xda4b950]) >= 0 (signed).
+  The `beq` branch at 0xd953684 targets 0xd953c38, is taken when a0(=[a0+1236]) == a4(=0x404), and falls through when a0(=[a0+1236]) != a4(=0x404).
+  The `beq` branch at 0xd95368c targets 0xd953c20, is taken when a0(=[a0+1236]) == a5(=0x405), and falls through when a0(=[a0+1236]) != a5(=0x405).
+  The `bne` branch at 0xd953698 targets 0xd953ac8, is taken when a1(?) != s2(=[a0+11764]), and falls through when a1(?) == s2(=[a0+11764]).
+  The `beq` branch at 0xd9536b8 targets 0xd9536f0, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd9536c4 targets 0xd9536f0, is taken when a7(=[a0+3220]:1) == 0, and falls through when a7(=[a0+3220]:1) != 0.
+  The `bne` branch at 0xd9536d0 targets 0xd9536e4, is taken when t0(=[a0+30524]:1) != 0, and falls through when t0(=[a0+30524]:1) == 0.
+  The `bne` branch at 0xd9536dc targets 0xd9536f0, is taken when t1(=[a0+30528]:1) != 0, and falls through when t1(=[a0+30528]:1) == 0.
+  The `beq` branch at 0xd9536f0 targets 0xd953bbc, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd9536f8 targets 0xd953ae0, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd953710 targets 0xd953be0, is taken when (s1(=[a0+30436]) & 0x33ac) == 0, and falls through when (s1(=[a0+30436]) & 0x33ac) != 0.
+  The `bc1f` branch at 0xd95374c targets 0xd953758, is taken when not (f5(=[a0+744]) <= f6 (c.le.s at 0xd95372c)), and falls through when f5(=[a0+744]) <= f6 (c.le.s at 0xd95372c).
+  The `bc1f` branch at 0xd95375c targets 0xd953768, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `blez` branch at 0xd953778 targets 0xd9537a8, is taken when a0(?) <= 0 (signed), and falls through when a0(?) > 0 (signed).
+  The `beq` branch at 0xd953784 targets 0xd9537a8, is taken when a0(?) >= 0x11 (signed), and falls through when a0(?) < 0x11 (signed).
+  The `beq` branch at 0xd9537a0 targets 0xd953800 and is always taken.
+  The `bc1f` branch at 0xd9537b0 targets 0xd9537c8, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xd9537c0 targets 0xd953800 and is always taken.
+  The `blez` branch at 0xd953808 targets 0xd953838, is taken when a0(?) <= 0 (signed), and falls through when a0(?) > 0 (signed).
+  The `beq` branch at 0xd953814 targets 0xd953838, is taken when a0(?) >= 0x11 (signed), and falls through when a0(?) < 0x11 (signed).
+  The `beq` branch at 0xd953830 targets 0xd95388c and is always taken.
+  The `bc1f` branch at 0xd95383c targets 0xd953854, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xd95384c targets 0xd95388c and is always taken.
+  The `bc1f` branch at 0xd953890 targets 0xd9538a4, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1t` branch at 0xd95389c targets 0xd953ad8, is taken when FP condition code 7 is true, and falls through when FP condition code 7 is false.
+  The `beq` branch at 0xd9538a8 targets 0xd953b60, is taken when (s2(=[a0+1796]) & 0x20) == 0, and falls through when (s2(=[a0+1796]) & 0x20) != 0.
+  The `bgez` branch at 0xd9538bc targets 0xd953b68, is taken when t0(=([a0+1796] << 0x2e)) >= 0 (signed), and falls through when t0(=([a0+1796] << 0x2e)) < 0 (signed).
+  The `beq` branch at 0xd9538cc targets 0xd953a80, is taken when a0(=[a0+761]:1) == 0, and falls through when a0(=[a0+761]:1) != 0.
+  The `beq` branch at 0xd9538d4 targets 0xd953aa4, is taken when a0(=[a0+761]:1) == 0, and falls through when a0(=[a0+761]:1) != 0.
+  The `beq` branch at 0xd9538e4 targets 0xd95391c, is taken when t2(=[a0+30526]:1) == 0, and falls through when t2(=[a0+30526]:1) != 0.
+  The `bc1f` branch at 0xd9538fc targets 0xd953940, is taken when not (f13 == f14(=0x4070000000000000) (c.eq.d at 0xd9538f8)), and falls through when f13 == f14(=0x4070000000000000) (c.eq.d at 0xd9538f8).
+  The `bc1f` branch at 0xd953914 targets 0xd953940, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xd953920 targets 0xd953940, is taken when t3(=[a0+1636]:1) == 0, and falls through when t3(=[a0+1636]:1) != 0.
+  The `beq` branch at 0xd95392c targets 0xd953c68, is taken when t8(=[a0+1888]) == 0, and falls through when t8(=[a0+1888]) != 0.
+  The `beq` branch at 0xd953938 targets 0xd953c44, is taken when t9(=[a0+1884]:1) == 0, and falls through when t9(=[a0+1884]:1) != 0.
+  The `bc1f` branch at 0xd95394c targets 0xd9539c8, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xd95395c targets 0xd9539c8, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xd95396c targets 0xd9539c8, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1f` branch at 0xd953980 targets 0xd9539c8, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xd953990 targets 0xd9539c8, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xd9539a0 targets 0xd9539c8, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xd9539b8 targets 0xd953d0c, is taken when not (f4 < f6 (c.lt.s at 0xd9539b4)), and falls through when f4 < f6 (c.lt.s at 0xd9539b4).
+  The `beq` branch at 0xd9539c0 targets 0xd953d18 and is always taken.
+  The `beq` branch at 0xd953a2c targets 0xd953b70, is taken when at(=[a0+32196]:1) == 0, and falls through when at(=[a0+32196]:1) != 0.
+  The `bne` branch at 0xd953a88 targets 0xd9538d4, is taken when t1(=[a0+752]) != t2(=-0x18), and falls through when t1(=[a0+752]) == t2(=-0x18).
+  The `bne` branch at 0xd953a94 targets 0xd9538d4, is taken when t3(=[a0+756]) != 0, and falls through when t3(=[a0+756]) == 0.
+  The `bne` branch at 0xd953a9c targets 0xd9538dc, is taken when a0(=[a0+761]:1) != 0, and falls through when a0(=[a0+761]:1) == 0.
+  The `bne` branch at 0xd953aac targets 0xd9538dc, is taken when t9(=[a0+752]) != ra(=0x18), and falls through when t9(=[a0+752]) == ra(=0x18).
+  The `bne` branch at 0xd953ab8 targets 0xd9538dc, is taken when at(=[a0+756]) != 0, and falls through when at(=[a0+756]) == 0.
+  The `beq` branch at 0xd953ac0 targets 0xd9538e0 and is always taken.
+  The `beq` branch at 0xd953ad0 targets 0xd9536a0 and is always taken.
+  The `beq` branch at 0xd953ad8 targets 0xd9538a4 and is always taken.
+  The `beq` branch at 0xd953ae0 targets 0xd953af4, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bne` branch at 0xd953aec targets 0xd953700, is taken when a0(=[a0+3221]:1) != 0, and falls through when a0(=[a0+3221]:1) == 0.
+  The `beq` branch at 0xd953af8 targets 0xd953b10, is taken when a1(=[a0+28216]:1) == 0, and falls through when a1(=[a0+28216]:1) != 0.
+  The `bgez` branch at 0xd953b08 targets 0xd953700, is taken when a2(=([a0+32088] << 0x10)) >= 0 (signed), and falls through when a2(=([a0+32088] << 0x10)) < 0 (signed).
+  The `beq` branch at 0xd953b14 targets 0xd953dd0, is taken when a3(=[a0+32011]:1) == 0, and falls through when a3(=[a0+32011]:1) != 0.
+  The `beq` branch at 0xd953b20 targets 0xd953704 and is always taken.
+  The `bltz` branch at 0xd953b30 targets 0xd953b54, is taken when a5(=[a0+33012]) < 0 (signed), and falls through when a5(=[a0+33012]) >= 0 (signed).
+  The `bne` branch at 0xd953b44 targets 0xd953b58, is taken when v0(=ret(getenv)) != 0, and falls through when v0(=ret(getenv)) == 0.
+  The `beq` branch at 0xd953b4c targets 0xd953b58 and is always taken.
+  The `beq` branch at 0xd953b58 targets 0xd95367c and is always taken.
+  The `beq` branch at 0xd953b60 targets 0xd9538b8 and is always taken.
+  The `beq` branch at 0xd953b68 targets 0xd9538c8 and is always taken.
+  The `bne` branch at 0xd953bc0 targets 0xd9536f8, is taken when a7(=[a0+32232]) != 0, and falls through when a7(=[a0+32232]) == 0.
+  The `beq` branch at 0xd953bcc targets 0xd953d2c, is taken when t0(=[a0+30524]:1) == 0, and falls through when t0(=[a0+30524]:1) != 0.
+  The `beq` branch at 0xd953bd8 targets 0xd9536f4 and is always taken.
+  The `beq` branch at 0xd953be4 targets 0xd953c0c, is taken when (s1(=[a0+30436]) & 0x40) == 0, and falls through when (s1(=[a0+30436]) & 0x40) != 0.
+  The `bne` branch at 0xd953c04 targets 0xd953718, is taken when t2(?) != t3(=0x2), and falls through when t2(?) == t3(=0x2).
+  The `bne` branch at 0xd953c10 targets 0xd95371c, is taken when (t3(=[a0+1792]) & 0x4000) != 0, and falls through when (t3(=[a0+1792]) & 0x4000) == 0.
+  The `beq` branch at 0xd953c18 targets 0xd95371c and is always taken.
+  The `beq` branch at 0xd953c24 targets 0xd953d20, is taken when t8(=[a0+3382]:1) == 0, and falls through when t8(=[a0+3382]:1) != 0.
+  The `beq` branch at 0xd953c30 targets 0xd953698 and is always taken.
+  The `beq` branch at 0xd953c3c targets 0xd953698 and is always taken.
+  The `bne` branch at 0xd953c48 targets 0xd953940, is taken when t9(=[a0+1885]:1) != 0, and falls through when t9(=[a0+1885]:1) == 0.
+  The `bne` branch at 0xd953c54 targets 0xd953940, is taken when ra(=[a0+1886]:1) != 0, and falls through when ra(=[a0+1886]:1) == 0.
+  The `bne` branch at 0xd953c60 targets 0xd953940, is taken when at(=[a0+1887]:1) != 0, and falls through when at(=[a0+1887]:1) == 0.
+  The `beq` branch at 0xd953c68 targets 0xd953940, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bne` branch at 0xd953c70 targets 0xd953940, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `bne` branch at 0xd953c80 targets 0xd953940, is taken when a0(=[a0+1632]) != a1(=0x207), and falls through when a0(=[a0+1632]) == a1(=0x207).
+  The `beq` branch at 0xd953c88 targets 0xd953944 and is always taken.
+  The `beq` branch at 0xd953ca4 targets 0xd953640 and is always taken.
+  The `beq` branch at 0xd953cbc targets 0xd95364c and is always taken.
+  The `beq` branch at 0xd953cd4 targets 0xd953658 and is always taken.
+  The `beq` branch at 0xd953cec targets 0xd953664 and is always taken.
+  The `beq` branch at 0xd953d04 targets 0xd953670 and is always taken.
+  The `beq` branch at 0xd953d18 targets 0xd9539d0 and is always taken.
+  The `beq` branch at 0xd953d24 targets 0xd953698 and is always taken.
+  The `beq` branch at 0xd953d2c targets 0xd953d40, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bne` branch at 0xd953d38 targets 0xd953bd8, is taken when a3(=[a0+5384]) != 0, and falls through when a3(=[a0+5384]) == 0.
+  The `bne` branch at 0xd953d48 targets 0xd953bd4, is taken when a4(=[[a0+764]]) != 0, and falls through when a4(=[[a0+764]]) == 0.
+  The `beq` branch at 0xd953d50 targets 0xd953d64, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `bne` branch at 0xd953d5c targets 0xd953bd8, is taken when a6(=[a0+5544]) != 0, and falls through when a6(=[a0+5544]) == 0.
+  The `bne` branch at 0xd953d6c targets 0xd953bd8, is taken when a7(=[a0+30636]) != t0(=0x8421), and falls through when a7(=[a0+30636]) == t0(=0x8421).
+  The `bne` branch at 0xd953d78 targets 0xd953bd4, is taken when t1(=[a0+30645]:1) != 0, and falls through when t1(=[a0+30645]:1) == 0.
+  The `beq` branch at 0xd953d80 targets 0xd953d94, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bne` branch at 0xd953d8c targets 0xd953bd4, is taken when t3(=[a0+5704]) != 0, and falls through when t3(=[a0+5704]) == 0.
+  The `beq` branch at 0xd953d9c targets 0xd953db0, is taken when (t8(=[a0+1792]) & t9(=0x30000000)) == 0, and falls through when (t8(=[a0+1792]) & t9(=0x30000000)) != 0.
+  The `bne` branch at 0xd953da8 targets 0xd953bd4, is taken when ra(=[a0+1248]) != 0, and falls through when ra(=[a0+1248]) == 0.
+  The `bgez` branch at 0xd953db4 targets 0xd953dc8, is taken when at(=([a0+1792] << 0x22)) >= 0 (signed), and falls through when at(=([a0+1792] << 0x22)) < 0 (signed).
+  The `bne` branch at 0xd953dc0 targets 0xd953bd8, is taken when v0(=[a0+1364]:1) != 0, and falls through when v0(=[a0+1364]:1) == 0.
+  The `beq` branch at 0xd953dc8 targets 0xd953bd8 and is always taken.
+  The `bne` branch at 0xd953dd4 targets 0xd953b18, is taken when v1(=[a0+32012]:1) != 0, and falls through when v1(=[a0+32012]:1) == 0.
+  The `beq` branch at 0xd953ddc targets 0xd953704 and is always taken.
+  The return at 0xd953a78 has v0 = -0x2.
+  The return at 0xd953bb4 has v0 = -0x2.
+
+- `__glCrmPickReadPixels` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd955120 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd955120-0xd955d34 (3092 bytes).
+  It occupies 3092 bytes.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xdd0, including `lbu` at 0xd95515c, `lbu` at 0xd9551f8.
+  5 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd2, including `lbu` at 0xd9551b0, `lbu` at 0xd9551d8, `lbu` at 0xd9553e4.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dcf, including `lbu` at 0xd955214, `lbu` at 0xd955244.
+  4 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dd4, including `sb` at 0xd95524c, `sb` at 0xd955344, `sb` at 0xd955370.
+  12 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e58, including `sw` at 0xd955250, `sw` at 0xd955828, `sw` at 0xd955944.
+  The `sw` at 0xd955254 stores 4 bytes to a0 (arg0 at entry) +0x7ddc.
+  The `sw` at 0xd955258 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  4 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd95525c, `sb` at 0xd9559fc, `sb` at 0xd955be4.
+  The `sw` at 0xd955260 stores 4 bytes to a0 (arg0 at entry) +0x7dd8.
+  The `lw` at 0xd955264 loads 4 bytes from a0 (arg0 at entry) +0x2df4.
+  The `lw` at 0xd955268 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e28, including `sw` at 0xd95526c, `sw` at 0xd955a08, `sw` at 0xd955bd8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d3c, including `lw` at 0xd955274, `lw` at 0xd955310.
+  19 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e24, including `sw` at 0xd955284, `sw` at 0xd955838, `sw` at 0xd95584c.
+  2 such `lw` accesses load 4 bytes from [a0+32060] +0x0, including `lw` at 0xd955288, `lw` at 0xd955314.
+  The `lbu` at 0xd9552a0 loads 1 byte from a0 (arg0 at entry) +0x478.
+  The `lw` at 0xd955328 loads 4 bytes from a0 (arg0 at entry) +0x7d38.
+  The `lw` at 0xd95532c loads 4 bytes from [a0+32056] +0x0.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e60, including `sw` at 0xd955338, `sw` at 0xd9554a4.
+  The `lw` at 0xd955368 loads 4 bytes from a0 (arg0 at entry) +0x7e3c.
+  The `lw` at 0xd955374 loads 4 bytes from a0 (arg0 at entry) +0x7e30.
+  The `lw` at 0xd955380 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  10 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7de4, including `lw` at 0xd9553c8, `lw` at 0xd955530, `lw` at 0xd955674.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de4, including `sw` at 0xd9553f0, `sw` at 0xd955430.
+  The `lw` at 0xd9553f4 loads 4 bytes from a0 (arg0 at entry) +0x12f4.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x12f4, including `sw` at 0xd955400, `sw` at 0xd95543c.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7d08, including `lbu` at 0xd955440, `lbu` at 0xd955740.
+  The `lbu` at 0xd95544c loads 1 byte from a0 (arg0 at entry) +0x7a5c.
+  The `lw` at 0xd95546c loads 4 bytes from a0 (arg0 at entry) +0x7d44.
+  The `lw` at 0xd955470 loads 4 bytes from a0 (arg0 at entry) +0xe78.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xe78, including `sw` at 0xd955474, `sw` at 0xd955490.
+  The `lw` at 0xd955478 loads 4 bytes from a0 (arg0 at entry) +0x7d40.
+  The `lw` at 0xd95547c loads 4 bytes from a0 (arg0 at entry) +0xe74.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xe74, including `sw` at 0xd955480, `sw` at 0xd95549c.
+  The `lw` at 0xd9554a8 loads 4 bytes from [a0+32060] +0x4.
+  The `lbu` at 0xd9554ac loads 1 byte from [[a0+32060]+4] +0x4.
+  The `lw` at 0xd9554b8 loads 4 bytes from [[a0+32060]+4] +0x28.
+  The `lw` at 0xd9554c8 loads 4 bytes from [[a0+32060]+4] +0x2c.
+  10 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7de8, including `lw` at 0xd955524, `lw` at 0xd955638, `lw` at 0xd955668.
+  The `lw` at 0xd955590 loads 4 bytes from [a0+32056] +0x4.
+  The `lbu` at 0xd955594 loads 1 byte from [[a0+32056]+4] +0x4.
+  The `lw` at 0xd9555a0 loads 4 bytes from [[a0+32056]+4] +0x28.
+  The `lw` at 0xd9555b0 loads 4 bytes from [[a0+32056]+4] +0x2c.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x773d, including `lbu` at 0xd95564c, `lbu` at 0xd9556e4.
+  The `lbu` at 0xd955760 loads 1 byte from a0 (arg0 at entry) +0x773f.
+  The `lbu` at 0xd9557a4 loads 1 byte from a0 (arg0 at entry) +0x7d09.
+  The `lbu` at 0xd9557b0 loads 1 byte from a0 (arg0 at entry) +0x7dc8.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xd64, including `lw` at 0xd955854, `lw` at 0xd9558f0, `lw` at 0xd955c04.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xd58, including `lw` at 0xd955aec, `lw` at 0xd955b18.
+  The `lbu` at 0xd955b5c loads 1 byte from a0 (arg0 at entry) +0x773e.
+  The `lwc1` at 0xd955b68 loads 4 bytes from a0 (arg0 at entry) +0x290.
+  The `lwc1` at 0xd955b80 loads 4 bytes from a0 (arg0 at entry) +0x2a4.
+  The `lw` at 0xd955ba0 loads 4 bytes from a0 (arg0 at entry) +0x80a0.
+  The `lbu` at 0xd955bf8 loads 1 byte from a0 (arg0 at entry) +0x7dd0.
+  The `lw` at 0xd955cb0 loads 4 bytes from a0 (arg0 at entry) +0xd54.
+  The `jalr` at 0xd9551a8 calls __glInitReadPixelsInfo [0xd9adb90] with a0=a0 at entry (arg0), a1=sp-616, a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=a6 at entry (arg6).
+  The `jalr` at 0xd9551d0 calls __glClipReadPixels [0xd9ad960] with a0=a0 at entry (arg0), a1=sp-616, a2=?, a3=?.
+  The `jalr` at 0xd95523c calls __glInitPacker [0xd9a4320] with a0=a0 at entry (arg0), a1=sp-616, a2=?, a3=?, a4=[a0+3536]:1, a5=[a0+32207]:1.
+  The `jalr` at 0xd955358 calls (unknown callee) with a0=a0 at entry (arg0), a1=sp-616, a2=?, a3=?, a4=[0xda4b93c].
+  The `jalr` at 0xd955388 calls (unknown callee) with a0=a0 at entry (arg0), a1=0x0, a2=[a0+32316], a3=[a0+32304].
+  The `jalr` at 0xd9553dc calls printf with a0=0xda41e78, a1=?, a2=?, a3=?, a4=[0xda4b93c], a5=[a0+32228].
+  The `jalr` at 0xd95541c calls __glGenericPickReadPixels [0xd9ae270] with a0=a0 at entry (arg0), a1=sp-616, a2=?, a3=?.
+  The `jalr` at 0xd95545c calls __glCrmForceNonTagClear [0xd94aca0] with a0=a0 at entry (arg0), a1=a0+31228, a2=?, a3=?, a4=0x4, a7=[a0+32008]:1.
+  The `jalr` at 0xd955614 calls __glSlowPickReadPixels [0xd9ae1d0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd95517c targets 0xd95546c, is taken when at(=[a0+3536]:1) == 0, and falls through when at(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd9551b4 targets 0xd9551cc, is taken when v1(=[a0+32210]:1) == 0, and falls through when v1(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd9551dc targets 0xd9551f8, is taken when a1(=[a0+32210]:1) == 0, and falls through when a1(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd9551fc targets 0xd955490, is taken when a4(=[a0+3536]:1) == 0, and falls through when a4(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd955204 targets 0xd955394, is taken when v0(=ret(__glClipReadPixels)) == 0, and falls through when v0(=ret(__glClipReadPixels)) != 0.
+  The `beq` branch at 0xd95520c targets 0xd955394, is taken when s4(=a7) == 0, and falls through when s4(=a7) != 0.
+  The `beq` branch at 0xd955218 targets 0xd955234, is taken when a5(=[a0+32207]:1) == 0, and falls through when a5(=[a0+32207]:1) != 0.
+  The `beq` branch at 0xd955224 targets 0xd955238, is taken when (v0(?) & 0x1) == 0, and falls through when (v0(?) & 0x1) != 0.
+  The `beq` branch at 0xd95529c targets 0xd9554a8, is taken when t0(=[[a0+32060]]) == a4(=0x4), and falls through when t0(=[[a0+32060]]) != a4(=0x4).
+  The `beq` branch at 0xd9552a8 targets 0xd9554ec, is taken when s2(=a6) == a5(=0x1401), and falls through when s2(=a6) != a5(=0x1401).
+  The `beq` branch at 0xd9552b4 targets 0xd955550, is taken when s2(=a6) == a7(=0x8035), and falls through when s2(=a6) != a7(=0x8035).
+  The `beq` branch at 0xd9552c0 targets 0xd955578, is taken when s2(=a6) == t0(=0x1403), and falls through when s2(=a6) != t0(=0x1403).
+  The `beq` branch at 0xd9552c8 targets 0xd9555c4, is taken when s2(=a6) == t1(=0x1405), and falls through when s2(=a6) != t1(=0x1405).
+  The `beq` branch at 0xd9552d0 targets 0xd9555e0, is taken when s2(=a6) == t2(=0x8034), and falls through when s2(=a6) != t2(=0x8034).
+  The `beq` branch at 0xd9552dc targets 0xd955624, is taken when s2(=a6) == t3(=0x8032), and falls through when s2(=a6) != t3(=0x8032).
+  The `beq` branch at 0xd9552f0 targets 0xd955440, is taken when v0(=0x1901) == s1(?), and falls through when v0(=0x1901) != s1(?).
+  The `beq` branch at 0xd9552f8 targets 0xd955440, is taken when s1(?) == t8(=0x1902), and falls through when s1(?) != t8(=0x1902).
+  The `beq` branch at 0xd955300 targets 0xd955348, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd955308 targets 0xd955348, is taken when ra(=[0xda4b950]) == 0, and falls through when ra(=[0xda4b950]) != 0.
+  The `beq` branch at 0xd955318 targets 0xd9554a0, is taken when v0(=[[a0+32060]]) == a4(=0x4), and falls through when v0(=[[a0+32060]]) != a4(=0x4).
+  The `beq` branch at 0xd955320 targets 0xd9554a0, is taken when v0(=[[a0+32060]]) == v1(=0x5), and falls through when v0(=[[a0+32060]]) != v1(=0x5).
+  The `beq` branch at 0xd955330 targets 0xd955590, is taken when a0(=[[a0+32056]]) == a4(=0x4), and falls through when a0(=[[a0+32056]]) != a4(=0x4).
+  The `beq` branch at 0xd955348 targets 0xd9553c8, is taken when s3(=one of 0x0, 0xd958b90, 0xda3d130) == 0, and falls through when s3(=one of 0x0, 0xd958b90, 0xda3d130) != 0.
+  The `beq` branch at 0xd955360 targets 0xd9553c8, is taken when v0(=ret(?)) == 0, and falls through when v0(=ret(?)) != 0.
+  The `beq` branch at 0xd95536c targets 0xd955390, is taken when a2(=[a0+32316]) == 0, and falls through when a2(=[a0+32316]) != 0.
+  The `beq` branch at 0xd955378 targets 0xd955394, is taken when a3(=[a0+32304]) == 0, and falls through when a3(=[a0+32304]) != 0.
+  The `beq` branch at 0xd9553cc targets 0xd9553e4, is taken when a4(=[0xda4b93c]) == 0, and falls through when a4(=[0xda4b93c]) != 0.
+  The `beq` branch at 0xd9553ec targets 0xd955404, is taken when a1(=[a0+32210]:1) == 0, and falls through when a1(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd955404 targets 0xd955414, is taken when s3(=one of 0x0, 0xd958b90, 0xda3d130) == 0, and falls through when s3(=one of 0x0, 0xd958b90, 0xda3d130) != 0.
+  The `beq` branch at 0xd95540c targets 0xd9555f8, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd95542c targets 0xd955368, is taken when a5(=[a0+32210]:1) == 0, and falls through when a5(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd955438 targets 0xd955368 and is always taken.
+  The `beq` branch at 0xd955444 targets 0xd955300, is taken when a7(=[a0+32008]:1) == 0, and falls through when a7(=[a0+32008]:1) != 0.
+  The `bne` branch at 0xd955450 targets 0xd9552fc, is taken when t0(=[a0+31324]:1) != 0, and falls through when t0(=[a0+31324]:1) == 0.
+  The `beq` branch at 0xd955464 targets 0xd9552fc and is always taken.
+  The `beq` branch at 0xd955488 targets 0xd955184 and is always taken.
+  The `beq` branch at 0xd955498 targets 0xd955204 and is always taken.
+  The `beq` branch at 0xd9554a0 targets 0xd95533c and is always taken.
+  The `beq` branch at 0xd9554b0 targets 0xd9552a4, is taken when at(=[[[a0+32060]+4]+4]:1) == 0, and falls through when at(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9554c0 targets 0xd9554d4, is taken when v0(=[[[a0+32060]+4]+40]) == v1(=0x10), and falls through when v0(=[[[a0+32060]+4]+40]) != v1(=0x10).
+  The `bne` branch at 0xd9554cc targets 0xd9552a4, is taken when a7(=[[[a0+32060]+4]+44]) != 0, and falls through when a7(=[[[a0+32060]+4]+44]) == 0.
+  The `beq` branch at 0xd9554d4 targets 0xd9557e0, is taken when v0(=0x1402) == s2(=a6), and falls through when v0(=0x1402) != s2(=a6).
+  The `beq` branch at 0xd9554e4 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd9554ec targets 0xd95564c, is taken when s1(?) == t0(=0x1900), and falls through when s1(?) != t0(=0x1900).
+  The `beq` branch at 0xd9554f4 targets 0xd9556c8, is taken when s1(?) == t1(=0x1907), and falls through when s1(?) != t1(=0x1907).
+  The `beq` branch at 0xd9554fc targets 0xd95572c, is taken when s1(?) == t2(=0x1909), and falls through when s1(?) != t2(=0x1909).
+  The `beq` branch at 0xd955504 targets 0xd955760, is taken when v0(=0x1901) == s1(?), and falls through when v0(=0x1901) != s1(?).
+  The `beq` branch at 0xd955514 targets 0xd955668, is taken when s1(?) == t3(=0x1908), and falls through when s1(?) != t3(=0x1908).
+  The `bne` branch at 0xd95551c targets 0xd955568, is taken when s1(?) != t8(=0x8000), and falls through when s1(?) == t8(=0x8000).
+  The `beq` branch at 0xd955528 targets 0xd95553c, is taken when t9(=[a0+32232]) == 0, and falls through when t9(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955534 targets 0xd955978, is taken when ra(=[a0+32228]) == 0, and falls through when ra(=[a0+32228]) != 0.
+  The `beq` branch at 0xd955540 targets 0xd9558e0, is taken when (at(?) & 0x3) == 0, and falls through when (at(?) & 0x3) != 0.
+  The `beq` branch at 0xd955548 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955550 targets 0xd955694, is taken when s1(?) == v0(=0x1908), and falls through when s1(?) != v0(=0x1908).
+  The `beq` branch at 0xd955558 targets 0xd9556f8, is taken when s1(?) == v1(=0x8000), and falls through when s1(?) != v1(=0x8000).
+  The `beq` branch at 0xd955568 targets 0xd955638, is taken when a6(=0x81bb) == s1(?), and falls through when a6(=0x81bb) != s1(?).
+  The `beq` branch at 0xd955570 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd95557c targets 0xd9556e4, is taken when s1(?) == a5(=0x1900), and falls through when s1(?) != a5(=0x1900).
+  The `beq` branch at 0xd955588 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955598 targets 0xd955338, is taken when a6(=[[[a0+32056]+4]+4]:1) == 0, and falls through when a6(=[[[a0+32056]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9555a8 targets 0xd95533c, is taken when a7(=[[[a0+32056]+4]+40]) == t0(=0x10), and falls through when a7(=[[[a0+32056]+4]+40]) != t0(=0x10).
+  The `bne` branch at 0xd9555b4 targets 0xd955338, is taken when t1(=[[[a0+32056]+4]+44]) != 0, and falls through when t1(=[[[a0+32056]+4]+44]) == 0.
+  The `beq` branch at 0xd9555bc targets 0xd955340 and is always taken.
+  The `beq` branch at 0xd9555c8 targets 0xd955740, is taken when s1(?) == t2(=0x1902), and falls through when s1(?) != t2(=0x1902).
+  The `beq` branch at 0xd9555d0 targets 0xd9557a4, is taken when v0(=0x1901) == s1(?), and falls through when v0(=0x1901) != s1(?).
+  The `beq` branch at 0xd9555d8 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd9555e0 targets 0xd955778, is taken when s1(?) == t3(=0x1908), and falls through when s1(?) != t3(=0x1908).
+  The `beq` branch at 0xd9555f0 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd95561c targets 0xd955428 and is always taken.
+  The `beq` branch at 0xd955624 targets 0xd9557cc, is taken when s1(?) == t8(=0x1907), and falls through when s1(?) != t8(=0x1907).
+  The `beq` branch at 0xd955630 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd95563c targets 0xd9557f0, is taken when t9(=[a0+32232]) == 0, and falls through when t9(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955644 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955650 targets 0xd955884, is taken when ra(=[a0+30525]:1) == 0, and falls through when ra(=[a0+30525]:1) != 0.
+  The `beq` branch at 0xd955660 targets 0xd955510 and is always taken.
+  The `beq` branch at 0xd95566c targets 0xd955680, is taken when at(=[a0+32232]) == 0, and falls through when at(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955678 targets 0xd9558a8, is taken when v1(=[a0+32228]) == 0, and falls through when v1(=[a0+32228]) != 0.
+  The `beq` branch at 0xd955684 targets 0xd955844, is taken when (a3(?) & 0x3) == 0, and falls through when (a3(?) & 0x3) != 0.
+  The `beq` branch at 0xd95568c targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955698 targets 0xd9556b0, is taken when a5(=[a0+32232]) == 0, and falls through when a5(=[a0+32232]) != 0.
+  The `beq` branch at 0xd9556a4 targets 0xd95596c, is taken when a6(=[a0+32228]) == 0, and falls through when a6(=[a0+32228]) != 0.
+  The `beq` branch at 0xd9556b4 targets 0xd9558b0, is taken when (a7(?) & 0x3) == 0, and falls through when (a7(?) & 0x3) != 0.
+  The `beq` branch at 0xd9556c0 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd9556cc targets 0xd955920, is taken when t0(=[a0+32232]) == 0, and falls through when t0(=[a0+32232]) != 0.
+  The `beq` branch at 0xd9556dc targets 0xd955510 and is always taken.
+  The `beq` branch at 0xd9556e8 targets 0xd95595c, is taken when t1(=[a0+30525]:1) == 0, and falls through when t1(=[a0+30525]:1) != 0.
+  The `beq` branch at 0xd9556f0 targets 0xd955584 and is always taken.
+  The `beq` branch at 0xd9556fc targets 0xd955714, is taken when t2(=[a0+32232]) == 0, and falls through when t2(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955708 targets 0xd9559e8, is taken when t3(=[a0+32228]) == 0, and falls through when t3(=[a0+32228]) != 0.
+  The `beq` branch at 0xd955718 targets 0xd955980, is taken when (t8(?) & 0x3) == 0, and falls through when (t8(?) & 0x3) != 0.
+  The `beq` branch at 0xd955724 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955730 targets 0xd9559a0, is taken when t9(=[a0+32232]) == 0, and falls through when t9(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955738 targets 0xd955510 and is always taken.
+  The `beq` branch at 0xd955744 targets 0xd9559e0, is taken when ra(=[a0+32008]:1) == 0, and falls through when ra(=[a0+32008]:1) != 0.
+  The `beq` branch at 0xd95574c targets 0xd955a48, is taken when a3(=[a0+1144]:1) == 0, and falls through when a3(=[a0+1144]:1) != 0.
+  The `beq` branch at 0xd955758 targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd955764 targets 0xd9559f4, is taken when at(=[a0+30527]:1) == 0, and falls through when at(=[a0+30527]:1) != 0.
+  The `beq` branch at 0xd955770 targets 0xd955510 and is always taken.
+  The `beq` branch at 0xd95577c targets 0xd955790, is taken when v0(=[a0+32232]) == 0, and falls through when v0(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955788 targets 0xd955a74, is taken when v1(=[a0+32228]) == 0, and falls through when v1(=[a0+32228]) != 0.
+  The `beq` branch at 0xd955790 targets 0xd955a5c, is taken when a3(=[a0+1144]:1) == 0, and falls through when a3(=[a0+1144]:1) != 0.
+  The `beq` branch at 0xd95579c targets 0xd9555f0 and is always taken.
+  The `beq` branch at 0xd9557a8 targets 0xd955a40, is taken when a5(=[a0+32009]:1) == 0, and falls through when a5(=[a0+32009]:1) != 0.
+  The `beq` branch at 0xd9557b4 targets 0xd955a80, is taken when a6(=[a0+32200]:1) == 0, and falls through when a6(=[a0+32200]:1) != 0.
+  The `beq` branch at 0xd9557bc targets 0xd955aac, is taken when a3(=[a0+1144]:1) == 0, and falls through when a3(=[a0+1144]:1) != 0.
+  The `beq` branch at 0xd9557c4 targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd9557d0 targets 0xd955a88, is taken when a7(=[a0+32232]) == 0, and falls through when a7(=[a0+32232]) != 0.
+  The `beq` branch at 0xd9557d8 targets 0xd95562c and is always taken.
+  The `beq` branch at 0xd9557e0 targets 0xd955ac0, is taken when a2(=0x1909) == s1(?), and falls through when a2(=0x1909) != s1(?).
+  The `beq` branch at 0xd9557e8 targets 0xd9554e0 and is always taken.
+  The `bne` branch at 0xd9557f0 targets 0xd955644, is taken when a3(=[a0+1144]:1) != 0, and falls through when a3(=[a0+1144]:1) == 0.
+  The `bne` branch at 0xd9557fc targets 0xd955644, is taken when (t0(?) & 0x3) != 0, and falls through when (t0(?) & 0x3) == 0.
+  The `beq` branch at 0xd955834 targets 0xd955644 and is always taken.
+  The `beq` branch at 0xd95586c targets 0xd955aec, is taken when a6(=[a0+3428]) == 0, and falls through when a6(=[a0+3428]) != 0.
+  The `beq` branch at 0xd95587c targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd9558a0 targets 0xd955660 and is always taken.
+  The `beq` branch at 0xd9558a8 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd9558b0 targets 0xd95583c, is taken when a3(=[a0+1144]:1) == 0, and falls through when a3(=[a0+1144]:1) != 0.
+  The `beq` branch at 0xd9558cc targets 0xd955850 and is always taken.
+  The `beq` branch at 0xd955908 targets 0xd955b18, is taken when a6(=[a0+3428]) == 0, and falls through when a6(=[a0+3428]) != 0.
+  The `beq` branch at 0xd955918 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955954 targets 0xd9556dc and is always taken.
+  The `beq` branch at 0xd95595c targets 0xd955b48, is taken when a3(=[a0+1144]:1) == 0, and falls through when a3(=[a0+1144]:1) != 0.
+  The `beq` branch at 0xd955964 targets 0xd955584 and is always taken.
+  The `beq` branch at 0xd955970 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955978 targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955980 targets 0xd9558d4, is taken when a3(=[a0+1144]:1) == 0, and falls through when a3(=[a0+1144]:1) != 0.
+  The `beq` branch at 0xd955998 targets 0xd9558ec and is always taken.
+  The `beq` branch at 0xd9559d8 targets 0xd955510 and is always taken.
+  The `beq` branch at 0xd9559e0 targets 0xd955758 and is always taken.
+  The `beq` branch at 0xd9559ec targets 0xd9552f0 and is always taken.
+  The `beq` branch at 0xd955a38 targets 0xd955510 and is always taken.
+  The `beq` branch at 0xd955a40 targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd955a4c targets 0xd955b5c, is taken when (t0(?) & 0x3) == 0, and falls through when (t0(?) & 0x3) != 0.
+  The `beq` branch at 0xd955a54 targets 0xd955758 and is always taken.
+  The `beq` branch at 0xd955a60 targets 0xd955bf8, is taken when (t1(?) & 0x1) == 0, and falls through when (t1(?) & 0x1) != 0.
+  The `beq` branch at 0xd955a6c targets 0xd9555f0 and is always taken.
+  The `beq` branch at 0xd955a78 targets 0xd9555f0 and is always taken.
+  The `beq` branch at 0xd955a80 targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd955aa4 targets 0xd95562c and is always taken.
+  The `beq` branch at 0xd955ab0 targets 0xd955c54, is taken when (t3(?) & 0x3) == 0, and falls through when (t3(?) & 0x3) != 0.
+  The `beq` branch at 0xd955ab8 targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd955ac4 targets 0xd955ad8, is taken when t8(=[a0+32232]) == 0, and falls through when t8(=[a0+32232]) != 0.
+  The `beq` branch at 0xd955ad0 targets 0xd955c90, is taken when t9(=[a0+32228]) == 0, and falls through when t9(=[a0+32228]) != 0.
+  The `beq` branch at 0xd955adc targets 0xd955c98, is taken when (ra(?) & 0x3) == 0, and falls through when (ra(?) & 0x3) != 0.
+  The `beq` branch at 0xd955ae4 targets 0xd9554e0 and is always taken.
+  The `bne` branch at 0xd955af4 targets 0xd955874, is taken when at(=[a0+3416]) != v1(=0x5), and falls through when at(=[a0+3416]) == v1(=0x5).
+  The `beq` branch at 0xd955b04 targets 0xd955cf0, is taken when a0(?) == a1(=0x3), and falls through when a0(?) != a1(=0x3).
+  The `beq` branch at 0xd955b10 targets 0xd955874 and is always taken.
+  The `bne` branch at 0xd955b20 targets 0xd955910, is taken when a3(=[a0+3416]) != a6(=0x5), and falls through when a3(=[a0+3416]) == a6(=0x5).
+  The `beq` branch at 0xd955b30 targets 0xd955d00, is taken when a7(?) == t0(=0x2), and falls through when a7(?) != t0(=0x2).
+  The `beq` branch at 0xd955b40 targets 0xd955910 and is always taken.
+  The `beq` branch at 0xd955b4c targets 0xd955cb0, is taken when (t1(?) & 0x1) == 0, and falls through when (t1(?) & 0x1) != 0.
+  The `beq` branch at 0xd955b54 targets 0xd955584 and is always taken.
+  The `beq` branch at 0xd955b60 targets 0xd955cd4, is taken when t2(=[a0+30526]:1) == 0, and falls through when t2(=[a0+30526]:1) != 0.
+  The `bc1f` branch at 0xd955b78 targets 0xd955c4c, is taken when not (f0 == f1(=0x3f70000000000000) (c.eq.d at 0xd955b74)), and falls through when f0 == f1(=0x3f70000000000000) (c.eq.d at 0xd955b74).
+  The `bc1f` branch at 0xd955b90 targets 0xd955c4c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xd955ba8 targets 0xd955bc0, is taken when t3(=[a0+32928]) == v0(=0x1), and falls through when t3(=[a0+32928]) != v0(=0x1).
+  The `beq` branch at 0xd955bf0 targets 0xd955758 and is always taken.
+  The `beq` branch at 0xd955bfc targets 0xd955ce4, is taken when ra(=[a0+32208]:1) == 0, and falls through when ra(=[a0+32208]:1) != 0.
+  The `blez` branch at 0xd955c0c targets 0xd955cc8, is taken when v1(=[a0+3428]) <= 0 (signed), and falls through when v1(=[a0+3428]) > 0 (signed).
+  The `beq` branch at 0xd955c40 targets 0xd9555f0 and is always taken.
+  The `beq` branch at 0xd955c4c targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd955c88 targets 0xd9555d8 and is always taken.
+  The `beq` branch at 0xd955c90 targets 0xd9554e0 and is always taken.
+  The `beq` branch at 0xd955ca8 targets 0xd9554e0 and is always taken.
+  The `beq` branch at 0xd955cb8 targets 0xd955d0c, is taken when a6(=[a0+3412]) == a7(=0xc), and falls through when a6(=[a0+3412]) != a7(=0xc).
+  The `beq` branch at 0xd955cc0 targets 0xd955584 and is always taken.
+  The `beq` branch at 0xd955ccc targets 0xd955c1c and is always taken.
+  The `beq` branch at 0xd955cdc targets 0xd955bbc and is always taken.
+  The `beq` branch at 0xd955ce8 targets 0xd955c04 and is always taken.
+  The `beq` branch at 0xd955cf8 targets 0xd955874 and is always taken.
+  The `beq` branch at 0xd955d04 targets 0xd955910 and is always taken.
+  The `beq` branch at 0xd955d2c targets 0xd955584 and is always taken.
+  The return at 0xd9553bc has v0 = one of ret(__glClipReadPixels), ?.
+  The instructions from 0xd9553c4 to 0xd9553c4 are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd955c48 to 0xd955c48 are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmPickCopyPixels` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd955d40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd955d40-0xd956904 (3012 bytes).
+  It occupies 3012 bytes.
+  4 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xdd0, including `lbu` at 0xd955d68, `lbu` at 0xd955e90, `lbu` at 0xd9560d8.
+  The `lbu` at 0xd955db4 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  4 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dd4, including `sb` at 0xd955dc0, `sb` at 0xd95620c, `sb` at 0xd956230.
+  The `sw` at 0xd955dc4 stores 4 bytes to a0 (arg0 at entry) +0x7e58.
+  The `sw` at 0xd955dc8 stores 4 bytes to a0 (arg0 at entry) +0x7ddc.
+  The `sw` at 0xd955dcc stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd955dd0, `sb` at 0xd9562f0, `sb` at 0xd95662c.
+  The `sw` at 0xd955dd4 stores 4 bytes to a0 (arg0 at entry) +0x7dd8.
+  The `lw` at 0xd955dd8 loads 4 bytes from a0 (arg0 at entry) +0x2df4.
+  The `lw` at 0xd955ddc loads 4 bytes from a0 (arg0 at entry) +0x2df0.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e2c, including `sw` at 0xd955de0, `sw` at 0xd9562e0, `sw` at 0xd956618.
+  The `lw` at 0xd955de4 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e28, including `sw` at 0xd955de8, `sw` at 0xd9562e4, `sw` at 0xd956620.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d3c, including `lw` at 0xd955df4, `lw` at 0xd9561c0, `lw` at 0xd956364.
+  The `sw` at 0xd955e00 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  3 such `lw` accesses load 4 bytes from [a0+32060] +0x0, including `lw` at 0xd955e04, `lw` at 0xd9561c4, `lw` at 0xd956368.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7de4, including `lw` at 0xd955e10, `lw` at 0xd956470.
+  10 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d38, including `lw` at 0xd955e14, `lw` at 0xd9561e0, `lw` at 0xd95632c.
+  11 such `lw` accesses load 4 bytes from [a0+32056] +0x0, including `lw` at 0xd955e18, `lw` at 0xd9561e4, `lw` at 0xd956334.
+  8 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd2, including `lbu` at 0xd955e64, `lbu` at 0xd955ea4, `lbu` at 0xd955f18.
+  8 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd955e78, `lbu` at 0xd955eec, `lbu` at 0xd955f78.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x12f4, including `lw` at 0xd955ec4, `lw` at 0xd95649c.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x12f4, including `sw` at 0xd955ecc, `sw` at 0xd955f24, `sw` at 0xd9564a8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7e3c, including `lw` at 0xd955f28, `lw` at 0xd9563b8.
+  The `lw` at 0xd955f34 loads 4 bytes from a0 (arg0 at entry) +0x7e30.
+  The `lw` at 0xd955f40 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dcd, including `lbu` at 0xd955f90, `lbu` at 0xd9561f8.
+  The `lwc1` at 0xd955fa0 loads 4 bytes from a0 (arg0 at entry) +0x7df0.
+  The `lwc1` at 0xd955fa4 loads 4 bytes from a0 (arg0 at entry) +0xe60.
+  The `lwc1` at 0xd955fac loads 4 bytes from a0 (arg0 at entry) +0x7df8.
+  The `lwc1` at 0xd955fd0 loads 4 bytes from a0 (arg0 at entry) +0x7df4.
+  The `lwc1` at 0xd955fd8 loads 4 bytes from a0 (arg0 at entry) +0x7dfc.
+  6 such `lw` accesses load 4 bytes from [a0+32060] +0x4, including `lw` at 0xd956000, `lw` at 0xd956374, `lw` at 0xd956410.
+  6 such `lbu` accesses load 1 byte from [[a0+32060]+4] +0x4, including `lbu` at 0xd956004, `lbu` at 0xd956378, `lbu` at 0xd956414.
+  6 such `lw` accesses load 4 bytes from [[a0+32060]+4] +0x28, including `lw` at 0xd956010, `lw` at 0xd956384, `lw` at 0xd956420.
+  6 such `lw` accesses load 4 bytes from [[a0+32060]+4] +0x2c, including `lw` at 0xd956020, `lw` at 0xd956390, `lw` at 0xd956430.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dc4, including `lbu` at 0xd95603c, `lbu` at 0xd95628c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7de8, including `lw` at 0xd956048, `lw` at 0xd956654.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e60, including `sw` at 0xd9561dc, `sw` at 0xd956440, `sw` at 0xd956610.
+  The `lbu` at 0xd9561f0 loads 1 byte from a0 (arg0 at entry) +0x7dc9.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e5c, including `sw` at 0xd956204, `sw` at 0xd956528, `sw` at 0xd956564.
+  9 such `lw` accesses load 4 bytes from [a0+32056] +0x4, including `lw` at 0xd956234, `lw` at 0xd956338, `lw` at 0xd9564f8.
+  6 such `lbu` accesses load 1 byte from [[a0+32056]+4] +0x4, including `lbu` at 0xd956238, `lbu` at 0xd95633c, `lbu` at 0xd9564fc.
+  6 such `lw` accesses load 4 bytes from [[a0+32056]+4] +0x28, including `lw` at 0xd956244, `lw` at 0xd956348, `lw` at 0xd956508.
+  9 such `lw` accesses load 4 bytes from [[a0+32056]+4] +0x2c, including `lw` at 0xd956254, `lw` at 0xd956358, `lw` at 0xd956518.
+  The `lw` at 0xd956268 loads 4 bytes from a0 (arg0 at entry) +0x7d44.
+  The `lw` at 0xd95626c loads 4 bytes from a0 (arg0 at entry) +0xe78.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xe78, including `sw` at 0xd956270, `sw` at 0xd956444, `sw` at 0xd9564e8.
+  The `lw` at 0xd956274 loads 4 bytes from a0 (arg0 at entry) +0x7d40.
+  The `lw` at 0xd956278 loads 4 bytes from a0 (arg0 at entry) +0xe74.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xe74, including `sw` at 0xd95627c, `sw` at 0xd956450, `sw` at 0xd9564f4.
+  The `lbu` at 0xd956298 loads 1 byte from a0 (arg0 at entry) +0x773d.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7d08, including `lbu` at 0xd9562c8, `lbu` at 0xd9563d4.
+  The `lbu` at 0xd9562d4 loads 1 byte from a0 (arg0 at entry) +0x7dc6.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7a5c, including `lbu` at 0xd9562fc, `lbu` at 0xd9563e0.
+  The `lbu` at 0xd9563bc loads 1 byte from a0 (arg0 at entry) +0x7d09.
+  The `lbu` at 0xd9563c8 loads 1 byte from a0 (arg0 at entry) +0x773f.
+  5 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de4, including `sw` at 0xd956498, `sw` at 0xd9564d8, `sw` at 0xd956690.
+  The `lbu` at 0xd956648 loads 1 byte from a0 (arg0 at entry) +0x7dc5.
+  The `jalr` at 0xd955dac calls __glInitCopyPixelsInfo [0xd9ae980] with a0=a0 at entry (arg0), a1=sp-600, a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5).
+  The `jalr` at 0xd955e5c calls printf with a0=0xda41e90, a1=?, a2=?, a3=?, a4=[a0+32056].
+  The `jalr` at 0xd955e88 calls __glClipCopyPixels [0xd9ae3a0] with a0=a0 at entry (arg0), a1=sp-600, a2=?, a3=?.
+  The `jalr` at 0xd955f10 calls __glGenericPickCopyPixels [0xd9aff80] with a0=a0 at entry (arg0), a1=sp-600, a2=?, a3=?, a4=[a0+3536]:1, a5=[a0+32210]:1.
+  The `jalr` at 0xd955f48 calls (unknown callee) with a0=a0 at entry (arg0), a1=0x0, a2=?, a3=?.
+  The `jalr` at 0xd9560b0 calls __glClipReadPixels [0xd9ad960] with a0=a0 at entry (arg0), a1=sp-600, a2=?, a3=?.
+  The `jalr` at 0xd956148 calls __glClipDrawPixels [0xd9ac190] with a0=a0 at entry (arg0), a1=sp-600, a2=?, a3=?.
+  The `jalr` at 0xd95621c calls (unknown callee) with a0=a0 at entry (arg0), a1=sp-600, a2=?, a3=?.
+  The `jalr` at 0xd956314 calls __glCrmForceNonTagClear [0xd94aca0] with a0=a0 at entry (arg0), a1=a0+31228, a2=?, a3=[a0+32228], a4=[a0+31324]:1, a5=one of 0xd9597b0, 0xd959d70.
+  The `jalr` at 0xd9563ac calls viceCopySPBuffer [0xda3aa30] with a0=a0 at entry (arg0), a1=sp-600, a2=[a0+32060], a3=?, a4=[a0+32056], a5=[[[a0+32056]+4]+4]:1, a6=[[[a0+32056]+4]+40].
+  The `jalr` at 0xd9563f8 calls __glCrmForceNonTagClear [0xd94aca0] with a0=a0 at entry (arg0), a1=a0+31228, a2=[a0+32060], a3=[a0+32228], a4=[a0+32056], a5=one of 0xd9597b0, 0xd959d70.
+  The `jalr` at 0xd956484 calls printf with a0=0xda41ea8, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9564c4 calls __glSlowPickCopyPixels [0xd9afef0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd955d88 targets 0xd956268, is taken when at(=[a0+3536]:1) == 0, and falls through when at(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd955db8 targets 0xd955f78, is taken when v1(=[a0+30652]:1) == 0, and falls through when v1(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd955e0c targets 0xd956000, is taken when a1(=[[a0+32060]]) == a0(=0x4), and falls through when a1(=[[a0+32060]]) != a0(=0x4).
+  The `beq` branch at 0xd955e1c targets 0xd956234, is taken when a7(=[[a0+32056]]) == a0(=0x4), and falls through when a7(=[[a0+32056]]) != a0(=0x4).
+  The `beq` branch at 0xd955e28 targets 0xd95603c, is taken when s1(=a5) == t0(=0x1908), and falls through when s1(=a5) != t0(=0x1908).
+  The `beq` branch at 0xd955e30 targets 0xd95628c, is taken when s1(=a5) == t1(=0x1900), and falls through when s1(=a5) != t1(=0x1900).
+  The `beq` branch at 0xd955e38 targets 0xd9562c8, is taken when s1(=a5) == t2(=0x1902), and falls through when s1(=a5) != t2(=0x1902).
+  The `beq` branch at 0xd955e40 targets 0xd9563bc, is taken when s1(=a5) == t3(=0x1901), and falls through when s1(=a5) != t3(=0x1901).
+  The `beq` branch at 0xd955e48 targets 0xd956338, is taken when v0(=[[a0+32056]]) == a0(=0x4), and falls through when v0(=[[a0+32056]]) != a0(=0x4).
+  The `beq` branch at 0xd955e50 targets 0xd955e64, is taken when t8(=[0xda4b93c]) == 0, and falls through when t8(=[0xda4b93c]) != 0.
+  The `beq` branch at 0xd955e68 targets 0xd9562a8, is taken when a1(=[a0+32210]:1) == 0, and falls through when a1(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd955e7c targets 0xd956454, is taken when a2(=[a0+32209]:1) == 0, and falls through when a2(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd955e94 targets 0xd956444, is taken when a4(=[a0+3536]:1) == 0, and falls through when a4(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd955e9c targets 0xd955f28, is taken when v0(=ret(__glClipCopyPixels)) == 0, and falls through when v0(=ret(__glClipCopyPixels)) != 0.
+  The `beq` branch at 0xd955ea8 targets 0xd955eec, is taken when a5(=[a0+32210]:1) == 0, and falls through when a5(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd955ef0 targets 0xd955f08, is taken when t2(=[a0+32209]:1) == 0, and falls through when t2(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd955f1c targets 0xd955f28, is taken when t9(=[a0+32210]:1) == 0, and falls through when t9(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd955f2c targets 0xd955f54, is taken when at(=[a0+32316]) == 0, and falls through when at(=[a0+32316]) != 0.
+  The `beq` branch at 0xd955f38 targets 0xd955f54, is taken when v0(=[a0+32304]) == 0, and falls through when v0(=[a0+32304]) != 0.
+  The `bne` branch at 0xd955f7c targets 0xd955dc0, is taken when v1(=[a0+32209]:1) != 0, and falls through when v1(=[a0+32209]:1) == 0.
+  The `bne` branch at 0xd955f88 targets 0xd955dc0, is taken when a0(=[a0+32210]:1) != 0, and falls through when a0(=[a0+32210]:1) == 0.
+  The `beq` branch at 0xd955f94 targets 0xd955ff8, is taken when a1(=[a0+32205]:1) == 0, and falls through when a1(=[a0+32205]:1) != 0.
+  The `bne` branch at 0xd955fc4 targets 0xd955dbc, is taken when a2(?) != a3(?), and falls through when a2(?) == a3(?).
+  The `bne` branch at 0xd955ff0 targets 0xd955dc0, is taken when a4(?) != a5(?), and falls through when a4(?) == a5(?).
+  The `beq` branch at 0xd955ff8 targets 0xd955dc0 and is always taken.
+  The `beq` branch at 0xd956008 targets 0xd955e14, is taken when a6(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a6(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd956018 targets 0xd95602c, is taken when a7(=[[[a0+32060]+4]+40]) == t1(=0x10), and falls through when a7(=[[[a0+32060]+4]+40]) != t1(=0x10).
+  The `bne` branch at 0xd956024 targets 0xd955e14, is taken when t0(=[[[a0+32060]+4]+44]) != 0, and falls through when t0(=[[[a0+32060]+4]+44]) == 0.
+  The `beq` branch at 0xd95602c targets 0xd9565b0, is taken when a1(=[[a0+32060]]) == a0(=0x4), and falls through when a1(=[[a0+32060]]) != a0(=0x4).
+  The `beq` branch at 0xd956034 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd956040 targets 0xd956580, is taken when t1(=[a0+32196]:1) == 0, and falls through when t1(=[a0+32196]:1) != 0.
+  The `beq` branch at 0xd95604c targets 0xd95605c, is taken when t2(=[a0+32232]) == 0, and falls through when t2(=[a0+32232]) != 0.
+  The `beq` branch at 0xd956054 targets 0xd956598, is taken when a3(=[a0+32228]) == 0, and falls through when a3(=[a0+32228]) != 0.
+  The `beq` branch at 0xd956070 targets 0xd95632c, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd956084 targets 0xd9560a4, is taken when t8(=[a0+32210]:1) == 0, and falls through when t8(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd9560bc targets 0xd9560d8, is taken when ra(=[a0+32210]:1) == 0, and falls through when ra(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd9560dc targets 0xd9564e8, is taken when a0(=[a0+3536]:1) == 0, and falls through when a0(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd9560e4 targets 0xd955f50, is taken when v0(=ret(__glClipReadPixels)) == 0, and falls through when v0(=ret(__glClipReadPixels)) != 0.
+  The `beq` branch at 0xd95612c targets 0xd956144, is taken when a1(=[a0+32209]:1) == 0, and falls through when a1(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd956154 targets 0xd955f50, is taken when v0(=ret(__glClipDrawPixels)) == 0, and falls through when v0(=ret(__glClipDrawPixels)) != 0.
+  The `beq` branch at 0xd956160 targets 0xd956180, is taken when a4(=[a0+32209]:1) == 0, and falls through when a4(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd9561ac targets 0xd956214, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd9561b8 targets 0xd956218, is taken when t2(=[0xda4b950]) == 0, and falls through when t2(=[0xda4b950]) != 0.
+  The `beq` branch at 0xd9561c8 targets 0xd956410, is taken when a1(=[[a0+32060]]) == a0(=0x4), and falls through when a1(=[[a0+32060]]) != a0(=0x4).
+  The `beq` branch at 0xd9561d0 targets 0xd95643c, is taken when a1(=[[a0+32060]]) == t3(=0x5), and falls through when a1(=[[a0+32060]]) != t3(=0x5).
+  The `beq` branch at 0xd9561e8 targets 0xd9564f8, is taken when v0(=[[a0+32056]]) == a0(=0x4), and falls through when v0(=[[a0+32056]]) != a0(=0x4).
+  The `beq` branch at 0xd9561f4 targets 0xd95652c, is taken when t9(=[a0+32201]:1) == 0, and falls through when t9(=[a0+32201]:1) != 0.
+  The `beq` branch at 0xd9561fc targets 0xd956568, is taken when a1(=[a0+32205]:1) == 0, and falls through when a1(=[a0+32205]:1) != 0.
+  The `beq` branch at 0xd956224 targets 0xd956470, is taken when v0(=ret(?)) == 0, and falls through when v0(=ret(?)) != 0.
+  The `beq` branch at 0xd95622c targets 0xd955f28 and is always taken.
+  The `beq` branch at 0xd95623c targets 0xd955e28, is taken when v1(=[[[a0+32056]+4]+4]:1) == 0, and falls through when v1(=[[[a0+32056]+4]+4]:1) != 0.
+  The `beq` branch at 0xd95624c targets 0xd95602c, is taken when a7(=[[[a0+32056]+4]+40]) == t1(=0x10), and falls through when a7(=[[[a0+32056]+4]+40]) != t1(=0x10).
+  The `bne` branch at 0xd956258 targets 0xd955e28, is taken when t0(=[[[a0+32056]+4]+44]) != 0, and falls through when t0(=[[[a0+32056]+4]+44]) == 0.
+  The `beq` branch at 0xd956260 targets 0xd95602c and is always taken.
+  The `beq` branch at 0xd956284 targets 0xd955d90 and is always taken.
+  The `beq` branch at 0xd956290 targets 0xd956588, is taken when t9(=[a0+32196]:1) == 0, and falls through when t9(=[a0+32196]:1) != 0.
+  The `beq` branch at 0xd9562a0 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd9562ac targets 0xd955e84, is taken when at(=[a0+32209]:1) == 0, and falls through when at(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd9562c0 targets 0xd955e80 and is always taken.
+  The `beq` branch at 0xd9562cc targets 0xd956590, is taken when a1(=[a0+32008]:1) == 0, and falls through when a1(=[a0+32008]:1) != 0.
+  The `beq` branch at 0xd9562d8 targets 0xd9565a0, is taken when v0(=[a0+32198]:1) == 0, and falls through when v0(=[a0+32198]:1) != 0.
+  The `beq` branch at 0xd9562f4 targets 0xd956070, is taken when a1(=[a0+32008]:1) == 0, and falls through when a1(=[a0+32008]:1) != 0.
+  The `bne` branch at 0xd956300 targets 0xd956070, is taken when a4(=[a0+31324]:1) != 0, and falls through when a4(=[a0+31324]:1) == 0.
+  The `beq` branch at 0xd956324 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd956330 targets 0xd955e48 and is always taken.
+  The `beq` branch at 0xd956340 targets 0xd955e50, is taken when a5(=[[[a0+32056]+4]+4]:1) == 0, and falls through when a5(=[[[a0+32056]+4]+4]:1) != 0.
+  The `beq` branch at 0xd956350 targets 0xd956364, is taken when a6(=[[[a0+32056]+4]+40]) == t1(=0x10), and falls through when a6(=[[[a0+32056]+4]+40]) != t1(=0x10).
+  The `bne` branch at 0xd95635c targets 0xd955e50, is taken when a7(=[[[a0+32056]+4]+44]) != 0, and falls through when a7(=[[[a0+32056]+4]+44]) == 0.
+  The `bne` branch at 0xd95636c targets 0xd955e50, is taken when t0(=[[a0+32060]]) != a0(=0x4), and falls through when t0(=[[a0+32060]]) == a0(=0x4).
+  The `beq` branch at 0xd95637c targets 0xd955e50, is taken when t2(=[[[a0+32060]+4]+4]:1) == 0, and falls through when t2(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd956388 targets 0xd95639c, is taken when t3(=[[[a0+32060]+4]+40]) == t1(=0x10), and falls through when t3(=[[[a0+32060]+4]+40]) != t1(=0x10).
+  The `bne` branch at 0xd956394 targets 0xd955e50, is taken when t8(=[[[a0+32060]+4]+44]) != 0, and falls through when t8(=[[[a0+32060]+4]+44]) == 0.
+  The `beq` branch at 0xd9563a0 targets 0xd956798, is taken when t9(=[a0+3536]:1) == 0, and falls through when t9(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd9563b4 targets 0xd955f2c and is always taken.
+  The `beq` branch at 0xd9563c0 targets 0xd9565a8, is taken when ra(=[a0+32009]:1) == 0, and falls through when ra(=[a0+32009]:1) != 0.
+  The `beq` branch at 0xd9563cc targets 0xd956614, is taken when at(=[a0+30527]:1) == 0, and falls through when at(=[a0+30527]:1) != 0.
+  The `beq` branch at 0xd9563d8 targets 0xd956070, is taken when v1(=[a0+32008]:1) == 0, and falls through when v1(=[a0+32008]:1) != 0.
+  The `bne` branch at 0xd9563e4 targets 0xd956070, is taken when a1(=[a0+31324]:1) != 0, and falls through when a1(=[a0+31324]:1) == 0.
+  The `beq` branch at 0xd956408 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd956418 targets 0xd95643c, is taken when a3(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a3(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd956428 targets 0xd95660c, is taken when a4(=[[[a0+32060]+4]+40]) == a5(=0x10), and falls through when a4(=[[[a0+32060]+4]+40]) != a5(=0x10).
+  The `beq` branch at 0xd956434 targets 0xd95660c, is taken when a6(=[[[a0+32060]+4]+44]) == 0, and falls through when a6(=[[[a0+32060]+4]+44]) != 0.
+  The `beq` branch at 0xd95643c targets 0xd9561e0 and is always taken.
+  The `beq` branch at 0xd95644c targets 0xd955e9c and is always taken.
+  The `beq` branch at 0xd956468 targets 0xd955e80 and is always taken.
+  The `beq` branch at 0xd956474 targets 0xd95648c, is taken when t2(=[0xda4b93c]) == 0, and falls through when t2(=[0xda4b93c]) != 0.
+  The `beq` branch at 0xd956494 targets 0xd9564ac, is taken when a1(=[a0+32210]:1) == 0, and falls through when a1(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd9564d4 targets 0xd95622c, is taken when a4(=[a0+32210]:1) == 0, and falls through when a4(=[a0+32210]:1) != 0.
+  The `beq` branch at 0xd9564e0 targets 0xd95622c and is always taken.
+  The `beq` branch at 0xd9564f0 targets 0xd9560e4 and is always taken.
+  The `beq` branch at 0xd956500 targets 0xd9561f0, is taken when t0(=[[[a0+32056]+4]+4]:1) == 0, and falls through when t0(=[[[a0+32056]+4]+4]:1) != 0.
+  The `beq` branch at 0xd956510 targets 0xd956524, is taken when t1(=[[[a0+32056]+4]+40]) == t2(=0x10), and falls through when t1(=[[[a0+32056]+4]+40]) != t2(=0x10).
+  The `bne` branch at 0xd95651c targets 0xd9561f0, is taken when t3(=[[[a0+32056]+4]+44]) != 0, and falls through when t3(=[[[a0+32056]+4]+44]) == 0.
+  The `beq` branch at 0xd956524 targets 0xd956208 and is always taken.
+  The `bne` branch at 0xd95652c targets 0xd956204, is taken when a1(=[a0+32205]:1) != 0, and falls through when a1(=[a0+32205]:1) == 0.
+  The `bne` branch at 0xd956538 targets 0xd956204, is taken when t8(=[a0+32209]:1) != 0, and falls through when t8(=[a0+32209]:1) == 0.
+  The `bne` branch at 0xd956548 targets 0xd9561fc, is taken when (t9(?) & 0x18) != 0, and falls through when (t9(?) & 0x18) == 0.
+  The `beq` branch at 0xd956550 targets 0xd95655c, is taken when v0(=[[a0+32056]]) == a0(=0x4), and falls through when v0(=[[a0+32056]]) != a0(=0x4).
+  The `bne` branch at 0xd956558 targets 0xd9561fc, is taken when v0(=[[a0+32056]]) != ra(=0x5), and falls through when v0(=[[a0+32056]]) == ra(=0x5).
+  The `beq` branch at 0xd956560 targets 0xd956208 and is always taken.
+  The `bne` branch at 0xd95656c targets 0xd956204, is taken when v0(=[a0+32209]:1) != 0, and falls through when v0(=[a0+32209]:1) == 0.
+  The `beq` branch at 0xd956578 targets 0xd956208 and is always taken.
+  The `beq` branch at 0xd956580 targets 0xd95605c and is always taken.
+  The `beq` branch at 0xd956588 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd956590 targets 0xd9562f4 and is always taken.
+  The `beq` branch at 0xd956598 targets 0xd95605c and is always taken.
+  The `beq` branch at 0xd9565a0 targets 0xd9562f4 and is always taken.
+  The `beq` branch at 0xd9565a8 targets 0xd9563d4 and is always taken.
+  The `beq` branch at 0xd9565b8 targets 0xd9566b8, is taken when a4(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a4(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9565c4 targets 0xd956630, is taken when a6(=[[[a0+32060]+4]+40]) == t1(=0x10), and falls through when a6(=[[[a0+32060]+4]+40]) != t1(=0x10).
+  The `beq` branch at 0xd9565d0 targets 0xd956630, is taken when a7(=[[[a0+32060]+4]+44]) == 0, and falls through when a7(=[[[a0+32060]+4]+44]) != 0.
+  The `bne` branch at 0xd9565d8 targets 0xd956070, is taken when a1(=[[a0+32060]]) != a0(=0x4), and falls through when a1(=[[a0+32060]]) == a0(=0x4).
+  The `beq` branch at 0xd9565e8 targets 0xd9566b8, is taken when a5(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a5(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9565f4 targets 0xd956718, is taken when a2(=[[[a0+32060]+4]+40]) == t1(=0x10), and falls through when a2(=[[[a0+32060]+4]+40]) != t1(=0x10).
+  The `beq` branch at 0xd9565fc targets 0xd9566c8, is taken when a1(=[[a0+32060]]) == a0(=0x4), and falls through when a1(=[[a0+32060]]) != a0(=0x4).
+  The `beq` branch at 0xd956604 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd95660c targets 0xd9561e0 and is always taken.
+  The `beq` branch at 0xd956628 targets 0xd9563d4 and is always taken.
+  The `beq` branch at 0xd956638 targets 0xd9566e8, is taken when t2(=[[a0+32056]]) == a0(=0x4), and falls through when t2(=[[a0+32056]]) != a0(=0x4).
+  The `bne` branch at 0xd956640 targets 0xd9565d8, is taken when s1(=a5) != t3(=0x1908), and falls through when s1(=a5) == t3(=0x1908).
+  The `beq` branch at 0xd95664c targets 0xd9567cc, is taken when t8(=[a0+32197]:1) == 0, and falls through when t8(=[a0+32197]:1) != 0.
+  The `beq` branch at 0xd956658 targets 0xd956668, is taken when t9(=[a0+32232]) == 0, and falls through when t9(=[a0+32232]) != 0.
+  The `beq` branch at 0xd956660 targets 0xd956828, is taken when a3(=[a0+32228]) == 0, and falls through when a3(=[a0+32228]) != 0.
+  The `beq` branch at 0xd956674 targets 0xd956820, is taken when ra(=[[[a0+32056]+4]+44]) == t1(=0x10), and falls through when ra(=[[[a0+32056]+4]+44]) != t1(=0x10).
+  The `beq` branch at 0xd9566b0 targets 0xd956070 and is always taken.
+  The `bne` branch at 0xd9566b8 targets 0xd956070, is taken when a1(=[[a0+32060]]) != a0(=0x4), and falls through when a1(=[[a0+32060]]) == a0(=0x4).
+  The `beq` branch at 0xd9566c8 targets 0xd9567ac, is taken when a5(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a5(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9566d4 targets 0xd9567b8, is taken when a2(=[[[a0+32060]+4]+40]) == t1(=0x10), and falls through when a2(=[[[a0+32060]+4]+40]) != t1(=0x10).
+  The `beq` branch at 0xd9566e0 targets 0xd955e48 and is always taken.
+  The `beq` branch at 0xd9566f0 targets 0xd956640, is taken when a7(=[[[a0+32056]+4]+4]:1) == 0, and falls through when a7(=[[[a0+32056]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9566fc targets 0xd9565d8, is taken when t0(=[[[a0+32056]+4]+40]) == t1(=0x10), and falls through when t0(=[[[a0+32056]+4]+40]) != t1(=0x10).
+  The `bne` branch at 0xd956708 targets 0xd956640, is taken when t2(=[[[a0+32056]+4]+44]) != 0, and falls through when t2(=[[[a0+32056]+4]+44]) == 0.
+  The `beq` branch at 0xd956710 targets 0xd9565d8 and is always taken.
+  The `bne` branch at 0xd95671c targets 0xd9565fc, is taken when t2(=[[[a0+32060]+4]+44]) != 0, and falls through when t2(=[[[a0+32060]+4]+44]) == 0.
+  The `bne` branch at 0xd95672c targets 0xd9565fc, is taken when t3(=[[a0+32056]]) != a0(=0x4), and falls through when t3(=[[a0+32056]]) == a0(=0x4).
+  The `beq` branch at 0xd95673c targets 0xd9565fc, is taken when t8(=[[[a0+32056]+4]+4]:1) == 0, and falls through when t8(=[[[a0+32056]+4]+4]:1) != 0.
+  The `bne` branch at 0xd956748 targets 0xd9565fc, is taken when t9(=[[[a0+32056]+4]+40]) != t1(=0x10), and falls through when t9(=[[[a0+32056]+4]+40]) == t1(=0x10).
+  The `bne` branch at 0xd956754 targets 0xd9565fc, is taken when ra(=[[[a0+32056]+4]+44]) != 0, and falls through when ra(=[[[a0+32056]+4]+44]) == 0.
+  The `beq` branch at 0xd95675c targets 0xd9568c8, is taken when a1(=[[a0+32060]]) == a0(=0x4), and falls through when a1(=[[a0+32060]]) != a0(=0x4).
+  The `beq` branch at 0xd956790 targets 0xd956070 and is always taken.
+  The `beq` branch at 0xd9567a4 targets 0xd9563a4 and is always taken.
+  The `beq` branch at 0xd9567b0 targets 0xd955e48 and is always taken.
+  The `beq` branch at 0xd9567bc targets 0xd95687c, is taken when t2(=[[[a0+32060]+4]+44]) == t1(=0x10), and falls through when t2(=[[[a0+32060]+4]+44]) != t1(=0x10).
+  The `beq` branch at 0xd9567c4 targets 0xd955e48 and is always taken.
+  The `beq` branch at 0xd9567d4 targets 0xd9568b8, is taken when v1(=[[[a0+32056]+4]+44]) == t1(=0x10), and falls through when v1(=[[[a0+32056]+4]+44]) != t1(=0x10).
+  The `beq` branch at 0xd956818 targets 0xd955e48 and is always taken.
+  The `beq` branch at 0xd956820 targets 0xd956694 and is always taken.
+  The `beq` branch at 0xd956830 targets 0xd9568c0, is taken when t0(=[[[a0+32056]+4]+44]) == t1(=0x10), and falls through when t0(=[[[a0+32056]+4]+44]) != t1(=0x10).
+  The `beq` branch at 0xd956874 targets 0xd955e48 and is always taken.
+  The `bne` branch at 0xd956880 targets 0xd955e48, is taken when ra(=[[a0+32056]]) != a0(=0x4), and falls through when ra(=[[a0+32056]]) == a0(=0x4).
+  The `beq` branch at 0xd956890 targets 0xd955e48, is taken when at(=[[[a0+32056]+4]+4]:1) == 0, and falls through when at(=[[[a0+32056]+4]+4]:1) != 0.
+  The `bne` branch at 0xd95689c targets 0xd955e48, is taken when v1(=[[[a0+32056]+4]+40]) != t1(=0x10), and falls through when v1(=[[[a0+32056]+4]+40]) == t1(=0x10).
+  The `bne` branch at 0xd9568a8 targets 0xd955e48, is taken when a7(=[[[a0+32056]+4]+44]) != t1(=0x10), and falls through when a7(=[[[a0+32056]+4]+44]) == t1(=0x10).
+  The `beq` branch at 0xd9568b0 targets 0xd95675c and is always taken.
+  The `beq` branch at 0xd9568b8 targets 0xd9567f4 and is always taken.
+  The `beq` branch at 0xd9568c0 targets 0xd956850 and is always taken.
+  The `beq` branch at 0xd9568c8 targets 0xd956764, is taken when a5(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a5(=[[[a0+32060]+4]+4]:1) != 0.
+  The `bne` branch at 0xd9568d0 targets 0xd956764, is taken when a2(=[[[a0+32060]+4]+40]) != t1(=0x10), and falls through when a2(=[[[a0+32060]+4]+40]) == t1(=0x10).
+  The `bne` branch at 0xd9568d8 targets 0xd956760, is taken when t2(=[[[a0+32060]+4]+44]) != 0, and falls through when t2(=[[[a0+32060]+4]+44]) == 0.
+  The `beq` branch at 0xd9568fc targets 0xd956780 and is always taken.
+  The return at 0xd955f70 has v0 = one of ?, [a0+32304].
+
+- `__GL_CRM_SCALE_PIXEL_SPAN` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd95bf00 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd95bf00-0xd95c338 (1080 bytes).
+  It occupies 1080 bytes.
+  50 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd95bf30, `lw` at 0xd95bf3c, `lw` at 0xd95bf44.
+  13 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd95bf40, `sw` at 0xd95bf54, `sw` at 0xd95bf68.
+  11 such `lbu` accesses load 1 byte from ?, including `lbu` at 0xd95c0a8, `lbu` at 0xd95c0b8, `lbu` at 0xd95c0c8.
+  11 such `sb` accesses store 1 byte to ?, including `sb` at 0xd95c0ac, `sb` at 0xd95c0bc, `sb` at 0xd95c0cc.
+  13 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd95c1cc, `lhu` at 0xd95c1e0, `lhu` at 0xd95c1f4.
+  13 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd95c1d0, `sh` at 0xd95c1e4, `sh` at 0xd95c1f8.
+  The `beq` branch at 0xd95bf04 targets 0xd95c098, is taken when a3 == at(=0x1), and falls through when a3 != at(=0x1).
+  The `beq` branch at 0xd95bf10 targets 0xd95c1b8, is taken when a3 == v0(=0x2), and falls through when a3 != v0(=0x2).
+  The `bne` branch at 0xd95bf1c targets 0xd95c090, is taken when a3 != v1(=0x4), and falls through when a3 == v1(=0x4).
+  The `blez` branch at 0xd95bf24 targets 0xd95bfe8, is taken when a3(?) <= 0 (signed), and falls through when a3(?) > 0 (signed).
+  The `bgtz` branch at 0xd95bfdc targets 0xd95bf30, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The `beq` branch at 0xd95bff0 targets 0xd95c090, is taken when a4(?) == a3(=-0x1), and falls through when a4(?) != a3(=-0x1).
+  The `beq` branch at 0xd95bff8 targets 0xd95c028, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd95c020 targets 0xd95c000, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd95c028 targets 0xd95c090, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bne` branch at 0xd95c088 targets 0xd95c030, is taken when a4(?) != a3(=-0x1), and falls through when a4(?) == a3(=-0x1).
+  The `blez` branch at 0xd95c098 targets 0xd95c134, is taken when a7(?) <= 0 (signed), and falls through when a7(?) > 0 (signed).
+  The `bgtz` branch at 0xd95c12c targets 0xd95c0a0, is taken when t1(?) > 0 (signed), and falls through when t1(?) <= 0 (signed).
+  The `beq` branch at 0xd95c140 targets 0xd95c090, is taken when a4(?) == a3(=-0x1), and falls through when a4(?) != a3(=-0x1).
+  The `beq` branch at 0xd95c148 targets 0xd95c16c, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd95c16c targets 0xd95c090, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd95c1a8 targets 0xd95c180, is taken when a4(?) != a3(=-0x1), and falls through when a4(?) == a3(=-0x1).
+  The `beq` branch at 0xd95c1b0 targets 0xd95c090 and is always taken.
+  The `blez` branch at 0xd95c1b8 targets 0xd95c278, is taken when t2(?) <= 0 (signed), and falls through when t2(?) > 0 (signed).
+  The `bgtz` branch at 0xd95c26c targets 0xd95c1c0, is taken when t8(?) > 0 (signed), and falls through when t8(?) <= 0 (signed).
+  The `beq` branch at 0xd95c284 targets 0xd95c090, is taken when a4(?) == a3(=-0x1), and falls through when a4(?) != a3(=-0x1).
+  The `beq` branch at 0xd95c28c targets 0xd95c2bc, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd95c2b4 targets 0xd95c294, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd95c2bc targets 0xd95c090, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `bne` branch at 0xd95c328 targets 0xd95c2d0, is taken when a4(?) != a3(=-0x1), and falls through when a4(?) == a3(=-0x1).
+  The `beq` branch at 0xd95c330 targets 0xd95c090 and is always taken.
+  The return at 0xd95c090 has v0 = one of 0x2, ?.
+
+- `__glCrmSpanRenderRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd963f90 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd963f90-0xd964338 (936 bytes).
+  It occupies 936 bytes.
+  The `lbu` at 0xd963fa8 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lwc1` at 0xd963fec loads 4 bytes from a1 (arg1 at entry) +0xa4.
+  The `lwc1` at 0xd963ff0 loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lw` at 0xd963ffc loads 4 bytes from a1 (arg1 at entry) +0xec.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xd0, including `lw` at 0xd964000, `lw` at 0xd9641e8.
+  The `lw` at 0xd96401c loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x138, including `lw` at 0xd964020, `lw` at 0xd9640f8.
+  10 such `lh` accesses load 2 bytes from ?, including `lh` at 0xd964044, `lh` at 0xd964070, `lh` at 0xd964074.
+  The `lw` at 0xd9640d8 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  9 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd96410c, `sw` at 0xd964120, `sw` at 0xd964124.
+  4 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd964158, `lwc1` at 0xd96415c, `lwc1` at 0xd964168.
+  The `lw` at 0xd9641e0 loads 4 bytes from a1 (arg1 at entry) +0xcc.
+  The `lw` at 0xd964218 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd964224 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd96422c stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd96423c, `sw` at 0xd9642c4.
+  The `lw` at 0xd964244 loads 4 bytes from a0 (arg0 at entry) +0x2df0.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd964250, `lbu` at 0xd964298.
+  The `sw` at 0xd96425c stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd964270 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd9642dc stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  The `lw` at 0xd9642e0 loads 4 bytes from a1 (arg1 at entry) +0xdc.
+  The `sw` at 0xd9642f0 stores 4 bytes to a1 (arg1 at entry) +0xdc.
+  The `bgezall` at 0xd963fdc calls crmSpanDoubleStore [0xd963db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0xd963f90.
+  The `jalr` at 0xd9640e4 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd964284 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-608, a2=?, a3=?.
+  The `beq` branch at 0xd963fc8 targets 0xd963fec, is taken when at(=[a0+30652]:1) == 0, and falls through when at(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd963fe4 targets 0xd964300 and is always taken.
+  The `blez` branch at 0xd964018 targets 0xd964300, is taken when s4(?) <= 0 (signed), and falls through when s4(?) > 0 (signed).
+  The `blez` branch at 0xd96402c targets 0xd964328, is taken when s2(=[a1+184]) <= 0 (signed), and falls through when s2(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd96403c targets 0xd964060, is taken when (s2(=[a1+184]) & 0x7) == 0, and falls through when (s2(=[a1+184]) & 0x7) != 0.
+  The `bne` branch at 0xd964058 targets 0xd964044, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd964064 targets 0xd9640c4, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd9640b8 targets 0xd964070, is taken when s2(=[a1+184]) != s0(?), and falls through when s2(=[a1+184]) == s0(?).
+  The `blez` branch at 0xd9640f4 targets 0xd9641e0, is taken when s2(=[a1+184]) <= 0 (signed), and falls through when s2(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd9640fc targets 0xd964154 and is always taken.
+  The `bne` branch at 0xd964110 targets 0xd964104, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `beq` branch at 0xd964118 targets 0xd96414c, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bgtz` branch at 0xd964144 targets 0xd964120, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The `beq` branch at 0xd96414c targets 0xd9641e0, is taken when s2(=[a1+184]) == s0(?), and falls through when s2(=[a1+184]) != s0(?).
+  The `blez` branch at 0xd9641c4 targets 0xd96414c, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `bne` branch at 0xd9641d0 targets 0xd964108, is taken when (t1(?) & 0x7) != 0, and falls through when (t1(?) & 0x7) == 0.
+  The `beq` branch at 0xd9641d8 targets 0xd964118 and is always taken.
+  The `bne` branch at 0xd9642ac targets 0xd964280, is taken when s0(?) < s4(?) (signed), and falls through when s0(?) >= s4(?) (signed).
+  The `beq` branch at 0xd964330 targets 0xd9640d8 and is always taken.
+  The return at 0xd9642f8 has v0 = ret(crmDrawPixelsXfer).
+  The return at 0xd964320 has v0 = one of ret(crmSpanDoubleStore), ?.
+
+- `__glCrmSpanRenderRGBA2` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd964340 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd964340-0xd964660 (800 bytes).
+  It occupies 800 bytes.
+  The `lbu` at 0xd964358 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lwc1` at 0xd964398 loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lwc1` at 0xd96439c loads 4 bytes from a1 (arg1 at entry) +0xa4.
+  The `lw` at 0xd9643a8 loads 4 bytes from a1 (arg1 at entry) +0xec.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xd0, including `lw` at 0xd9643ac, `lw` at 0xd964530.
+  The `lw` at 0xd9643d0 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lw` at 0xd9643d4 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  The `lwc1` at 0xd964408 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xd96440c loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xd964410 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xd964414 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `sw` at 0xd964458 stores 4 bytes to ret(?) +0x0.
+  8 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd964470, `lwc1` at 0xd964474, `lwc1` at 0xd964478.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9644b8, `sw` at 0xd964510.
+  The `lw` at 0xd964528 loads 4 bytes from a1 (arg1 at entry) +0xcc.
+  The `lw` at 0xd96455c loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd96456c stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd964574 stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd964584, `sw` at 0xd9645fc.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd964590, `lbu` at 0xd9645d8.
+  The `lw` at 0xd96459c loads 4 bytes from a0 (arg0 at entry) +0x2df0.
+  The `sw` at 0xd9645a4 stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd9645b8 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd964618 stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  The `lw` at 0xd96461c loads 4 bytes from a1 (arg1 at entry) +0xdc.
+  The `sw` at 0xd96462c stores 4 bytes to a1 (arg1 at entry) +0xdc.
+  The `bgezall` at 0xd964388 calls crmSpanDoubleStore [0xd963db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0xd964340.
+  The `jalr` at 0xd9643dc calls (unknown callee) with a0=a0 at entry (arg0), a1=([a1+184] << 0x2), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9645c4 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-608, a2=?, a3=?.
+  The `beq` branch at 0xd964378 targets 0xd964398, is taken when at(=[a0+30652]:1) == 0, and falls through when at(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd964390 targets 0xd964640 and is always taken.
+  The `blez` branch at 0xd9643cc targets 0xd96463c, is taken when s3(?) <= 0 (signed), and falls through when s3(?) > 0 (signed).
+  The `blez` branch at 0xd9643f4 targets 0xd964520, is taken when s7(=[a1+184]) <= 0 (signed), and falls through when s7(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd964400 targets 0xd96445c, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xd964460 targets 0xd964514, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `bne` branch at 0xd96450c targets 0xd964470, is taken when a0(?) != a5(?), and falls through when a0(?) == a5(?).
+  The `bne` branch at 0xd9645ec targets 0xd9645c0, is taken when s1(?) < s3(?) (signed), and falls through when s1(?) >= s3(?) (signed).
+  The return at 0xd964634 has v0 = ret(crmDrawPixelsXfer).
+  The return at 0xd964658 has v0 = one of ret(crmSpanDoubleStore), a2.
+
+- `__glCrmSpanRenderCI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd964660 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd964660-0xd9649c8 (872 bytes).
+  It occupies 872 bytes.
+  The `lbu` at 0xd964678 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lwc1` at 0xd9646bc loads 4 bytes from a1 (arg1 at entry) +0xa4.
+  The `lwc1` at 0xd9646c0 loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lw` at 0xd9646cc loads 4 bytes from a1 (arg1 at entry) +0xec.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xd0, including `lw` at 0xd9646d0, `lw` at 0xd964880.
+  The `lw` at 0xd9646e8 loads 4 bytes from a0 (arg0 at entry) +0x7810.
+  The `lw` at 0xd9646f0 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x138, including `lw` at 0xd9646f4, `lw` at 0xd9647c8.
+  10 such `lh` accesses load 2 bytes from ?, including `lh` at 0xd964718, `lh` at 0xd964740, `lh` at 0xd964744.
+  The `lw` at 0xd9647a8 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  9 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd9647dc, `sh` at 0xd9647f0, `sh` at 0xd9647f4.
+  The `lwc1` at 0xd964824 loads 4 bytes from ?.
+  The `lw` at 0xd964878 loads 4 bytes from a1 (arg1 at entry) +0xcc.
+  The `lw` at 0xd9648b0 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd9648b8 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd9648c0 stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd9648d0, `sw` at 0xd964954.
+  The `lw` at 0xd9648d8 loads 4 bytes from a0 (arg0 at entry) +0x2df0.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd9648e4, `lbu` at 0xd96492c.
+  The `sw` at 0xd9648f0 stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd964904 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd96496c stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  The `lw` at 0xd964970 loads 4 bytes from a1 (arg1 at entry) +0xdc.
+  The `sw` at 0xd964980 stores 4 bytes to a1 (arg1 at entry) +0xdc.
+  The `bgezall` at 0xd9646ac calls crmSpanDoubleStore [0xd963db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0xd964660.
+  The `jalr` at 0xd9647b4 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd964918 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-608, a2=?, a3=?.
+  The `beq` branch at 0xd964698 targets 0xd9646bc, is taken when at(=[a0+30652]:1) == 0, and falls through when at(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd9646b4 targets 0xd964990 and is always taken.
+  The `blez` branch at 0xd9646ec targets 0xd964990, is taken when s4(?) <= 0 (signed), and falls through when s4(?) > 0 (signed).
+  The `blez` branch at 0xd964700 targets 0xd9649b8, is taken when s2(=[a1+184]) <= 0 (signed), and falls through when s2(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd964710 targets 0xd964734, is taken when (s2(=[a1+184]) & 0x7) == 0, and falls through when (s2(=[a1+184]) & 0x7) != 0.
+  The `bne` branch at 0xd96472c targets 0xd964718, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd964738 targets 0xd964794, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd964788 targets 0xd964740, is taken when s2(=[a1+184]) != s0(?), and falls through when s2(=[a1+184]) == s0(?).
+  The `blez` branch at 0xd9647c4 targets 0xd964878, is taken when s2(=[a1+184]) <= 0 (signed), and falls through when s2(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd9647cc targets 0xd964824 and is always taken.
+  The `bne` branch at 0xd9647e0 targets 0xd9647d4, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `beq` branch at 0xd9647e8 targets 0xd96481c, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bgtz` branch at 0xd964814 targets 0xd9647f0, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The `beq` branch at 0xd96481c targets 0xd964878, is taken when s2(=[a1+184]) == s0(?), and falls through when s2(=[a1+184]) != s0(?).
+  The `blez` branch at 0xd964858 targets 0xd96481c, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `bne` branch at 0xd964868 targets 0xd9647d8, is taken when (t1(?) & 0x7) != 0, and falls through when (t1(?) & 0x7) == 0.
+  The `beq` branch at 0xd964870 targets 0xd9647e8 and is always taken.
+  The `bne` branch at 0xd964940 targets 0xd964910, is taken when s0(?) < s4(?) (signed), and falls through when s0(?) >= s4(?) (signed).
+  The `beq` branch at 0xd9649c0 targets 0xd9647a8 and is always taken.
+  The return at 0xd964988 has v0 = one of 0x1, 0x2.
+  The return at 0xd9649b0 has v0 = one of ret(crmSpanDoubleStore), ?.
+
+- `__glCrmSpanRenderCI2` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9649d0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9649d0-0xd964c74 (676 bytes).
+  It occupies 676 bytes.
+  The `lbu` at 0xd9649ec loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lwc1` at 0xd964a2c loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lwc1` at 0xd964a30 loads 4 bytes from a1 (arg1 at entry) +0xa4.
+  The `lw` at 0xd964a3c loads 4 bytes from a1 (arg1 at entry) +0xec.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xd0, including `lw` at 0xd964a40, `lw` at 0xd964b44.
+  The `lw` at 0xd964a4c loads 4 bytes from a0 (arg0 at entry) +0x7810.
+  The `lw` at 0xd964a68 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lw` at 0xd964a6c loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  5 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd964a9c, `lwc1` at 0xd964ad0, `lwc1` at 0xd964ae4.
+  5 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd964abc, `sh` at 0xd964ae0, `sh` at 0xd964af4.
+  The `lw` at 0xd964b3c loads 4 bytes from a1 (arg1 at entry) +0xcc.
+  The `lw` at 0xd964b70 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd964b78 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd964b80 stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd964b90, `sw` at 0xd964c0c.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd964b9c, `lbu` at 0xd964bec.
+  The `lw` at 0xd964ba8 loads 4 bytes from a0 (arg0 at entry) +0x2df0.
+  The `sw` at 0xd964bb0 stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd964bc4 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `lw` at 0xd964c24 loads 4 bytes from a1 (arg1 at entry) +0xdc.
+  The `sw` at 0xd964c2c stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  The `sw` at 0xd964c3c stores 4 bytes to a1 (arg1 at entry) +0xdc.
+  The `bgezall` at 0xd964a1c calls crmSpanDoubleStore [0xd963db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0xd9649d0.
+  The `jalr` at 0xd964a74 calls (unknown callee) with a0=a0 at entry (arg0), a1=([a1+184] + [a1+184]), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd964bd8 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-608, a2=?, a3=?.
+  The `beq` branch at 0xd964a0c targets 0xd964a2c, is taken when at(=[a0+30652]:1) == 0, and falls through when at(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd964a24 targets 0xd964c50 and is always taken.
+  The `blez` branch at 0xd964a64 targets 0xd964c4c, is taken when s3(?) <= 0 (signed), and falls through when s3(?) > 0 (signed).
+  The `blez` branch at 0xd964a88 targets 0xd964b34, is taken when s7(=[a1+184]) <= 0 (signed), and falls through when s7(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd964a94 targets 0xd964ac4, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd964ab8 targets 0xd964a9c, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd964ac4 targets 0xd964b2c, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `bne` branch at 0xd964b24 targets 0xd964ad0, is taken when a0(?) != a5(?), and falls through when a0(?) == a5(?).
+  The `bne` branch at 0xd964c00 targets 0xd964bd0, is taken when s1(?) < s3(?) (signed), and falls through when s1(?) >= s3(?) (signed).
+  The return at 0xd964c44 has v0 = ret(crmDrawPixelsXfer).
+  The return at 0xd964c6c has v0 = one of ret(crmSpanDoubleStore), a2.
+
+- `__glCrmSpanRenderStencil` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9652b0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9652b0-0xd96568c (988 bytes).
+  It occupies 988 bytes.
+  The `lbu` at 0xd9652c8 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lwc1` at 0xd96530c loads 4 bytes from a1 (arg1 at entry) +0xa4.
+  The `lwc1` at 0xd965310 loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lw` at 0xd96531c loads 4 bytes from a1 (arg1 at entry) +0xec.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xd0, including `lw` at 0xd965320, `lw` at 0xd965500.
+  The `lw` at 0xd96532c loads 4 bytes from a0 (arg0 at entry) +0xcb0.
+  The `lw` at 0xd965344 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lh` at 0xd965350 loads 2 bytes from a0 (arg0 at entry) +0x68a.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x138, including `lw` at 0xd96535c, `lw` at 0xd965440.
+  10 such `lh` accesses load 2 bytes from ?, including `lh` at 0xd965380, `lh` at 0xd9653b0, `lh` at 0xd9653b4.
+  The `lw` at 0xd965418 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  9 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd965458, `sw` at 0xd965470, `sw` at 0xd965474.
+  The `lwc1` at 0xd9654a4 loads 4 bytes from ?.
+  The `lw` at 0xd9654f8 loads 4 bytes from a1 (arg1 at entry) +0xcc.
+  The `lbu` at 0xd965528 loads 1 byte from a0 (arg0 at entry) +0x7dca.
+  The `lw` at 0xd96552c loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dca, including `sb` at 0xd965534, `sb` at 0xd9655f0.
+  The `sw` at 0xd965540 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd965548, `sb` at 0xd9655e4.
+  The `sw` at 0xd965560 stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd965570, `lbu` at 0xd9655ac.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd965578, `sw` at 0xd9655e8.
+  The `sw` at 0xd96558c stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd9655f8 stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xdc, including `lw` at 0xd9655fc, `lw` at 0xd965660.
+  2 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0xdc, including `sw` at 0xd96560c, `sw` at 0xd96566c.
+  The `swc1` at 0xd965644 stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  The `bgezall` at 0xd9652fc calls crmSpanDoubleStore [0xd963db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0xd9652b0.
+  The `jalr` at 0xd965428 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd965598 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-624, a2=?, a3=?.
+  The `beq` branch at 0xd9652e8 targets 0xd96530c, is taken when at(=[a0+30652]:1) == 0, and falls through when at(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd965304 targets 0xd96561c and is always taken.
+  The `blez` branch at 0xd965348 targets 0xd96561c, is taken when s4(?) <= 0 (signed), and falls through when s4(?) > 0 (signed).
+  The `beq` branch at 0xd965354 targets 0xd965644, is taken when t8(=[a0+1674]:2) == 0, and falls through when t8(=[a0+1674]:2) != 0.
+  The `blez` branch at 0xd965368 targets 0xd96567c, is taken when s2(=[a1+184]) <= 0 (signed), and falls through when s2(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd965378 targets 0xd96539c, is taken when (s2(=[a1+184]) & 0x7) == 0, and falls through when (s2(=[a1+184]) & 0x7) != 0.
+  The `bne` branch at 0xd965394 targets 0xd965380, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd9653a0 targets 0xd965404, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd9653f8 targets 0xd9653b0, is taken when s2(=[a1+184]) != s0(?), and falls through when s2(=[a1+184]) == s0(?).
+  The `blez` branch at 0xd96543c targets 0xd9654f8, is taken when s2(=[a1+184]) <= 0 (signed), and falls through when s2(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd965444 targets 0xd9654a4 and is always taken.
+  The `bne` branch at 0xd96545c targets 0xd965450, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `beq` branch at 0xd965464 targets 0xd96549c, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bgtz` branch at 0xd965494 targets 0xd965470, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The `beq` branch at 0xd96549c targets 0xd9654f8, is taken when s2(=[a1+184]) == s0(?), and falls through when s2(=[a1+184]) != s0(?).
+  The `blez` branch at 0xd9654d0 targets 0xd96549c, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `bne` branch at 0xd9654e8 targets 0xd965450, is taken when (t1(?) & 0x7) != 0, and falls through when (t1(?) & 0x7) == 0.
+  The `beq` branch at 0xd9654f0 targets 0xd965464 and is always taken.
+  The `bne` branch at 0xd9655c0 targets 0xd965590, is taken when s0(?) < s4(?) (signed), and falls through when s0(?) >= s4(?) (signed).
+  The `beq` branch at 0xd965684 targets 0xd965418 and is always taken.
+  The return at 0xd965614 has v0 = ret(crmDrawPixelsXfer).
+  The return at 0xd96563c has v0 = one of ret(crmSpanDoubleStore), ?.
+  The return at 0xd965674 has v0 = ?.
+  The instructions from 0xd96544c to 0xd96544c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmSpanRenderStencil2` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd965690 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd965690-0xd965984 (756 bytes).
+  It occupies 756 bytes.
+  The `lbu` at 0xd9656b0 loads 1 byte from a0 (arg0 at entry) +0x77bc.
+  The `lwc1` at 0xd9656f4 loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lwc1` at 0xd9656f8 loads 4 bytes from a1 (arg1 at entry) +0xa4.
+  The `lw` at 0xd965704 loads 4 bytes from a1 (arg1 at entry) +0xec.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xd0, including `lw` at 0xd965708, `lw` at 0xd965830.
+  The `lw` at 0xd965714 loads 4 bytes from a0 (arg0 at entry) +0xcb0.
+  The `lw` at 0xd965730 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lh` at 0xd965734 loads 2 bytes from a0 (arg0 at entry) +0x68a.
+  The `lw` at 0xd965744 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  5 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd965780, `lwc1` at 0xd9657b0, `lwc1` at 0xd9657c8.
+  5 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9657a4, `sw` at 0xd9657c4, `sw` at 0xd9657dc.
+  The `lw` at 0xd965828 loads 4 bytes from a1 (arg1 at entry) +0xcc.
+  The `lbu` at 0xd965854 loads 1 byte from a0 (arg0 at entry) +0x7dca.
+  The `lw` at 0xd965858 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dca, including `sb` at 0xd965860, `sb` at 0xd96591c.
+  The `sw` at 0xd96586c stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd965874, `sb` at 0xd965910.
+  The `sw` at 0xd96588c stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd96589c, `lbu` at 0xd9658dc.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd9658a4, `sw` at 0xd965914.
+  The `sw` at 0xd9658b8 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd965924 stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xdc, including `lw` at 0xd965928, `lw` at 0xd965970.
+  2 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0xdc, including `sw` at 0xd965938, `sw` at 0xd965980.
+  The `swc1` at 0xd965974 stores 4 bytes to a1 (arg1 at entry) +0xd0.
+  The `bgezall` at 0xd9656e4 calls crmSpanDoubleStore [0xd963db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0xd965690.
+  The `jalr` at 0xd965754 calls (unknown callee) with a0=a0 at entry (arg0), a1=([a1+184] << 0x2), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9658c8 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-624, a2=?, a3=?.
+  The `beq` branch at 0xd9656d0 targets 0xd9656f4, is taken when at(=[a0+30652]:1) == 0, and falls through when at(=[a0+30652]:1) != 0.
+  The `beq` branch at 0xd9656ec targets 0xd965948 and is always taken.
+  The `blez` branch at 0xd96572c targets 0xd965948, is taken when s3(?) <= 0 (signed), and falls through when s3(?) > 0 (signed).
+  The `beq` branch at 0xd96573c targets 0xd965970, is taken when t8(=[a0+1674]:2) == 0, and falls through when t8(=[a0+1674]:2) != 0.
+  The `blez` branch at 0xd96576c targets 0xd965820, is taken when s7(=[a1+184]) <= 0 (signed), and falls through when s7(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd965778 targets 0xd9657a8, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd9657a0 targets 0xd965780, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd9657a8 targets 0xd96581c, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `bne` branch at 0xd965814 targets 0xd9657b0, is taken when a0(?) != a5(?), and falls through when a0(?) == a5(?).
+  The `bne` branch at 0xd9658f0 targets 0xd9658c0, is taken when s1(?) < s3(?) (signed), and falls through when s1(?) >= s3(?) (signed).
+  The `beq` branch at 0xd96597c targets 0xd965948 and is always taken.
+  The return at 0xd965940 has v0 = ?.
+  The return at 0xd965968 has v0 = one of ret(crmSpanDoubleStore), a2.
+
+- `__glCrmSpanReadColor` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd965990 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd965990-0xd965c14 (644 bytes).
+  It occupies 644 bytes.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x138, including `lw` at 0xd965990, `lw` at 0xd965ad0.
+  The `lbu` at 0xd9659a4 loads 1 byte from a0 (arg0 at entry) +0xc94.
+  The `lw` at 0xd9659c8 loads 4 bytes from a1 (arg1 at entry) +0xb4.
+  11 such `lh` accesses load 2 bytes from ?, including `lh` at 0xd965a00, `lh` at 0xd965a20, `lh` at 0xd965a24.
+  The `lw` at 0xd965a78 loads 4 bytes from a0 (arg0 at entry) +0x0.
+  The `lwc1` at 0xd965a94 loads 4 bytes from a1 (arg1 at entry) +0xc0.
+  The `lwc1` at 0xd965a98 loads 4 bytes from a1 (arg1 at entry) +0xbc.
+  The `lw` at 0xd965a9c loads 4 bytes from a0 (arg0 at entry) +0x7878.
+  The `lw` at 0xd965abc loads 4 bytes from a0 (arg0 at entry) +0x2df4.
+  The `lwc1` at 0xd965ae4 loads 4 bytes from ret(?) +0x0.
+  The `swc1` at 0xd965af0 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lh` at 0xd965af4 loads 2 bytes from [a1+312] +0x0.
+  9 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd965b14, `lwc1` at 0xd965b74, `lwc1` at 0xd965ba4.
+  The `lw` at 0xd965b28 loads 4 bytes from a0 (arg0 at entry) +0xc.
+  8 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd965b80, `swc1` at 0xd965bb0, `swc1` at 0xd965bb8.
+  The `lwc1` at 0xd965bec loads 4 bytes from ret(?) +0x4.
+  The `swc1` at 0xd965bf0 stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xd965bf4 loads 4 bytes from ret(?) +0x8.
+  The `swc1` at 0xd965bf8 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xd965bfc loads 4 bytes from ret(?) +0xc.
+  The `swc1` at 0xd965c04 stores 4 bytes to a2 (arg2 at entry) +0xc.
+  The `jalr` at 0xd965a8c calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd965ac0 calls (unknown callee) with a0=[a0+11764], a1=?, a2=?, a3=ret(?).
+  The `jalr` at 0xd965b3c calls (unknown callee) with a0=a0 at entry (arg0), a1=ret(?), a2=?, a3=?.
+  The `blez` branch at 0xd9659e8 targets 0xd965c08, is taken when s4(=[a1+180]) <= 0 (signed), and falls through when s4(=[a1+180]) > 0 (signed).
+  The `beq` branch at 0xd9659f4 targets 0xd965a14, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bne` branch at 0xd965a0c targets 0xd9659fc, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd965a14 targets 0xd965a70, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd965a64 targets 0xd965a20, is taken when s4(=[a1+180]) != a6(?), and falls through when s4(=[a1+180]) == a6(?).
+  The `blez` branch at 0xd965acc targets 0xd965b18, is taken when s4(=[a1+180]) <= 0 (signed), and falls through when s4(=[a1+180]) > 0 (signed).
+  The `beq` branch at 0xd965adc targets 0xd965b10, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd965aec targets 0xd965bec, is taken when s2(=one of 0x1, 0x4) == s3(=0x4), and falls through when s2(=one of 0x1, 0x4) != s3(=0x4).
+  The `bnel` branch at 0xd965b10 targets 0xd965ba8, is taken when t0(?) != 0, and falls through when t0(?) == 0; its branch-likely delay slot `lwc1 $f4,0(s1)` at 0xd965b14 runs only when taken and is annulled on fall-through.
+  The `beq` branch at 0xd965b7c targets 0xd965bd0, is taken when s2(=one of 0x1, 0x4) == s3(=0x4), and falls through when s2(=one of 0x1, 0x4) != s3(=0x4).
+  The `beq` branch at 0xd965b9c targets 0xd965b18, is taken when s4(=[a1+180]) == a6(?), and falls through when s4(=[a1+180]) != a6(?).
+  The `bne` branch at 0xd965bac targets 0xd965b60, is taken when s2(=one of 0x1, 0x4) != s3(=0x4), and falls through when s2(=one of 0x1, 0x4) == s3(=0x4).
+  The `beq` branch at 0xd965bc8 targets 0xd965b60 and is always taken.
+  The `beq` branch at 0xd965be4 targets 0xd965b84 and is always taken.
+  The `beq` branch at 0xd965c00 targets 0xd965af4 and is always taken.
+  The `beq` branch at 0xd965c0c targets 0xd965a74 and is always taken.
+  The return at 0xd965b54 has v0 = ret(?).
+  The instructions from 0xd965b5c to 0xd965b5c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmSpanReadDepth` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd965c80 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd965c80-0xd965fb4 (820 bytes).
+  It occupies 820 bytes.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x138, including `lw` at 0xd965c80, `lw` at 0xd965de4.
+  The `lw` at 0xd965c98 loads 4 bytes from a1 (arg1 at entry) +0xa8.
+  11 such `lh` accesses load 2 bytes from ?, including `lh` at 0xd965cd8, `lh` at 0xd965d00, `lh` at 0xd965d04.
+  The `lwc1` at 0xd965d54 loads 4 bytes from a1 (arg1 at entry) +0xbc.
+  The `lwc1` at 0xd965d5c loads 4 bytes from a1 (arg1 at entry) +0xc0.
+  The `sw` at 0xd965d80 stores 4 bytes to a0 (arg0 at entry) +0x7e28.
+  The `sw` at 0xd965d84 stores 4 bytes to a0 (arg0 at entry) +0x7e58.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd965d90, `sb` at 0xd965db0.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd965d9c, `sw` at 0xd965da8.
+  The `lw` at 0xd965da0 loads 4 bytes from a0 (arg0 at entry) +0x7a48.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7a4c, including `lw` at 0xd965dc0, `lw` at 0xd965f10, `lw` at 0xd965f84.
+  The `lbu` at 0xd965dc4 loads 1 byte from a0 (arg0 at entry) +0x7a5c.
+  The `lwc1` at 0xd965dc8 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lw` at 0xd965dd0 loads 4 bytes from a0 (arg0 at entry) +0x7a60.
+  The `lh` at 0xd965e20 loads 2 bytes from [a1+312] +0x0.
+  3 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd965e34, `lw` at 0xd965f00, `lw` at 0xd965f74.
+  3 such `ldc1` accesses load 8 bytes from a0 (arg0 at entry) +0x668, including `ldc1` at 0xd965e4c, `ldc1` at 0xd965f1c, `ldc1` at 0xd965f90.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xd965e5c, `swc1` at 0xd965e90.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7a58, including `lw` at 0xd965e60, `lw` at 0xd965eb0, `lw` at 0xd965f30.
+  4 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd965ee4, `swc1` at 0xd965f2c, `swc1` at 0xd965f60.
+  The `jalr` at 0xd965d98 calls crmReadPixelsXfer [0xd958b90] with a0=a0 at entry (arg0), a1=sp-560, a2=?, a3=?.
+  The `blez` branch at 0xd965cb8 targets 0xd965fa4, is taken when s1(=[a1+168]) <= 0 (signed), and falls through when s1(=[a1+168]) > 0 (signed).
+  The `beq` branch at 0xd965ccc targets 0xd965cec, is taken when (s1(=[a1+168]) & 0x7) == 0, and falls through when (s1(=[a1+168]) & 0x7) != 0.
+  The `bne` branch at 0xd965ce4 targets 0xd965cd4, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd965cec targets 0xd965d50, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bne` branch at 0xd965d44 targets 0xd965d00, is taken when s1(=[a1+168]) != a6(?), and falls through when s1(=[a1+168]) == a6(?).
+  The `beq` branch at 0xd965dec targets 0xd965dfc, is taken when at(=[a0+31328]) == 0, and falls through when at(=[a0+31328]) != 0.
+  The `beq` branch at 0xd965df4 targets 0xd965e00, is taken when v1(=[a0+31324]:1) == 0, and falls through when v1(=[a0+31324]:1) != 0.
+  The `blez` branch at 0xd965e00 targets 0xd965ea0, is taken when s1(=[a1+168]) <= 0 (signed), and falls through when s1(=[a1+168]) > 0 (signed).
+  The `beq` branch at 0xd965e18 targets 0xd965e94, is taken when (s1(=[a1+168]) & 0x1) == 0, and falls through when (s1(=[a1+168]) & 0x1) != 0.
+  The `beq` branch at 0xd965e38 targets 0xd965e60, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd965e44 targets 0xd965e60, is taken when t1(=[a0+31308]) == t2(?), and falls through when t1(=[a0+31308]) != t2(?).
+  The `beq` branch at 0xd965e58 targets 0xd965e94 and is always taken.
+  The `bne` branch at 0xd965e94 targets 0xd965fac, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd965ee8 targets 0xd965e9c, is taken when s1(=[a1+168]) == a6(?), and falls through when s1(=[a1+168]) != a6(?).
+  The `beq` branch at 0xd965f04 targets 0xd965f30, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd965f14 targets 0xd965f30, is taken when t2(=[a0+31308]) == t3(?), and falls through when t2(=[a0+31308]) != t3(?).
+  The `beq` branch at 0xd965f28 targets 0xd965f64 and is always taken.
+  The `beq` branch at 0xd965f78 targets 0xd965eb0, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd965f88 targets 0xd965eb0, is taken when a3(=[a0+31308]) == t0(?), and falls through when a3(=[a0+31308]) != t0(?).
+  The `beq` branch at 0xd965f9c targets 0xd965ee8 and is always taken.
+  The `beq` branch at 0xd965fa4 targets 0xd965d54 and is always taken.
+  The `beq` branch at 0xd965fac targets 0xd965ef4 and is always taken.
+  The return at 0xd965ea8 has v0 = ?.
+
+- `__glCrmSpanReadDepth2` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd965fc0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd965fc0-0xd966218 (600 bytes).
+  It occupies 600 bytes.
+  The `lwc1` at 0xd965fcc loads 4 bytes from a1 (arg1 at entry) +0xbc.
+  The `lwc1` at 0xd965fd8 loads 4 bytes from a1 (arg1 at entry) +0xc0.
+  The `lw` at 0xd965fe4 loads 4 bytes from a1 (arg1 at entry) +0xa8.
+  The `sw` at 0xd966008 stores 4 bytes to a0 (arg0 at entry) +0x7e58.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd96601c, `sb` at 0xd966050.
+  The `sw` at 0xd966028 stores 4 bytes to a0 (arg0 at entry) +0x7e28.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd966038, `sw` at 0xd966048.
+  The `lw` at 0xd96603c loads 4 bytes from a0 (arg0 at entry) +0x7a48.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7a4c, including `lw` at 0xd96605c, `lw` at 0xd966180, `lw` at 0xd9661ec.
+  The `lwc1` at 0xd966060 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lw` at 0xd966068 loads 4 bytes from a0 (arg0 at entry) +0x7a60.
+  The `lbu` at 0xd96606c loads 1 byte from a0 (arg0 at entry) +0x7a5c.
+  3 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd9660b0, `lw` at 0xd96617c, `lw` at 0xd9661dc.
+  3 such `ldc1` accesses load 8 bytes from a0 (arg0 at entry) +0x668, including `ldc1` at 0xd9660cc, `ldc1` at 0xd966190, `ldc1` at 0xd9661fc.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xd9660dc, `swc1` at 0xd966114.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7a58, including `lw` at 0xd9660e4, `lw` at 0xd966138, `lw` at 0xd9661a8.
+  4 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd966168, `swc1` at 0xd9661a0, `swc1` at 0xd9661d8.
+  The `jalr` at 0xd966034 calls crmReadPixelsXfer [0xd958b90] with a0=a0 at entry (arg0), a1=sp-544, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `beq` branch at 0xd966080 targets 0xd966090, is taken when a4(=[a0+31328]) == 0, and falls through when a4(=[a0+31328]) != 0.
+  The `beq` branch at 0xd966088 targets 0xd966094, is taken when a6(=[a0+31324]:1) == 0, and falls through when a6(=[a0+31324]:1) != 0.
+  The `blez` branch at 0xd966094 targets 0xd966124, is taken when s1(=[a1+168]) <= 0 (signed), and falls through when s1(=[a1+168]) > 0 (signed).
+  The `beq` branch at 0xd9660a8 targets 0xd96611c, is taken when (s1(=[a1+168]) & 0x1) == 0, and falls through when (s1(=[a1+168]) & 0x1) != 0.
+  The `beq` branch at 0xd9660b4 targets 0xd9660e0, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd9660c0 targets 0xd9660e4, is taken when t0(=[a0+31308]) == t1(?), and falls through when t0(=[a0+31308]) != t1(?).
+  The `beq` branch at 0xd9660d8 targets 0xd966118 and is always taken.
+  The `bne` branch at 0xd96611c targets 0xd966210, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd966170 targets 0xd966124, is taken when s1(=[a1+168]) == a5(?), and falls through when s1(=[a1+168]) != a5(?).
+  The `beq` branch at 0xd966178 targets 0xd9661a4, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd966188 targets 0xd9661a8, is taken when a7(=[a0+31308]) == t0(?), and falls through when a7(=[a0+31308]) != t0(?).
+  The `beq` branch at 0xd96619c targets 0xd9661dc and is always taken.
+  The `beq` branch at 0xd9661e0 targets 0xd966134, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd9661f0 targets 0xd966138, is taken when t9(=[a0+31308]) == at(?), and falls through when t9(=[a0+31308]) != at(?).
+  The `beq` branch at 0xd966208 targets 0xd96616c and is always taken.
+  The `beq` branch at 0xd966210 targets 0xd966178 and is always taken.
+  The return at 0xd96612c has v0 = one of ret(crmReadPixelsXfer), ?.
+
+- `__glCrmSpanReadStencil` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd966220 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd966220-0xd966464 (580 bytes).
+  It occupies 580 bytes.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x138, including `lw` at 0xd966220, `lw` at 0xd966344.
+  The `lw` at 0xd966238 loads 4 bytes from a1 (arg1 at entry) +0xa8.
+  14 such `lh` accesses load 2 bytes from ?, including `lh` at 0xd966278, `lh` at 0xd9662a0, `lh` at 0xd9662a4.
+  The `lwc1` at 0xd9662f0 loads 4 bytes from a1 (arg1 at entry) +0xbc.
+  The `lwc1` at 0xd9662f8 loads 4 bytes from a1 (arg1 at entry) +0xc0.
+  The `sw` at 0xd96631c stores 4 bytes to a0 (arg0 at entry) +0x7e28.
+  The `sw` at 0xd966320 stores 4 bytes to a0 (arg0 at entry) +0x7e58.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd96632c, `sb` at 0xd96633c.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd966338, `sw` at 0xd966340.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd96637c, `lw` at 0xd9663c0, `lw` at 0xd9663e0.
+  5 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd96638c, `swc1` at 0xd9663d0, `swc1` at 0xd9663f0.
+  The `jalr` at 0xd966334 calls crmReadPixelsXfer [0xd958b90] with a0=a0 at entry (arg0), a1=sp-560, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `blez` branch at 0xd966258 targets 0xd96645c, is taken when s0(=[a1+168]) <= 0 (signed), and falls through when s0(=[a1+168]) > 0 (signed).
+  The `beq` branch at 0xd96626c targets 0xd96628c, is taken when (s0(=[a1+168]) & 0x7) == 0, and falls through when (s0(=[a1+168]) & 0x7) != 0.
+  The `bne` branch at 0xd966284 targets 0xd966274, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd96628c targets 0xd9662ec, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bne` branch at 0xd9662e4 targets 0xd9662a0, is taken when s0(=[a1+168]) != a1(?), and falls through when s0(=[a1+168]) == a1(?).
+  The `blez` branch at 0xd96636c targets 0xd966450, is taken when s0(=[a1+168]) <= 0 (signed), and falls through when s0(=[a1+168]) > 0 (signed).
+  The `beq` branch at 0xd966374 targets 0xd9663b0, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `bne` branch at 0xd9663a8 targets 0xd96637c, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xd9663b0 targets 0xd966450, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd966448 targets 0xd9663c0, is taken when s0(=[a1+168]) != a1(?), and falls through when s0(=[a1+168]) == a1(?).
+  The `beq` branch at 0xd96645c targets 0xd9662f0 and is always taken.
+  The return at 0xd966454 has v0 = ret(crmReadPixelsXfer).
+
+- `__glCrmInitRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd968440 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd968440-0xd96897c (1340 bytes).
+  It occupies 1340 bytes.
+  The `lw` at 0xd968474 loads 4 bytes from a1 (arg1 at entry) +0xcc4.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xcc0, including `lw` at 0xd968478, `lw` at 0xd96865c.
+  The `lw` at 0xd96847c loads 4 bytes from a1 (arg1 at entry) +0xcbc.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xcb8, including `lw` at 0xd968480, `lw` at 0xd968688.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc, including `lw` at 0xd9684c0, `lw` at 0xd968648.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x18, including `sw` at 0xd9684cc, `sw` at 0xd968530.
+  The `lbu` at 0xd9684d0 loads 1 byte from a1 (arg1 at entry) +0xc96.
+  2 such `sb` accesses store 1 byte to a1 (arg1 at entry) +0x80bc, including `sb` at 0xd968508, `sb` at 0xd96896c.
+  The `lw` at 0xd96850c loads 4 bytes from a1 (arg1 at entry) +0x7d38.
+  The `lw` at 0xd968510 loads 4 bytes from [a1+32056] +0x0.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x18, including `lw` at 0xd968528, `lw` at 0xd968620, `lw` at 0xd968954.
+  The `sw` at 0xd96853c stores 4 bytes to a0 (arg0 at entry) +0xcc.
+  The `sw` at 0xd968540 stores 4 bytes to a0 (arg0 at entry) +0xc8.
+  The `sw` at 0xd968544 stores 4 bytes to a0 (arg0 at entry) +0x2c.
+  The `sw` at 0xd968558 stores 4 bytes to a0 (arg0 at entry) +0xb4.
+  The `sw` at 0xd968560 stores 4 bytes to a0 (arg0 at entry) +0x38.
+  The `sw` at 0xd968564 stores 4 bytes to a0 (arg0 at entry) +0x34.
+  The `sw` at 0xd96856c stores 4 bytes to a0 (arg0 at entry) +0xd8.
+  The `lw` at 0xd968570 loads 4 bytes from a1 (arg1 at entry) +0x7d3c.
+  The `lw` at 0xd968574 loads 4 bytes from [a1+32060] +0x0.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xac, including `sw` at 0xd968590, `sw` at 0xd96892c, `sw` at 0xd968978.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xb0, including `sw` at 0xd968598, `sw` at 0xd968914.
+  The `sw` at 0xd9685a0 stores 4 bytes to a0 (arg0 at entry) +0x84.
+  The `sw` at 0xd9685a4 stores 4 bytes to a0 (arg0 at entry) +0x6c.
+  The `sw` at 0xd9685a8 stores 4 bytes to a0 (arg0 at entry) +0x68.
+  The `sw` at 0xd9685ac stores 4 bytes to a0 (arg0 at entry) +0x64.
+  The `sw` at 0xd9685b0 stores 4 bytes to a0 (arg0 at entry) +0x50.
+  The `sw` at 0xd9685b4 stores 4 bytes to a0 (arg0 at entry) +0x4c.
+  The `sw` at 0xd9685b8 stores 4 bytes to a0 (arg0 at entry) +0x48.
+  The `sw` at 0xd9685bc stores 4 bytes to a0 (arg0 at entry) +0xa8.
+  The `sw` at 0xd9685cc stores 4 bytes to a0 (arg0 at entry) +0xa0.
+  The `sw` at 0xd9685d0 stores 4 bytes to a0 (arg0 at entry) +0xbc.
+  The `sw` at 0xd9685d8 stores 4 bytes to a0 (arg0 at entry) +0xb8.
+  The `swc1` at 0xd9685dc stores 4 bytes to a0 (arg0 at entry) +0x80.
+  The `swc1` at 0xd9685e0 stores 4 bytes to a0 (arg0 at entry) +0x60.
+  The `swc1` at 0xd9685e4 stores 4 bytes to a0 (arg0 at entry) +0x5c.
+  The `swc1` at 0xd9685e8 stores 4 bytes to a0 (arg0 at entry) +0x58.
+  The `lw` at 0xd9685ec loads 4 bytes from a1 (arg1 at entry) +0xccc.
+  The `lw` at 0xd9685f0 loads 4 bytes from a1 (arg1 at entry) +0xcc8.
+  The `lw` at 0xd9685f4 loads 4 bytes from a1 (arg1 at entry) +0xcd4.
+  The `lw` at 0xd9685f8 loads 4 bytes from a1 (arg1 at entry) +0xcd0.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x98, including `sw` at 0xd968608, `sw` at 0xd968634.
+  The `lbu` at 0xd96860c loads 1 byte from a1 (arg1 at entry) +0x80bc.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x70, including `sw` at 0xd968628, `sw` at 0xd968638.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lw` at 0xd96869c, `lw` at 0xd968804.
+  The `sw` at 0xd9686b8 stores 4 bytes to a1 (arg1 at entry) +0x80b0.
+  6 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x80b0, including `lw` at 0xd9686d4, `lw` at 0xd968710, `lw` at 0xd96872c.
+  10 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xd9686f0, `swc1` at 0xd968728, `swc1` at 0xd968748.
+  The `sw` at 0xd96878c stores 4 bytes to a1 (arg1 at entry) +0x80b4.
+  2 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x80b8, including `sw` at 0xd96879c, `sw` at 0xd96881c.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x40, including `sw` at 0xd9687c8, `sw` at 0xd9687e4.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xc, including `sw` at 0xd9687f8, `sw` at 0xd968938, `sw` at 0xd96894c.
+  5 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x80b8, including `lw` at 0xd968838, `lw` at 0xd968870, `lw` at 0xd96888c.
+  The `lw` at 0xd9688ec loads 4 bytes from [a1+32060] +0x4.
+  The `lbu` at 0xd9688f0 loads 1 byte from [[a1+32060]+4] +0x4.
+  The `lw` at 0xd9688fc loads 4 bytes from [[a1+32060]+4] +0x28.
+  The `lw` at 0xd968904 loads 4 bytes from [[a1+32060]+4] +0x2c.
+  The `lw` at 0xd968918 loads 4 bytes from a1 (arg1 at entry) +0xd5c.
+  The `lbu` at 0xd968950 loads 1 byte from a1 (arg1 at entry) +0x7b47.
+  The `jalr` at 0xd96846c calls __glInitBuffer [0xd9c8470] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9686a8 calls (unknown callee) with a0=a1 at entry (arg1), a1=?, a2=(([a1+3272] | [a1+3276]) | ([a1+3280] | [a1+3284])), a3=([a1+3280] | [a1+3284]), a4=[a1+3284], a5=[a1+3276], a6=0xff, a7=0xd9683b0.
+  The `jalr` at 0xd96880c calls (unknown callee) with a0=a1 at entry (arg1), a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd968494 targets 0xd968944, is taken when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) == a2(=0x8), and falls through when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) != a2(=0x8).
+  The `beq` branch at 0xd9684a0 targets 0xd9687f8, is taken when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) == a4(=0xf), and falls through when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) != a4(=0xf).
+  The `beq` branch at 0xd9684a8 targets 0xd9687f8, is taken when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) == a2(=0x10), and falls through when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) != a2(=0x10).
+  The `beq` branch at 0xd9684b0 targets 0xd968938, is taken when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) == a5(=0x18), and falls through when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) != a5(=0x18).
+  The `beq` branch at 0xd9684b8 targets 0xd968938, is taken when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) == a2(=0x20), and falls through when a0(=(([a1+3256] + [a1+3260]) + ([a1+3264] + [a1+3268]))) != a2(=0x20).
+  The `beq` branch at 0xd9684d4 targets 0xd9684f0, is taken when a6(=[a1+3222]:1) == 0, and falls through when a6(=[a1+3222]:1) != 0.
+  The `beq` branch at 0xd9684e0 targets 0xd9684f0, is taken when a2(?) >= 0x4 (unsigned), and falls through when a2(?) < 0x4 (unsigned).
+  The `beq` branch at 0xd9684e8 targets 0xd9684f8 and is always taken.
+  The `beq` branch at 0xd968504 targets 0xd968520, is taken when a4(=one of 0x0, 0x1) == 0, and falls through when a4(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd968518 targets 0xd968950, is taken when t8(=[[a1+32056]]) == t9(=0x1), and falls through when t8(=[[a1+32056]]) != t9(=0x1).
+  The `beq` branch at 0xd968520 targets 0xd968538, is taken when a2(=one of 0x0, 0x1) == 0, and falls through when a2(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd96857c targets 0xd9688ec, is taken when ra(=[[a1+32060]]) == at(=0x4), and falls through when ra(=[[a1+32060]]) != at(=0x4).
+  The `beq` branch at 0xd968610 targets 0xd968638, is taken when a1(=[a1+32956]:1) == 0, and falls through when a1(=[a1+32956]:1) != 0.
+  The `bne` branch at 0xd968618 targets 0xd968638, is taken when s2(=a0) != t2(=a1+30884), and falls through when s2(=a0) == t2(=a1+30884).
+  The `beq` branch at 0xd968630 targets 0xd96863c and is always taken.
+  The `bne` branch at 0xd968640 targets 0xd9687d8, is taken when s2(=a0) != t8(=a1+30664), and falls through when s2(=a0) == t8(=a1+30664).
+  The `beq` branch at 0xd968650 targets 0xd9687d8, is taken when t9(=[a0+12]) == ra(=0x20), and falls through when t9(=[a0+12]) != ra(=0x20).
+  The `blez` branch at 0xd9686b4 targets 0xd968788, is taken when s1(?) <= 0 (signed), and falls through when s1(?) > 0 (signed).
+  The `beq` branch at 0xd9686c4 targets 0xd9686f4, is taken when (s1(?) & 0x3) == 0, and falls through when (s1(?) & 0x3) != 0.
+  The `bne` branch at 0xd9686ec targets 0xd9686cc, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd9686f8 targets 0xd968784, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `bne` branch at 0xd96877c targets 0xd968700, is taken when s1(?) != a2(?), and falls through when s1(?) == a2(?).
+  The `bne` branch at 0xd968788 targets 0xd968804, is taken when s4(?) != s1(?), and falls through when s4(?) == s1(?).
+  The `bc1f` branch at 0xd968794 targets 0xd968804, is taken when not (f20 == f22 (c.eq.s at 0xd968790)), and falls through when f20 == f22 (c.eq.s at 0xd968790).
+  The `beq` branch at 0xd9687fc targets 0xd9684c4 and is always taken.
+  The `blez` branch at 0xd968818 targets 0xd9687a0, is taken when s4(?) <= 0 (signed), and falls through when s4(?) > 0 (signed).
+  The `beq` branch at 0xd968828 targets 0xd968858, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd968850 targets 0xd968830, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd968858 targets 0xd9688e4, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `bne` branch at 0xd9688dc targets 0xd968860, is taken when s4(?) != a2(?), and falls through when s4(?) == a2(?).
+  The `beq` branch at 0xd9688e4 targets 0xd9687a4 and is always taken.
+  The `beq` branch at 0xd9688f4 targets 0xd968584, is taken when a1(=[[[a1+32060]+4]+4]:1) == 0, and falls through when a1(=[[[a1+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd968900 targets 0xd968910, is taken when a4(=[[[a1+32060]+4]+40]) == a2(=0x10), and falls through when a4(=[[[a1+32060]+4]+40]) != a2(=0x10).
+  The `bne` branch at 0xd968908 targets 0xd968588, is taken when a5(=[[[a1+32060]+4]+44]) != 0, and falls through when a5(=[[[a1+32060]+4]+44]) == 0.
+  The `beq` branch at 0xd968924 targets 0xd968970, is taken when a6(=[a1+3420]) == a2(=0x10), and falls through when a6(=[a1+3420]) != a2(=0x10).
+  The `beq` branch at 0xd968930 targets 0xd9685a0 and is always taken.
+  The `beq` branch at 0xd96893c targets 0xd9684c4 and is always taken.
+  The `beq` branch at 0xd968948 targets 0xd9684c4 and is always taken.
+  The `beq` branch at 0xd968960 targets 0xd968520, is taken when a1(?) >= a3(=[a0+24]) (unsigned), and falls through when a1(?) < a3(=[a0+24]) (unsigned).
+  The `beq` branch at 0xd968968 targets 0xd968534 and is always taken.
+  The `beq` branch at 0xd968974 targets 0xd968930 and is always taken.
+  The return at 0xd9687d0 has v0 = ?.
+  The return at 0xd9687f0 has v0 = 0xda05940.
+
+- `__glCrmStoreCISpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd968c30 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd968c30-0xd968df4 (452 bytes).
+  It occupies 452 bytes.
+  The `lw` at 0xd968c3c loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xd968c44 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lw` at 0xd968c58 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  5 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd968c90, `lwc1` at 0xd968cc0, `lwc1` at 0xd968cd8.
+  5 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd968cb4, `sh` at 0xd968cd4, `sh` at 0xd968cec.
+  The `lw` at 0xd968d30 loads 4 bytes from a0 (arg0 at entry) +0x75f4.
+  The `lw` at 0xd968d38 loads 4 bytes from a0 (arg0 at entry) +0x75f8.
+  The `lbu` at 0xd968d6c loads 1 byte from a0 (arg0 at entry) +0x7dca.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dca, including `sb` at 0xd968d70, `sb` at 0xd968dd4.
+  The `lw` at 0xd968d74 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  The `sw` at 0xd968d78 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd968d80 stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd968d98, `sw` at 0xd968ddc.
+  The `lw` at 0xd968da8 loads 4 bytes from a0 (arg0 at entry) +0x7710.
+  The `sw` at 0xd968db0 stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd968dc4 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `jalr` at 0xd968c70 calls (unknown callee) with a0=a0 at entry (arg0), a1=([a0+30248] + [a0+30248]), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd968dc0 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-560, a2=?, a3=?.
+  The `blez` branch at 0xd968c78 targets 0xd968d2c, is taken when s1(=[a0+30248]) <= 0 (signed), and falls through when s1(=[a0+30248]) > 0 (signed).
+  The `beq` branch at 0xd968c88 targets 0xd968cb8, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `bne` branch at 0xd968cb0 targets 0xd968c90, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xd968cb8 targets 0xd968d2c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd968d24 targets 0xd968cc0, is taken when a4(?) != a6(=(ret(?) + ([a0+30248] + [a0+30248]))), and falls through when a4(?) == a6(=(ret(?) + ([a0+30248] + [a0+30248]))).
+  The return at 0xd968dec has v0 = 0x0.
+
+- `__glCrmStoreCIStippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd968e00 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd968e00-0xd9690c4 (708 bytes).
+  It occupies 708 bytes.
+  The `lw` at 0xd968e14 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lw` at 0xd968e1c loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xd968e24 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lw` at 0xd968e38 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  5 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd968e8c, `lwc1` at 0xd968ec0, `lwc1` at 0xd968ed8.
+  5 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd968eb0, `sh` at 0xd968ed4, `sh` at 0xd968eec.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x75f8, including `lw` at 0xd968f2c, `lw` at 0xd96905c.
+  The `lw` at 0xd968f44 loads 4 bytes from a0 (arg0 at entry) +0x75f4.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dca, including `lbu` at 0xd968f48, `lbu` at 0xd96908c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7e24, including `lw` at 0xd968f4c, `lw` at 0xd96907c.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dca, including `sb` at 0xd968f50, `sb` at 0xd96902c, `sb` at 0xd969094.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd968f54, `sb` at 0xd969080.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd968f5c, `sw` at 0xd969018, `sw` at 0xd969074.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7710, including `lw` at 0xd968f6c, `lw` at 0xd96909c.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e2c, including `sw` at 0xd968f78, `sw` at 0xd9690a4.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e24, including `sw` at 0xd968f88, `sw` at 0xd9690b4.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de0, including `sw` at 0xd968fb4, `sw` at 0xd96901c, `sw` at 0xd969078.
+  The `lw` at 0xd968fc8 loads 4 bytes from ?.
+  The `jalr` at 0xd968e50 calls (unknown callee) with a0=a0 at entry (arg0), a1=([a0+30248] + [a0+30248]), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd968fb0 calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-592, a2=?, a3=?.
+  The `blez` branch at 0xd968e70 targets 0xd96903c, is taken when s0(=[a0+30248]) <= 0 (signed), and falls through when s0(=[a0+30248]) > 0 (signed).
+  The `beq` branch at 0xd968e84 targets 0xd968eb4, is taken when (s0(=[a0+30248]) & 0x3) == 0, and falls through when (s0(=[a0+30248]) & 0x3) != 0.
+  The `bne` branch at 0xd968eac targets 0xd968e8c, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd968eb8 targets 0xd968f2c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd968f24 targets 0xd968ec0, is taken when a1(?) != a5(=(ret(?) + ([a0+30248] + [a0+30248]))), and falls through when a1(?) == a5(=(ret(?) + ([a0+30248] + [a0+30248]))).
+  The `beq` branch at 0xd968f84 targets 0xd968fc8 and is always taken.
+  The `blez` branch at 0xd968fc0 targets 0xd968ff8, is taken when s0(?) <= 0 (signed), and falls through when s0(?) > 0 (signed).
+  The `bne` branch at 0xd968fdc targets 0xd968f8c, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `bgtz` branch at 0xd968ff0 targets 0xd968fc8, is taken when s0(?) > 0 (signed), and falls through when s0(?) <= 0 (signed).
+  The return at 0xd969034 has v0 = 0x0.
+  The return at 0xd9690bc has v0 = 0x0.
+
+- `__glCrmStoreRGBASpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9690d0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9690d0-0xd969350 (640 bytes).
+  It occupies 640 bytes.
+  The `lw` at 0xd9690dc loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xd9690e4 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lw` at 0xd9690f8 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  The `lwc1` at 0xd969130 loads 4 bytes from [a0+30464] +0x0.
+  The `lwc1` at 0xd969134 loads 4 bytes from [a0+30464] +0xc.
+  The `lwc1` at 0xd969138 loads 4 bytes from [a0+30464] +0x8.
+  The `lwc1` at 0xd969140 loads 4 bytes from [a0+30464] +0x4.
+  The `sw` at 0xd969198 stores 4 bytes to ret(?) +0x0.
+  8 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd9691b0, `lwc1` at 0xd9691b4, `lwc1` at 0xd9691bc.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd969210, `sw` at 0xd969280.
+  The `lw` at 0xd969288 loads 4 bytes from a0 (arg0 at entry) +0x75f4.
+  The `lw` at 0xd969290 loads 4 bytes from a0 (arg0 at entry) +0x75f8.
+  The `lbu` at 0xd9692c4 loads 1 byte from a0 (arg0 at entry) +0x7dca.
+  The `lw` at 0xd9692c8 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dca, including `sb` at 0xd9692cc, `sb` at 0xd969330.
+  The `sw` at 0xd9692d4 stores 4 bytes to a0 (arg0 at entry) +0x7de0.
+  The `sb` at 0xd9692dc stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd9692f4, `sw` at 0xd969338.
+  The `lw` at 0xd969304 loads 4 bytes from a0 (arg0 at entry) +0x7710.
+  The `sw` at 0xd96930c stores 4 bytes to a0 (arg0 at entry) +0x7e2c.
+  The `sw` at 0xd969320 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  The `jalr` at 0xd969110 calls (unknown callee) with a0=a0 at entry (arg0), a1=([a0+30248] << 0x2), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd96931c calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-560, a2=[a0+30200], a3=[a0+30196].
+  The `blez` branch at 0xd969118 targets 0xd969284, is taken when s0(=[a0+30248]) <= 0 (signed), and falls through when s0(=[a0+30248]) > 0 (signed).
+  The `beq` branch at 0xd969128 targets 0xd96919c, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd96919c targets 0xd969284, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `bne` branch at 0xd96927c targets 0xd9691b0, is taken when a5(?) != a6(=(ret(?) + ([a0+30248] << 0x2))), and falls through when a5(?) == a6(=(ret(?) + ([a0+30248] << 0x2))).
+  The return at 0xd969348 has v0 = 0x0.
+
+- `__glCrmStoreRGBAStippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd969350 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd969350-0xd9696d4 (900 bytes).
+  It occupies 900 bytes.
+  The `lw` at 0xd969364 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lw` at 0xd96936c loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xd969374 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lw` at 0xd969388 loads 4 bytes from a0 (arg0 at entry) +0x7e44.
+  The `lwc1` at 0xd9693e4 loads 4 bytes from [a0+30464] +0x0.
+  The `lwc1` at 0xd9693e8 loads 4 bytes from [a0+30464] +0xc.
+  The `lwc1` at 0xd9693ec loads 4 bytes from [a0+30464] +0x8.
+  The `lwc1` at 0xd9693f4 loads 4 bytes from [a0+30464] +0x4.
+  The `sw` at 0xd96944c stores 4 bytes to ret(?) +0x0.
+  8 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd969460, `lwc1` at 0xd969464, `lwc1` at 0xd96946c.
+  2 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9694c0, `sw` at 0xd969530.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x75f8, including `lw` at 0xd969534, `lw` at 0xd969664.
+  The `lw` at 0xd96954c loads 4 bytes from a0 (arg0 at entry) +0x75f4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7e24, including `lw` at 0xd969550, `lw` at 0xd969684.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dca, including `lbu` at 0xd969554, `lbu` at 0xd96969c.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dca, including `sb` at 0xd969558, `sb` at 0xd969638, `sb` at 0xd9696a4.
+  2 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x7dce, including `sb` at 0xd969560, `sb` at 0xd96968c.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd969568, `sw` at 0xd969624, `sw` at 0xd969680.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7710, including `lw` at 0xd969578, `lw` at 0xd9696ac.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e2c, including `sw` at 0xd969584, `sw` at 0xd9696b4.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7e24, including `sw` at 0xd969594, `sw` at 0xd9696c4.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de0, including `sw` at 0xd9695c0, `sw` at 0xd969628, `sw` at 0xd969688.
+  The `lw` at 0xd9695d4 loads 4 bytes from ?.
+  The `jalr` at 0xd9693a0 calls (unknown callee) with a0=a0 at entry (arg0), a1=([a0+30248] << 0x2), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9695bc calls crmDrawPixelsXfer [0xd956ea0] with a0=a0 at entry (arg0), a1=sp-592, a2=?, a3=?.
+  The `blez` branch at 0xd9693c0 targets 0xd969648, is taken when s0(=[a0+30248]) <= 0 (signed), and falls through when s0(=[a0+30248]) > 0 (signed).
+  The `beq` branch at 0xd9693dc targets 0xd969450, is taken when (s0(=[a0+30248]) & 0x1) == 0, and falls through when (s0(=[a0+30248]) & 0x1) != 0.
+  The `beq` branch at 0xd969450 targets 0xd969534, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `bne` branch at 0xd96952c targets 0xd969460, is taken when a1(?) != a5(=(ret(?) + ([a0+30248] << 0x2))), and falls through when a1(?) == a5(=(ret(?) + ([a0+30248] << 0x2))).
+  The `beq` branch at 0xd969590 targets 0xd9695d4 and is always taken.
+  The `blez` branch at 0xd9695cc targets 0xd969604, is taken when s0(?) <= 0 (signed), and falls through when s0(?) > 0 (signed).
+  The `bne` branch at 0xd9695e8 targets 0xd969598, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `bgtz` branch at 0xd9695fc targets 0xd9695d4, is taken when s0(?) > 0 (signed), and falls through when s0(?) <= 0 (signed).
+  The return at 0xd969640 has v0 = 0x0.
+  The return at 0xd9696cc has v0 = 0x0.
+
+- `__glCrmOffsetSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9696e0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9696e0-0xd969a28 (840 bytes).
+  It occupies 840 bytes.
+  The `lwc1` at 0xd9696f0 loads 4 bytes from a0 (arg0 at entry) +0x7714.
+  The `lwc1` at 0xd9696f4 loads 4 bytes from a0 (arg0 at entry) +0x7728.
+  The `lwc1` at 0xd9696f8 loads 4 bytes from a0 (arg0 at entry) +0x7724.
+  The `lw` at 0xd969710 loads 4 bytes from a0 (arg0 at entry) +0x2fc0.
+  The `lw` at 0xd969728 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  8 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x75fc, including `sw` at 0xd969748, `sw` at 0xd969828, `sw` at 0xd96985c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x771c, including `lw` at 0xd9697bc, `lw` at 0xd969990.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7720, including `lw` at 0xd9697d4, `lw` at 0xd9699ac.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7674, including `lw` at 0xd9697f0, `lw` at 0xd9699c8.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7680, including `lwc1` at 0xd9697f8, `lwc1` at 0xd9699cc.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x75f4, including `lw` at 0xd969830, `lw` at 0xd9698e0.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x75f4, including `sw` at 0xd969844, `sw` at 0xd96986c, `sw` at 0xd9698ec.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7628, including `sw` at 0xd96984c, `sw` at 0xd969874, `sw` at 0xd9698f4.
+  6 such `lw` accesses load 4 bytes from (a0 + ([a0+12224] << 0x2)) +0x2f48, including `lw` at 0xd969850, `lw` at 0xd96987c, `lw` at 0xd9698bc.
+  6 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7674, including `sw` at 0xd969860, `sw` at 0xd9698a8, `sw` at 0xd9698d4.
+  6 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7680, including `swc1` at 0xd969878, `swc1` at 0xd9698b0, `swc1` at 0xd9698e4.
+  The `swc1` at 0xd9698b8 stores 4 bytes to a0 (arg0 at entry) +0x7628.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x770c, including `sb` at 0xd969930, `sb` at 0xd969968, `sb` at 0xd969a08.
+  The `jalr` at 0xd969854 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd969884 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9698c8 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9698fc calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd969958 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a7=one of 0x0, 0x1.
+  The `jalr` at 0xd9699f4 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=[a0+30324], a3=a3 at entry (arg3).
+  The `bc1f` branch at 0xd969744 targets 0xd969780, is taken when not (f4(=[a0+30500]) < f5(=[a0+30504]) (c.lt.s at 0xd96971c)), and falls through when f4(=[a0+30500]) < f5(=[a0+30504]) (c.lt.s at 0xd96971c).
+  The `bc1f` branch at 0xd969750 targets 0xd969780, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xd969764 targets 0xd969944, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xd969770 targets 0xd969944, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xd969778 targets 0xd96994c and is always taken.
+  The `bc1f` branch at 0xd969790 targets 0xd9697ac, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1f` branch at 0xd96979c targets 0xd9697ac, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xd9697a4 targets 0xd9697b4 and is always taken.
+  The `bc1f` branch at 0xd9697b4 targets 0xd9697d4, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xd9697cc targets 0xd9697e8 and is always taken.
+  The `beq` branch at 0xd9697e8 targets 0xd9699c8, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bc1f` branch at 0xd969810 targets 0xd9698b4, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xd9698ac targets 0xd96992c and is always taken.
+  The `beq` branch at 0xd96994c targets 0xd969984, is taken when a7(=one of 0x0, 0x1) == 0, and falls through when a7(=one of 0x0, 0x1) != 0.
+  The `bc1f` branch at 0xd969988 targets 0xd9699ac, is taken when not (f5(=[a0+30504]) < f4 (c.lt.s at 0xd969984)), and falls through when f5(=[a0+30504]) < f4 (c.lt.s at 0xd969984).
+  The `beq` branch at 0xd9699a4 targets 0xd9697f0 and is always taken.
+  The `beq` branch at 0xd9699c0 targets 0xd9697f0 and is always taken.
+  The `beq` branch at 0xd969a20 targets 0xd969934 and is always taken.
+  The return at 0xd96993c has v0 = 0x1.
+  The return at 0xd96997c has v0 = 0x1.
+
+- `__glCrmOffsetStippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd969a30 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd969a30-0xd969fac (1404 bytes).
+  It occupies 1404 bytes.
+  The `lw` at 0xd969a38 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lw` at 0xd969a40 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lwc1` at 0xd969a48 loads 4 bytes from a0 (arg0 at entry) +0x7728.
+  The `lwc1` at 0xd969a4c loads 4 bytes from a0 (arg0 at entry) +0x7714.
+  The `lwc1` at 0xd969a54 loads 4 bytes from a0 (arg0 at entry) +0x7724.
+  The `lw` at 0xd969a60 loads 4 bytes from a0 (arg0 at entry) +0x2fc0.
+  8 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x75fc, including `sw` at 0xd969aa0, `sw` at 0xd969b8c, `sw` at 0xd969bb8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x771c, including `lw` at 0xd969b18, `lw` at 0xd969ee4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7720, including `lw` at 0xd969b30, `lw` at 0xd969f08.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7674, including `lw` at 0xd969b58, `lw` at 0xd969f4c.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7680, including `lwc1` at 0xd969b6c, `lwc1` at 0xd969f40.
+  7 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7674, including `sw` at 0xd969b94, `sw` at 0xd969bc0, `sw` at 0xd969cf0.
+  7 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7680, including `swc1` at 0xd969b98, `swc1` at 0xd969bcc, `swc1` at 0xd969cf8.
+  2 such `swc1` accesses store 4 bytes to a0 (arg0 at entry) +0x7628, including `swc1` at 0xd969ba0, `swc1` at 0xd969d00.
+  6 such `lw` accesses load 4 bytes from (a0 + ([a0+12224] << 0x2)) +0x2f84, including `lw` at 0xd969ba4, `lw` at 0xd969cd0, `lw` at 0xd969d04.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7628, including `sw` at 0xd969bb4, `sw` at 0xd969e1c.
+  18 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd969bf4, `sw` at 0xd969c10, `sw` at 0xd969c14.
+  8 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd969c64, `lw` at 0xd969c94, `lw` at 0xd969cb0.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7708, including `sw` at 0xd969ccc, `sw` at 0xd969ce8, `sw` at 0xd969e20.
+  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x770c, including `sb` at 0xd969e68, `sb` at 0xd969eb0, `sb` at 0xd969f70.
+  The `jalr` at 0xd969bac calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=?, a3=a3 at entry (arg3).
+  The `jalr` at 0xd969cdc calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a5=sp-624.
+  The `jalr` at 0xd969d10 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=?, a3=a3 at entry (arg3).
+  The `jalr` at 0xd969e3c calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a6=sp-368.
+  The `jalr` at 0xd969ea0 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd969f60 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bc1f` branch at 0xd969a9c targets 0xd969adc, is taken when not (f20(=[a0+30500]) < f4(=[a0+30504]) (c.lt.s at 0xd969a74)), and falls through when f20(=[a0+30500]) < f4(=[a0+30504]) (c.lt.s at 0xd969a74).
+  The `bc1f` branch at 0xd969aac targets 0xd969adc, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xd969ac0 targets 0xd969e8c, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xd969acc targets 0xd969e8c, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xd969ad4 targets 0xd969e94 and is always taken.
+  The `bc1f` branch at 0xd969aec targets 0xd969b0c, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1f` branch at 0xd969af8 targets 0xd969b08, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xd969b00 targets 0xd969b10 and is always taken.
+  The `bc1f` branch at 0xd969b10 targets 0xd969b30, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xd969b28 targets 0xd969b44 and is always taken.
+  The `beq` branch at 0xd969b4c targets 0xd969f40, is taken when (a0(=one of 0x0, 0x1) & 0xff) == 0, and falls through when (a0(=one of 0x0, 0x1) & 0xff) != 0.
+  The `bc1f` branch at 0xd969b74 targets 0xd969cfc, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `blez` branch at 0xd969bc8 targets 0xd969f2c, is taken when a0(?) <= 0 (signed), and falls through when a0(?) > 0 (signed).
+  The `beq` branch at 0xd969be0 targets 0xd969bf8, is taken when (a0(?) & 0x3) == 0, and falls through when (a0(?) & 0x3) != 0.
+  The `bne` branch at 0xd969bf0 targets 0xd969be8, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xd969bfc targets 0xd969c28, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xd969c20 targets 0xd969c10, is taken when a4(?) != a2(?), and falls through when a4(?) == a2(?).
+  The `bne` branch at 0xd969c74 targets 0xd969ccc, is taken when s5(?) < a0(?) (signed), and falls through when s5(?) >= a0(?) (signed).
+  The `beq` branch at 0xd969c88 targets 0xd969ca0, is taken when (a6(?) & 0x1) == 0, and falls through when (a6(?) & 0x1) != 0.
+  The `beq` branch at 0xd969ca0 targets 0xd969ccc, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `bne` branch at 0xd969cc4 targets 0xd969cb0, is taken when a3(?) != a2(?), and falls through when a3(?) == a2(?).
+  The `beq` branch at 0xd969cf4 targets 0xd969e58 and is always taken.
+  The `blez` branch at 0xd969d20 targets 0xd969f34, is taken when a0(?) <= 0 (signed), and falls through when a0(?) > 0 (signed).
+  The `beq` branch at 0xd969d38 targets 0xd969d50, is taken when (a0(?) & 0x3) == 0, and falls through when (a0(?) & 0x3) != 0.
+  The `bne` branch at 0xd969d48 targets 0xd969d40, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xd969d54 targets 0xd969d78, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xd969d70 targets 0xd969d60, is taken when a4(?) != a2(?), and falls through when a4(?) == a2(?).
+  The `bne` branch at 0xd969dc4 targets 0xd969e1c, is taken when s5(?) < a0(?) (signed), and falls through when s5(?) >= a0(?) (signed).
+  The `beq` branch at 0xd969dd8 targets 0xd969df0, is taken when (a7(?) & 0x1) == 0, and falls through when (a7(?) & 0x1) != 0.
+  The `beq` branch at 0xd969df0 targets 0xd969e1c, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `bne` branch at 0xd969e14 targets 0xd969e00, is taken when a3(?) != a2(?), and falls through when a3(?) == a2(?).
+  The `beq` branch at 0xd969e94 targets 0xd969ed8, is taken when v1(=one of 0x0, 0x1) == 0, and falls through when v1(=one of 0x0, 0x1) != 0.
+  The `bc1f` branch at 0xd969edc targets 0xd969f08, is taken when not (f4(=[a0+30504]) < f20 (c.lt.s at 0xd969ed8)), and falls through when f4(=[a0+30504]) < f20 (c.lt.s at 0xd969ed8).
+  The `beq` branch at 0xd969f00 targets 0xd969b54 and is always taken.
+  The `beq` branch at 0xd969f24 targets 0xd969b54 and is always taken.
+  The `beq` branch at 0xd969f2c targets 0xd969c28 and is always taken.
+  The `beq` branch at 0xd969f38 targets 0xd969d78 and is always taken.
+  The return at 0xd969e84 has v0 = 0x1.
+  The return at 0xd969ed0 has v0 = 0x1.
+  The return at 0xd969fa4 has v0 = 0x1.
+
+- `crmUpdateSharedTiles` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96e5c0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96e5c0-0xd96eb08 (1352 bytes).
+  It occupies 1352 bytes.
+  The `lw` at 0xd96e5c4 loads 4 bytes from a1 (arg1 at entry) +0x11c.
+  The `lw` at 0xd96e5cc loads 4 bytes from [a1+284] +0x0.
+  The `lw` at 0xd96e648 loads 4 bytes from a1 (arg1 at entry) +0xec.
+  19 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd96e684, `lw` at 0xd96e6e0, `lw` at 0xd96e6f0.
+  6 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd96e6a0, `sw` at 0xd96e924, `sw` at 0xd96ea5c.
+  The `lw` at 0xd96e6d8 loads 4 bytes from a1 (arg1 at entry) +0xe4.
+  4 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd96e830, `lhu` at 0xd96e86c, `lhu` at 0xd96e884.
+  3 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd96e83c, `sh` at 0xd96e878, `sh` at 0xd96e890.
+  The `lw` at 0xd96ea3c loads 4 bytes from a0 (arg0 at entry) +0x7b10.
+  The `bgezall` at 0xd96e7dc calls crmSubtileTexels [0xd972eb0] with a0=?, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd96e96c calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd96e99c calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96e9c8 calls bcopy with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96e9e8 calls bcopy with a0=?, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd96ea38 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5601, a2=sp-192, a3=?.
+  The `jalr` at 0xd96eac0 calls __glSetError [0xd9cee50] with a0=0x505, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd96e5d4 targets 0xd96e5f0, is taken when (v0(=[[a1+284]]) & 0x80) == 0, and falls through when (v0(=[[a1+284]]) & 0x80) != 0.
+  The `beq` branch at 0xd96e5f4 targets 0xd96eab4, is taken when (v0(=[[a1+284]]) & 0x20) == 0, and falls through when (v0(=[[a1+284]]) & 0x20) != 0.
+  The `beq` branch at 0xd96e678 targets 0xd96e6d0 and is always taken.
+  The `beq` branch at 0xd96e6c8 targets 0xd96e8e0, is taken when t0(=0x18c) == a0(?), and falls through when t0(=0x18c) != a0(?).
+  The `beq` branch at 0xd96e6e8 targets 0xd96e6a4, is taken when v0(?) >= 0x7 (signed), and falls through when v0(?) < 0x7 (signed).
+  The `beq` branch at 0xd96e6f8 targets 0xd96e6a4, is taken when (a6(?) & 0x20) == 0, and falls through when (a6(?) & 0x20) != 0.
+  The `beq` branch at 0xd96e720 targets 0xd96e730, is taken when t0(?) == s4(?), and falls through when t0(?) != s4(?).
+  The `bne` branch at 0xd96e728 targets 0xd96e74c, is taken when t0(?) != a7(?), and falls through when t0(?) == a7(?).
+  The `beq` branch at 0xd96e730 targets 0xd96e74c, is taken when s4(?) == 0, and falls through when s4(?) != 0.
+  The `beq` branch at 0xd96e738 targets 0xd96e74c, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd96e744 targets 0xd96e750, is taken when t1(?) != 0, and falls through when t1(?) == 0.
+  The `bne` branch at 0xd96e750 targets 0xd96e8e0, is taken when v0(=one of 0x0, 0x1) != 0, and falls through when v0(=one of 0x0, 0x1) == 0.
+  The `beq` branch at 0xd96e758 targets 0xd96e928, is taken when t0(?) == t2(=0x40), and falls through when t0(?) != t2(=0x40).
+  The `beq` branch at 0xd96e760 targets 0xd96e928, is taken when t0(?) == t3(=0x10), and falls through when t0(?) != t3(=0x10).
+  The `beq` branch at 0xd96e76c targets 0xd96ea04, is taken when s1(?) == 0, and falls through when s1(?) != 0.
+  The `beq` branch at 0xd96e798 targets 0xd96e940, is taken when (a6(?) & 0x4) == 0, and falls through when (a6(?) & 0x4) != 0.
+  The `blez` branch at 0xd96e7a0 targets 0xd96e68c, is taken when a7(?) <= 0 (signed), and falls through when a7(?) > 0 (signed).
+  The `beq` branch at 0xd96e7c0 targets 0xd96e800 and is always taken.
+  The `beq` branch at 0xd96e7f4 targets 0xd96e8bc, is taken when (s2(?) & 0x3) == 0, and falls through when (s2(?) & 0x3) != 0.
+  The `beq` branch at 0xd96e7fc targets 0xd96e680, is taken when s5(?) == s2(?), and falls through when s5(?) != s2(?).
+  The `bne` branch at 0xd96e804 targets 0xd96e7d0, is taken when s6(?) != 0, and falls through when s6(?) == 0.
+  The `blez` branch at 0xd96e80c targets 0xd96e7e4, is taken when s8(?) <= 0 (signed), and falls through when s8(?) > 0 (signed).
+  The `beq` branch at 0xd96e81c targets 0xd96e844, is taken when (s8(?) & 0x1) == 0, and falls through when (s8(?) & 0x1) != 0.
+  The `beq` branch at 0xd96e838 targets 0xd96e8cc, is taken when (v0(?) & 0x7) == 0, and falls through when (v0(?) & 0x7) != 0.
+  The `bne` branch at 0xd96e844 targets 0xd96eb00, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd96e84c targets 0xd96e7e8 and is always taken.
+  The `beq` branch at 0xd96e864 targets 0xd96e84c, is taken when a6(?) == s0(=-0x1), and falls through when a6(?) != s0(=-0x1).
+  The `beq` branch at 0xd96e874 targets 0xd96e8a8, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bne` branch at 0xd96e88c targets 0xd96e860, is taken when (v0(?) & 0x7) != 0, and falls through when (v0(?) & 0x7) == 0.
+  The `beq` branch at 0xd96e8a0 targets 0xd96e860 and is always taken.
+  The `beq` branch at 0xd96e8b4 targets 0xd96e87c and is always taken.
+  The `beq` branch at 0xd96e8c4 targets 0xd96e7fc and is always taken.
+  The `beq` branch at 0xd96e8d8 targets 0xd96e840 and is always taken.
+  The `beq` branch at 0xd96e930 targets 0xd96ea9c, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd96e938 targets 0xd96e778 and is always taken.
+  The `blez` branch at 0xd96e940 targets 0xd96e688, is taken when a7(?) <= 0 (signed), and falls through when a7(?) > 0 (signed).
+  The `beq` branch at 0xd96e958 targets 0xd96e988 and is always taken.
+  The `blez` branch at 0xd96e980 targets 0xd96e9f8, is taken when s5(?) <= 0 (signed), and falls through when s5(?) > 0 (signed).
+  The `beq` branch at 0xd96e988 targets 0xd96e9e0, is taken when s6(?) == 0, and falls through when s6(?) != 0.
+  The `bne` branch at 0xd96e9b0 targets 0xd96e974, is taken when ra(?) != at(=0x1), and falls through when ra(?) == at(=0x1).
+  The `bne` branch at 0xd96e9b8 targets 0xd96e960, is taken when s6(?) != 0, and falls through when s6(?) == 0.
+  The `beq` branch at 0xd96e9d0 targets 0xd96e978 and is always taken.
+  The `beq` branch at 0xd96e9f0 targets 0xd96e9a8 and is always taken.
+  The `beq` branch at 0xd96e9fc targets 0xd96e688 and is always taken.
+  The `bne` branch at 0xd96ea0c targets 0xd96ea94, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `bne` branch at 0xd96ea40 targets 0xd96eabc, is taken when v0(=ret(__glCrmTexIoctl)) != 0, and falls through when v0(=ret(__glCrmTexIoctl)) == 0.
+  The `beq` branch at 0xd96ea68 targets 0xd96e8e0, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd96ea70 targets 0xd96e8e0, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd96ea8c targets 0xd96e778 and is always taken.
+  The `beq` branch at 0xd96ea94 targets 0xd96e778 and is always taken.
+  The `beq` branch at 0xd96eaa4 targets 0xd96ea14, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xd96eaac targets 0xd96e778 and is always taken.
+  The `beq` branch at 0xd96eab4 targets 0xd96e5e8 and is always taken.
+  The `beq` branch at 0xd96eaf0 targets 0xd96e5e8 and is always taken.
+  The `beq` branch at 0xd96eb00 targets 0xd96e870 and is always taken.
+  The return at 0xd96e5e0 has v0 = 0x1.
+  The return at 0xd96e5e8 has v0 = one of 0x0, 0x1.
+  The return at 0xd96e920 has v0 = 0x1.
+  The instructions from 0xd96e7c8 to 0xd96e7cc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd96e854 to 0xd96e85c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd96e9d8 to 0xd96e9dc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd96eaf8 to 0xd96eafc are not reached by any path from the entry, and their branches are not listed.
+
+- `crmDefineTexture` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96eb70 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96eb70-0xd96efb8 (1096 bytes).
+  It occupies 1096 bytes.
+  The `lw` at 0xd96eb84 loads 4 bytes from a1 (arg1 at entry) +0x11c.
+  3 such `lw` accesses load 4 bytes from [a1+284] +0x4, including `lw` at 0xd96eb8c, `lw` at 0xd96ec64, `lw` at 0xd96ed18.
+  5 such `lw` accesses load 4 bytes from [a1+284] +0x0, including `lw` at 0xd96ebb0, `lw` at 0xd96ec6c, `lw` at 0xd96ed40.
+  The `lw` at 0xd96ebcc loads 4 bytes from [a1+284] +0x24.
+  The `lw` at 0xd96ebd8 loads 4 bytes from [[a1+284]+36] +0x9c.
+  The `lw` at 0xd96ebe4 loads 4 bytes from [[[a1+284]+36]+156] +0x0.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xec, including `lw` at 0xd96ec1c, `lw` at 0xd96eed4.
+  5 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd96ec40, `sw` at 0xd96eeac, `sw` at 0xd96eeb4.
+  3 such `lw` accesses load 4 bytes from [a1+284] +0x20, including `lw` at 0xd96ec84, `lw` at 0xd96ec9c, `lw` at 0xd96ee04.
+  The `lw` at 0xd96ec88 loads 4 bytes from [[a1+284]+32] +0x4.
+  The `lw` at 0xd96eca4 loads 4 bytes from [[a1+284]+32] +0x8.
+  The `lw` at 0xd96ecc8 loads 4 bytes from a0 (arg0 at entry) +0x7b10.
+  The `sw` at 0xd96ed10 stores 4 bytes to a0 (arg0 at entry) +0x7ef8.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2edc, including `sw` at 0xd96ed74, `sw` at 0xd96ef1c.
+  The `lw` at 0xd96edb4 loads 4 bytes from [a1+284] +0x8.
+  The `lw` at 0xd96edbc loads 4 bytes from [a1+284] +0x14.
+  The `lw` at 0xd96edf0 loads 4 bytes from a0 (arg0 at entry) +0x7ef8.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd96ee14, `lw` at 0xd96ee50, `lw` at 0xd96ee5c.
+  The `lw` at 0xd96ee18 loads 4 bytes from a0 (arg0 at entry) +0x7f30.
+  The `lw` at 0xd96ee1c loads 4 bytes from [a0+32560] +0x8.
+  The `lw` at 0xd96ee28 loads 4 bytes from ([a0+32560] + ([[a0+32560]+8] << 0x2)) +0x20c.
+  The `lwc1` at 0xd96ee60 loads 4 bytes from ?.
+  3 such `sw` accesses store 4 bytes to [a0+32560] +0x8, including `sw` at 0xd96ee84, `sw` at 0xd96ee98, `sw` at 0xd96ef88.
+  The `sw` at 0xd96eed0 stores 4 bytes to [a1+284] +0x4.
+  The `lw` at 0xd96ef18 loads 4 bytes from a0 (arg0 at entry) +0x7efc.
+  3 such `sw` accesses store 4 bytes to [a1+284] +0x0, including `sw` at 0xd96ef54, `sw` at 0xd96ef60, `sw` at 0xd96efac.
+  The `bgezall` at 0xd96ecc4 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5603, a2=sp-112, a3=0x6.
+  The `jalr` at 0xd96ecec calls printf with a0=0xda441b8, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd96ed24 calls texFastBind [0xd96e500] with a0=a0 at entry (arg0), a1=[[a1+284]+4], a2=?, a3=?.
+  The `bgezall` at 0xd96ef34 calls texIoctlBind [0xd96e540] with a0=a0 at entry (arg0), a1=[[a1+284]+4], a2=?, a3=?.
+  The `bltz` branch at 0xd96eba8 targets 0xd96ee18, is taken when at(=[[a1+284]+4]) < 0 (signed), and falls through when at(=[[a1+284]+4]) >= 0 (signed).
+  The `beq` branch at 0xd96ebb8 targets 0xd96edc8, is taken when (v0(=[[a1+284]]) & 0x10) == 0, and falls through when (v0(=[[a1+284]]) & 0x10) != 0.
+  The `beq` branch at 0xd96ebc4 targets 0xd96eee8, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd96ebd0 targets 0xd96ef6c, is taken when v0(=[[a1+284]+36]) == 0, and falls through when v0(=[[a1+284]+36]) != 0.
+  The `beq` branch at 0xd96ebdc targets 0xd96ef74, is taken when a0(=[[[a1+284]+36]+156]) == 0, and falls through when a0(=[[[a1+284]+36]+156]) != 0.
+  The `bne` branch at 0xd96ec2c targets 0xd96ec44, is taken when a4(=[a1+236]) < a6(?) (signed), and falls through when a4(=[a1+236]) >= a6(?) (signed).
+  The `beq` branch at 0xd96ec34 targets 0xd96ee04, is taken when s2(?) == 0, and falls through when s2(?) != 0.
+  The `beq` branch at 0xd96ec3c targets 0xd96edac, is taken when s5(=a2) == 0, and falls through when s5(=a2) != 0.
+  The `bne` branch at 0xd96ec44 targets 0xd96ec1c, is taken when a7(?) != a1(=0x4), and falls through when a7(?) == a1(=0x4).
+  The `beq` branch at 0xd96ec4c targets 0xd96edb4, is taken when s2(?) == 0, and falls through when s2(?) != 0.
+  The `beq` branch at 0xd96ec54 targets 0xd96eed4, is taken when s5(=a2) == 0, and falls through when s5(=a2) != 0.
+  The `beq` branch at 0xd96ec74 targets 0xd96ec84, is taken when (a5(=[[a1+284]]) & 0x80) == 0, and falls through when (a5(=[[a1+284]]) & 0x80) != 0.
+  The `beq` branch at 0xd96eccc targets 0xd96ef44, is taken when v0(=ret(__glCrmTexIoctl)) == 0, and falls through when v0(=ret(__glCrmTexIoctl)) != 0.
+  The `beq` branch at 0xd96ecd8 targets 0xd96ecf4, is taken when t9(=[0xda4b954]) == 0, and falls through when t9(=[0xda4b954]) != 0.
+  The `beq` branch at 0xd96ecf8 targets 0xd96ed88, is taken when s6(=a3) == 0, and falls through when s6(=a3) != 0.
+  The `beq` branch at 0xd96ed00 targets 0xd96eef0, is taken when s1(?) == 0, and falls through when s1(?) != 0.
+  The `beq` branch at 0xd96ed08 targets 0xd96ede4, is taken when v0(=one of 0x0, 0x1) == 0, and falls through when v0(=one of 0x0, 0x1) != 0.
+  The `beq` branch at 0xd96ed14 targets 0xd96ef2c, is taken when a1(=[0xda4b60c]) == 0, and falls through when a1(=[0xda4b60c]) != 0.
+  The `beq` branch at 0xd96ed30 targets 0xd96ed88, is taken when s6(=a3) == 0, and falls through when s6(=a3) != 0.
+  The `beq` branch at 0xd96ed38 targets 0xd96ed88, is taken when s1(?) == 0, and falls through when s1(?) != 0.
+  The `beq` branch at 0xd96ed48 targets 0xd96ef00, is taken when (ra(=[[a1+284]]) & 0x80) == 0, and falls through when (ra(=[[a1+284]]) & 0x80) != 0.
+  The `bne` branch at 0xd96edac targets 0xd96ec54, is taken when s2(?) != 0, and falls through when s2(?) == 0.
+  The `beq` branch at 0xd96edc0 targets 0xd96ec64 and is always taken.
+  The `beq` branch at 0xd96edc8 targets 0xd96ef8c, is taken when a2 == 0, and falls through when a2 != 0.
+  The `beq` branch at 0xd96edd0 targets 0xd96ebc4, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd96edd8 targets 0xd96efb0, is taken when a3 == 0, and falls through when a3 != 0.
+  The `bne` branch at 0xd96ede8 targets 0xd96ed10, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `bne` branch at 0xd96edf4 targets 0xd96ed10, is taken when a2(=[a0+32504]) != s3(=a1), and falls through when a2(=[a0+32504]) == s3(=a1).
+  The `beq` branch at 0xd96edfc targets 0xd96ed30 and is always taken.
+  The `beq` branch at 0xd96ee10 targets 0xd96ec3c and is always taken.
+  The `beq` branch at 0xd96ee3c targets 0xd96ee8c, is taken when a2(=[([a0+32560] + ([[a0+32560]+8] << 0x2))+524]) == 0, and falls through when a2(=[([a0+32560] + ([[a0+32560]+8] << 0x2))+524]) != 0.
+  The `beq` branch at 0xd96ee54 targets 0xd96ef7c, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bne` branch at 0xd96ee74 targets 0xd96ee50, is taken when a7(?) != t0(=0x80), and falls through when a7(?) == t0(=0x80).
+  The `beq` branch at 0xd96ee94 targets 0xd96ef84, is taken when a3(?) == t0(=0x80), and falls through when a3(?) != t0(=0x80).
+  The `beq` branch at 0xd96eea0 targets 0xd96eeb8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd96eecc targets 0xd96ebc0 and is always taken.
+  The `bne` branch at 0xd96eed8 targets 0xd96ec64, is taken when a7(=[a1+236]) != a3(=0x6), and falls through when a7(=[a1+236]) == a3(=0x6).
+  The `beq` branch at 0xd96eee0 targets 0xd96ec60 and is always taken.
+  The `beq` branch at 0xd96eee8 targets 0xd96ebe8 and is always taken.
+  The `bne` branch at 0xd96eef0 targets 0xd96ed38, is taken when s6(=a3) != 0, and falls through when s6(=a3) == 0.
+  The `beq` branch at 0xd96eef8 targets 0xd96ed88 and is always taken.
+  The `beq` branch at 0xd96ef3c targets 0xd96ed30 and is always taken.
+  The `beq` branch at 0xd96ef50 targets 0xd96ef9c, is taken when s5(=a2) == 0, and falls through when s5(=a2) != 0.
+  The `beq` branch at 0xd96ef64 targets 0xd96ecf8 and is always taken.
+  The `beq` branch at 0xd96ef6c targets 0xd96ebe8 and is always taken.
+  The `beq` branch at 0xd96ef74 targets 0xd96ebec and is always taken.
+  The `beq` branch at 0xd96ef7c targets 0xd96ee7c and is always taken.
+  The `beq` branch at 0xd96ef84 targets 0xd96ee9c and is always taken.
+  The `beq` branch at 0xd96ef94 targets 0xd96ecf8 and is always taken.
+  The `beq` branch at 0xd96efa8 targets 0xd96ef64 and is always taken.
+  The `beq` branch at 0xd96efb0 targets 0xd96ed30 and is always taken.
+  The return at 0xd96ed7c has v0 = ?.
+  The return at 0xd96eda4 has v0 = ?.
+  The return at 0xd96ef24 has v0 = ?.
+  The instructions from 0xd96ed84 to 0xd96ed84 are not reached by any path from the entry, and their branches are not listed.
+
+- `__glCrmResetTextureState` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96f770 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96f770-0xd96f898 (296 bytes).
+  It occupies 296 bytes.
+  The `sw` at 0xd96f774 stores 4 bytes to a0 (arg0 at entry) +0x7f28.
+  The `sw` at 0xd96f778 stores 4 bytes to a0 (arg0 at entry) +0x7e6c.
+  The `sw` at 0xd96f77c stores 4 bytes to a0 (arg0 at entry) +0x7e68.
+  The `sw` at 0xd96f784 stores 4 bytes to a0 (arg0 at entry) +0x7ef8.
+  The `lw` at 0xd96f79c loads 4 bytes from a0 (arg0 at entry) +0x7d58.
+  The `sw` at 0xd96f7b4 stores 4 bytes to a0 (arg0 at entry) +0x7d58.
+  The `lw` at 0xd96f7b8 loads 4 bytes from abs 0x1018.
+  The `bgezall` at 0xd96f7d0 calls crmSetTextureParam [0xd96efc0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=[0x1018], a4=0x2.
+  The `jalr` at 0xd96f7f4 calls getenv with a0=0xda441d8, a1=0xe161c, a2=0x1, a3=a3 at entry (arg3).
+  The `jalr` at 0xd96f808 calls getenv with a0=0xda441e8, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96f81c calls getenv with a0=0xda44200, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96f830 calls getenv with a0=0xda44210, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96f844 calls getenv with a0=0xda44220, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96f85c calls getenv with a0=0xda44238, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96f870 calls getenv with a0=0xda44250, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96f884 calls getenv with a0=0xda44268, a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xd96f7b0 targets 0xd96f7e8, is taken when at(=[0xda4b954]) < 0 (signed), and falls through when at(=[0xda4b954]) >= 0 (signed).
+  The `beq` branch at 0xd96f7c0 targets 0xd96f7dc, is taken when a3(=[0x1018]) == a4(=0x2), and falls through when a3(=[0x1018]) != a4(=0x2).
+  The `beq` branch at 0xd96f890 targets 0xd96f7b8 and is always taken.
+  The return at 0xd96f7e0 has v0 = one of ?, ret(crmSetTextureParam).
+
+- `crmFreeTexImage` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96f8a0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96f8a0-0xd96f9e8 (328 bytes).
+  It occupies 328 bytes.
+  The `lw` at 0xd96f8c0 loads 4 bytes from a1 (arg1 at entry) +0x11c.
+  The `lw` at 0xd96f8cc loads 4 bytes from [a1+284] +0x20.
+  2 such `lw` accesses load 4 bytes from ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x0, including `lw` at 0xd96f8e4, `lw` at 0xd96f920.
+  The `lw` at 0xd96f8f4 loads 4 bytes from ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x14.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc, including `lw` at 0xd96f904, `lw` at 0xd96f9a0.
+  The `lw` at 0xd96f914 loads 4 bytes from a0 (arg0 at entry) +0x7f28.
+  The `lw` at 0xd96f930 loads 4 bytes from ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x18.
+  The `lw` at 0xd96f94c loads 4 bytes from a0 (arg0 at entry) +0x7b10.
+  The `sw` at 0xd96f950 stores 4 bytes to ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x20.
+  The `sw` at 0xd96f954 stores 4 bytes to ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x18.
+  The `sw` at 0xd96f958 stores 4 bytes to ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x14.
+  The `sw` at 0xd96f95c stores 4 bytes to ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x8.
+  The `sw` at 0xd96f960 stores 4 bytes to ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x4.
+  The `sw` at 0xd96f964 stores 4 bytes to ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x0.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xe4, including `lw` at 0xd96f968, `lw` at 0xd96f9b4.
+  The `lw` at 0xd96f98c loads 4 bytes from ?.
+  The `sw` at 0xd96f9cc stores 4 bytes to ?.
+  The `jalr` at 0xd96f908 calls (unknown callee) with a0=a0 at entry (arg0), a1=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+20], a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bgezall` at 0xd96f948 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+24], a3=?.
+  The `jalr` at 0xd96f9a4 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=[a1+228], a3=?.
+  The `beq` branch at 0xd96f8b8 targets 0xd96f9d0, is taken when a1 == 0, and falls through when a1 != 0.
+  The `beq` branch at 0xd96f8c4 targets 0xd96f9d0, is taken when a1(=[a1+284]) == 0, and falls through when a1(=[a1+284]) != 0.
+  The `beq` branch at 0xd96f8dc targets 0xd96f9d4, is taken when s0(=([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))) == 0, and falls through when s0(=([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))) != 0.
+  The `beq` branch at 0xd96f8ec targets 0xd96f910, is taken when (t9(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))]) & 0x1) == 0, and falls through when (t9(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))]) & 0x1) != 0.
+  The `beq` branch at 0xd96f8f8 targets 0xd96f910, is taken when a1(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+20]) == 0, and falls through when a1(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+20]) != 0.
+  The `beq` branch at 0xd96f918 targets 0xd96f950, is taken when ra(=[a0+32552]) == 0, and falls through when ra(=[a0+32552]) != 0.
+  The `beq` branch at 0xd96f928 targets 0xd96f950, is taken when (at(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))]) & 0x2) == 0, and falls through when (at(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))]) & 0x2) != 0.
+  The `beq` branch at 0xd96f934 targets 0xd96f950, is taken when a2(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+24]) == 0, and falls through when a2(=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+24]) != 0.
+  The `beq` branch at 0xd96f97c targets 0xd96f9d0, is taken when a2(=[a1+228]) == 0, and falls through when a2(=[a1+228]) != 0.
+  The `beq` branch at 0xd96f990 targets 0xd96f9d4, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The return at 0xd96f9c8 has v0 = ?.
+  The return at 0xd96f9e0 has v0 = ?.
+
+- `crmFreeTexObj` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96f9f0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96f9f0-0xd96fc00 (528 bytes).
+  It occupies 528 bytes.
+  The `lw` at 0xd96f9f0 loads 4 bytes from a0 (arg0 at entry) +0x7f30.
+  The `lw` at 0xd96fa08 loads 4 bytes from a1 (arg1 at entry) +0x12c.
+  The `lw` at 0xd96fa1c loads 4 bytes from a0 (arg0 at entry) +0xe94.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7f28, including `lw` at 0xd96fa6c, `lw` at 0xd96fa98.
+  2 such `lw` accesses load 4 bytes from [a1+300] +0x8, including `lw` at 0xd96fa78, `lw` at 0xd96fab0.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7b10, including `lw` at 0xd96fa94, `lw` at 0xd96fbf4.
+  The `lw` at 0xd96faa8 loads 4 bytes from [a1+300] +0x14.
+  4 such `lw` accesses load 4 bytes from [a1+300] +0x4, including `lw` at 0xd96fabc, `lw` at 0xd96faf4, `lw` at 0xd96fb04.
+  The `lw` at 0xd96fae4 loads 4 bytes from ([a0+32560] + ([[a1+300]+4] << 0x2)) +0x20c.
+  The `sw` at 0xd96faf0 stores 4 bytes to ([a0+32560] + ([[a1+300]+4] << 0x2)) +0xc.
+  The `sw` at 0xd96fb00 stores 4 bytes to ([a0+32560] + ([[a1+300]+4] << 0x2)) +0x20c.
+  The `sw` at 0xd96fb08 stores 4 bytes to [a0+32560] +0x8.
+  The `lw` at 0xd96fb0c loads 4 bytes from a0 (arg0 at entry) +0x7ef8.
+  The `sw` at 0xd96fb18 stores 4 bytes to a0 (arg0 at entry) +0x7ef8.
+  4 such `lw` accesses load 4 bytes from [a1+300] +0x24, including `lw` at 0xd96fb1c, `lw` at 0xd96fb3c, `lw` at 0xd96fb54.
+  The `lw` at 0xd96fb28 loads 4 bytes from [[a1+300]+36] +0x94.
+  The `lw` at 0xd96fb40 loads 4 bytes from [[a1+300]+36] +0x98.
+  The `lw` at 0xd96fb58 loads 4 bytes from [[a1+300]+36] +0x9c.
+  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc, including `lw` at 0xd96fb64, `lw` at 0xd96fb78, `lw` at 0xd96fb8c.
+  The `lw` at 0xd96fba0 loads 4 bytes from [a1+300] +0x20.
+  The `sw` at 0xd96fbcc stores 4 bytes to a1 (arg1 at entry) +0x12c.
+  The `bgezall` at 0xd96fa58 calls crmFreeTexImage [0xd96f8a0] with a0=a0 at entry (arg0), a1=a1+16, a2=?, a3=?.
+  The `bgezall` at 0xd96fa90 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=[[a1+300]+8], a3=?.
+  The `jalr` at 0xd96fb34 calls dmBufferFree with a0=[[[a1+300]+36]+148], a1=[[a1+300]+36], a2=?, a3=([[a1+300]+4] << 0x2), a5=[a0+32560], a7=[a0+32504].
+  The `jalr` at 0xd96fb4c calls dmParamsDestroy with a0=[[[a1+300]+36]+152], a1=[[a1+300]+36], a2=?, a3=?.
+  The `jalr` at 0xd96fb6c calls (unknown callee) with a0=a0 at entry (arg0), a1=[[[a1+300]+36]+156], a2=[[[a1+300]+36]+156], a3=?.
+  The `jalr` at 0xd96fb7c calls (unknown callee) with a0=a0 at entry (arg0), a1=[[a1+300]+36], a2=?, a3=?.
+  The `jalr` at 0xd96fb9c calls (unknown callee) with a0=a0 at entry (arg0), a1=[[a1+300]+32], a2=?, a3=?.
+  The `jalr` at 0xd96fbac calls (unknown callee) with a0=a0 at entry (arg0), a1=[a1+300], a2=?, a3=?.
+  The `bgezall` at 0xd96fbf0 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=[[a1+300]+20], a3=?.
+  The `beq` branch at 0xd96fa00 targets 0xd96fbd0, is taken when a1 == 0, and falls through when a1 != 0.
+  The `beq` branch at 0xd96fa0c targets 0xd96fbd0, is taken when s5(=[a1+300]) == 0, and falls through when s5(=[a1+300]) != 0.
+  The `blez` branch at 0xd96fa2c targets 0xd96fbe0, is taken when s4(=[a0+3732]) <= 0 (signed), and falls through when s4(=[a0+3732]) > 0 (signed).
+  The `bne` branch at 0xd96fa64 targets 0xd96fa50, is taken when s4(=[a0+3732]) != s0(?), and falls through when s4(=[a0+3732]) == s0(?).
+  The `beq` branch at 0xd96fa70 targets 0xd96faa0, is taken when a0(=[a0+32552]) == 0, and falls through when a0(=[a0+32552]) != 0.
+  The `beq` branch at 0xd96fa7c targets 0xd96faa0, is taken when a2(=[[a1+300]+8]) == 0, and falls through when a2(=[[a1+300]+8]) != 0.
+  The `beq` branch at 0xd96faa0 targets 0xd96fabc, is taken when a0(=[a0+32552]) == 0, and falls through when a0(=[a0+32552]) != 0.
+  The `beq` branch at 0xd96faac targets 0xd96fabc, is taken when a2(=[[a1+300]+20]) == 0, and falls through when a2(=[[a1+300]+20]) != 0.
+  The `bne` branch at 0xd96fab4 targets 0xd96fbf0, is taken when ra(=[[a1+300]+8]) != a2(=[[a1+300]+20]), and falls through when ra(=[[a1+300]+8]) == a2(=[[a1+300]+20]).
+  The `bltz` branch at 0xd96facc targets 0xd96fb0c, is taken when a0(=[[a1+300]+4]) < 0 (signed), and falls through when a0(=[[a1+300]+4]) >= 0 (signed).
+  The `beq` branch at 0xd96fad4 targets 0xd96fb0c, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xd96fadc targets 0xd96fb0c, is taken when v0(=[a0+32560]) == 0, and falls through when v0(=[a0+32560]) != 0.
+  The `bne` branch at 0xd96fae8 targets 0xd96fb0c, is taken when v1(=[([a0+32560] + ([[a1+300]+4] << 0x2))+524]) != s5(=[a1+300]), and falls through when v1(=[([a0+32560] + ([[a1+300]+4] << 0x2))+524]) == s5(=[a1+300]).
+  The `bne` branch at 0xd96fb10 targets 0xd96fb1c, is taken when a7(=[a0+32504]) != s3(=a1+16), and falls through when a7(=[a0+32504]) == s3(=a1+16).
+  The `beq` branch at 0xd96fb20 targets 0xd96fb88, is taken when a1(=[[a1+300]+36]) == 0, and falls through when a1(=[[a1+300]+36]) != 0.
+  The `beq` branch at 0xd96fb2c targets 0xd96fb40, is taken when a0(=[[[a1+300]+36]+148]) == 0, and falls through when a0(=[[[a1+300]+36]+148]) != 0.
+  The `beq` branch at 0xd96fb44 targets 0xd96fb58, is taken when a0(=[[[a1+300]+36]+152]) == 0, and falls through when a0(=[[[a1+300]+36]+152]) != 0.
+  The `beq` branch at 0xd96fb5c targets 0xd96fb78, is taken when a2(=[[[a1+300]+36]+156]) == 0, and falls through when a2(=[[[a1+300]+36]+156]) != 0.
+  The `beq` branch at 0xd96fbe8 targets 0xd96fa6c and is always taken.
+  The `beq` branch at 0xd96fbf8 targets 0xd96fac0 and is always taken.
+  The return at 0xd96fbc8 has v0 = ret(?).
+  The return at 0xd96fbd8 has v0 = ?.
+
+- `__glCrmInitTextureObject` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96fd30 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96fd30-0xd96fe1c (236 bytes).
+  It occupies 236 bytes.
+  The `lw` at 0xd96fd30 loads 4 bytes from a0 (arg0 at entry) +0xe94.
+  The `swc1` at 0xd96fda0 stores 4 bytes to a1 (arg1 at entry) +0xf0.
+  The `sw` at 0xd96fda4 stores 4 bytes to a1 (arg1 at entry) +0xec.
+  The `sw` at 0xd96fda8 stores 4 bytes to a1 (arg1 at entry) +0x10c.
+  The `sw` at 0xd96fdac stores 4 bytes to a1 (arg1 at entry) +0x108.
+  The `sb` at 0xd96fdb0 stores 1 byte to a1 (arg1 at entry) +0xc.
+  The `sw` at 0xd96fdb4 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `sw` at 0xd96fdb8 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x4, including `lw` at 0xd96fdbc, `lw` at 0xd96fdd0.
+  The `sw` at 0xd96fde8 stores 4 bytes to ret(?) +0x24.
+  The `sw` at 0xd96fdf0 stores 4 bytes to ret(?) +0x4.
+  The `sw` at 0xd96fdf4 stores 4 bytes to ret(?) +0x0.
+  The `sw` at 0xd96fe0c stores 4 bytes to ret(?) +0x20.
+  The `sw` at 0xd96fe18 stores 4 bytes to a1 (arg1 at entry) +0x12c.
+  The `jalr` at 0xd96fd70 calls __glTexInitTextureObject [0xda1e640] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=0xd96fc00, a6=[a0+3732].
+  The `jalr` at 0xd96fdc8 calls (unknown callee) with a0=a0 at entry (arg0), a1=[a0+3732], a2=0x24, a3=a3 at entry (arg3), a4=0xd96fc00, a6=[a0+3732].
+  The `jalr` at 0xd96fde0 calls (unknown callee) with a0=a0 at entry (arg0), a1=0x1, a2=0x28, a3=?.
+  The `beq` branch at 0xd96fd58 targets 0xd96fd8c, is taken when a3 == 0, and falls through when a3 != 0.
+  The `beq` branch at 0xd96fd64 targets 0xd96fd90, is taken when a3 == v1(=0x1), and falls through when a3 != v1(=0x1).
+  The return at 0xd96fd84 has v0 = ret(__glTexInitTextureObject).
+  The return at 0xd96fe14 has v0 = ret(?).
+
+- `__glCrmPickTextureProcs` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd96fe20 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd96fe20-0xd970458 (1592 bytes).
+  It occupies 1592 bytes.
+  The `lbu` at 0xd96fe24 loads 1 byte from a0 (arg0 at entry) +0x7d0b.
+  5 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d58, including `lw` at 0xd96fe50, `lw` at 0xd96feac, `lw` at 0xd96ff98.
+  5 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7d58, including `sw` at 0xd96fe60, `sw` at 0xd96fec0, `sw` at 0xd96ffac.
+  The `lw` at 0xd96fe78 loads 4 bytes from a0 (arg0 at entry) +0x700.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x6e30, including `sw` at 0xd96fe84, `sw` at 0xd970008, `sw` at 0xd970208.
+  The `lw` at 0xd96fed4 loads 4 bytes from a0 (arg0 at entry) +0x16e8.
+  8 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xd96fef0, `lwc1` at 0xd96ff04, `lwc1` at 0xd96ff14.
+  11 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd96ff80, `lw` at 0xd96ff84, `lw` at 0xd9700a0.
+  6 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x2edc, including `sw` at 0xd970058, `sw` at 0xd97039c, `sw` at 0xd970434.
+  The `sw` at 0xd970064 stores 4 bytes to a0 (arg0 at entry) +0x7efc.
+  The `sb` at 0xd97006c stores 1 byte to a0 (arg0 at entry) +0x812e.
+  9 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9700ac, `sw` at 0xd97010c, `sw` at 0xd97012c.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x30ec, including `sw` at 0xd9701b4, `sw` at 0xd970410.
+  The `lw` at 0xd970240 loads 4 bytes from a0 (arg0 at entry) +0x6d0.
+  The `lw` at 0xd97024c loads 4 bytes from a0 (arg0 at entry) +0x73f0.
+  The `lwc1` at 0xd970250 loads 4 bytes from [a0+29680] +0x0.
+  The `lwc1` at 0xd970268 loads 4 bytes from [a0+29680] +0x4.
+  The `lwc1` at 0xd970280 loads 4 bytes from [a0+29680] +0x8.
+  The `lwc1` at 0xd970294 loads 4 bytes from [a0+29680] +0xc.
+  The `lwc1` at 0xd9702a8 loads 4 bytes from [a0+29680] +0x10.
+  The `lwc1` at 0xd9702bc loads 4 bytes from [a0+29680] +0x14.
+  The `lwc1` at 0xd9702d0 loads 4 bytes from [a0+29680] +0x18.
+  The `lwc1` at 0xd9702e4 loads 4 bytes from [a0+29680] +0x1c.
+  The `lwc1` at 0xd9702f8 loads 4 bytes from [a0+29680] +0x20.
+  The `lwc1` at 0xd97030c loads 4 bytes from [a0+29680] +0x24.
+  The `lwc1` at 0xd970320 loads 4 bytes from [a0+29680] +0x28.
+  The `lwc1` at 0xd970334 loads 4 bytes from [a0+29680] +0x2c.
+  The `lwc1` at 0xd970348 loads 4 bytes from [a0+29680] +0x30.
+  The `lwc1` at 0xd97035c loads 4 bytes from [a0+29680] +0x34.
+  The `lwc1` at 0xd970370 loads 4 bytes from [a0+29680] +0x38.
+  The `lwc1` at 0xd970384 loads 4 bytes from [a0+29680] +0x3c.
+  The `lw` at 0xd9703c4 loads 4 bytes from a0 (arg0 at entry) +0x83c.
+  The `lw` at 0xd9703c8 loads 4 bytes from a0 (arg0 at entry) +0x7c0.
+  The `lw` at 0xd9703ec loads 4 bytes from a0 (arg0 at entry) +0x2edc.
+  The `jalr` at 0xd96fe5c calls __glGenericPickTextureProcs [0xd9f5cb0] with a0=a0 at entry (arg0), a1=-0x8001, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd96fe94 calls __glIsTextureConsistent [0xda21db0] with a0=a0 at entry (arg0), a1=0x806f, a2=([a0+1792] << 0x21), a3=a3 at entry (arg3).
+  The `jalr` at 0xd96febc calls __glGenericPickTextureProcs [0xd9f5cb0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a4=-0x8001, a6=0x0.
+  The `jalr` at 0xd96ffa8 calls __glGenericPickTextureProcs [0xd9f5cb0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd96ffd0 calls __glIsTextureConsistent [0xda21db0] with a0=a0 at entry (arg0), a1=0xde1, a2=([a0+1792] << 0x21), a3=a3 at entry (arg3).
+  The `jalr` at 0xd96ffe4 calls __glLookUpTextureParams [0xda1e410] with a0=a0 at entry (arg0), a1=0xde1, a2=?, a3=?.
+  The `jalr` at 0xd96fff8 calls __glLookUpTexture [0xda1e4b0] with a0=a0 at entry (arg0), a1=0xde1, a2=?, a3=?.
+  The `jalr` at 0xd970024 calls __glGenericPickTextureProcs [0xd9f5cb0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a5=[a0+5864].
+  The `bgezall` at 0xd9701b0 calls crmSetTextureParam [0xd96efc0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9701d0 calls __glIsTextureConsistent [0xda21db0] with a0=a0 at entry (arg0), a1=0xde0, a2=([a0+1792] << 0x21), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9701e4 calls __glLookUpTextureParams [0xda1e410] with a0=a0 at entry (arg0), a1=0xde0, a2=?, a3=?.
+  The `jalr` at 0xd9701f8 calls __glLookUpTexture [0xda1e4b0] with a0=a0 at entry (arg0), a1=0xde0, a2=?, a3=?.
+  The `beq` branch at 0xd96fe40 targets 0xd96fe78, is taken when at(=[a0+32011]:1) == 0, and falls through when at(=[a0+32011]:1) != 0.
+  The `bgez` branch at 0xd96fe80 targets 0xd96ffb8, is taken when a2(=([a0+1792] << 0x21)) >= 0 (signed), and falls through when a2(=([a0+1792] << 0x21)) < 0 (signed).
+  The `beq` branch at 0xd96fe9c targets 0xd96fecc, is taken when v0(=ret(__glIsTextureConsistent)) == 0, and falls through when v0(=ret(__glIsTextureConsistent)) != 0.
+  The `beq` branch at 0xd96fec4 targets 0xd96fe68 and is always taken.
+  The `beq` branch at 0xd96fecc targets 0xd970034, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd96fed8 targets 0xd96fef0, is taken when a5(=[a0+5864]) == 0, and falls through when a5(=[a0+5864]) != 0.
+  The `bne` branch at 0xd96fee8 targets 0xd970010, is taken when (a7(=[a0+1792]) & t0(=0xffffffff80000000)) != 0, and falls through when (a7(=[a0+1792]) & t0(=0xffffffff80000000)) == 0.
+  The `bc1f` branch at 0xd96fefc targets 0xd970010, is taken when not (f0 == f4 (c.eq.s at 0xd96fef8)), and falls through when f0 == f4 (c.eq.s at 0xd96fef8).
+  The `bc1f` branch at 0xd96ff0c targets 0xd970010, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xd96ff1c targets 0xd970010, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xd96ff2c targets 0xd970010, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xd96ff40 targets 0xd970010, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1f` branch at 0xd96ff50 targets 0xd970010, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xd96ff60 targets 0xd970010, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xd96ff70 targets 0xd970010, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xd96ff78 targets 0xd970038, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd96ff88 targets 0xd970038, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xd96ffb0 targets 0xd96fe68 and is always taken.
+  The `bgez` branch at 0xd96ffbc targets 0xd9701c0, is taken when t8(=([a0+1792] << 0x2e)) >= 0 (signed), and falls through when t8(=([a0+1792] << 0x2e)) < 0 (signed).
+  The `beq` branch at 0xd96ffd8 targets 0xd97020c, is taken when v0(=ret(__glIsTextureConsistent)) == 0, and falls through when v0(=ret(__glIsTextureConsistent)) != 0.
+  The `beq` branch at 0xd970004 targets 0xd96fecc and is always taken.
+  The `beq` branch at 0xd97002c targets 0xd96fe68 and is always taken.
+  The `beq` branch at 0xd970040 targets 0xd9703a8, is taken when v1(=0xc0000) == a0(?), and falls through when v1(=0xc0000) != a0(?).
+  The `bgez` branch at 0xd97004c targets 0xd97021c, is taken when a1(=([a0+1792] << 0x2d)) >= 0 (signed), and falls through when a1(=([a0+1792] << 0x2d)) < 0 (signed).
+  The `beq` branch at 0xd970068 targets 0xd970400, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `bne` branch at 0xd9700a8 targets 0xd970090, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `bgtz` branch at 0xd970198 targets 0xd970100, is taken when a4(?) > 0 (signed), and falls through when a4(?) <= 0 (signed).
+  The `beq` branch at 0xd9701b8 targets 0xd96fe68 and is always taken.
+  The `bgez` branch at 0xd9701c0 targets 0xd970214, is taken when ra(=([a0+1792] << 0x2f)) >= 0 (signed), and falls through when ra(=([a0+1792] << 0x2f)) < 0 (signed).
+  The `beq` branch at 0xd9701d8 targets 0xd9703f8, is taken when v0(=ret(__glIsTextureConsistent)) == 0, and falls through when v0(=ret(__glIsTextureConsistent)) != 0.
+  The `beq` branch at 0xd970204 targets 0xd96fecc and is always taken.
+  The `beq` branch at 0xd97020c targets 0xd96fecc and is always taken.
+  The `beq` branch at 0xd970214 targets 0xd96ff78 and is always taken.
+  The `bltz` branch at 0xd970220 targets 0xd970054, is taken when at(=([a0+1792] << 0x2c)) < 0 (signed), and falls through when at(=([a0+1792] << 0x2c)) >= 0 (signed).
+  The `bltz` branch at 0xd97022c targets 0xd970054, is taken when v0(=([a0+1792] << 0x2b)) < 0 (signed), and falls through when v0(=([a0+1792] << 0x2b)) >= 0 (signed).
+  The `bltz` branch at 0xd970238 targets 0xd970058, is taken when v1(=([a0+1792] << 0x2a)) < 0 (signed), and falls through when v1(=([a0+1792] << 0x2a)) >= 0 (signed).
+  The `beq` branch at 0xd970248 targets 0xd97042c, is taken when a0(=[a0+1744]) == a1(=0x1702), and falls through when a0(=[a0+1744]) != a1(=0x1702).
+  The `bc1f` branch at 0xd970260 targets 0xd97042c, is taken when not (f9 == f5(=0x3ff0000000000000) (c.eq.d at 0xd97025c)), and falls through when f9 == f5(=0x3ff0000000000000) (c.eq.d at 0xd97025c).
+  The `bc1f` branch at 0xd970278 targets 0xd97042c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xd97028c targets 0xd97042c, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xd9702a0 targets 0xd97042c, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xd9702b4 targets 0xd97042c, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1f` branch at 0xd9702c8 targets 0xd97042c, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xd9702dc targets 0xd97042c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xd9702f0 targets 0xd97042c, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xd970304 targets 0xd97042c, is taken when not (f17 == f4 (c.eq.d at 0xd970300)), and falls through when f17 == f4 (c.eq.d at 0xd970300).
+  The `bc1f` branch at 0xd970318 targets 0xd97042c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xd97032c targets 0xd97042c, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xd970340 targets 0xd97042c, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xd970354 targets 0xd97042c, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bc1f` branch at 0xd970368 targets 0xd97042c, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xd97037c targets 0xd97042c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xd970390 targets 0xd970430, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xd9703a0 targets 0xd97005c and is always taken.
+  The `bltz` branch at 0xd9703b0 targets 0xd970044, is taken when a2(=([a0+1792] << 0x2b)) < 0 (signed), and falls through when a2(=([a0+1792] << 0x2b)) >= 0 (signed).
+  The `bltz` branch at 0xd9703bc targets 0xd970048, is taken when a3(=([a0+1792] << 0x2a)) < 0 (signed), and falls through when a3(=([a0+1792] << 0x2a)) >= 0 (signed).
+  The `bne` branch at 0xd9703cc targets 0xd970044, is taken when a4(=[a0+2108]) != a0(=[a0+1984]), and falls through when a4(=[a0+2108]) == a0(=[a0+1984]).
+  The `beq` branch at 0xd9703d4 targets 0xd970438, is taken when a0(=[a0+1984]) == a5(=0x2400), and falls through when a0(=[a0+1984]) != a5(=0x2400).
+  The `beq` branch at 0xd9703dc targets 0xd970444, is taken when a0(=[a0+1984]) == a7(=0x2401), and falls through when a0(=[a0+1984]) != a7(=0x2401).
+  The `beq` branch at 0xd9703e4 targets 0xd970450, is taken when a0(=[a0+1984]) == t0(=0x2402), and falls through when a0(=[a0+1984]) != t0(=0x2402).
+  The `beq` branch at 0xd9703f0 targets 0xd970060 and is always taken.
+  The `beq` branch at 0xd9703f8 targets 0xd96fecc and is always taken.
+  The `beq` branch at 0xd970430 targets 0xd97005c and is always taken.
+  The `beq` branch at 0xd97043c targets 0xd9703f0 and is always taken.
+  The `beq` branch at 0xd970448 targets 0xd9703f0 and is always taken.
+  The `beq` branch at 0xd970450 targets 0xd9703f0 and is always taken.
+  The return at 0xd96fe70 has v0 = one of ret(__glGenericPickTextureProcs), ret(crmSetTextureParam).
+  The return at 0xd970424 has v0 = ?.
+  The instructions from 0xd97000c to 0xd97000c are not reached by any path from the entry, and their branches are not listed.
+
+- `crmExtractTexel` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd970460 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd970460-0xd970970 (1296 bytes).
+  It occupies 1296 bytes.
+  The `lw` at 0xd970460 loads 4 bytes from a1 (arg1 at entry) +0xe4.
+  The `lw` at 0xd970494 loads 4 bytes from a1 (arg1 at entry) +0x11c.
+  The `lw` at 0xd9704a8 loads 4 bytes from [a1+284] +0x20.
+  The `lw` at 0xd9704cc loads 4 bytes from a0 (arg0 at entry) +0x18.
+  The `lw` at 0xd9704dc loads 4 bytes from a0 (arg0 at entry) +0x14.
+  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x40, including `lw` at 0xd9704ec, `lw` at 0xd9707c0, `lw` at 0xd97082c.
+  6 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd97052c, `lw` at 0xd970538, `lw` at 0xd97053c.
+  The `lw` at 0xd9705ec loads 4 bytes from a0 (arg0 at entry) +0x44.
+  The `lw` at 0xd970614 loads 4 bytes from table(0xda44298) +0x0.
+  5 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x9c, including `lwc1` at 0xd970620, `lwc1` at 0xd97064c, `lwc1` at 0xd970660.
+  5 such `swc1` accesses store 4 bytes to a5 (arg5 at entry) +0x0, including `swc1` at 0xd970624, `swc1` at 0xd9706a8, `swc1` at 0xd9707ac.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xa0, including `lwc1` at 0xd970628, `lwc1` at 0xd9706ac.
+  5 such `swc1` accesses store 4 bytes to a5 (arg5 at entry) +0x4, including `swc1` at 0xd97062c, `swc1` at 0xd9706b0, `swc1` at 0xd9707b4.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xa4, including `lwc1` at 0xd970630, `lwc1` at 0xd9706b4.
+  5 such `swc1` accesses store 4 bytes to a5 (arg5 at entry) +0x8, including `swc1` at 0xd970634, `swc1` at 0xd9706c4, `swc1` at 0xd9707bc.
+  3 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xa8, including `lwc1` at 0xd970638, `lwc1` at 0xd97067c, `lwc1` at 0xd970690.
+  8 such `swc1` accesses store 4 bytes to a5 (arg5 at entry) +0x10, including `swc1` at 0xd970648, `swc1` at 0xd97068c, `swc1` at 0xd9706a0.
+  2 such `swc1` accesses store 4 bytes to a5 (arg5 at entry) +0x14, including `swc1` at 0xd97065c, `swc1` at 0xd970770.
+  4 such `swc1` accesses store 4 bytes to a5 (arg5 at entry) +0xc, including `swc1` at 0xd970670, `swc1` at 0xd970678, `swc1` at 0xd970908.
+  The `lw` at 0xd9706f8 loads 4 bytes from a0 (arg0 at entry) +0x2c.
+  The `lhu` at 0xd970958 loads 2 bytes from ?.
+  The `jalr` at 0xd9706e8 calls printf with a0=0xda44278, a1=?, a2=a3 at entry (arg3), a3=a3 at entry (arg3), a7=[0xda4b954].
+  The `jalr` at 0xd970734 calls printf with a0=0xda44278, a1=?, a2=a3 at entry (arg3), a3=a3 at entry (arg3), a7=[0xda4b954].
+  The `bltz` branch at 0xd9704bc targets 0xd9704ec, is taken when a3 < 0 (signed), and falls through when a3 >= 0 (signed).
+  The `bltz` branch at 0xd9704c4 targets 0xd9704ec, is taken when a4 < 0 (signed), and falls through when a4 >= 0 (signed).
+  The `beq` branch at 0xd9704d4 targets 0xd9704ec, is taken when a3 >= v0(=[a0+24]) (signed), and falls through when a3 < v0(=[a0+24]) (signed).
+  The `bne` branch at 0xd9704e4 targets 0xd97052c, is taken when a4 < v1(=[a0+20]) (signed), and falls through when a4 >= v1(=[a0+20]) (signed).
+  The `beq` branch at 0xd9704f4 targets 0xd97064c, is taken when a2(=[a0+64]) == a3(=0x8049), and falls through when a2(=[a0+64]) != a3(=0x8049).
+  The `beq` branch at 0xd9704fc targets 0xd970660, is taken when a2(=[a0+64]) == a4(=0x1909), and falls through when a2(=[a0+64]) != a4(=0x1909).
+  The `beq` branch at 0xd970504 targets 0xd970674, is taken when a2(=[a0+64]) == a6(=0x190a), and falls through when a2(=[a0+64]) != a6(=0x190a).
+  The `beq` branch at 0xd97050c targets 0xd970690, is taken when a2(=[a0+64]) == a7(=0x1906), and falls through when a2(=[a0+64]) != a7(=0x1906).
+  The `beq` branch at 0xd970514 targets 0xd9706a4, is taken when a2(=[a0+64]) == t0(=0x1907), and falls through when a2(=[a0+64]) != t0(=0x1907).
+  The `beq` branch at 0xd97051c targets 0xd970620, is taken when a2(=[a0+64]) == t1(=0x1908), and falls through when a2(=[a0+64]) != t1(=0x1908).
+  The `beq` branch at 0xd970534 targets 0xd9706f8, is taken when (a7(?) & 0x2) == 0, and falls through when (a7(?) & 0x2) != 0.
+  The `beq` branch at 0xd9705d4 targets 0xd9706c8, is taken when a1(?) == t3(=0x1), and falls through when a1(?) != t3(=0x1).
+  The `beq` branch at 0xd9705e4 targets 0xd970714, is taken when a1(?) == t9(=0x2), and falls through when a1(?) != t9(=0x2).
+  The `beq` branch at 0xd97060c targets 0xd970520, is taken when a2(=[a0+68]-32830) >= 0x1b (unsigned), and falls through when a2(=[a0+68]-32830) < 0x1b (unsigned).
+  The `beq` branch at 0xd9706c8 targets 0xd970958, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xd9706d0 targets 0xd970520, is taken when a7(=[0xda4b954]) == 0, and falls through when a7(=[0xda4b954]) != 0.
+  The `beq` branch at 0xd9706f0 targets 0xd970520 and is always taken.
+  The `beq` branch at 0xd97070c targets 0xd9705cc and is always taken.
+  The `beq` branch at 0xd970714 targets 0xd970964, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xd97071c targets 0xd970520, is taken when v0(=[0xda4b954]) == 0, and falls through when v0(=[0xda4b954]) != 0.
+  The `beq` branch at 0xd97073c targets 0xd970520 and is always taken.
+  The `bne` branch at 0xd9707c8 targets 0xd970520, is taken when a2(=[a0+64]) != a3(=0x1908), and falls through when a2(=[a0+64]) == a3(=0x1908).
+  The `beq` branch at 0xd9707dc targets 0xd970520 and is always taken.
+  The `bne` branch at 0xd970834 targets 0xd970520, is taken when t1(=[a0+64]) != t2(=0x1908), and falls through when t1(=[a0+64]) == t2(=0x1908).
+  The `beq` branch at 0xd970848 targets 0xd970520 and is always taken.
+  The `bne` branch at 0xd9708a8 targets 0xd970520, is taken when v0(=[a0+64]) != v1(=0x1908), and falls through when v0(=[a0+64]) == v1(=0x1908).
+  The `beq` branch at 0xd9708bc targets 0xd970520 and is always taken.
+  The `beq` branch at 0xd97092c targets 0xd970520 and is always taken.
+  The `beq` branch at 0xd970950 targets 0xd970520 and is always taken.
+  The `beq` branch at 0xd97095c targets 0xd9705ec and is always taken.
+  The `beq` branch at 0xd970968 targets 0xd9705ec and is always taken.
+  The return at 0xd970524 has v0 = ?.
+  The return at 0xd970644 has v0 = ?.
+  The return at 0xd970658 has v0 = ?.
+  The return at 0xd97066c has v0 = ?.
+  The return at 0xd970688 has v0 = ?.
+  The return at 0xd97069c has v0 = ?.
+  The return at 0xd9706c0 has v0 = ?.
+  The return at 0xd97076c has v0 = ?.
+  The return at 0xd970904 has v0 = ?.
+  The indirect jump at 0xd970618 uses the jump table at 0xda44298 with targets 0xd970934, 0xd970520, 0xd970520, 0xd970520, 0xd97090c, 0xd970520, 0xd970520, 0xd9708c4, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970744, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970850, 0xd9707e4, 0xd970774.
+  The indirect jump at 0xd970618 uses the jump table at 0xda44298 with targets 0xd970934, 0xd970520, 0xd970520, 0xd970520, 0xd97090c, 0xd970520, 0xd970520, 0xd9708c4, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970744, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970850, 0xd9707e4, 0xd970774.
+  The indirect jump at 0xd970618 uses the jump table at 0xda44298 with targets 0xd970934, 0xd970520, 0xd970520, 0xd970520, 0xd97090c, 0xd970520, 0xd970520, 0xd9708c4, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970744, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970520, 0xd970850, 0xd9707e4, 0xd970774.
+
+- `crmComputeTexLevelSize` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd970970 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd970970-0xd9710b4 (1860 bytes).
+  It occupies 1860 bytes.
+  The `lw` at 0xd970970 loads 4 bytes from a0 (arg0 at entry) +0xe8c.
+  2 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x5c, including `sw` at 0xd9709b4, `sw` at 0xd970d08.
+  3 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x58, including `sw` at 0xd9709b8, `sw` at 0xd970a3c, `sw` at 0xd970cc8.
+  6 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x54, including `sw` at 0xd9709bc, `sw` at 0xd970a40, `sw` at 0xd970bf0.
+  6 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x50, including `sw` at 0xd9709c0, `sw` at 0xd970af8, `sw` at 0xd970c38.
+  6 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x4c, including `sw` at 0xd9709c4, `sw` at 0xd970af4, `sw` at 0xd970c34.
+  6 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x48, including `sw` at 0xd9709c8, `sw` at 0xd970af0, `sw` at 0xd970c30.
+  The `sw` at 0xd9709cc stores 4 bytes to a1 (arg1 at entry) +0x3c.
+  The `lw` at 0xd9709d0 loads 4 bytes from a0 (arg0 at entry) +0xcbc.
+  The `lw` at 0xd9709d4 loads 4 bytes from a0 (arg0 at entry) +0xcb8.
+  The `lw` at 0xd9709d8 loads 4 bytes from a0 (arg0 at entry) +0xcc0.
+  17 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x40, including `sw` at 0xd970a30, `sw` at 0xd970ae0, `sw` at 0xd970be4.
+  9 such `sw` accesses store 4 bytes to a1 (arg1 at entry) +0x44, including `sw` at 0xd970a34, `sw` at 0xd970ae8, `sw` at 0xd970be8.
+  9 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `sw` at 0xd970a48, `sw` at 0xd970b00, `sw` at 0xd970bf8.
+  9 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0xc, including `sw` at 0xd970a50, `sw` at 0xd970b08, `sw` at 0xd970c04.
+  3 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `sw` at 0xd970a74, `sw` at 0xd970bb8, `sw` at 0xd970ce0.
+  2 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `sw` at 0xd970a84, `sw` at 0xd970b9c.
+  2 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `sw` at 0xd970a94, `sw` at 0xd970ba4.
+  The `sw` at 0xd970b0c stores 4 bytes to a1 (arg1 at entry) +0x18.
+  The `sw` at 0xd970b10 stores 4 bytes to a1 (arg1 at entry) +0x14.
+  The `sw` at 0xd970b18 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `sw` at 0xd970b20 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `sw` at 0xd970b24 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `sw` at 0xd970b30 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `sw` at 0xd970b40 stores 4 bytes to a1 (arg1 at entry) +0x2c.
+  The `sw` at 0xd970b4c stores 4 bytes to a1 (arg1 at entry) +0x30.
+  The `sw` at 0xd970b60 stores 4 bytes to a1 (arg1 at entry) +0x38.
+  The `sw` at 0xd970b6c stores 4 bytes to a1 (arg1 at entry) +0x60.
+  The `swc1` at 0xd970b70 stores 4 bytes to a1 (arg1 at entry) +0x24.
+  The `swc1` at 0xd970b74 stores 4 bytes to a1 (arg1 at entry) +0x20.
+  The `sw` at 0xd970b78 stores 4 bytes to a2 (arg2 at entry) +0x20.
+  The `sw` at 0xd970b80 stores 4 bytes to a2 (arg2 at entry) +0x1c.
+  The `sw` at 0xd970b8c stores 4 bytes to a2 (arg2 at entry) +0x18.
+  The `sw` at 0xd970b94 stores 4 bytes to a2 (arg2 at entry) +0x14.
+  The `lw` at 0xd970ba0 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `jalr` at 0xd970b2c calls __glFloorLog2 [0xd9f0f70] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd970b3c calls __glFloorLog2 [0xd9f0f70] with a0=?, a1=?, a2=?, a3=?.
+  The `bne` branch at 0xd970998 targets 0xd970a54, is taken when t2(=[a0+3724]) < s3(?) (signed), and falls through when t2(=[a0+3724]) >= s3(?) (signed).
+  The `bne` branch at 0xd9709a8 targets 0xd970a54, is taken when t2(=[a0+3724]) < s2(?) (signed), and falls through when t2(=[a0+3724]) >= s2(?) (signed).
+  The `beq` branch at 0xd9709f0 targets 0xd970acc, is taken when a3 == v1(=0x3), and falls through when a3 != v1(=0x3).
+  The `beq` branch at 0xd9709f8 targets 0xd970acc, is taken when a2(=0x1907) == a3, and falls through when a2(=0x1907) != a3.
+  The `beq` branch at 0xd970a00 targets 0xd970c08, is taken when t2(=0x4) == a3, and falls through when t2(=0x4) != a3.
+  The `beq` branch at 0xd970a08 targets 0xd970c0c, is taken when a0(=0x1908) == a3, and falls through when a0(=0x1908) != a3.
+  The `bne` branch at 0xd970a18 targets 0xd970bc4, is taken when a3 < a1(=0x8047) (unsigned), and falls through when a3 >= a1(=0x8047) (unsigned).
+  The `bne` branch at 0xd970a20 targets 0xd970c50, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd970a4c targets 0xd970b0c and is always taken.
+  The `bne` branch at 0xd970a9c targets 0xd970ab4, is taken when a1(=[0xda4b604]) != 0, and falls through when a1(=[0xda4b604]) == 0.
+  The `beq` branch at 0xd970aa8 targets 0xd970cdc, is taken when a3(=a7) == 0, and falls through when a3(=a7) != 0.
+  The `beq` branch at 0xd970ad0 targets 0xd970ae0, is taken when a1(=([a0+3264] + ([a0+3256] + [a0+3260]))) >= 0x10 (signed), and falls through when a1(=([a0+3264] + ([a0+3256] + [a0+3260]))) < 0x10 (signed).
+  The `beq` branch at 0xd970ad8 targets 0xd970dcc, is taken when a7(=[0xda4b608]) == 0, and falls through when a7(=[0xda4b608]) != 0.
+  The `beq` branch at 0xd970bac targets 0xd970a70, is taken when a2(?) >= 0x80 (signed), and falls through when a2(?) < 0x80 (signed).
+  The `beq` branch at 0xd970bbc targets 0xd970a98 and is always taken.
+  The `bne` branch at 0xd970bcc targets 0xd970c9c, is taken when a3 < a1(=0x803d) (unsigned), and falls through when a3 >= a1(=0x803d) (unsigned).
+  The `bne` branch at 0xd970bd4 targets 0xd970d20, is taken when t0(?) != 0, and falls through when t0(?) == 0.
+  The `beq` branch at 0xd970c00 targets 0xd970b0c and is always taken.
+  The `beq` branch at 0xd970c0c targets 0xd970c24, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `beq` branch at 0xd970c18 targets 0xd970e78, is taken when at(=[0xda4b608]) == 0, and falls through when at(=[0xda4b608]) != 0.
+  The `beq` branch at 0xd970c48 targets 0xd970b0c and is always taken.
+  The `bne` branch at 0xd970c54 targets 0xd970ce4, is taken when a3 < a1(=0x8052) (unsigned), and falls through when a3 >= a1(=0x8052) (unsigned).
+  The `beq` branch at 0xd970c5c targets 0xd970ae0, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd970c68 targets 0xd970e54, is taken when a3 < a1(=0x8057) (unsigned), and falls through when a3 >= a1(=0x8057) (unsigned).
+  The `beq` branch at 0xd970c74 targets 0xd970e24, is taken when a1(=0x8057) >= a3 (unsigned), and falls through when a1(=0x8057) < a3 (unsigned).
+  The `bne` branch at 0xd970c84 targets 0xd971014, is taken when a3 < a1(=0x805a) (unsigned), and falls through when a3 >= a1(=0x805a) (unsigned).
+  The `bne` branch at 0xd970c8c targets 0xd971090, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd970c94 targets 0xd970c24 and is always taken.
+  The `bne` branch at 0xd970ca0 targets 0xd970d3c, is taken when a3 < 0x1909 (unsigned), and falls through when a3 >= 0x1909 (unsigned).
+  The `beq` branch at 0xd970cac targets 0xd970d98, is taken when a3 >= 0x190a (unsigned), and falls through when a3 < 0x190a (unsigned).
+  The `beq` branch at 0xd970cd4 targets 0xd970b0c and is always taken.
+  The `beq` branch at 0xd970cdc targets 0xd970ab0 and is always taken.
+  The `bne` branch at 0xd970cec targets 0xd970d58, is taken when a3 < a0(=0x804d) (unsigned), and falls through when a3 >= a0(=0x804d) (unsigned).
+  The `bne` branch at 0xd970cf4 targets 0xd970ea0, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd970d18 targets 0xd970b0c and is always taken.
+  The `bne` branch at 0xd970d24 targets 0xd970d78, is taken when a3 < a0(=0x8042) (unsigned), and falls through when a3 >= a0(=0x8042) (unsigned).
+  The `bne` branch at 0xd970d2c targets 0xd970ee8, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd970d34 targets 0xd970cb8 and is always taken.
+  The `bne` branch at 0xd970d3c targets 0xd970df8, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `beq` branch at 0xd970d48 targets 0xd970e14, is taken when a3 >= 0x1907 (unsigned), and falls through when a3 < 0x1907 (unsigned).
+  The `beq` branch at 0xd970d50 targets 0xd970be0 and is always taken.
+  The `bne` branch at 0xd970d60 targets 0xd970ec8, is taken when a3 < a1(=0x804a) (unsigned), and falls through when a3 >= a1(=0x804a) (unsigned).
+  The `bne` branch at 0xd970d68 targets 0xd970f80, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd970d70 targets 0xd970cfc and is always taken.
+  The `bne` branch at 0xd970d80 targets 0xd970f0c, is taken when a3 < a1(=0x8040) (unsigned), and falls through when a3 >= a1(=0x8040) (unsigned).
+  The `bne` branch at 0xd970d88 targets 0xd970fcc, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xd970d90 targets 0xd970cb8 and is always taken.
+  The `bne` branch at 0xd970da0 targets 0xd970db8, is taken when a3 < a0(=0x803b) (unsigned), and falls through when a3 >= a0(=0x803b) (unsigned).
+  The `bne` branch at 0xd970da8 targets 0xd970ff0, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `beq` branch at 0xd970db0 targets 0xd970be0 and is always taken.
+  The `bne` branch at 0xd970dbc targets 0xd971000, is taken when a3 < 0x2a10 (unsigned), and falls through when a3 >= 0x2a10 (unsigned).
+  The `beq` branch at 0xd970dc4 targets 0xd970b0c, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd970df0 targets 0xd970b0c and is always taken.
+  The `bne` branch at 0xd970df8 targets 0xd970f2c, is taken when ra(?) != 0, and falls through when ra(?) == 0.
+  The `beq` branch at 0xd970e04 targets 0xd970b0c, is taken when a3 >= 0x3 (unsigned), and falls through when a3 < 0x3 (unsigned).
+  The `beq` branch at 0xd970e0c targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd970e14 targets 0xd970b0c, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `beq` branch at 0xd970e1c targets 0xd970b0c, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd970e4c targets 0xd970b0c and is always taken.
+  The `bne` branch at 0xd970e58 targets 0xd970f3c, is taken when a3 < t3(=0x8055) (unsigned), and falls through when a3 >= t3(=0x8055) (unsigned).
+  The `beq` branch at 0xd970e60 targets 0xd970e78, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd970e68 targets 0xd970b0c, is taken when a1(=0x8056) != a3, and falls through when a1(=0x8056) == a3.
+  The `beq` branch at 0xd970e70 targets 0xd970e7c and is always taken.
+  The `beq` branch at 0xd970e98 targets 0xd970b0c and is always taken.
+  The `bne` branch at 0xd970ea8 targets 0xd970f5c, is taken when a3 < a0(=0x8050) (unsigned), and falls through when a3 >= a0(=0x8050) (unsigned).
+  The `beq` branch at 0xd970eb0 targets 0xd970dcc, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `bne` branch at 0xd970eb8 targets 0xd970b0c, is taken when a3 != t8(=0x8051), and falls through when a3 == t8(=0x8051).
+  The `beq` branch at 0xd970ec0 targets 0xd970ae4 and is always taken.
+  The `bne` branch at 0xd970ed0 targets 0xd970f9c, is taken when a3 < a1(=0x8049) (unsigned), and falls through when a3 >= a1(=0x8049) (unsigned).
+  The `bne` branch at 0xd970ed8 targets 0xd970b0c, is taken when ra(?) != 0, and falls through when ra(?) == 0.
+  The `beq` branch at 0xd970ee0 targets 0xd970d00 and is always taken.
+  The `bne` branch at 0xd970ef0 targets 0xd970fb0, is taken when a3 < a0(=0x8045) (unsigned), and falls through when a3 >= a0(=0x8045) (unsigned).
+  The `bne` branch at 0xd970efc targets 0xd97106c, is taken when a0(=0x8045) < a3 (unsigned), and falls through when a0(=0x8045) >= a3 (unsigned).
+  The `beq` branch at 0xd970f04 targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd970f14 targets 0xd970fdc, is taken when a3 < a1(=0x803f) (unsigned), and falls through when a3 >= a1(=0x803f) (unsigned).
+  The `bne` branch at 0xd970f1c targets 0xd970b0c, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xd970f24 targets 0xd970cb8 and is always taken.
+  The `bne` branch at 0xd970f2c targets 0xd970b0c, is taken when a1(=0x1) != a3, and falls through when a1(=0x1) == a3.
+  The `beq` branch at 0xd970f34 targets 0xd970cb8 and is always taken.
+  The `bne` branch at 0xd970f44 targets 0xd971034, is taken when a3 < a0(=0x8054) (unsigned), and falls through when a3 >= a0(=0x8054) (unsigned).
+  The `bne` branch at 0xd970f4c targets 0xd970b0c, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `beq` branch at 0xd970f54 targets 0xd970ae4 and is always taken.
+  The `bne` branch at 0xd970f64 targets 0xd971048, is taken when a3 < a0(=0x804f) (unsigned), and falls through when a3 >= a0(=0x804f) (unsigned).
+  The `bne` branch at 0xd970f70 targets 0xd970b0c, is taken when a0(=0x804f) < a3 (unsigned), and falls through when a0(=0x804f) >= a3 (unsigned).
+  The `beq` branch at 0xd970f78 targets 0xd970dd0 and is always taken.
+  The `bne` branch at 0xd970f84 targets 0xd971058, is taken when a3 < a1(=0x804c) (unsigned), and falls through when a3 >= a1(=0x804c) (unsigned).
+  The `bne` branch at 0xd970f8c targets 0xd970b0c, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd970f94 targets 0xd970cfc and is always taken.
+  The `bne` branch at 0xd970fa0 targets 0xd970b0c, is taken when a3 != t9(=0x8048), and falls through when a3 == t9(=0x8048).
+  The `beq` branch at 0xd970fa8 targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd970fb4 targets 0xd97107c, is taken when a3 < a1(=0x8044) (unsigned), and falls through when a3 >= a1(=0x8044) (unsigned).
+  The `bne` branch at 0xd970fbc targets 0xd970b0c, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd970fc4 targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd970fcc targets 0xd970b0c, is taken when a3 != v0(=0x8041), and falls through when a3 == v0(=0x8041).
+  The `beq` branch at 0xd970fd4 targets 0xd970cb8 and is always taken.
+  The `bne` branch at 0xd970fe0 targets 0xd970b0c, is taken when a0(=0x803e) != a3, and falls through when a0(=0x803e) == a3.
+  The `beq` branch at 0xd970fe8 targets 0xd970be4 and is always taken.
+  The `bne` branch at 0xd970ff0 targets 0xd970b0c, is taken when a3 != v1(=0x803c), and falls through when a3 == v1(=0x803c).
+  The `beq` branch at 0xd970ff8 targets 0xd970be0 and is always taken.
+  The `bne` branch at 0xd971004 targets 0xd970b0c, is taken when a1(=0x190a) != a3, and falls through when a1(=0x190a) == a3.
+  The `beq` branch at 0xd97100c targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd97101c targets 0xd9710a0, is taken when a3 < a1(=0x8059) (unsigned), and falls through when a3 >= a1(=0x8059) (unsigned).
+  The `bne` branch at 0xd971024 targets 0xd970b0c, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd97102c targets 0xd970c24 and is always taken.
+  The `bne` branch at 0xd971038 targets 0xd970b0c, is taken when a3 != a7(=0x8053), and falls through when a3 == a7(=0x8053).
+  The `beq` branch at 0xd971040 targets 0xd970ae4 and is always taken.
+  The `bne` branch at 0xd971048 targets 0xd970b0c, is taken when a3 != t0(=0x804e), and falls through when a3 == t0(=0x804e).
+  The `beq` branch at 0xd971050 targets 0xd970dd0 and is always taken.
+  The `bne` branch at 0xd97105c targets 0xd970b0c, is taken when a3 != t2(=0x804b), and falls through when a3 == t2(=0x804b).
+  The `beq` branch at 0xd971064 targets 0xd970cfc and is always taken.
+  The `bne` branch at 0xd97106c targets 0xd970b0c, is taken when a3 != t3(=0x8046), and falls through when a3 == t3(=0x8046).
+  The `beq` branch at 0xd971074 targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd971080 targets 0xd970b0c, is taken when a3 != t8(=0x8043), and falls through when a3 == t8(=0x8043).
+  The `beq` branch at 0xd971088 targets 0xd970a30 and is always taken.
+  The `bne` branch at 0xd971090 targets 0xd970b0c, is taken when a3 != t9(=0x805b), and falls through when a3 == t9(=0x805b).
+  The `beq` branch at 0xd971098 targets 0xd970c24 and is always taken.
+  The `bne` branch at 0xd9710a4 targets 0xd970b0c, is taken when a1(=0x8058) != a3, and falls through when a1(=0x8058) == a3.
+  The `beq` branch at 0xd9710ac targets 0xd970c28 and is always taken.
+  The return at 0xd970a68 has v0 = -0x1.
+  The return at 0xd970ac4 has v0 = ?.
+
+- `crmCreateLevel` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9710c0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9710c0-0xd971a28 (2408 bytes).
+  It occupies 2408 bytes.
+  3 such `lw` accesses load 4 bytes from a2 (arg2 at entry) +0xe4, including `lw` at 0xd971134, `lw` at 0xd971660, `lw` at 0xd971810.
+  The `lw` at 0xd97116c loads 4 bytes from a2 (arg2 at entry) +0x11c.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7ef8, including `lw` at 0xd971170, `lw` at 0xd971234, `lw` at 0xd971598.
+  2 such `lw` accesses load 4 bytes from [a2+284] +0x20, including `lw` at 0xd97117c, `lw` at 0xd971394.
+  18 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd97118c, `lw` at 0xd9712a8, `lw` at 0xd9712b8.
+  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc, including `lw` at 0xd971198, `lw` at 0xd971380, `lw` at 0xd971428.
+  67 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9711a4, `sw` at 0xd97129c, `sw` at 0xd9712b0.
+  4 such `lw` accesses load 4 bytes from [a2+284] +0x24, including `lw` at 0xd9711a8, `lw` at 0xd9716dc, `lw` at 0xd9716f4.
+  4 such `lw` accesses load 4 bytes from [a2+284] +0x0, including `lw` at 0xd9711b4, `lw` at 0xd971244, `lw` at 0xd97138c.
+  2 such `lw` accesses load 4 bytes from a2 (arg2 at entry) +0xec, including `lw` at 0xd9711c8, `lw` at 0xd971758.
+  4 such `lw` accesses load 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x18, including `lw` at 0xd971218, `lw` at 0xd97149c, `lw` at 0xd9714cc.
+  3 such `lw` accesses load 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x1c, including `lw` at 0xd971220, `lw` at 0xd9714b8, `lw` at 0xd9718b0.
+  The `lw` at 0xd971228 loads 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x20.
+  The `sw` at 0xd971240 stores 4 bytes to a0 (arg0 at entry) +0x7ef8.
+  3 such `sw` accesses store 4 bytes to [a2+284] +0x0, including `sw` at 0xd97124c, `sw` at 0xd9713a4, `sw` at 0xd971418.
+  2 such `sw` accesses store 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x0, including `sw` at 0xd9712f4, `sw` at 0xd9714f8.
+  2 such `sw` accesses store 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x4, including `sw` at 0xd9712fc, `sw` at 0xd9714f4.
+  2 such `sw` accesses store 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x8, including `sw` at 0xd971304, `sw` at 0xd9714f0.
+  The `sw` at 0xd97130c stores 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0xc.
+  The `sw` at 0xd971314 stores 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x10.
+  2 such `sw` accesses store 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x14, including `sw` at 0xd97131c, `sw` at 0xd97143c.
+  2 such `sw` accesses store 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x18, including `sw` at 0xd971324, `sw` at 0xd9714ec.
+  The `sw` at 0xd97132c stores 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x1c.
+  2 such `sw` accesses store 4 bytes to ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x20, including `sw` at 0xd971334, `sw` at 0xd9714e8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x0, including `lw` at 0xd971338, `lw` at 0xd971440.
+  The `sw` at 0xd97139c stores 4 bytes to [a2+284] +0x24.
+  The `lw` at 0xd9713bc loads 4 bytes from [[a2+284]+32] +0x0.
+  2 such `sw` accesses store 4 bytes to [a2+284] +0x1c, including `sw` at 0xd9713f0, `sw` at 0xd97176c.
+  The `sw` at 0xd9713f4 stores 4 bytes to [a2+284] +0x10.
+  The `lw` at 0xd971434 loads 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x14.
+  The `lw` at 0xd97145c loads 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x0.
+  3 such `lw` accesses load 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x8, including `lw` at 0xd9714a8, `lw` at 0xd971570, `lw` at 0xd9718b4.
+  3 such `lw` accesses load 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x4, including `lw` at 0xd9714ac, `lw` at 0xd97156c, `lw` at 0xd9718b8.
+  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7b10, including `lw` at 0xd9714e4, `lw` at 0xd971524, `lw` at 0xd971614.
+  The `lw` at 0xd971574 loads 4 bytes from ([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2)) +0x10.
+  The `sw` at 0xd971664 stores 4 bytes to [a2+228] +0x60.
+  The `sw` at 0xd971668 stores 4 bytes to [a2+228] +0x58.
+  The `sw` at 0xd97166c stores 4 bytes to [a2+228] +0x5c.
+  The `sw` at 0xd971670 stores 4 bytes to [a2+228] +0x48.
+  The `sw` at 0xd971674 stores 4 bytes to [a2+228] +0x4c.
+  The `sw` at 0xd971678 stores 4 bytes to [a2+228] +0x50.
+  The `sw` at 0xd97167c stores 4 bytes to [a2+228] +0x54.
+  The `sw` at 0xd971680 stores 4 bytes to [a2+228] +0x3c.
+  The `sw` at 0xd971684 stores 4 bytes to [a2+228] +0x40.
+  The `sw` at 0xd971688 stores 4 bytes to [a2+228] +0x44.
+  The `sw` at 0xd97168c stores 4 bytes to [a2+228] +0x4.
+  The `sw` at 0xd971690 stores 4 bytes to [a2+228] +0x8.
+  The `sw` at 0xd971694 stores 4 bytes to [a2+228] +0xc.
+  The `sw` at 0xd971698 stores 4 bytes to [a2+228] +0x38.
+  The `lw` at 0xd9716c4 loads 4 bytes from [[a2+284]+36] +0x94.
+  The `lw` at 0xd9716e0 loads 4 bytes from [[a2+284]+36] +0x98.
+  The `lw` at 0xd9716f8 loads 4 bytes from [[a2+284]+36] +0x9c.
+  The `lbu` at 0xd971714 loads 1 byte from [[[a2+284]+36]+156] +0x13.
+  2 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0xec, including `sw` at 0xd971738, `sw` at 0xd971754.
+  The `sw` at 0xd971840 stores 4 bytes to [a2+228] +0x0.
+  The `bgezall` at 0xd971120 calls crmComputeTexLevelSize [0xd970970] with a0=a0 at entry (arg0), a1=sp-512, a2=sp-408, a3=a4 at entry (arg4), a4=a5 at entry (arg5), a5=a6 at entry (arg6), a6=a7 at entry (arg7).
+  The `jalr` at 0xd97119c calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd971340 calls (unknown callee) with a0=a0 at entry (arg0), a1=0x4, a2=?, a3=?.
+  The `jalr` at 0xd971384 calls (unknown callee) with a0=a0 at entry (arg0), a1=[[a2+284]+36], a2=?, a3=?.
+  The `jalr` at 0xd971430 calls (unknown callee) with a0=a0 at entry (arg0), a1=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+20], a2=?, a3=?.
+  The `jalr` at 0xd971448 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd9714e0 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24], a3=?.
+  The `bgezall` at 0xd971520 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5601, a2=sp-224, a3=?.
+  The `jalr` at 0xd97154c calls __glSetError [0xd9cee50] with a0=0x505, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd9715cc calls crmComputeTexLevelSize [0xd970970] with a0=a0 at entry (arg0), a1=sp-368, a2=sp-264, a3=a4 at entry (arg4), a6=a7 at entry (arg7).
+  The `bgezall` at 0xd971610 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5601, a2=sp-208, a3=?.
+  The `jalr` at 0xd9716d4 calls dmBufferFree with a0=[[[a2+284]+36]+148], a1=[[a2+284]+36], a2=?, a3=?.
+  The `jalr` at 0xd9716ec calls dmParamsDestroy with a0=[[[a2+284]+36]+152], a1=[[a2+284]+36], a2=?, a3=?.
+  The `jalr` at 0xd971710 calls (unknown callee) with a0=a0 at entry (arg0), a1=[[[a2+284]+36]+156], a2=?, a3=?.
+  The `jalr` at 0xd971724 calls __glCrmFlushAndConfirm [0xd944d80] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd971778 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=?, a3=?.
+  The `jalr` at 0xd971910 calls __glSetError [0xd9cee50] with a0=0x505, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd971980 calls __glSetError [0xd9cee50] with a0=0x501, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd971148 targets 0xd97159c, is taken when s0(=a1) == t9(=0x8063), and falls through when s0(=a1) != t9(=0x8063).
+  The `beq` branch at 0xd971154 targets 0xd97159c, is taken when s0(=a1) == t9(=0x8064), and falls through when s0(=a1) != t9(=0x8064).
+  The `bltz` branch at 0xd97115c targets 0xd971978, is taken when v0(=ret(crmComputeTexLevelSize)) < 0 (signed), and falls through when v0(=ret(crmComputeTexLevelSize)) >= 0 (signed).
+  The `beq` branch at 0xd971184 targets 0xd971720, is taken when t9(=[a0+32504]) == s3(=a2), and falls through when t9(=[a0+32504]) != s3(=a2).
+  The `beq` branch at 0xd971190 targets 0xd9711a8, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd9711ac targets 0xd9713fc, is taken when a1(=[[a2+284]+36]) == 0, and falls through when a1(=[[a2+284]+36]) != 0.
+  The `beq` branch at 0xd9711bc targets 0xd9713fc, is taken when (t9(=[[a2+284]]) & 0x80) == 0, and falls through when (t9(=[[a2+284]]) & 0x80) != 0.
+  The `beq` branch at 0xd9711c4 targets 0xd9716c4, is taken when s2(=a3) == 0, and falls through when s2(=a3) != 0.
+  The `bne` branch at 0xd971204 targets 0xd9714c4, is taken when s7(=0x0) != s0(?), and falls through when s7(=0x0) == s0(?).
+  The `bne` branch at 0xd971210 targets 0xd9714c4, is taken when ra(?) != at(?), and falls through when ra(?) == at(?).
+  The `beq` branch at 0xd97122c targets 0xd97155c, is taken when s7(?) == s0(?), and falls through when s7(?) != s0(?).
+  The `bne` branch at 0xd971238 targets 0xd971244, is taken when a1(=[a0+32504]) != s3(=a2), and falls through when a1(=[a0+32504]) == s3(=a2).
+  The `beq` branch at 0xd97126c targets 0xd971920, is taken when s0(?) == 0, and falls through when s0(?) != 0.
+  The `bgtz` branch at 0xd9712e4 targets 0xd9712a0, is taken when v0(?) > 0 (signed), and falls through when v0(?) <= 0 (signed).
+  The `beq` branch at 0xd97134c targets 0xd971734, is taken when s2(=a3) == 0, and falls through when s2(=a3) != 0.
+  The `bltz` branch at 0xd9713a8 targets 0xd9713e8, is taken when a7(?) < 0 (signed), and falls through when a7(?) >= 0 (signed).
+  The `beq` branch at 0xd9713c4 targets 0xd9713d8, is taken when (t2(?) & 0x2) == 0, and falls through when (t2(?) & 0x2) != 0.
+  The `beq` branch at 0xd9713d8 targets 0xd971758, is taken when s0(?) == 0, and falls through when s0(?) != 0.
+  The `bgezl` branch at 0xd9713e0 targets 0xd9713c0, is taken when a3(?) >= 0 (signed), and falls through when a3(?) < 0 (signed); its branch-likely delay slot `lw t2,0(a2)` at 0xd9713e4 runs only when taken and is annulled on fall-through.
+  The `beq` branch at 0xd9713e8 targets 0xd971758, is taken when s0(?) == 0, and falls through when s0(?) != 0.
+  The `beq` branch at 0xd971400 targets 0xd971898, is taken when (t3(?) & 0x1) == 0, and falls through when (t3(?) & 0x1) != 0.
+  The `blez` branch at 0xd971408 targets 0xd971428, is taken when s7(=ret(crmComputeTexLevelSize)) <= 0 (signed), and falls through when s7(=ret(crmComputeTexLevelSize)) > 0 (signed).
+  The `beq` branch at 0xd971438 targets 0xd971458, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd971450 targets 0xd97190c, is taken when v0(=ret(?)) == 0, and falls through when v0(=ret(?)) != 0.
+  The `beq` branch at 0xd971464 targets 0xd9718a0, is taken when (v1(?) & 0x2) == 0, and falls through when (v1(?) & 0x2) != 0.
+  The `beq` branch at 0xd971494 targets 0xd9718e4, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd9714a0 targets 0xd9711fc, is taken when a5(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24]) == 0, and falls through when a5(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24]) != 0.
+  The `beq` branch at 0xd9714bc targets 0xd971208, is taken when s7(?) == s0(?), and falls through when s7(?) != s0(?).
+  The `beq` branch at 0xd9714c4 targets 0xd971500, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd9714d0 targets 0xd9714fc, is taken when a2(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24]) == 0, and falls through when a2(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24]) != 0.
+  The `beq` branch at 0xd971500 targets 0xd971558, is taken when s0(?) == 0, and falls through when s0(?) != 0.
+  The `bne` branch at 0xd971528 targets 0xd971548, is taken when v0(=ret(__glCrmTexIoctl)) != 0, and falls through when v0(=ret(__glCrmTexIoctl)) == 0.
+  The `beq` branch at 0xd971540 targets 0xd971558 and is always taken.
+  The `bne` branch at 0xd971558 targets 0xd971234, is taken when s7(?) != s0(?), and falls through when s7(?) == s0(?).
+  The `bne` branch at 0xd971564 targets 0xd971234, is taken when a3(?) != a4(?), and falls through when a3(?) == a4(?).
+  The `bne` branch at 0xd971578 targets 0xd971234, is taken when a5(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+4]) != a6(?), and falls through when a5(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+4]) == a6(?).
+  The `bne` branch at 0xd971584 targets 0xd971234, is taken when a7(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+8]) != t0(?), and falls through when a7(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+8]) == t0(?).
+  The `beq` branch at 0xd97158c targets 0xd971254, is taken when t1(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+16]) == t2(?), and falls through when t1(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+16]) != t2(?).
+  The `beq` branch at 0xd971594 targets 0xd971238 and is always taken.
+  The `blez` branch at 0xd97159c targets 0xd9715d8, is taken when s2(=a3) <= 0 (signed), and falls through when s2(=a3) > 0 (signed).
+  The `blez` branch at 0xd9715d8 targets 0xd971780, is taken when s7(=ret(crmComputeTexLevelSize)) <= 0 (signed), and falls through when s7(=ret(crmComputeTexLevelSize)) > 0 (signed).
+  The `beq` branch at 0xd9715e4 targets 0xd9718ec, is taken when (a6(?) & 0x1) == 0, and falls through when (a6(?) & 0x1) != 0.
+  The `beq` branch at 0xd971618 targets 0xd971770, is taken when v0(=ret(__glCrmTexIoctl)) == 0, and falls through when v0(=ret(__glCrmTexIoctl)) != 0.
+  The `blez` branch at 0xd971658 targets 0xd97169c, is taken when s2(=a3) <= 0 (signed), and falls through when s2(=a3) > 0 (signed).
+  The `beq` branch at 0xd9716c8 targets 0xd9716e0, is taken when a0(=[[[a2+284]+36]+148]) == 0, and falls through when a0(=[[[a2+284]+36]+148]) != 0.
+  The `beq` branch at 0xd9716e4 targets 0xd9716f8, is taken when a0(=[[[a2+284]+36]+152]) == 0, and falls through when a0(=[[[a2+284]+36]+152]) != 0.
+  The `beq` branch at 0xd9716fc targets 0xd971380, is taken when v0(=[[[a2+284]+36]+156]) == 0, and falls through when v0(=[[[a2+284]+36]+156]) != 0.
+  The `beq` branch at 0xd971718 targets 0xd971380 and is always taken.
+  The `beq` branch at 0xd97172c targets 0xd971190 and is always taken.
+  The `beq` branch at 0xd971748 targets 0xd971354, is taken when t8(?) >= v0(?) (signed), and falls through when t8(?) < v0(?) (signed).
+  The `beq` branch at 0xd971750 targets 0xd971350 and is always taken.
+  The `bne` branch at 0xd971760 targets 0xd9713fc, is taken when ra(=[a2+236]) != at(=0x6), and falls through when ra(=[a2+236]) == at(=0x6).
+  The `beq` branch at 0xd971768 targets 0xd9713f4 and is always taken.
+  The `bltz` branch at 0xd971780 targets 0xd9719dc, is taken when s7(=ret(crmComputeTexLevelSize)) < 0 (signed), and falls through when s7(=ret(crmComputeTexLevelSize)) >= 0 (signed).
+  The `bgtz` branch at 0xd9717f8 targets 0xd9717b4, is taken when v0(?) > 0 (signed), and falls through when v0(?) <= 0 (signed).
+  The `blez` branch at 0xd971804 targets 0xd9716a0, is taken when s2(=a3) <= 0 (signed), and falls through when s2(=a3) > 0 (signed).
+  The `bltz` branch at 0xd97180c targets 0xd971664, is taken when s7(=ret(crmComputeTexLevelSize)) < 0 (signed), and falls through when s7(=ret(crmComputeTexLevelSize)) >= 0 (signed).
+  The `bgtz` branch at 0xd971888 targets 0xd971844, is taken when v0(?) > 0 (signed), and falls through when v0(?) <= 0 (signed).
+  The `beq` branch at 0xd971890 targets 0xd9716a0 and is always taken.
+  The `beq` branch at 0xd971898 targets 0xd971428 and is always taken.
+  The `beq` branch at 0xd9718a0 targets 0xd9719a8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd9718ac targets 0xd9719d0, is taken when t9(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24]) == 0, and falls through when t9(=[([[a2+284]+32] + (((a3 << 0x3) + a3) << 0x2))+24]) != 0.
+  The `beq` branch at 0xd9718d0 targets 0xd9719b4, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd9718dc targets 0xd9714cc and is always taken.
+  The `beq` branch at 0xd9718e4 targets 0xd971204 and is always taken.
+  The `bgtz` branch at 0xd9718fc targets 0xd9715f8, is taken when v1(?) > 0 (signed), and falls through when v1(?) <= 0 (signed).
+  The `beq` branch at 0xd971904 targets 0xd971624 and is always taken.
+  The `beq` branch at 0xd971918 targets 0xd97145c and is always taken.
+  The `beq` branch at 0xd971970 targets 0xd97134c and is always taken.
+  The `beq` branch at 0xd9719ac targets 0xd9718d0 and is always taken.
+  The `beq` branch at 0xd9719b4 targets 0xd971a1c, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `bne` branch at 0xd9719bc targets 0xd9718d8, is taken when s7(?) != 0, and falls through when s7(?) == 0.
+  The `beq` branch at 0xd9719c8 targets 0xd9714fc and is always taken.
+  The `beq` branch at 0xd9719d4 targets 0xd9718d0 and is always taken.
+  The `beq` branch at 0xd971a14 targets 0xd971804 and is always taken.
+  The `beq` branch at 0xd971a20 targets 0xd971218 and is always taken.
+  The return at 0xd9711f4 has v0 = 0x0.
+  The return at 0xd971378 has v0 = ?.
+  The return at 0xd9716bc has v0 = 0x0.
+  The return at 0xd9719a0 has v0 = 0x0.
+
+- `crmSpan_A16_to_A8` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd971a30 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd971a30-0xd971c58 (552 bytes).
+  It occupies 552 bytes.
+  The `lw` at 0xd971a30 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lhu` at 0xd971a64 loads 2 bytes from a2 (arg2 at entry) +0x0.
+  The `sh` at 0xd971a6c stores 2 bytes to a3 (arg3 at entry) +0x0.
+  The `lhu` at 0xd971a70 loads 2 bytes from a2 (arg2 at entry) +0x2.
+  The `sh` at 0xd971a78 stores 2 bytes to a3 (arg3 at entry) +0x2.
+  The `lhu` at 0xd971a7c loads 2 bytes from a2 (arg2 at entry) +0x4.
+  The `sh` at 0xd971a84 stores 2 bytes to a3 (arg3 at entry) +0x4.
+  The `lhu` at 0xd971a88 loads 2 bytes from a2 (arg2 at entry) +0x6.
+  The `sh` at 0xd971a90 stores 2 bytes to a3 (arg3 at entry) +0x6.
+  The `lhu` at 0xd971a94 loads 2 bytes from a2 (arg2 at entry) +0x8.
+  The `sh` at 0xd971a9c stores 2 bytes to a3 (arg3 at entry) +0x8.
+  The `lhu` at 0xd971aa0 loads 2 bytes from a2 (arg2 at entry) +0xa.
+  The `sh` at 0xd971aa8 stores 2 bytes to a3 (arg3 at entry) +0xa.
+  The `lhu` at 0xd971aac loads 2 bytes from a2 (arg2 at entry) +0xc.
+  The `sh` at 0xd971ab4 stores 2 bytes to a3 (arg3 at entry) +0xc.
+  The `lhu` at 0xd971ab8 loads 2 bytes from a2 (arg2 at entry) +0xe.
+  The `sh` at 0xd971acc stores 2 bytes to a3 (arg3 at entry) +0xe.
+  21 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd971ae0, `lhu` at 0xd971aec, `lhu` at 0xd971af8.
+  21 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd971ae8, `sh` at 0xd971af4, `sh` at 0xd971b00.
+  The `bne` branch at 0xd971a3c targets 0xd971bc0, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd971a5c targets 0xd971ad0, is taken when (a7(?) & 0x1) == 0, and falls through when (a7(?) & 0x1) != 0.
+  The `beq` branch at 0xd971ad4 targets 0xd971bc0, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd971bac targets 0xd971ae0, is taken when a3(?) >= 0x9 (signed), and falls through when a3(?) < 0x9 (signed).
+  The `blez` branch at 0xd971bc0 targets 0xd971c50, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd971bd4 targets 0xd971bfc, is taken when (a7(?) & 0x3) == 0, and falls through when (a7(?) & 0x3) != 0.
+  The `bne` branch at 0xd971bf4 targets 0xd971bdc, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd971c04 targets 0xd971c50, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bgtz` branch at 0xd971c48 targets 0xd971c10, is taken when a3(?) > 0 (signed), and falls through when a3(?) <= 0 (signed).
+  The return at 0xd971c50 has v0 = ?.
+
+- `crmSpan_XA8_to_A8` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd971c60 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd971c60-0xd971ea8 (584 bytes).
+  It occupies 584 bytes.
+  The `lw` at 0xd971c60 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  45 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd971c94, `lhu` at 0xd971c9c, `lhu` at 0xd971ca4.
+  45 such `sb` accesses store 1 byte to ?, including `sb` at 0xd971c98, `sb` at 0xd971ca0, `sb` at 0xd971ca8.
+  The `bne` branch at 0xd971c6c targets 0xd971e20, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd971c8c targets 0xd971ce8, is taken when (a7(?) & 0x3) == 0, and falls through when (a7(?) & 0x3) != 0.
+  The `bne` branch at 0xd971ce0 targets 0xd971c94, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd971cf0 targets 0xd971e20, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd971e0c targets 0xd971d00, is taken when a3(?) >= 0x9 (signed), and falls through when a3(?) < 0x9 (signed).
+  The `blez` branch at 0xd971e20 targets 0xd971ea0, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd971e34 targets 0xd971e58, is taken when (a7(?) & 0x3) == 0, and falls through when (a7(?) & 0x3) != 0.
+  The `bne` branch at 0xd971e50 targets 0xd971e3c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd971e60 targets 0xd971ea0, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `bgtz` branch at 0xd971e98 targets 0xd971e70, is taken when a3(?) > 0 (signed), and falls through when a3(?) <= 0 (signed).
+  The return at 0xd971ea0 has v0 = ?.
+
+- `crmSpan_RGB5_A1_to_A1_RGB5` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd971eb0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd971eb0-0xd972088 (472 bytes).
+  It occupies 472 bytes.
+  The `lw` at 0xd971eb0 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  17 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd971ed0, `lhu` at 0xd971ee4, `lhu` at 0xd971ef8.
+  17 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd971ee0, `sh` at 0xd971ef4, `sh` at 0xd971f08.
+  The `bne` branch at 0xd971ebc targets 0xd971f84, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd971f7c targets 0xd971ed0, is taken when a6(?) >= 0x9 (signed), and falls through when a6(?) < 0x9 (signed).
+  The `blez` branch at 0xd971f84 targets 0xd972080, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd971f98 targets 0xd971fc8, is taken when (a2(?) & 0x7) == 0, and falls through when (a2(?) & 0x7) != 0.
+  The `bne` branch at 0xd971fc0 targets 0xd971fa0, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd971fc8 targets 0xd972080, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `bgtz` branch at 0xd972078 targets 0xd971fd0, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The return at 0xd972080 has v0 = ?.
+
+- `crmSpan_A1_RGB5_to_RGB5_A1` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd972090 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd972090-0xd972268 (472 bytes).
+  It occupies 472 bytes.
+  The `lw` at 0xd972090 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  17 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd9720b0, `lhu` at 0xd9720c4, `lhu` at 0xd9720d8.
+  17 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd9720c0, `sh` at 0xd9720d4, `sh` at 0xd9720e8.
+  The `bne` branch at 0xd97209c targets 0xd972164, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd97215c targets 0xd9720b0, is taken when a6(?) >= 0x9 (signed), and falls through when a6(?) < 0x9 (signed).
+  The `blez` branch at 0xd972164 targets 0xd972260, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd972178 targets 0xd9721a8, is taken when (a2(?) & 0x7) == 0, and falls through when (a2(?) & 0x7) != 0.
+  The `bne` branch at 0xd9721a0 targets 0xd972180, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd9721a8 targets 0xd972260, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `bgtz` branch at 0xd972258 targets 0xd9721b0, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The return at 0xd972260 has v0 = ?.
+
+- `crmSpan_RGB5_to_RGB5_A1` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd972270 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd972270-0xd972508 (664 bytes).
+  It occupies 664 bytes.
+  The `lw` at 0xd972270 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lhu` at 0xd9722a4 loads 2 bytes from a2 (arg2 at entry) +0x0.
+  The `sh` at 0xd9722b0 stores 2 bytes to a3 (arg3 at entry) +0x0.
+  The `lhu` at 0xd9722b4 loads 2 bytes from a2 (arg2 at entry) +0x2.
+  The `sh` at 0xd9722c0 stores 2 bytes to a3 (arg3 at entry) +0x2.
+  The `lhu` at 0xd9722c4 loads 2 bytes from a2 (arg2 at entry) +0x4.
+  The `sh` at 0xd9722d0 stores 2 bytes to a3 (arg3 at entry) +0x4.
+  The `lhu` at 0xd9722d4 loads 2 bytes from a2 (arg2 at entry) +0x6.
+  The `sh` at 0xd9722e0 stores 2 bytes to a3 (arg3 at entry) +0x6.
+  The `lhu` at 0xd9722e4 loads 2 bytes from a2 (arg2 at entry) +0x8.
+  The `sh` at 0xd9722f0 stores 2 bytes to a3 (arg3 at entry) +0x8.
+  The `lhu` at 0xd9722f4 loads 2 bytes from a2 (arg2 at entry) +0xa.
+  The `sh` at 0xd972300 stores 2 bytes to a3 (arg3 at entry) +0xa.
+  The `lhu` at 0xd972304 loads 2 bytes from a2 (arg2 at entry) +0xc.
+  The `sh` at 0xd972310 stores 2 bytes to a3 (arg3 at entry) +0xc.
+  The `lhu` at 0xd972314 loads 2 bytes from a2 (arg2 at entry) +0xe.
+  The `sh` at 0xd97232c stores 2 bytes to a3 (arg3 at entry) +0xe.
+  21 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd972340, `lhu` at 0xd972350, `lhu` at 0xd972360.
+  21 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd97234c, `sh` at 0xd97235c, `sh` at 0xd97236c.
+  The `bne` branch at 0xd97227c targets 0xd972460, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd97229c targets 0xd972330, is taken when (a7(?) & 0x1) == 0, and falls through when (a7(?) & 0x1) != 0.
+  The `beq` branch at 0xd972334 targets 0xd972460, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd97244c targets 0xd972340, is taken when a3(?) >= 0x9 (signed), and falls through when a3(?) < 0x9 (signed).
+  The `blez` branch at 0xd972460 targets 0xd972500, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd972474 targets 0xd9724a0, is taken when (a7(?) & 0x3) == 0, and falls through when (a7(?) & 0x3) != 0.
+  The `bne` branch at 0xd972498 targets 0xd97247c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd9724a8 targets 0xd972500, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bgtz` branch at 0xd9724f8 targets 0xd9724b0, is taken when a3(?) > 0 (signed), and falls through when a3(?) <= 0 (signed).
+  The return at 0xd972500 has v0 = ?.
+
+- `crmSpan_RGB8_to_RGBA8` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd972510 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd972510-0xd972664 (340 bytes).
+  It occupies 340 bytes.
+  The `lw` at 0xd972510 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  27 such `lbu` accesses load 1 byte from ?, including `lbu` at 0xd972530, `lbu` at 0xd972538, `lbu` at 0xd972540.
+  36 such `sb` accesses store 1 byte to ?, including `sb` at 0xd972534, `sb` at 0xd97253c, `sb` at 0xd972544.
+  The `bne` branch at 0xd97251c targets 0xd972624, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd97261c targets 0xd972530, is taken when a6(?) >= 0x9 (signed), and falls through when a6(?) < 0x9 (signed).
+  The `blez` branch at 0xd972624 targets 0xd97265c, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `bgtz` branch at 0xd972654 targets 0xd972630, is taken when a1(?) > 0 (signed), and falls through when a1(?) <= 0 (signed).
+  The return at 0xd97265c has v0 = ?.
+
+- `crmSpan_RGBX8_to_RGBA8` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd972670 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd972670-0xd972898 (552 bytes).
+  It occupies 552 bytes.
+  The `lw` at 0xd972670 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lw` at 0xd9726a4 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `sw` at 0xd9726ac stores 4 bytes to a3 (arg3 at entry) +0x0.
+  The `lw` at 0xd9726b0 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `sw` at 0xd9726b8 stores 4 bytes to a3 (arg3 at entry) +0x4.
+  The `lw` at 0xd9726bc loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `sw` at 0xd9726c4 stores 4 bytes to a3 (arg3 at entry) +0x8.
+  The `lw` at 0xd9726c8 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `sw` at 0xd9726d0 stores 4 bytes to a3 (arg3 at entry) +0xc.
+  The `lw` at 0xd9726d4 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `sw` at 0xd9726dc stores 4 bytes to a3 (arg3 at entry) +0x10.
+  The `lw` at 0xd9726e0 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  The `sw` at 0xd9726e8 stores 4 bytes to a3 (arg3 at entry) +0x14.
+  The `lw` at 0xd9726ec loads 4 bytes from a2 (arg2 at entry) +0x18.
+  The `sw` at 0xd9726f4 stores 4 bytes to a3 (arg3 at entry) +0x18.
+  The `lw` at 0xd9726f8 loads 4 bytes from a2 (arg2 at entry) +0x1c.
+  The `sw` at 0xd97270c stores 4 bytes to a3 (arg3 at entry) +0x1c.
+  21 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd972720, `lw` at 0xd97272c, `lw` at 0xd972738.
+  21 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd972728, `sw` at 0xd972734, `sw` at 0xd972740.
+  The `bne` branch at 0xd97267c targets 0xd972800, is taken when a6(=[a1+184]) < 0x9 (signed), and falls through when a6(=[a1+184]) >= 0x9 (signed).
+  The `beq` branch at 0xd97269c targets 0xd972710, is taken when (a7(?) & 0x1) == 0, and falls through when (a7(?) & 0x1) != 0.
+  The `beq` branch at 0xd972714 targets 0xd972800, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd9727ec targets 0xd972720, is taken when a3(?) >= 0x9 (signed), and falls through when a3(?) < 0x9 (signed).
+  The `blez` branch at 0xd972800 targets 0xd972890, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd972814 targets 0xd97283c, is taken when (a7(?) & 0x3) == 0, and falls through when (a7(?) & 0x3) != 0.
+  The `bne` branch at 0xd972834 targets 0xd97281c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd972844 targets 0xd972890, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bgtz` branch at 0xd972888 targets 0xd972850, is taken when a3(?) > 0 (signed), and falls through when a3(?) <= 0 (signed).
+  The return at 0xd972890 has v0 = ?.
+
+- `crmSpan_RGBA8_to_A1_RGB5` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9728a0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9728a0-0xd972bb8 (792 bytes).
+  It occupies 792 bytes.
+  The `lw` at 0xd9728a0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lw` at 0xd9728b8 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  35 such `lbu` accesses load 1 byte from ?, including `lbu` at 0xd9728dc, `lbu` at 0xd9728e4, `lbu` at 0xd9728f0.
+  10 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd972928, `sh` at 0xd97297c, `sh` at 0xd9729bc.
+  The `beq` branch at 0xd9728b4 targets 0xd972a58, is taken when a7(=[a1]) == at(=0x1907), and falls through when a7(=[a1]) != at(=0x1907).
+  The `bne` branch at 0xd9728bc targets 0xd972a50, is taken when a7(=[a1]) != v0(=0x1908), and falls through when a7(=[a1]) == v0(=0x1908).
+  The `blez` branch at 0xd9728c4 targets 0xd972a50, is taken when a4(=[a1+184]) <= 0 (signed), and falls through when a4(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd9728d0 targets 0xd972930, is taken when (a4(=[a1+184]) & 0x3) == 0, and falls through when (a4(=[a1+184]) & 0x3) != 0.
+  The `bne` branch at 0xd972924 targets 0xd9728d8, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd972934 targets 0xd972a50, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd972a48 targets 0xd972940, is taken when a4(=[a1+184]) != a2(?), and falls through when a4(=[a1+184]) == a2(?).
+  The `blez` branch at 0xd972a58 targets 0xd972a50, is taken when a4(=[a1+184]) <= 0 (signed), and falls through when a4(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd972a64 targets 0xd972ab8, is taken when (a4(=[a1+184]) & 0x3) == 0, and falls through when (a4(=[a1+184]) & 0x3) != 0.
+  The `bne` branch at 0xd972aac targets 0xd972a6c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd972abc targets 0xd972a50, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bne` branch at 0xd972ba8 targets 0xd972ad0, is taken when a4(=[a1+184]) != a2(?), and falls through when a4(=[a1+184]) == a2(?).
+  The `beq` branch at 0xd972bb0 targets 0xd972a50 and is always taken.
+  The return at 0xd972a50 has v0 = one of 0x1908, ?.
+
+- `crmSpan_RGBA8_to_RGBA4` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd972bc0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd972bc0-0xd972ea8 (744 bytes).
+  It occupies 744 bytes.
+  The `lw` at 0xd972bc0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lw` at 0xd972bd8 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  35 such `lbu` accesses load 1 byte from ?, including `lbu` at 0xd972bfc, `lbu` at 0xd972c00, `lbu` at 0xd972c0c.
+  10 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd972c44, `sh` at 0xd972c98, `sh` at 0xd972cd4.
+  The `beq` branch at 0xd972bd4 targets 0xd972d68, is taken when a7(=[a1]) == at(=0x1907), and falls through when a7(=[a1]) != at(=0x1907).
+  The `bne` branch at 0xd972bdc targets 0xd972d60, is taken when a7(=[a1]) != v0(=0x1908), and falls through when a7(=[a1]) == v0(=0x1908).
+  The `blez` branch at 0xd972be4 targets 0xd972d60, is taken when a4(=[a1+184]) <= 0 (signed), and falls through when a4(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd972bf0 targets 0xd972c4c, is taken when (a4(=[a1+184]) & 0x3) == 0, and falls through when (a4(=[a1+184]) & 0x3) != 0.
+  The `bne` branch at 0xd972c40 targets 0xd972bf8, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd972c50 targets 0xd972d60, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd972d58 targets 0xd972c60, is taken when a4(=[a1+184]) != a2(?), and falls through when a4(=[a1+184]) == a2(?).
+  The `blez` branch at 0xd972d68 targets 0xd972d60, is taken when a4(=[a1+184]) <= 0 (signed), and falls through when a4(=[a1+184]) > 0 (signed).
+  The `beq` branch at 0xd972d74 targets 0xd972dc4, is taken when (a4(=[a1+184]) & 0x3) == 0, and falls through when (a4(=[a1+184]) & 0x3) != 0.
+  The `bne` branch at 0xd972db8 targets 0xd972d7c, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `beq` branch at 0xd972dc8 targets 0xd972d60, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `bne` branch at 0xd972e98 targets 0xd972dd0, is taken when a4(=[a1+184]) != a2(?), and falls through when a4(=[a1+184]) == a2(?).
+  The `beq` branch at 0xd972ea0 targets 0xd972d60 and is always taken.
+  The return at 0xd972d60 has v0 = one of 0x1908, ?.
+
+- `crmSubtileTexels` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd972eb0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd972eb0-0xd973a34 (2948 bytes).
+  It occupies 2948 bytes.
+  110 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd972ed0, `lhu` at 0xd972ef4, `lhu` at 0xd972f6c.
+  109 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd972ee0, `sh` at 0xd972f04, `sh` at 0xd972f70.
+  76 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd973348, `lw` at 0xd973350, `lw` at 0xd973358.
+  76 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd97334c, `sw` at 0xd973354, `sw` at 0xd97335c.
+  48 such `ld` accesses load 8 bytes from ?, including `ld` at 0xd9734a8, `ld` at 0xd9734b0, `ld` at 0xd9734b8.
+  48 such `sd` accesses store 8 bytes to ?, including `sd` at 0xd9734ac, `sd` at 0xd9734b4, `sd` at 0xd9734bc.
+  The `blez` branch at 0xd972eb4 targets 0xd9732cc, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd972ebc targets 0xd972f20, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `blez` branch at 0xd972edc targets 0xd972f0c, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd972ee4 targets 0xd972f10, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `blez` branch at 0xd972f00 targets 0xd972f0c, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `bne` branch at 0xd972f08 targets 0xd972ec8, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xd972f20 targets 0xd9730e0, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xd972f58 targets 0xd97333c, is taken when (a0(?) & 0x3) == 0, and falls through when (a0(?) & 0x3) != 0.
+  The `beq` branch at 0xd972f64 targets 0xd973078, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd97307c targets 0xd9730c8, is taken when a3(?) < 0x4 (signed), and falls through when a3(?) >= 0x4 (signed).
+  The `beq` branch at 0xd9730bc targets 0xd973090, is taken when a3(?) >= 0x4 (signed), and falls through when a3(?) < 0x4 (signed).
+  The `blez` branch at 0xd9730cc targets 0xd9732cc, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `bne` branch at 0xd9730e0 targets 0xd9730f8, is taken when t3(?) != 0, and falls through when t3(?) == 0.
+  The `beq` branch at 0xd9730ec targets 0xd973478, is taken when (a1(?) & 0x1e0) == 0, and falls through when (a1(?) & 0x1e0) != 0.
+  The `beq` branch at 0xd9730fc targets 0xd97327c, is taken when a5(=0x3) >= a6(?) (signed), and falls through when a5(=0x3) < a6(?) (signed).
+  The `beq` branch at 0xd973108 targets 0xd9737b8, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `beq` branch at 0xd973114 targets 0xd973230, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd973230 targets 0xd973278, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd97326c targets 0xd973240, is taken when a6(?) >= 0x4 (signed), and falls through when a6(?) < 0x4 (signed).
+  The `blez` branch at 0xd97327c targets 0xd9732cc, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `blez` branch at 0xd973290 targets 0xd9732cc, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `beq` branch at 0xd97329c targets 0xd9732c0, is taken when (t0(?) & 0x1) == 0, and falls through when (t0(?) & 0x1) != 0.
+  The `beq` branch at 0xd9732b4 targets 0xd9738f8, is taken when (a3(?) & 0x7) == 0, and falls through when (a3(?) & 0x7) != 0.
+  The `bne` branch at 0xd9732c4 targets 0xd973a28, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd9732f0 targets 0xd973328, is taken when (a3(?) & 0x7) == 0, and falls through when (a3(?) & 0x7) != 0.
+  The `beq` branch at 0xd9732fc targets 0xd9732cc, is taken when a5(?) == a7(=-0x1), and falls through when a5(?) != a7(=-0x1).
+  The `bne` branch at 0xd97330c targets 0xd9732e0, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd973320 targets 0xd9732e0 and is always taken.
+  The `beq` branch at 0xd973334 targets 0xd9732f8 and is always taken.
+  The `beq` branch at 0xd973340 targets 0xd9733d4, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `bne` branch at 0xd9733d8 targets 0xd973470, is taken when a3(?) < 0x4 (signed), and falls through when a3(?) >= 0x4 (signed).
+  The `beq` branch at 0xd9733f4 targets 0xd97341c, is taken when (a7(?) & 0x1) == 0, and falls through when (a7(?) & 0x1) != 0.
+  The `beq` branch at 0xd97341c targets 0xd97346c, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xd97345c targets 0xd973430, is taken when a3(?) >= 0x4 (signed), and falls through when a3(?) < 0x4 (signed).
+  The `beq` branch at 0xd973470 targets 0xd9730cc and is always taken.
+  The `bne` branch at 0xd973478 targets 0xd973678, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xd9734a0 targets 0xd973534, is taken when (a5(?) & 0x1) == 0, and falls through when (a5(?) & 0x1) != 0.
+  The `beq` branch at 0xd973538 targets 0xd97366c, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xd97365c targets 0xd973550, is taken when a6(?) >= 0x40 (signed), and falls through when a6(?) < 0x40 (signed).
+  The `beq` branch at 0xd973670 targets 0xd9737a8 and is always taken.
+  The `beq` branch at 0xd97367c targets 0xd97390c, is taken when (a0(?) & 0x3) == 0, and falls through when (a0(?) & 0x3) != 0.
+  The `bne` branch at 0xd973794 targets 0xd973688, is taken when a3(?) != a7(=-0x1), and falls through when a3(?) == a7(=-0x1).
+  The `beq` branch at 0xd9737a0 targets 0xd973684, is taken when a6(?) >= 0x40 (signed), and falls through when a6(?) < 0x40 (signed).
+  The `bgtz` branch at 0xd9737a8 targets 0xd9730f8, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The `beq` branch at 0xd9737b0 targets 0xd9732cc and is always taken.
+  The `beq` branch at 0xd9737bc targets 0xd973858, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd973858 targets 0xd9738ec, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd973870 targets 0xd973898, is taken when (a5(?) & 0x1) == 0, and falls through when (a5(?) & 0x1) != 0.
+  The `beq` branch at 0xd973898 targets 0xd9738ec, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd9738dc targets 0xd9738b0, is taken when a6(?) >= 0x4 (signed), and falls through when a6(?) < 0x4 (signed).
+  The `beq` branch at 0xd9738f0 targets 0xd97327c and is always taken.
+  The `beq` branch at 0xd973904 targets 0xd9732bc and is always taken.
+  The `beq` branch at 0xd973a18 targets 0xd97390c, is taken when a6(?) >= 0x40 (signed), and falls through when a6(?) < 0x40 (signed).
+  The `beq` branch at 0xd973a20 targets 0xd9737a8 and is always taken.
+  The `beq` branch at 0xd973a2c targets 0xd973308 and is always taken.
+  The return at 0xd9732cc has v0 = ?.
+  The instructions from 0xd9732d4 to 0xd9732dc are not reached by any path from the entry, and their branches are not listed.
+
+- `crmSubtileSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd973a40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd973a40-0xd974178 (1848 bytes).
+  It occupies 1848 bytes.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc8, including `lwc1` at 0xd973a4c, `lwc1` at 0xd973d78.
+  The `lwc1` at 0xd973a64 loads 4 bytes from a1 (arg1 at entry) +0xc4.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc8, including `swc1` at 0xd973a70, `swc1` at 0xd973d98.
+  The `lw` at 0xd973a78 loads 4 bytes from a0 (arg0 at entry) +0x7f2c.
+  The `lw` at 0xd973a98 loads 4 bytes from a0 (arg0 at entry) +0x7f08.
+  22 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd973acc, `lhu` at 0xd973b40, `lhu` at 0xd973b44.
+  2 such `lhu` accesses load 2 bytes from a0 (arg0 at entry) +0x7f2c, including `lhu` at 0xd973ad4, `lhu` at 0xd973c54.
+  2 such `lhu` accesses load 2 bytes from a2 (arg2 at entry) +0x0, including `lhu` at 0xd973ae0, `lhu` at 0xd973e2c.
+  12 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd973afc, `sh` at 0xd973b68, `sh` at 0xd973bc0.
+  5 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7f00, including `lw` at 0xd973b10, `lw` at 0xd973bf8, `lw` at 0xd973e4c.
+  4 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd973c08, `lw` at 0xd973c14, `lw` at 0xd973f10.
+  5 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd973d6c, `lbu` at 0xd973e94, `lbu` at 0xd973ed8.
+  The `lw` at 0xd973d88 loads 4 bytes from a1 (arg1 at entry) +0x60.
+  The `lw` at 0xd973dbc loads 4 bytes from a1 (arg1 at entry) +0x5c.
+  The `sw` at 0xd973dd0 stores 4 bytes to a1 (arg1 at entry) +0x5c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7f04, including `lw` at 0xd973ec8, `lw` at 0xd973edc.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7f0c, including `lw` at 0xd974150, `lw` at 0xd974168.
+  The `bgezall` at 0xd973fec calls crmSubtileTexels [0xd972eb0] with a0=?, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd974090 calls crmSubtileTexels [0xd972eb0] with a0=a2 at entry (arg2), a1=?, a2=[a0+32520], a3=a3 at entry (arg3).
+  The `beq` branch at 0xd973a9c targets 0xd973df0, is taken when at(=[a0+32556]) == 0, and falls through when at(=[a0+32556]) != 0.
+  The `blez` branch at 0xd973aac targets 0xd973b10, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `beq` branch at 0xd973ac4 targets 0xd973b04, is taken when (a0(?) & 0x1) == 0, and falls through when (a0(?) & 0x1) != 0.
+  The `beq` branch at 0xd973af8 targets 0xd97406c, is taken when (a5(?) & 0x7) == 0, and falls through when (a5(?) & 0x7) != 0.
+  The `bne` branch at 0xd973b08 targets 0xd97412c, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `bne` branch at 0xd973b20 targets 0xd973d4c, is taken when a0(=[a0+32512]) < 0x2 (signed), and falls through when a0(=[a0+32512]) >= 0x2 (signed).
+  The `beq` branch at 0xd973b30 targets 0xd974148 and is always taken.
+  The `beq` branch at 0xd973b64 targets 0xd973bd8, is taken when (a5(?) & 0x7) == 0, and falls through when (a5(?) & 0x7) != 0.
+  The `blez` branch at 0xd973b6c targets 0xd973b10, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `bne` branch at 0xd973bbc targets 0xd973b40, is taken when (a5(?) & 0x7) != 0, and falls through when (a5(?) & 0x7) == 0.
+  The `beq` branch at 0xd973bd0 targets 0xd973b40 and is always taken.
+  The `beq` branch at 0xd973be4 targets 0xd973b6c and is always taken.
+  The `bne` branch at 0xd973bf0 targets 0xd974140, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd973c00 targets 0xd973d4c, is taken when s4(?) >= a0(=[a0+32512]) (signed), and falls through when s4(?) < a0(=[a0+32512]) (signed).
+  The `blez` branch at 0xd973c28 targets 0xd973bfc, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `beq` branch at 0xd973c40 targets 0xd973bf0, is taken when (a0(?) & 0x1) == 0, and falls through when (a0(?) & 0x1) != 0.
+  The `bne` branch at 0xd973c78 targets 0xd973bec, is taken when (a5(?) & 0x7) != 0, and falls through when (a5(?) & 0x7) == 0.
+  The `beq` branch at 0xd973c8c targets 0xd973bec and is always taken.
+  The `beq` branch at 0xd973cc4 targets 0xd973d38, is taken when (a5(?) & 0x7) == 0, and falls through when (a5(?) & 0x7) != 0.
+  The `blez` branch at 0xd973ccc targets 0xd973bf8, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `bne` branch at 0xd973d1c targets 0xd973ca0, is taken when (a5(?) & 0x7) != 0, and falls through when (a5(?) & 0x7) == 0.
+  The `beq` branch at 0xd973d30 targets 0xd973ca0 and is always taken.
+  The `beq` branch at 0xd973d44 targets 0xd973ccc and is always taken.
+  The `beq` branch at 0xd973d50 targets 0xd973e74, is taken when (s6(?) & 0x3) == 0, and falls through when (s6(?) & 0x3) != 0.
+  The `beq` branch at 0xd973d64 targets 0xd973ed4, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd973d70 targets 0xd973dd4, is taken when a5(=[a0+32209]:1) == 0, and falls through when a5(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd973d94 targets 0xd973ea8, is taken when (s6(?) & 0x3) == 0, and falls through when (s6(?) & 0x3) != 0.
+  The `beq` branch at 0xd973da0 targets 0xd973ec8, is taken when (s6(?) & 0x7f) == 0, and falls through when (s6(?) & 0x7f) != 0.
+  The `beq` branch at 0xd973da8 targets 0xd973dd4, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd973df4 targets 0xd974080, is taken when t1(=[a0+32520]) >= 0x21 (signed), and falls through when t1(=[a0+32520]) < 0x21 (signed).
+  The `blez` branch at 0xd973e04 targets 0xd973e4c, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `beq` branch at 0xd973e1c targets 0xd973e44, is taken when (a0(?) & 0x1) == 0, and falls through when (a0(?) & 0x1) != 0.
+  The `beq` branch at 0xd973e34 targets 0xd9740dc, is taken when (a5(?) & 0x7) == 0, and falls through when (a5(?) & 0x7) != 0.
+  The `bne` branch at 0xd973e44 targets 0xd97416c, is taken when v0(?) != 0, and falls through when v0(?) == 0.
+  The `bne` branch at 0xd973e5c targets 0xd973d4c, is taken when a0(=[a0+32512]) < 0x2 (signed), and falls through when a0(=[a0+32512]) >= 0x2 (signed).
+  The `beq` branch at 0xd973e6c targets 0xd974160 and is always taken.
+  The `beq` branch at 0xd973e84 targets 0xd9740a4, is taken when (s6(?) & 0xf) == 0, and falls through when (s6(?) & 0xf) != 0.
+  The `beq` branch at 0xd973e8c targets 0xd9740cc, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd973e98 targets 0xd9740d4, is taken when a3(=[a0+32209]:1) == 0, and falls through when a3(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd973ea0 targets 0xd973d78 and is always taken.
+  The `bne` branch at 0xd973eac targets 0xd973d9c, is taken when (s6(?) & 0xf) != 0, and falls through when (s6(?) & 0xf) == 0.
+  The `beq` branch at 0xd973ec0 targets 0xd973d9c and is always taken.
+  The `beq` branch at 0xd973ecc targets 0xd973da8 and is always taken.
+  The `bne` branch at 0xd973ee0 targets 0xd973d78, is taken when t1(=[a0+32209]:1) != 0, and falls through when t1(=[a0+32209]:1) == 0.
+  The `beq` branch at 0xd973ee8 targets 0xd973da8 and is always taken.
+  The `bne` branch at 0xd973ef0 targets 0xd974154, is taken when t2(?) != 0, and falls through when t2(?) == 0.
+  The `beq` branch at 0xd973f08 targets 0xd973d4c, is taken when s4(?) >= a0(=[a0+32512]) (signed), and falls through when s4(?) < a0(=[a0+32512]) (signed).
+  The `beq` branch at 0xd973f24 targets 0xd973fdc, is taken when a2(?) >= 0x21 (signed), and falls through when a2(?) < 0x21 (signed).
+  The `blez` branch at 0xd973f2c targets 0xd973efc, is taken when a7(?) <= 0 (signed), and falls through when a7(?) > 0 (signed).
+  The `beq` branch at 0xd973f44 targets 0xd973ef0, is taken when (a0(?) & 0x1) == 0, and falls through when (a0(?) & 0x1) != 0.
+  The `bne` branch at 0xd973f60 targets 0xd973ef0, is taken when (a5(?) & 0x7) != 0, and falls through when (a5(?) & 0x7) == 0.
+  The `beq` branch at 0xd973f74 targets 0xd973ef0 and is always taken.
+  The `beq` branch at 0xd973f90 targets 0xd973fc8, is taken when (a5(?) & 0x7) == 0, and falls through when (a5(?) & 0x7) != 0.
+  The `blez` branch at 0xd973f9c targets 0xd973ef8, is taken when a7(?) <= 0 (signed), and falls through when a7(?) > 0 (signed).
+  The `bne` branch at 0xd973fac targets 0xd973f80, is taken when t2(?) != 0, and falls through when t2(?) == 0.
+  The `beq` branch at 0xd973fc0 targets 0xd973f80 and is always taken.
+  The `beq` branch at 0xd973fd4 targets 0xd973f98 and is always taken.
+  The `beq` branch at 0xd973ffc targets 0xd973efc and is always taken.
+  The `blez` branch at 0xd974014 targets 0xd973e4c, is taken when t0(?) <= 0 (signed), and falls through when t0(?) > 0 (signed).
+  The `beq` branch at 0xd974024 targets 0xd974058, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bne` branch at 0xd97403c targets 0xd974010, is taken when (a5(?) & 0x7) != 0, and falls through when (a5(?) & 0x7) == 0.
+  The `beq` branch at 0xd974050 targets 0xd974010 and is always taken.
+  The `beq` branch at 0xd974064 targets 0xd97402c and is always taken.
+  The `beq` branch at 0xd974078 targets 0xd973b00 and is always taken.
+  The `beq` branch at 0xd97409c targets 0xd973e4c and is always taken.
+  The `beq` branch at 0xd9740a8 targets 0xd9740f0, is taken when (s6(?) & 0x3f) == 0, and falls through when (s6(?) & 0x3f) != 0.
+  The `beq` branch at 0xd9740b0 targets 0xd97410c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd9740bc targets 0xd974114, is taken when v0(=[a0+32209]:1) == 0, and falls through when v0(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd9740c4 targets 0xd973d78 and is always taken.
+  The `beq` branch at 0xd9740cc targets 0xd973ed8 and is always taken.
+  The `beq` branch at 0xd9740d4 targets 0xd973dac and is always taken.
+  The `beq` branch at 0xd9740e8 targets 0xd973e3c and is always taken.
+  The `beq` branch at 0xd9740f0 targets 0xd97411c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd9740fc targets 0xd974124, is taken when a3(=[a0+32209]:1) == 0, and falls through when a3(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd974104 targets 0xd973d78 and is always taken.
+  The `beq` branch at 0xd97410c targets 0xd973ed8 and is always taken.
+  The `beq` branch at 0xd974114 targets 0xd973dac and is always taken.
+  The `beq` branch at 0xd97411c targets 0xd973ed8 and is always taken.
+  The `beq` branch at 0xd974124 targets 0xd973dac and is always taken.
+  The `beq` branch at 0xd97412c targets 0xd973b78 and is always taken.
+  The `beq` branch at 0xd974140 targets 0xd973cd8 and is always taken.
+  The `beq` branch at 0xd97414c targets 0xd973c0c and is always taken.
+  The `beq` branch at 0xd974158 targets 0xd973fa8 and is always taken.
+  The `beq` branch at 0xd974164 targets 0xd973f14 and is always taken.
+  The `beq` branch at 0xd974170 targets 0xd974020 and is always taken.
+  The return at 0xd973dcc has v0 = ?.
+  The return at 0xd973de8 has v0 = ?.
+  The instructions from 0xd973b38 to 0xd973b3c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd973c94 to 0xd973c9c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd973f7c to 0xd973f7c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd974004 to 0xd97400c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd974134 to 0xd97413c are not reached by any path from the entry, and their branches are not listed.
+
+- `crmTileTexels` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd974180 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd974180-0xd974550 (976 bytes).
+  It occupies 976 bytes.
+  7 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd9741b4, `lhu` at 0xd9741d8, `lhu` at 0xd9744ec.
+  7 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd9741c4, `sh` at 0xd9741e8, `sh` at 0xd9744f8.
+  61 such `ld` accesses load 8 bytes from ?, including `ld` at 0xd97422c, `ld` at 0xd974234, `ld` at 0xd97423c.
+  61 such `sd` accesses store 8 bytes to ?, including `sd` at 0xd974230, `sd` at 0xd974238, `sd` at 0xd974240.
+  Calls bcopy via got with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=a0 at entry (arg0), a5=a1 at entry (arg1) (`jr` at 0xd974548).
+  The `bne` branch at 0xd974188 targets 0xd974540, is taken when a2 < 0x2 (signed), and falls through when a2 >= 0x2 (signed).
+  The `bne` branch at 0xd974198 targets 0xd974548, is taken when a0(?) != v0(?), and falls through when a0(?) == v0(?).
+  The `beq` branch at 0xd9741a0 targets 0xd9741f8, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `blez` branch at 0xd9741c0 targets 0xd9741f0, is taken when a2(?) <= 0 (signed), and falls through when a2(?) > 0 (signed).
+  The `beq` branch at 0xd9741c8 targets 0xd9741f4, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `blez` branch at 0xd9741e4 targets 0xd9741f0, is taken when a2(?) <= 0 (signed), and falls through when a2(?) > 0 (signed).
+  The `bne` branch at 0xd9741ec targets 0xd9741ac, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `blez` branch at 0xd9741f8 targets 0xd974540, is taken when a2(?) <= 0 (signed), and falls through when a2(?) > 0 (signed).
+  The `bne` branch at 0xd974208 targets 0xd9743e8, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `beq` branch at 0xd974224 targets 0xd9742bc, is taken when (a6(?) & 0x1) == 0, and falls through when (a6(?) & 0x1) != 0.
+  The `beq` branch at 0xd9742bc targets 0xd9743e4, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xd9743dc targets 0xd9742d0, is taken when a2(?) >= 0x40 (signed), and falls through when a2(?) < 0x40 (signed).
+  The `bne` branch at 0xd9743e8 targets 0xd974440, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `bne` branch at 0xd974444 targets 0xd9744c4, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd974458 targets 0xd97447c, is taken when (a5(?) & 0x3) == 0, and falls through when (a5(?) & 0x3) != 0.
+  The `bne` branch at 0xd974474 targets 0xd974460, is taken when a4(?) != 0, and falls through when a4(?) == 0.
+  The `beq` branch at 0xd97447c targets 0xd9744c4, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `beq` branch at 0xd9744bc targets 0xd974490, is taken when a2(?) >= 0x4 (signed), and falls through when a2(?) < 0x4 (signed).
+  The `blez` branch at 0xd9744c4 targets 0xd974540, is taken when a2(?) <= 0 (signed), and falls through when a2(?) > 0 (signed).
+  The `beq` branch at 0xd9744d8 targets 0xd9744fc, is taken when (a5(?) & 0x3) == 0, and falls through when (a5(?) & 0x3) != 0.
+  The `bne` branch at 0xd9744f4 targets 0xd9744e0, is taken when a4(?) != 0, and falls through when a4(?) == 0.
+  The `beq` branch at 0xd9744fc targets 0xd974540, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bgtz` branch at 0xd974538 targets 0xd974510, is taken when a2(?) > 0 (signed), and falls through when a2(?) <= 0 (signed).
+  The return at 0xd974540 has v0 = ?.
+
+- `crmTileSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd974550 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd974550-0xd974a3c (1260 bytes).
+  It occupies 1260 bytes.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc8, including `lwc1` at 0xd974568, `lwc1` at 0xd9748d4.
+  The `lwc1` at 0xd974580 loads 4 bytes from a1 (arg1 at entry) +0xc4.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc8, including `swc1` at 0xd97458c, `swc1` at 0xd9748f4.
+  The `lw` at 0xd974594 loads 4 bytes from a0 (arg0 at entry) +0x7f2c.
+  The `lw` at 0xd9745b4 loads 4 bytes from a0 (arg0 at entry) +0x7f08.
+  30 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd9745f0, `lhu` at 0xd9745fc, `lhu` at 0xd974608.
+  10 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd974624, `sh` at 0xd974680, `sh` at 0xd9746b0.
+  5 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7f00, including `lw` at 0xd974710, `lw` at 0xd974890, `lw` at 0xd974960.
+  4 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd974730, `lw` at 0xd974734, `lw` at 0xd9749f8.
+  The `lbu` at 0xd9748b0 loads 1 byte from a0 (arg0 at entry) +0x7dd1.
+  The `lw` at 0xd9748e4 loads 4 bytes from a1 (arg1 at entry) +0x60.
+  The `lw` at 0xd97490c loads 4 bytes from a1 (arg1 at entry) +0x5c.
+  The `sw` at 0xd974920 stores 4 bytes to a1 (arg1 at entry) +0x5c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7f04, including `lw` at 0xd9749b4, `lw` at 0xd9749c0.
+  The `lw` at 0xd974a38 loads 4 bytes from a0 (arg0 at entry) +0x7f0c.
+  The `bgezall` at 0xd974954 calls crmTileTexels [0xd974180] with a0=a2 at entry (arg2), a1=?, a2=[a0+32520], a3=a3 at entry (arg3), a5=[a0+32520].
+  The `jalr` at 0xd974970 calls bcopy with a0=a2 at entry (arg2), a1=?, a2=[a0+32520], a3=a3 at entry (arg3), a5=[a0+32520].
+  The `bgezall` at 0xd9749d8 calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd974a14 calls bcopy with a0=?, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd9745b8 targets 0xd974938, is taken when at(=[a0+32556]) == 0, and falls through when at(=[a0+32556]) != 0.
+  The `blez` branch at 0xd9745c4 targets 0xd974710, is taken when a6(?) <= 0 (signed), and falls through when a6(?) > 0 (signed).
+  The `beq` branch at 0xd9745dc targets 0xd974628, is taken when (a3(?) & 0x3) == 0, and falls through when (a3(?) & 0x3) != 0.
+  The `bne` branch at 0xd974620 targets 0xd9745e4, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd97462c targets 0xd974710, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bgtz` branch at 0xd974708 targets 0xd974640, is taken when a6(?) > 0 (signed), and falls through when a6(?) <= 0 (signed).
+  The `bne` branch at 0xd974718 targets 0xd9748ac, is taken when a0(=[a0+32512]) < 0x2 (signed), and falls through when a0(=[a0+32512]) >= 0x2 (signed).
+  The `blez` branch at 0xd974744 targets 0xd974894, is taken when a5(?) <= 0 (signed), and falls through when a5(?) > 0 (signed).
+  The `beq` branch at 0xd974760 targets 0xd9747ac, is taken when (a0(?) & 0x3) == 0, and falls through when (a0(?) & 0x3) != 0.
+  The `bne` branch at 0xd9747a4 targets 0xd974768, is taken when t1(?) != 0, and falls through when t1(?) == 0.
+  The `beq` branch at 0xd9747ac targets 0xd974890, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `bgtz` branch at 0xd974888 targets 0xd9747c0, is taken when a5(?) > 0 (signed), and falls through when a5(?) <= 0 (signed).
+  The `bne` branch at 0xd9748a0 targets 0xd974730, is taken when s4(?) < a0(=[a0+32512]) (signed), and falls through when s4(?) >= a0(=[a0+32512]) (signed).
+  The `beq` branch at 0xd9748ac targets 0xd97499c, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd9748c4 targets 0xd974924, is taken when a2(=[a0+32209]:1) == 0, and falls through when a2(=[a0+32209]:1) != 0.
+  The `beq` branch at 0xd9748f0 targets 0xd9749c0, is taken when (a4(?) & 0x7f) == 0, and falls through when (a4(?) & 0x7f) != 0.
+  The `beq` branch at 0xd9748f8 targets 0xd974928, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd97493c targets 0xd974964, is taken when a5(=[a0+32520]) < 0x21 (signed), and falls through when a5(=[a0+32520]) >= 0x21 (signed).
+  The `beq` branch at 0xd97495c targets 0xd97497c and is always taken.
+  The `bne` branch at 0xd974984 targets 0xd9748a8, is taken when ra(=[a0+32512]) < 0x2 (signed), and falls through when ra(=[a0+32512]) >= 0x2 (signed).
+  The `beq` branch at 0xd974994 targets 0xd974a30 and is always taken.
+  The `bne` branch at 0xd9749b0 targets 0xd9748d0, is taken when a2(=[a0+32209]:1) != 0, and falls through when a2(=[a0+32209]:1) == 0.
+  The `beq` branch at 0xd9749b8 targets 0xd9748f8 and is always taken.
+  The `beq` branch at 0xd9749c4 targets 0xd9748f8 and is always taken.
+  The `beq` branch at 0xd9749f0 targets 0xd974a24, is taken when s4(?) >= ra(=[a0+32512]) (signed), and falls through when s4(?) < ra(=[a0+32512]) (signed).
+  The `beq` branch at 0xd974a04 targets 0xd9749cc, is taken when a2(?) >= 0x21 (signed), and falls through when a2(?) < 0x21 (signed).
+  The `beq` branch at 0xd974a1c targets 0xd9749e0 and is always taken.
+  The `beq` branch at 0xd974a28 targets 0xd9748a8 and is always taken.
+  The `beq` branch at 0xd974a34 targets 0xd9749fc and is always taken.
+  The return at 0xd97491c has v0 = ?.
+  The return at 0xd974930 has v0 = ?.
+
+- `crmCopySpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd974a40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd974a40-0xd974c64 (548 bytes).
+  It occupies 548 bytes.
+  The `lw` at 0xd974a40 loads 4 bytes from a1 (arg1 at entry) +0xb8.
+  The `lw` at 0xd974a44 loads 4 bytes from a1 (arg1 at entry) +0x64.
+  The `lw` at 0xd974a5c loads 4 bytes from a0 (arg0 at entry) +0x7f2c.
+  15 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd974aac, `lhu` at 0xd974ab8, `lhu` at 0xd974ac4.
+  5 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd974ae0, `sh` at 0xd974b30, `sh` at 0xd974b60.
+  The `lbu` at 0xd974bc0 loads 1 byte from a0 (arg0 at entry) +0x7dd1.
+  The `lwc1` at 0xd974bd0 loads 4 bytes from a1 (arg1 at entry) +0xc8.
+  The `lw` at 0xd974bd8 loads 4 bytes from a1 (arg1 at entry) +0x5c.
+  The `lw` at 0xd974be0 loads 4 bytes from a1 (arg1 at entry) +0x60.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc8, including `swc1` at 0xd974be4, `swc1` at 0xd974c38.
+  The `sw` at 0xd974bec stores 4 bytes to a1 (arg1 at entry) +0x5c.
+  The `bgezall` at 0xd974c18 calls crmTileTexels [0xd974180] with a0=a2 at entry (arg2), a1=a3 at entry (arg3), a2=?, a3=a3 at entry (arg3), a7=a2 at entry (arg2).
+  The `jalr` at 0xd974c54 calls bcopy with a0=a2 at entry (arg2), a1=a3 at entry (arg3), a2=?, a3=a3 at entry (arg3), a7=a2 at entry (arg2).
+  The `beq` branch at 0xd974a78 targets 0xd974bfc, is taken when v0(=[a0+32556]) == 0, and falls through when v0(=[a0+32556]) != 0.
+  The `blez` branch at 0xd974a8c targets 0xd974bc0, is taken when a1(?) <= 0 (signed), and falls through when a1(?) > 0 (signed).
+  The `beq` branch at 0xd974a98 targets 0xd974ae8, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd974adc targets 0xd974aa0, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd974ae8 targets 0xd974bc0, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `bne` branch at 0xd974bb8 targets 0xd974af0, is taken when a6(?) != t1(=-0x1), and falls through when a6(?) == t1(=-0x1).
+  The `beq` branch at 0xd974bcc targets 0xd974c28, is taken when v1(=[a0+32209]:1) == 0, and falls through when v1(=[a0+32209]:1) != 0.
+  The `bne` branch at 0xd974c00 targets 0xd974c48, is taken when a5(?) < 0x21 (signed), and falls through when a5(?) >= 0x21 (signed).
+  The `beq` branch at 0xd974c20 targets 0xd974bc0 and is always taken.
+  The `beq` branch at 0xd974c5c targets 0xd974bc0 and is always taken.
+  The return at 0xd974bf4 has v0 = ?.
+  The return at 0xd974c40 has v0 = ?.
+
+- `crmCheckFastTexStore` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd974c70 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd974c70-0xd974f84 (788 bytes).
+  It occupies 788 bytes.
+  The `lw` at 0xd974c70 loads 4 bytes from a0 (arg0 at entry) +0x7de8.
+  The `lw` at 0xd974c74 loads 4 bytes from a0 (arg0 at entry) +0x7de4.
+  The `lbu` at 0xd974c8c loads 1 byte from a0 (arg0 at entry) +0x4a4.
+  5 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x44, including `lw` at 0xd974cf0, `lw` at 0xd974d24, `lw` at 0xd974d60.
+  The `lw` at 0xd974d18 loads 4 bytes from table(0xda44304) +0x0.
+  5 such `sw` accesses store 4 bytes to a6 (arg6 at entry) +0x24, including `sw` at 0xd974efc, `sw` at 0xd974f38, `sw` at 0xd974f50.
+  5 such `sw` accesses store 4 bytes to a6 (arg6 at entry) +0x1c, including `sw` at 0xd974f08, `sw` at 0xd974f44, `sw` at 0xd974f58.
+  5 such `sw` accesses store 4 bytes to a6 (arg6 at entry) +0x14, including `sw` at 0xd974f18, `sw` at 0xd974f34, `sw` at 0xd974f48.
+  The `beq` branch at 0xd974c7c targets 0xd974c8c, is taken when v1(=[a0+32232]) == 0, and falls through when v1(=[a0+32232]) != 0.
+  The `beq` branch at 0xd974c84 targets 0xd974c98, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974c90 targets 0xd974ca0, is taken when a7(=[a0+1188]:1) == 0, and falls through when a7(=[a0+1188]:1) != 0.
+  The `beq` branch at 0xd974ca0 targets 0xd974d24, is taken when t1(=0x1401) == a3, and falls through when t1(=0x1401) != a3.
+  The `beq` branch at 0xd974ca8 targets 0xd974d60, is taken when a3 == t0(=0x1403), and falls through when a3 != t0(=0x1403).
+  The `beq` branch at 0xd974cb0 targets 0xd974d88, is taken when a3 == t2(=0x8033), and falls through when a3 != t2(=0x8033).
+  The `beq` branch at 0xd974cb8 targets 0xd974da0, is taken when a3 == t3(=0x8034), and falls through when a3 != t3(=0x8034).
+  The `beq` branch at 0xd974cc0 targets 0xd974cd0, is taken when a3 == t8(=0x1402), and falls through when a3 != t8(=0x1402).
+  The `bne` branch at 0xd974cd0 targets 0xd974d58, is taken when a2 != t9(=0x1909), and falls through when a2 == t9(=0x1909).
+  The `beq` branch at 0xd974cd8 targets 0xd974d58, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bne` branch at 0xd974ce0 targets 0xd974d58, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `bne` branch at 0xd974ce8 targets 0xd974d58, is taken when v1(?) != 0, and falls through when v1(?) == 0.
+  The `beq` branch at 0xd974d10 targets 0xd974df4, is taken when a4(=[a1+68]-32830) >= 0x1b (unsigned), and falls through when a4(=[a1+68]-32830) < 0x1b (unsigned).
+  The `beq` branch at 0xd974d2c targets 0xd974e28, is taken when a0(=[a1+68]) == a7(=0x8045), and falls through when a0(=[a1+68]) != a7(=0x8045).
+  The `beq` branch at 0xd974d34 targets 0xd974e38, is taken when a0(=[a1+68]) == t0(=0x8058), and falls through when a0(=[a1+68]) != t0(=0x8058).
+  The `beq` branch at 0xd974d3c targets 0xd974dd4, is taken when a0(=[a1+68]) == t2(=0x8056), and falls through when a0(=[a1+68]) != t2(=0x8056).
+  The `beq` branch at 0xd974d48 targets 0xd974dd4, is taken when a0(=[a1+68]) == t3(=0x8057), and falls through when a0(=[a1+68]) != t3(=0x8057).
+  The `beq` branch at 0xd974d68 targets 0xd974dc0, is taken when a0(=[a1+68]) == t8(=0x803e), and falls through when a0(=[a1+68]) != t8(=0x803e).
+  The `beq` branch at 0xd974d70 targets 0xd974dc0, is taken when a0(=[a1+68]) == t9(=0x8042), and falls through when a0(=[a1+68]) != t9(=0x8042).
+  The `beq` branch at 0xd974d78 targets 0xd974dc0, is taken when a0(=[a1+68]) == at(=0x804d), and falls through when a0(=[a1+68]) != at(=0x804d).
+  The `beq` branch at 0xd974d90 targets 0xd974dfc, is taken when a0(=[a1+68]) == v1(=0x8056), and falls through when a0(=[a1+68]) != v1(=0x8056).
+  The `beq` branch at 0xd974da8 targets 0xd974e58, is taken when a0(=[a1+68]) == a7(=0x8057), and falls through when a0(=[a1+68]) != a7(=0x8057).
+  The `beq` branch at 0xd974db0 targets 0xd974e0c, is taken when a0(=[a1+68]) == t0(=0x8058), and falls through when a0(=[a1+68]) != t0(=0x8058).
+  The `beq` branch at 0xd974dc0 targets 0xd974cf8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974dd4 targets 0xd974de4, is taken when a2 == t2(=0x1907), and falls through when a2 != t2(=0x1907).
+  The `bne` branch at 0xd974ddc targets 0xd974dec, is taken when a2 != t3(=0x1908), and falls through when a2 == t3(=0x1908).
+  The `beq` branch at 0xd974de4 targets 0xd974cf8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974dfc targets 0xd974cf8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974e0c targets 0xd974e20, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bne` branch at 0xd974e14 targets 0xd974e20, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `beq` branch at 0xd974e28 targets 0xd974cf8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974e38 targets 0xd974cf4, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bne` branch at 0xd974e40 targets 0xd974e50, is taken when at(?) != 0, and falls through when at(?) == 0.
+  The `beq` branch at 0xd974e48 targets 0xd974cf8, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd974e58 targets 0xd974cf8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974e6c targets 0xd974ecc, is taken when a2 == a0(=0x1903), and falls through when a2 != a0(=0x1903).
+  The `beq` branch at 0xd974e74 targets 0xd974ecc, is taken when a2 == a1(=0x1909), and falls through when a2 != a1(=0x1909).
+  The `beq` branch at 0xd974e7c targets 0xd974ecc, is taken when a2 == a3(=0x8049), and falls through when a2 != a3(=0x8049).
+  The `beq` branch at 0xd974e90 targets 0xd974f24, is taken when a2 == a4(=0x1907), and falls through when a2 != a4(=0x1907).
+  The `beq` branch at 0xd974e98 targets 0xd974efc, is taken when a2 == a5(=0x1908), and falls through when a2 != a5(=0x1908).
+  The `beq` branch at 0xd974ea8 targets 0xd974edc, is taken when a2 == a7(=0x190a), and falls through when a2 != a7(=0x190a).
+  The `beq` branch at 0xd974ebc targets 0xd974eec, is taken when a2 == t0(=0x1906), and falls through when a2 != t0(=0x1906).
+  The `beq` branch at 0xd974ecc targets 0xd974f34, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974edc targets 0xd974f48, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974eec targets 0xd974f5c, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974f24 targets 0xd974f70, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd974f40 targets 0xd974f1c and is always taken.
+  The `beq` branch at 0xd974f54 targets 0xd974f1c and is always taken.
+  The `beq` branch at 0xd974f68 targets 0xd974f1c and is always taken.
+  The `beq` branch at 0xd974f7c targets 0xd974efc and is always taken.
+  The return at 0xd974c98 has v0 = 0x0.
+  The return at 0xd974cc8 has v0 = 0x0.
+  The return at 0xd974d50 has v0 = 0x0.
+  The return at 0xd974d58 has v0 = 0x0.
+  The return at 0xd974d80 has v0 = 0x0.
+  The return at 0xd974d98 has v0 = 0x0.
+  The return at 0xd974db8 has v0 = 0x0.
+  The return at 0xd974dc8 has v0 = 0x0.
+  The return at 0xd974dec has v0 = 0x0.
+  The return at 0xd974df4 has v0 = 0x0.
+  The return at 0xd974e04 has v0 = 0x0.
+  The return at 0xd974e20 has v0 = 0x0.
+  The return at 0xd974e30 has v0 = 0x0.
+  The return at 0xd974e50 has v0 = 0x0.
+  The return at 0xd974e60 has v0 = 0x0.
+  The return at 0xd974e84 has v0 = 0x0.
+  The return at 0xd974ea0 has v0 = 0x0.
+  The return at 0xd974eb0 has v0 = 0x0.
+  The return at 0xd974ec4 has v0 = 0x0.
+  The return at 0xd974ed4 has v0 = 0x0.
+  The return at 0xd974ee4 has v0 = 0x0.
+  The return at 0xd974ef4 has v0 = 0x0.
+  The return at 0xd974f1c has v0 = 0x1.
+  The return at 0xd974f2c has v0 = 0x0.
+  The instructions from 0xd974dd0 to 0xd974dd0 are not reached by any path from the entry, and their branches are not listed.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+  The indirect jump at 0xd974d1c uses the jump table at 0xda44304 with targets 0xd974eb8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974ea8, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e68, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974df4, 0xd974e8c, 0xd974e8c, 0xd974e8c.
+
+- `crmTexSubImageStore` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd974f90 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd974f90-0xd975f38 (4008 bytes).
+  It occupies 4008 bytes.
+  The `lw` at 0xd974f90 loads 4 bytes from a0 (arg0 at entry) +0x7de4.
+  The `lw` at 0xd974fd4 loads 4 bytes from a1 (arg1 at entry) +0x11c.
+  4 such `lw` accesses load 4 bytes from [a1+284] +0x0, including `lw` at 0xd974fe0, `lw` at 0xd9757dc, `lw` at 0xd975bd8.
+  The `lbu` at 0xd974ff0 loads 1 byte from a0 (arg0 at entry) +0x9db.
+  The `lbu` at 0xd974ff4 loads 1 byte from a0 (arg0 at entry) +0x9da.
+  The `lw` at 0xd974ffc loads 4 bytes from [a1+284] +0x20.
+  The `lbu` at 0xd975008 loads 1 byte from a0 (arg0 at entry) +0x9d8.
+  The `lw` at 0xd975014 loads 4 bytes from a1 (arg1 at entry) +0xe4.
+  The `lbu` at 0xd975020 loads 1 byte from a0 (arg0 at entry) +0x9d9.
+  20 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd975038, `lw` at 0xd9750a8, `lw` at 0xd975154.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7f2c, including `sw` at 0xd975040, `sw` at 0xd975430, `sw` at 0xd9755b8.
+  9 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x2fc, including `lw` at 0xd97518c, `lw` at 0xd975704, `lw` at 0xd975738.
+  9 such `lw` accesses load 4 bytes from [a0+764] +0x40, including `lw` at 0xd975190, `lw` at 0xd975708, `lw` at 0xd97573c.
+  6 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd975298, `sw` at 0xd97563c, `sw` at 0xd9757cc.
+  3 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7f00, including `sw` at 0xd9752bc, `sw` at 0xd9752f4, `sw` at 0xd975854.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7f08, including `sw` at 0xd9752c4, `sw` at 0xd975848.
+  The `lw` at 0xd9752d4 loads 4 bytes from a0 (arg0 at entry) +0x7f00.
+  The `sw` at 0xd9752fc stores 4 bytes to (a0 + ([a0+32512]+1 << 0x2)) +0x7f04.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7f04, including `sw` at 0xd975310, `sw` at 0xd975844.
+  The `lw` at 0xd975360 loads 4 bytes from a0 (arg0 at entry) +0x7de8.
+  The `lw` at 0xd9753ac loads 4 bytes from a0 (arg0 at entry) +0x77b8.
+  The `lw` at 0xd97545c loads 4 bytes from table(0xda44370) +0x0.
+  The `sw` at 0xd975474 stores 4 bytes to a0 (arg0 at entry) +0x77b8.
+  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x7dd1, including `lbu` at 0xd9754f8, `lbu` at 0xd975e30, `lbu` at 0xd975e7c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xc, including `lw` at 0xd975540, `lw` at 0xd975560.
+  The `lw` at 0xd9755bc loads 4 bytes from a0 (arg0 at entry) +0x4a8.
+  The `lw` at 0xd9755cc loads 4 bytes from a0 (arg0 at entry) +0x4b4.
+  The `lw` at 0xd9755fc loads 4 bytes from a0 (arg0 at entry) +0x4b0.
+  The `lw` at 0xd975608 loads 4 bytes from a0 (arg0 at entry) +0x4ac.
+  The `lwc1` at 0xd975654 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lw` at 0xd97569c loads 4 bytes from a1 (arg1 at entry) +0xe8.
+  The `lw` at 0xd9756cc loads 4 bytes from table(0xda443dc) +0x0.
+  3 such `sw` accesses store 4 bytes to [a1+284] +0x0, including `sw` at 0xd9757e4, `sw` at 0xd975be0, `sw` at 0xd975c64.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x0, including `lw` at 0xd9759a0, `lw` at 0xd9759c8.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de4, including `sw` at 0xd975b54, `sw` at 0xd975ba4.
+  The `sw` at 0xd975c34 stores 4 bytes to (sp-848 + (ret(__glGenericPickCopyImageSpan)+1 << 0x2)) +0x164.
+  The `lw` at 0xd975dbc loads 4 bytes from a0 (arg0 at entry) +0x7dd8.
+  The `bgezall` at 0xd975094 calls crmCheckFastTexStore [0xd974c70] with a0=a0 at entry (arg0), a1=?, a2=a7 at entry (arg7), a3=?, a4=a5 at entry (arg5), a5=a6 at entry (arg6), a6=sp-848.
+  The `jalr` at 0xd9750f8 calls __glSpecElementsPerGroup [0xd9b41d0] with a0=a7 at entry (arg7), a1=?, a2=?, a3=?, a4=[0xda4b5fc].
+  The `jalr` at 0xd975108 calls __glSpecBytesPerElement [0xd9b43a0] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9753f8 calls viceCopyImage [0xda3de10] with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?, a7=sp-848.
+  The `jalr` at 0xd9754a8 calls (unknown callee) with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?.
+  The `jalr` at 0xd9754d8 calls (unknown callee) with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?.
+  The `jalr` at 0xd975548 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd975568 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd975664 calls __glLoadUnpackModes [0xd9ac890] with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?.
+  The `jalr` at 0xd9758d4 calls __glInitUnpacker [0xd9b4570] with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=one of 0x1, 0x4.
+  The `jalr` at 0xd9758e4 calls __glInitPacker [0xd9a4320] with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?.
+  The `jalr` at 0xd975904 calls __glGenericPickCopyImageSpan [0xd9b0450] with a0=a0 at entry (arg0), a1=sp-848, a2=0x1, a3=?.
+  The `jalr` at 0xd9759ac calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a7=sp-848.
+  The `jalr` at 0xd9759d0 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a7=sp-848.
+  The `bgezall` at 0xd975b88 calls crmTexSubImageStore [0xd974f90] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd975d7c calls __glConv2dCopyImage [0xd99e8c0] with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?, a7=sp-848.
+  The `jalr` at 0xd975d98 calls __glSep2dCopyImage [0xd99ecc0] with a0=a0 at entry (arg0), a1=sp-848, a2=?, a3=?, a7=sp-848.
+  The `bgezall` at 0xd975e68 calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd975eac calls bcopy with a0=?, a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd975f14 calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd975f28 calls bcopy with a0=?, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd974fbc targets 0xd975408, is taken when a5 == 0, and falls through when a5 != 0.
+  The `beq` branch at 0xd974fc4 targets 0xd975408, is taken when a6 == 0, and falls through when a6 != 0.
+  The `beq` branch at 0xd974fcc targets 0xd97540c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd974fd8 targets 0xd975408, is taken when s8(=[a1+284]) == 0, and falls through when s8(=[a1+284]) != 0.
+  The `bne` branch at 0xd974fe8 targets 0xd975408, is taken when (at(=[[a1+284]]) & 0x80) != 0, and falls through when (at(=[[a1+284]]) & 0x80) == 0.
+  The `beq` branch at 0xd975034 targets 0xd975428, is taken when t8(=[a0+2520]:1) == 0, and falls through when t8(=[a0+2520]:1) != 0.
+  The `beq` branch at 0xd97503c targets 0xd975434, is taken when a6(=[a0+2521]:1) == 0, and falls through when a6(=[a0+2521]:1) != 0.
+  The `beq` branch at 0xd975044 targets 0xd975434, is taken when t2(=[a0+2522]:1) == 0, and falls through when t2(=[a0+2522]:1) != 0.
+  The `beq` branch at 0xd97504c targets 0xd975434, is taken when t3(=[a0+2523]:1) == 0, and falls through when t3(=[a0+2523]:1) != 0.
+  The `beq` branch at 0xd9750d8 targets 0xd975648, is taken when (v0(=ret(crmCheckFastTexStore)) & 0xff) == 0, and falls through when (v0(=ret(crmCheckFastTexStore)) & 0xff) != 0.
+  The `beq` branch at 0xd975130 targets 0xd9755bc, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xd97515c targets 0xd97571c, is taken when v0(?) == t3(=0x803e), and falls through when v0(?) != t3(=0x803e).
+  The `beq` branch at 0xd975164 targets 0xd9756e4, is taken when v0(?) == at(=0x8057), and falls through when v0(?) != at(=0x8057).
+  The `beq` branch at 0xd975170 targets 0xd975858, is taken when v0(?) == v1(=0x8056), and falls through when v0(?) != v1(=0x8056).
+  The `beq` branch at 0xd975178 targets 0xd97589c, is taken when v0(?) == a0(=0x8058), and falls through when v0(?) != a0(=0x8058).
+  The `beq` branch at 0xd975184 targets 0xd9751a0, is taken when (a3(?) & 0x18) == 0, and falls through when (a3(?) & 0x18) != 0.
+  The `beq` branch at 0xd9751ec targets 0xd9757bc, is taken when (t2(?) & 0x2) == 0, and falls through when (t2(?) & 0x2) != 0.
+  The `beq` branch at 0xd975234 targets 0xd975618, is taken when (t2(?) & 0x4) == 0, and falls through when (t2(?) & 0x4) != 0.
+  The `blez` branch at 0xd9752c0 targets 0xd975300, is taken when s0(?) <= 0 (signed), and falls through when s0(?) > 0 (signed).
+  The `bgtz` branch at 0xd9752f8 targets 0xd9752d0, is taken when s0(?) > 0 (signed), and falls through when s0(?) <= 0 (signed).
+  The `beq` branch at 0xd975350 targets 0xd9756d8, is taken when v0(?) == ra(=-0x1), and falls through when v0(?) != ra(=-0x1).
+  The `beq` branch at 0xd975364 targets 0xd9753e0, is taken when v0(=[a0+32232]) == 0, and falls through when v0(=[a0+32232]) != 0.
+  The `bne` branch at 0xd975370 targets 0xd9753ec, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xd975384 targets 0xd975d70, is taken when v1(?) == a0(=0x8011), and falls through when v1(?) != a0(=0x8011).
+  The `beq` branch at 0xd975394 targets 0xd975d8c, is taken when a0(?) == a1(=0x8012), and falls through when a0(?) != a1(=0x8012).
+  The `bne` branch at 0xd9753a4 targets 0xd9759a0, is taken when a2(=0x1) < a3(?) (signed), and falls through when a2(=0x1) >= a3(?) (signed).
+  The `blez` branch at 0xd9753b0 targets 0xd975534, is taken when s6(=a6) <= 0 (signed), and falls through when s6(=a6) > 0 (signed).
+  The `beq` branch at 0xd9753d8 targets 0xd975478 and is always taken.
+  The `beq` branch at 0xd9753e4 targets 0xd975398, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd975400 targets 0xd975b40, is taken when v0(=ret(viceCopyImage)) == 0, and falls through when v0(=ret(viceCopyImage)) != 0.
+  The `beq` branch at 0xd975428 targets 0xd975ac4, is taken when a6(=[a0+2521]:1) == 0, and falls through when a6(=[a0+2521]:1) != 0.
+  The `beq` branch at 0xd975454 targets 0xd975578, is taken when t0(=table(-0x803e)) >= 0x1b (unsigned), and falls through when t0(=table(-0x803e)) < 0x1b (unsigned).
+  The `blez` branch at 0xd975470 targets 0xd975528, is taken when s6(?) <= 0 (signed), and falls through when s6(?) > 0 (signed).
+  The `blez` branch at 0xd975484 targets 0xd9754c8, is taken when v0(?) <= 0 (signed), and falls through when v0(?) > 0 (signed).
+  The `bne` branch at 0xd9754c0 targets 0xd975490, is taken when s0(?) < a0(?) (signed), and falls through when s0(?) >= a0(?) (signed).
+  The `beq` branch at 0xd975508 targets 0xd975470, is taken when ra(=[a0+32209]:1) == 0, and falls through when ra(=[a0+32209]:1) != 0.
+  The `bne` branch at 0xd975518 targets 0xd975470, is taken when (a0(?) & 0x2) != 0, and falls through when (a0(?) & 0x2) == 0.
+  The `beq` branch at 0xd975520 targets 0xd975470 and is always taken.
+  The `beq` branch at 0xd975538 targets 0xd975408, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bne` branch at 0xd975558 targets 0xd97540c, is taken when a3(?) < 0x3 (signed), and falls through when a3(?) >= 0x3 (signed).
+  The `beq` branch at 0xd975570 targets 0xd97540c and is always taken.
+  The `beq` branch at 0xd97557c targets 0xd975408, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd9755b4 targets 0xd975074 and is always taken.
+  The `beq` branch at 0xd975610 targets 0xd975154 and is always taken.
+  The `beq` branch at 0xd975640 targets 0xd9752a4 and is always taken.
+  The `beq` branch at 0xd9756c4 targets 0xd9758c8, is taken when v1(=table(-0x803e)) >= 0x1b (unsigned), and falls through when v1(=table(-0x803e)) < 0x1b (unsigned).
+  The `beq` branch at 0xd9756dc targets 0xd97535c and is always taken.
+  The `beq` branch at 0xd9756e8 targets 0xd975ad4, is taken when a7 == t0(=0x1907), and falls through when a7 != t0(=0x1907).
+  The `beq` branch at 0xd9756f4 targets 0xd975ad4, is taken when t1(=a7) == t2(=0x1908), and falls through when t1(=a7) != t2(=0x1908).
+  The `beq` branch at 0xd9756fc targets 0xd9751a0, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xd975714 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd975730 targets 0xd97574c, is taken when (a3(?) & 0x18) == 0, and falls through when (a3(?) & 0x18) != 0.
+  The `beq` branch at 0xd97574c targets 0xd9751a0, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd9757a4 targets 0xd975c38, is taken when (t2(?) & 0x2) == 0, and falls through when (t2(?) & 0x2) != 0.
+  The `beq` branch at 0xd9757b4 targets 0xd9751f8 and is always taken.
+  The `beq` branch at 0xd9757fc targets 0xd975c0c, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd975850 targets 0xd975314 and is always taken.
+  The `beq` branch at 0xd975860 targets 0xd975b10, is taken when at(=a7) == v0(=0x1907), and falls through when at(=a7) != v0(=0x1907).
+  The `beq` branch at 0xd975870 targets 0xd975b10, is taken when v1(=a7) == a0(=0x1908), and falls through when v1(=a7) != a0(=0x1908).
+  The `beq` branch at 0xd97587c targets 0xd9751a0, is taken when (a3(?) & 0x18) == 0, and falls through when (a3(?) & 0x18) != 0.
+  The `beq` branch at 0xd975894 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd9758a0 targets 0xd975c90, is taken when v0(=a7) == v1(=0x1907), and falls through when v0(=a7) != v1(=0x1907).
+  The `beq` branch at 0xd9758a8 targets 0xd9751a0, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd9758c0 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd97591c targets 0xd975930, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd975928 targets 0xd975c20, is taken when ra(=-0x1) == a0(?), and falls through when ra(=-0x1) != a0(?).
+  The `beq` branch at 0xd97593c targets 0xd97595c, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `beq` branch at 0xd975948 targets 0xd97595c, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xd975954 targets 0xd975964 and is always taken.
+  The `beq` branch at 0xd975988 targets 0xd975bb4, is taken when (t2(?) & 0x2) == 0, and falls through when (t2(?) & 0x2) != 0.
+  The `beq` branch at 0xd975998 targets 0xd9751f8 and is always taken.
+  The `bne` branch at 0xd9759c0 targets 0xd9753ac, is taken when t3(?) < 0x3 (signed), and falls through when t3(?) >= 0x3 (signed).
+  The `beq` branch at 0xd9759dc targets 0xd9753ac and is always taken.
+  The `beq` branch at 0xd9759e8 targets 0xd97557c and is always taken.
+  The `beq` branch at 0xd975a10 targets 0xd97557c and is always taken.
+  The `beq` branch at 0xd975a54 targets 0xd97557c and is always taken.
+  The `beq` branch at 0xd975a94 targets 0xd97557c and is always taken.
+  The `beq` branch at 0xd975ab0 targets 0xd97557c and is always taken.
+  The `beq` branch at 0xd975abc targets 0xd97557c and is always taken.
+  The `beq` branch at 0xd975ac4 targets 0xd975d60, is taken when t2(=[a0+2522]:1) == 0, and falls through when t2(=[a0+2522]:1) != 0.
+  The `beq` branch at 0xd975acc targets 0xd975434 and is always taken.
+  The `beq` branch at 0xd975adc targets 0xd975da8, is taken when v0(?) == v1(=0x1401), and falls through when v0(?) != v1(=0x1401).
+  The `beq` branch at 0xd975ae4 targets 0xd975dbc, is taken when v0(?) == a1(=0x8034), and falls through when v0(?) != a1(=0x8034).
+  The `beq` branch at 0xd975aec targets 0xd9751a0, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd975b04 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd975b14 targets 0xd975e08, is taken when v0(?) == v1(=0x1401), and falls through when v0(?) != v1(=0x1401).
+  The `beq` branch at 0xd975b20 targets 0xd9751a0, is taken when (a3(?) & 0x18) == 0, and falls through when (a3(?) & 0x18) != 0.
+  The `beq` branch at 0xd975b38 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd975bf8 targets 0xd975de8, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd975c04 targets 0xd97580c and is always taken.
+  The `beq` branch at 0xd975c0c targets 0xd975e18, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xd975c18 targets 0xd97580c and is always taken.
+  The `beq` branch at 0xd975c30 targets 0xd975930 and is always taken.
+  The `beq` branch at 0xd975c7c targets 0xd975ec4, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd975c88 targets 0xd97580c and is always taken.
+  The `beq` branch at 0xd975c98 targets 0xd975edc, is taken when at(?) == v0(=0x1401), and falls through when at(?) != v0(=0x1401).
+  The `beq` branch at 0xd975ca0 targets 0xd9751a0, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd975cb8 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd975cd4 targets 0xd9758cc and is always taken.
+  The `beq` branch at 0xd975cf4 targets 0xd9758cc and is always taken.
+  The `beq` branch at 0xd975d18 targets 0xd9758cc and is always taken.
+  The `beq` branch at 0xd975d38 targets 0xd9758cc and is always taken.
+  The `beq` branch at 0xd975d58 targets 0xd9758cc and is always taken.
+  The `bne` branch at 0xd975d60 targets 0xd975acc, is taken when t3(=[a0+2523]:1) != 0, and falls through when t3(=[a0+2523]:1) == 0.
+  The `beq` branch at 0xd975d68 targets 0xd97540c and is always taken.
+  The `beq` branch at 0xd975d84 targets 0xd97540c and is always taken.
+  The `beq` branch at 0xd975da0 targets 0xd97540c and is always taken.
+  The `beq` branch at 0xd975db4 targets 0xd97572c and is always taken.
+  The `beq` branch at 0xd975dc0 targets 0xd975ef0, is taken when a0(=[a0+32216]) == 0, and falls through when a0(=[a0+32216]) != 0.
+  The `beq` branch at 0xd975dc8 targets 0xd9751a0, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd975de0 targets 0xd9751a0 and is always taken.
+  The `beq` branch at 0xd975dec targets 0xd975e18, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd975e00 targets 0xd97583c and is always taken.
+  The `beq` branch at 0xd975e10 targets 0xd97572c and is always taken.
+  The `bne` branch at 0xd975e1c targets 0xd975e3c, is taken when s0(?) != s8(?), and falls through when s0(?) == s8(?).
+  The `bne` branch at 0xd975e28 targets 0xd975e3c, is taken when a0(?) != s0(?), and falls through when a0(?) == s0(?).
+  The `beq` branch at 0xd975e34 targets 0xd975efc, is taken when a2(=[a0+32209]:1) == 0, and falls through when a2(=[a0+32209]:1) != 0.
+  The `blez` branch at 0xd975e3c targets 0xd975408, is taken when s6(=a6) <= 0 (signed), and falls through when s6(=a6) > 0 (signed).
+  The `beq` branch at 0xd975e50 targets 0xd975e98 and is always taken.
+  The `blez` branch at 0xd975e90 targets 0xd975ebc, is taken when s6(?) <= 0 (signed), and falls through when s6(?) > 0 (signed).
+  The `bne` branch at 0xd975e9c targets 0xd975e58, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd975eb4 targets 0xd975e70 and is always taken.
+  The `beq` branch at 0xd975ebc targets 0xd97540c and is always taken.
+  The `beq` branch at 0xd975ed4 targets 0xd97583c and is always taken.
+  The `beq` branch at 0xd975ee8 targets 0xd97572c and is always taken.
+  The `beq` branch at 0xd975ef4 targets 0xd975db0 and is always taken.
+  The `bne` branch at 0xd975f08 targets 0xd975f24, is taken when a2(?) < 0x21 (signed), and falls through when a2(?) >= 0x21 (signed).
+  The `beq` branch at 0xd975f1c targets 0xd97540c and is always taken.
+  The `beq` branch at 0xd975f30 targets 0xd97540c and is always taken.
+  The return at 0xd975420 has v0 = one of [a0+32228], ?, ret(?), ret(__glConv2dCopyImage), ret(__glSep2dCopyImage), ret(crmTileTexels), ret(bcopy).
+  The return at 0xd975460 has v0 = [a0+32228].
+  The return at 0xd975bac has v0 = ret(crmTexSubImageStore).
+  The instructions from 0xd975468 to 0xd97546c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd975b0c to 0xd975b0c are not reached by any path from the entry, and their branches are not listed.
+  The indirect jump at 0xd9756d0 uses the jump table at 0xda443dc with targets 0xd975d40, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd975cc0, 0xd9758c8, 0xd9758c8, 0xd975d40, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd975cc0, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd9758c8, 0xd975d20, 0xd975cfc, 0xd975cdc.
+  The indirect jump at 0xd975460 uses the jump table at 0xda44370 with targets 0xd975ab8, 0xd975578, 0xd975578, 0xd975578, 0xd9759e4, 0xd975578, 0xd975578, 0xd975a9c, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd9759e4, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975578, 0xd975a5c, 0xd975a18, 0xd9759f0.
+
+- `crmTexSubImageRead` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd975f40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd975f40-0xd97631c (988 bytes).
+  It occupies 988 bytes.
+  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xdd0, including `lbu` at 0xd975f6c, `lbu` at 0xd97600c.
+  The `lw` at 0xd975f84 loads 4 bytes from a1 (arg1 at entry) +0xe4.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xe8, including `lw` at 0xd975fec, `lw` at 0xd975ff4.
+  2 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd976028, `lw` at 0xd9762a8.
+  The `lw` at 0xd976050 loads 4 bytes from table(0xda44448) +0x0.
+  The `lw` at 0xd976064 loads 4 bytes from a0 (arg0 at entry) +0x7e24.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7de4, including `lw` at 0xd976078, `lw` at 0xd9762d0.
+  The `sw` at 0xd976084 stores 4 bytes to a0 (arg0 at entry) +0x7e58.
+  The `sb` at 0xd976090 stores 1 byte to a0 (arg0 at entry) +0x7dce.
+  The `lw` at 0xd97609c loads 4 bytes from a0 (arg0 at entry) +0x2df4.
+  The `sw` at 0xd9760a8 stores 4 bytes to a0 (arg0 at entry) +0x7e28.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7d3c, including `lw` at 0xd9760b4, `lw` at 0xd976204.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7dd8, including `sw` at 0xd9760c0, `sw` at 0xd9761b4.
+  The `sw` at 0xd9760d0 stores 4 bytes to a0 (arg0 at entry) +0x7e24.
+  2 such `lw` accesses load 4 bytes from [a0+32060] +0x0, including `lw` at 0xd9760d4, `lw` at 0xd976208.
+  The `lw` at 0xd9760d8 loads 4 bytes from a0 (arg0 at entry) +0x7de8.
+  2 such `lw` accesses load 4 bytes from [a0+32060] +0x4, including `lw` at 0xd9760e4, `lw` at 0xd976218.
+  2 such `lbu` accesses load 1 byte from [[a0+32060]+4] +0x4, including `lbu` at 0xd9760e8, `lbu` at 0xd97621c.
+  2 such `lw` accesses load 4 bytes from [[a0+32060]+4] +0x28, including `lw` at 0xd9760f4, `lw` at 0xd976228.
+  2 such `lw` accesses load 4 bytes from [[a0+32060]+4] +0x2c, including `lw` at 0xd9760fc, `lw` at 0xd976230.
+  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de4, including `sw` at 0xd9761ac, `sw` at 0xd9762cc, `sw` at 0xd9762e4.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x7de8, including `sw` at 0xd9761b8, `sw` at 0xd976318.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xe78, including `sw` at 0xd9761d0, `sw` at 0xd976294.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xe74, including `sw` at 0xd9761d8, `sw` at 0xd976298.
+  The `lw` at 0xd976284 loads 4 bytes from a0 (arg0 at entry) +0xe74.
+  The `lw` at 0xd976288 loads 4 bytes from a0 (arg0 at entry) +0x7d40.
+  The `lw` at 0xd97628c loads 4 bytes from a0 (arg0 at entry) +0xe78.
+  The `lw` at 0xd976290 loads 4 bytes from a0 (arg0 at entry) +0x7d44.
+  The `lw` at 0xd9762d8 loads 4 bytes from a0 (arg0 at entry) +0x7f7c.
+  The `jalr` at 0xd975fbc calls __glInitReadImageSrcInfo [0xd9b06e0] with a0=a0 at entry (arg0), a1=sp-664, a2=a5 at entry (arg5), a3=a6 at entry (arg6), a4=a7 at entry (arg7).
+  The `jalr` at 0xd976004 calls __glClipReadPixels [0xd9ad960] with a0=a0 at entry (arg0), a1=sp-664, a2=?, a3=?.
+  The `jalr` at 0xd976110 calls crmReadPixelsXfer [0xd958b90] with a0=a0 at entry (arg0), a1=sp-664, a2=[[a0+32060]], a3=[a0+32232], a4=[a0+11764], a6=0x4, a7=-0x2.
+  The `bgezall` at 0xd976188 calls crmTexSubImageStore [0xd974f90] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=?.
+  The `jalr` at 0xd9762c8 calls viceReadPixels [0xda3d130] with a0=a0 at entry (arg0), a1=sp-664, a2=([a0+32228] | 0x400000), a3=[a0+32232], a4=[a0+11764], a6=0x4, a7=-0x2.
+  The `beq` branch at 0xd975f9c targets 0xd976284, is taken when at(=[a0+3536]:1) == 0, and falls through when at(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd975ff8 targets 0xd9762a8, is taken when ra(=[a1+232]) == v0(=0x1), and falls through when ra(=[a1+232]) != v0(=0x1).
+  The `beq` branch at 0xd976018 targets 0xd9761c8, is taken when a1(=[a0+3536]:1) == 0, and falls through when a1(=[a0+3536]:1) != 0.
+  The `beq` branch at 0xd976020 targets 0xd9761dc, is taken when v0(=ret(__glClipReadPixels)) == 0, and falls through when v0(=ret(__glClipReadPixels)) != 0.
+  The `beq` branch at 0xd976048 targets 0xd97605c, is taken when v1(=table(-0x803e)) >= 0x1b (unsigned), and falls through when v1(=table(-0x803e)) < 0x1b (unsigned).
+  The `bne` branch at 0xd9760e0 targets 0xd976108, is taken when a2(=[[a0+32060]]) != a6(=0x4), and falls through when a2(=[[a0+32060]]) == a6(=0x4).
+  The `beq` branch at 0xd9760ec targets 0xd976108, is taken when t1(=[[[a0+32060]+4]+4]:1) == 0, and falls through when t1(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd9760f8 targets 0xd9762b4, is taken when t2(=[[[a0+32060]+4]+40]) == t3(=0x10), and falls through when t2(=[[[a0+32060]+4]+40]) != t3(=0x10).
+  The `beq` branch at 0xd976100 targets 0xd9762b8, is taken when t8(=[[[a0+32060]+4]+44]) == 0, and falls through when t8(=[[[a0+32060]+4]+44]) != 0.
+  The `bne` branch at 0xd9761d4 targets 0xd976028, is taken when v0(=ret(__glClipReadPixels)) != 0, and falls through when v0(=ret(__glClipReadPixels)) == 0.
+  The `bne` branch at 0xd976210 targets 0xd976274, is taken when a2(=[[a0+32060]]) != a6(=0x4), and falls through when a2(=[[a0+32060]]) == a6(=0x4).
+  The `beq` branch at 0xd976220 targets 0xd976274, is taken when a3(=[[[a0+32060]+4]+4]:1) == 0, and falls through when a3(=[[[a0+32060]+4]+4]:1) != 0.
+  The `beq` branch at 0xd97622c targets 0xd976238, is taken when a4(=[[[a0+32060]+4]+40]) == a5(=0x10), and falls through when a4(=[[[a0+32060]+4]+40]) != a5(=0x10).
+  The `bne` branch at 0xd976234 targets 0xd976274, is taken when a7(=[[[a0+32060]+4]+44]) != 0, and falls through when a7(=[[[a0+32060]+4]+44]) == 0.
+  The `beq` branch at 0xd976268 targets 0xd976064 and is always taken.
+  The `beq` branch at 0xd97627c targets 0xd976064 and is always taken.
+  The `beq` branch at 0xd9762a0 targets 0xd975fa4 and is always taken.
+  The `beq` branch at 0xd9762ac targets 0xd975ffc and is always taken.
+  The `beq` branch at 0xd976314 targets 0xd976118 and is always taken.
+  The return at 0xd9761c0 has v0 = 0x1.
+  The return at 0xd9761fc has v0 = 0x0.
+  The indirect jump at 0xd976054 uses the jump table at 0xda44448 with targets 0xd976270, 0xd97605c, 0xd97605c, 0xd97605c, 0xd976204, 0xd97605c, 0xd97605c, 0xd976270, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd976204, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd97605c, 0xd976270, 0xd976204, 0xd976270.
+
+- `crmTexSubImageCopyDMPbuffer` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd976320 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd976320-0xd976824 (1284 bytes).
+  It occupies 1284 bytes.
+  The `lw` at 0xd97635c loads 4 bytes from a0 (arg0 at entry) +0x7de8.
+  The `lbu` at 0xd976368 loads 1 byte from a0 (arg0 at entry) +0x7dd1.
+  The `lw` at 0xd976388 loads 4 bytes from a1 (arg1 at entry) +0xe4.
+  The `lw` at 0xd976394 loads 4 bytes from a1 (arg1 at entry) +0x11c.
+  8 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd9763a0, `lw` at 0xd9763b8, `lw` at 0xd9763c4.
+  The `lw` at 0xd9763a4 loads 4 bytes from [a1+284] +0x20.
+  The `lw` at 0xd9763d4 loads 4 bytes from a0 (arg0 at entry) +0x7d3c.
+  The `lw` at 0xd9763d8 loads 4 bytes from [a0+32060] +0x0.
+  The `lw` at 0xd9763e8 loads 4 bytes from [a0+32060] +0x1c.
+  4 such `lw` accesses load 4 bytes from [[a0+32060]+28] +0x94, including `lw` at 0xd9763f4, `lw` at 0xd97653c, `lw` at 0xd9765a0.
+  The `lw` at 0xd9763fc loads 4 bytes from [[a0+32060]+28] +0x9c.
+  2 such `lw` accesses load 4 bytes from [[a0+32060]+28] +0x8c, including `lw` at 0xd976408, `lw` at 0xd976588.
+  2 such `lw` accesses load 4 bytes from [[a0+32060]+28] +0x90, including `lw` at 0xd976414, `lw` at 0xd976594.
+  The `lw` at 0xd976420 loads 4 bytes from ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x10.
+  2 such `lw` accesses load 4 bytes from [[[a0+32060]+28]+156] +0xc, including `lw` at 0xd976424, `lw` at 0xd9765e8.
+  2 such `lw` accesses load 4 bytes from [[[a0+32060]+28]+156] +0x10, including `lw` at 0xd976438, `lw` at 0xd9765f0.
+  The `lbu` at 0xd97643c loads 1 byte from a1 (arg1 at entry) +0xd8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x6e30, including `lw` at 0xd9764b8, `lw` at 0xd9764f4.
+  10 such `lw` accesses load 4 bytes from [a1+284] +0x24, including `lw` at 0xd9764d4, `lw` at 0xd976590, `lw` at 0xd97659c.
+  The `lw` at 0xd9764d8 loads 4 bytes from [a1+284] +0x0.
+  4 such `sw` accesses store 4 bytes to [a1+284] +0x24, including `sw` at 0xd9764dc, `sw` at 0xd976578, `sw` at 0xd9767bc.
+  2 such `sw` accesses store 4 bytes to [a1+284] +0x0, including `sw` at 0xd9764f0, `sw` at 0xd9767c8.
+  The `lbu` at 0xd97650c loads 1 byte from [[[a0+32060]+28]+156] +0x13.
+  The `lw` at 0xd976538 loads 4 bytes from ([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x20.
+  The `lw` at 0xd976554 loads 4 bytes from [[a1+284]+36] +0x94.
+  2 such `sw` accesses store 4 bytes to [[a1+284]+36] +0x94, including `sw` at 0xd97656c, `sw` at 0xd9765a4.
+  The `sw` at 0xd97658c stores 4 bytes to [[a1+284]+36] +0x8c.
+  The `sw` at 0xd976598 stores 4 bytes to [[a1+284]+36] +0x90.
+  The `lw` at 0xd9765ac loads 4 bytes from [[a0+32060]+28] +0x98.
+  The `lw` at 0xd9765b4 loads 4 bytes from [[a1+284]+36] +0x98.
+  3 such `lw` accesses load 4 bytes from [[a1+284]+36] +0x9c, including `lw` at 0xd9765cc, `lw` at 0xd976690, `lw` at 0xd9766d4.
+  The `lw` at 0xd9765d0 loads 4 bytes from [[[a0+32060]+28]+156] +0x0.
+  The `sw` at 0xd9765d4 stores 4 bytes to [[[a1+284]+36]+156] +0x0.
+  The `lw` at 0xd9765d8 loads 4 bytes from [[[a0+32060]+28]+156] +0x4.
+  The `sw` at 0xd9765dc stores 4 bytes to [[[a1+284]+36]+156] +0x4.
+  The `lw` at 0xd9765e0 loads 4 bytes from [[[a0+32060]+28]+156] +0x8.
+  The `sw` at 0xd9765e4 stores 4 bytes to [[[a1+284]+36]+156] +0x8.
+  The `sw` at 0xd9765ec stores 4 bytes to [[[a1+284]+36]+156] +0xc.
+  The `sw` at 0xd9765f4 stores 4 bytes to [[[a1+284]+36]+156] +0x10.
+  The `lw` at 0xd9765f8 loads 4 bytes from [[[a0+32060]+28]+156] +0x14.
+  The `sw` at 0xd9765fc stores 4 bytes to [[[a1+284]+36]+156] +0x14.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0xec, including `lw` at 0xd97660c, `lw` at 0xd97675c.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x7b10, including `lw` at 0xd976648, `lw` at 0xd97670c, `lw` at 0xd97679c.
+  3 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd976660, `sw` at 0xd976678, `sw` at 0xd976688.
+  2 such `lw` accesses load 4 bytes from [[[a1+284]+36]+156] +0x10, including `lw` at 0xd976694, `lw` at 0xd9766d8.
+  2 such `lw` accesses load 4 bytes from [a1+284] +0x8, including `lw` at 0xd9766e8, `lw` at 0xd976728.
+  The `lw` at 0xd97671c loads 4 bytes from [a1+284] +0x14.
+  The `sw` at 0xd976738 stores 4 bytes to [a1+284] +0x1c.
+  The `sw` at 0xd97673c stores 4 bytes to [a1+284] +0x18.
+  The `sw` at 0xd976740 stores 4 bytes to [a1+284] +0x14.
+  The `sw` at 0xd976744 stores 4 bytes to [a1+284] +0x10.
+  The `sw` at 0xd976748 stores 4 bytes to [a1+284] +0xc.
+  The `sw` at 0xd97674c stores 4 bytes to [a1+284] +0x8.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x4, including `lw` at 0xd9767d0, `lw` at 0xd9767ec.
+  The `sw` at 0xd976808 stores 4 bytes to [[a1+284]+36] +0x9c.
+  The `jalr` at 0xd976494 calls dmBufferAttach with a0=[[[a0+32060]+28]+148], a1=a1 at entry (arg1), a2=?, a3=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+16], a4=[[a0+32060]+28], a5=([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2)), a6=[a1+284], a7=[[[a0+32060]+28]+148].
+  The `bgezall` at 0xd976510 calls crmDefineTexture [0xd96eb70] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=[[[[a0+32060]+28]+156]+19]:1, a3=?, a4=a1 at entry (arg1).
+  The `jalr` at 0xd976540 calls printf with a0=0xda444b8, a1=[[[a0+32060]+28]+148], a2=[([[a1+284]+32] + (((a2 << 0x3) + a2) << 0x2))+32], a3=?.
+  The `jalr` at 0xd976560 calls dmBufferFree with a0=[[[a1+284]+36]+148], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9765b0 calls dmParamsCopyAllElems with a0=[[[a0+32060]+28]+152], a1=[[[a1+284]+36]+152], a2=[[[a0+32060]+28]+148], a3=[[a1+284]+36], a4=[[[a0+32060]+28]+144], a5=[[a1+284]+36], a6=[[[a0+32060]+28]+140].
+  The `jalr` at 0xd976600 calls dmBufferMapData with a0=[[[a0+32060]+28]+148], a1=[[[[a0+32060]+28]+156]+20], a2=[[[a1+284]+36]+156], a3=[[[[a0+32060]+28]+156]+16], a4=[[[[a0+32060]+28]+156]+12], a5=[[[[a0+32060]+28]+156]+8], a6=[[[[a0+32060]+28]+156]+4], a7=[[[[a0+32060]+28]+156]].
+  The `jalr` at 0xd976644 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=?, a3=?, a6=-0x25.
+  The `jalr` at 0xd976708 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=[[a1+284]+8], a3=?.
+  The `jalr` at 0xd976778 calls __glCrmFlushAndConfirm [0xd944d80] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a4=a1 at entry (arg1).
+  The `jalr` at 0xd976798 calls __glCrmTexIoctl [0xd96e3b0] with a0=[a0+31504], a1=0x5602, a2=[[a1+284]+20], a3=[[a1+284]+8].
+  The `jalr` at 0xd9767d8 calls (unknown callee) with a0=a0 at entry (arg0), a1=0x1, a2=0xa0, a3=?.
+  The `jalr` at 0xd9767f4 calls (unknown callee) with a0=a0 at entry (arg0), a1=0x1, a2=0x18, a3=?.
+  The `jalr` at 0xd976810 calls dmParamsCreate with a0=[[a1+284]+36]+152, a1=[[a1+284]+36], a2=?, a3=?.
+  The `bne` branch at 0xd976324 targets 0xd976374, is taken when a3 != 0, and falls through when a3 == 0.
+  The `bne` branch at 0xd97632c targets 0xd976374, is taken when a4 != 0, and falls through when a4 == 0.
+  The `bne` branch at 0xd976334 targets 0xd976374, is taken when a5 != 0, and falls through when a5 == 0.
+  The `bne` branch at 0xd97633c targets 0xd976374, is taken when a6 != 0, and falls through when a6 == 0.
+  The `beq` branch at 0xd976344 targets 0xd976374, is taken when a7 == 0, and falls through when a7 != 0.
+  The `beq` branch at 0xd97634c targets 0xd976374, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd976354 targets 0xd976374, is taken when a2 != 0, and falls through when a2 == 0.
+  The `bne` branch at 0xd976360 targets 0xd976374, is taken when at(=[a0+32232]) != 0, and falls through when at(=[a0+32232]) == 0.
+  The `beq` branch at 0xd97636c targets 0xd976380, is taken when v1(=[a0+32209]:1) == 0, and falls through when v1(=[a0+32209]:1) != 0.
+  The `bne` branch at 0xd9763b0 targets 0xd976480, is taken when t1(?) != a7, and falls through when t1(?) == a7.
+  The `bne` branch at 0xd9763bc targets 0xd976480, is taken when a2(?) != a0(?), and falls through when a2(?) == a0(?).
+  The `bne` branch at 0xd9763cc targets 0xd976480, is taken when a7(?) != t0(=0x1908), and falls through when a7(?) == t0(=0x1908).
+  The `bne` branch at 0xd9763e0 targets 0xd976480, is taken when t2(=[[a0+32060]]) != t3(=0x5), and falls through when t2(=[[a0+32060]]) == t3(=0x5).
+  The `beq` branch at 0xd9763ec targets 0xd976480, is taken when a4(=[[a0+32060]+28]) == 0, and falls through when a4(=[[a0+32060]+28]) != 0.
+  The `beq` branch at 0xd9763f8 targets 0xd976474, is taken when a7(=[[[a0+32060]+28]+148]) == 0, and falls through when a7(=[[[a0+32060]+28]+148]) != 0.
+  The `beq` branch at 0xd976400 targets 0xd976474, is taken when a0(=[[[a0+32060]+28]+156]) == 0, and falls through when a0(=[[[a0+32060]+28]+156]) != 0.
+  The `bne` branch at 0xd97640c targets 0xd976474, is taken when t8(=[[[a0+32060]+28]+140]) != t1(?), and falls through when t8(=[[[a0+32060]+28]+140]) == t1(?).
+  The `bne` branch at 0xd976418 targets 0xd976474, is taken when t9(=[[[a0+32060]+28]+144]) != a2(?), and falls through when t9(=[[[a0+32060]+28]+144]) == a2(?).
+  The `bne` branch at 0xd976430 targets 0xd976474, is taken when at(=[[[[a0+32060]+28]+156]+12]) != v1(?), and falls through when at(=[[[[a0+32060]+28]+156]+12]) == v1(?).
+  The `bne` branch at 0xd976440 targets 0xd976474, is taken when t0(=[[[[a0+32060]+28]+156]+16]) != t2(=[a1+216]:1), and falls through when t0(=[[[[a0+32060]+28]+156]+16]) == t2(=[a1+216]:1).
+  The `beq` branch at 0xd976460 targets 0xd97648c, is taken when t1(?) >= 0x40 (signed), and falls through when t1(?) < 0x40 (signed).
+  The `beq` branch at 0xd97646c targets 0xd976490, is taken when a2(?) >= 0x40 (signed), and falls through when a2(?) < 0x40 (signed).
+  The `beq` branch at 0xd97649c targets 0xd9764b4, is taken when v0(=ret(dmBufferAttach)) == 0, and falls through when v0(=ret(dmBufferAttach)) != 0.
+  The `beq` branch at 0xd9764bc targets 0xd976774, is taken when t9(=[a0+28208]) == ra(=a1), and falls through when t9(=[a0+28208]) != ra(=a1).
+  The `beq` branch at 0xd976518 targets 0xd9767ac, is taken when v0(=ret(crmDefineTexture)) == 0, and falls through when v0(=ret(crmDefineTexture)) != 0.
+  The `beq` branch at 0xd976524 targets 0xd976548, is taken when a0(=[0xda4b954]) == 0, and falls through when a0(=[0xda4b954]) != 0.
+  The `beq` branch at 0xd97654c targets 0xd9767cc, is taken when v0(=[[a1+284]+36]) == 0, and falls through when v0(=[[a1+284]+36]) != 0.
+  The `beq` branch at 0xd976558 targets 0xd976570, is taken when a0(=[[[a1+284]+36]+148]) == 0, and falls through when a0(=[[[a1+284]+36]+148]) != 0.
+  The `bltz` branch at 0xd976614 targets 0xd9766cc, is taken when a3(=[a1+236]) < 0 (signed), and falls through when a3(=[a1+236]) >= 0 (signed).
+  The `beq` branch at 0xd976620 targets 0xd9766a8 and is always taken.
+  The `beq` branch at 0xd976698 targets 0xd976758, is taken when a2(=[[[[a1+284]+36]+156]+16]) == 0, and falls through when a2(=[[[[a1+284]+36]+156]+16]) != 0.
+  The `bltz` branch at 0xd9766a0 targets 0xd9766dc, is taken when a1(?) < 0 (signed), and falls through when a1(?) >= 0 (signed).
+  The `beq` branch at 0xd9766b0 targets 0xd976684, is taken when (a4(?) & 0x2) == 0, and falls through when (a4(?) & 0x2) != 0.
+  The `bne` branch at 0xd9766bc targets 0xd976628, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xd9766c4 targets 0xd976664 and is always taken.
+  The `beq` branch at 0xd9766dc targets 0xd97675c, is taken when a2(=[[[[a1+284]+36]+156]+16]) == 0, and falls through when a2(=[[[[a1+284]+36]+156]+16]) != 0.
+  The `beq` branch at 0xd9766ec targets 0xd976718, is taken when a2(=[[a1+284]+8]) == 0, and falls through when a2(=[[a1+284]+8]) != 0.
+  The `beq` branch at 0xd976720 targets 0xd976734, is taken when a2(=[[a1+284]+20]) == 0, and falls through when a2(=[[a1+284]+20]) != 0.
+  The `bne` branch at 0xd97672c targets 0xd976788, is taken when a3(=[[a1+284]+8]) != a2(=[[a1+284]+20]), and falls through when a3(=[[a1+284]+8]) == a2(=[[a1+284]+20]).
+  The `beq` branch at 0xd976750 targets 0xd976378 and is always taken.
+  The `bne` branch at 0xd976764 targets 0xd976750, is taken when a6(=[a1+236]) != a7(=0x6), and falls through when a6(=[a1+236]) == a7(=0x6).
+  The `beq` branch at 0xd97676c targets 0xd9766e8 and is always taken.
+  The `beq` branch at 0xd976780 targets 0xd9764c4 and is always taken.
+  The `beq` branch at 0xd9767a4 targets 0xd976734 and is always taken.
+  The `beq` branch at 0xd9767c4 targets 0xd976378 and is always taken.
+  The `beq` branch at 0xd97681c targets 0xd97657c and is always taken.
+  The return at 0xd976378 has v0 = one of 0x0, 0x1.
+  The return at 0xd976478 has v0 = 0x0.
+  The return at 0xd976484 has v0 = 0x0.
+  The return at 0xd9764ac has v0 = 0x0.
+
+- `crmTexParameter` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd976830 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd976830-0xd976a3c (524 bytes).
+  It occupies 524 bytes.
+  2 such `lw` accesses load 4 bytes from abs 0x1018, including `lw` at 0xd976890, `lw` at 0xd976970.
+  2 such `lw` accesses load 4 bytes from abs 0x1010, including `lw` at 0xd976898, `lw` at 0xd976978.
+  2 such `lw` accesses load 4 bytes from ret(__glLookUpTextureObject) +0x0, including `lw` at 0xd9768c4, `lw` at 0xd9769a4.
+  The `sb` at 0xd976910 stores 1 byte to ret(__glLookUpTextureParams) +0xd4.
+  The `sb` at 0xd976914 stores 1 byte to ret(__glLookUpTexture) +0xd8.
+  2 such `sw` accesses store 4 bytes to abs 0x1018, including `sw` at 0xd97691c, `sw` at 0xd976a08.
+  2 such `lw` accesses load 4 bytes from [0x1010] +0x2dec, including `lw` at 0xd976920, `lw` at 0xd976a14.
+  2 such `sw` accesses store 4 bytes to [0x1010] +0x2dec, including `sw` at 0xd976930, `sw` at 0xd976a2c.
+  The `sw` at 0xd9769fc stores 4 bytes to ret(__glLookUpTextureParams) +0x4.
+  The `sw` at 0xd976a00 stores 4 bytes to ret(__glLookUpTexture) +0x8.
+  The `sw` at 0xd976a30 stores 4 bytes to ret(__glLookUpTextureParams) +0x0.
+  The `sw` at 0xd976a38 stores 4 bytes to ret(__glLookUpTexture) +0x4.
+  The `jalr` at 0xd9768b0 calls __glLookUpTextureObject [0xda1e540] with a0=[0x1010], a1=a0 at entry (arg0), a2=0x8191, a3=[0x1018], a4=0x1.
+  The `jalr` at 0xd9768dc calls __glLookUpTextureParams [0xda1e410] with a0=[0x1010], a1=a0 at entry (arg0), a2=?, a3=?.
+  The `jalr` at 0xd9768f0 calls __glLookUpTexture [0xda1e4b0] with a0=[0x1010], a1=a0 at entry (arg0), a2=?, a3=?.
+  The `jalr` at 0xd976990 calls __glLookUpTextureObject [0xda1e540] with a0=[0x1010], a1=a0 at entry (arg0), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9769bc calls __glLookUpTextureParams [0xda1e410] with a0=[0x1010], a1=a0 at entry (arg0), a2=?, a3=?.
+  The `jalr` at 0xd9769d0 calls __glLookUpTexture [0xda1e4b0] with a0=[0x1010], a1=a0 at entry (arg0), a2=?, a3=?.
+  The `beq` branch at 0xd976848 targets 0xd976870, is taken when a0 == at(=0xde0), and falls through when a0 != at(=0xde0).
+  The `beq` branch at 0xd976854 targets 0xd976874, is taken when a0 == v1(=0xde1), and falls through when a0 != v1(=0xde1).
+  The `beq` branch at 0xd976874 targets 0xd976940, is taken when a0(=0x2802) == s0(=a1), and falls through when a0(=0x2802) != s0(=a1).
+  The `beq` branch at 0xd97687c targets 0xd976944, is taken when s0(=a1) == a1(=0x2803), and falls through when s0(=a1) != a1(=0x2803).
+  The `bne` branch at 0xd976888 targets 0xd97685c, is taken when s0(=a1) != a2(=0x8191), and falls through when s0(=a1) == a2(=0x8191).
+  The `beq` branch at 0xd97689c targets 0xd97685c, is taken when a3(=[0x1018]) == a4(=0x1), and falls through when a3(=[0x1018]) != a4(=0x1).
+  The `beq` branch at 0xd9768bc targets 0xd97685c, is taken when v0(=ret(__glLookUpTextureObject)) == 0, and falls through when v0(=ret(__glLookUpTextureObject)) != 0.
+  The `beq` branch at 0xd9768cc targets 0xd976860, is taken when a5(=[ret(__glLookUpTextureObject)]) >= 0x3 (signed), and falls through when a5(=[ret(__glLookUpTextureObject)]) < 0x3 (signed).
+  The `beq` branch at 0xd976900 targets 0xd97685c, is taken when v0(=ret(__glLookUpTexture)) == 0, and falls through when v0(=ret(__glLookUpTexture)) != 0.
+  The `beq` branch at 0xd976908 targets 0xd97685c, is taken when a0(=ret(__glLookUpTextureParams)) == 0, and falls through when a0(=ret(__glLookUpTextureParams)) != 0.
+  The `beq` branch at 0xd976950 targets 0xd976970, is taken when v0(=a2) == t1(=0x2900), and falls through when v0(=a2) != t1(=0x2900).
+  The `beq` branch at 0xd976958 targets 0xd976970, is taken when v0(=a2) == t2(=0x2901), and falls through when v0(=a2) != t2(=0x2901).
+  The `beq` branch at 0xd976960 targets 0xd976970, is taken when v0(=a2) == t3(=0x812d), and falls through when v0(=a2) != t3(=0x812d).
+  The `bne` branch at 0xd976968 targets 0xd97685c, is taken when v0(=a2) != t8(=0x812f), and falls through when v0(=a2) == t8(=0x812f).
+  The `beq` branch at 0xd97697c targets 0xd97685c, is taken when t9(=[0x1018]) == at(=0x1), and falls through when t9(=[0x1018]) != at(=0x1).
+  The `beq` branch at 0xd97699c targets 0xd97685c, is taken when v0(=ret(__glLookUpTextureObject)) == 0, and falls through when v0(=ret(__glLookUpTextureObject)) != 0.
+  The `beq` branch at 0xd9769ac targets 0xd976860, is taken when a0(=[ret(__glLookUpTextureObject)]) >= 0x3 (signed), and falls through when a0(=[ret(__glLookUpTextureObject)]) < 0x3 (signed).
+  The `beq` branch at 0xd9769e0 targets 0xd97685c, is taken when v0(=ret(__glLookUpTexture)) == 0, and falls through when v0(=ret(__glLookUpTexture)) != 0.
+  The `beq` branch at 0xd9769e8 targets 0xd97685c, is taken when a5(=ret(__glLookUpTextureParams)) == 0, and falls through when a5(=ret(__glLookUpTextureParams)) != 0.
+  The `beq` branch at 0xd9769f0 targets 0xd976a30, is taken when a2(=0x2802) == s0(=a1), and falls through when a2(=0x2802) != s0(=a1).
+  The `beq` branch at 0xd976a34 targets 0xd976a04 and is always taken.
+  The return at 0xd976868 has v0 = 0x0.
+  The return at 0xd976938 has v0 = 0x1.
+  The return at 0xd976a28 has v0 = 0x1.
+
+- `__glcrmim_GetTexImage` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd976f10 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd976f10-0xd9779ec (2780 bytes).
+  It occupies 2780 bytes.
+  The `lw` at 0xd976f18 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd976f48 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd9770cc loads 4 bytes from ret(__glLookUpTexture) +0xe4.
+  The `lw` at 0xd9770d8 loads 4 bytes from ret(__glLookUpTexture) +0x11c.
+  17 such `lw` accesses load 4 bytes from ?, including `lw` at 0xd9770e4, `lw` at 0xd9770fc, `lw` at 0xd977108.
+  The `lw` at 0xd9770e8 loads 4 bytes from [ret(__glLookUpTexture)+284] +0x20.
+  The `lw` at 0xd97714c loads 4 bytes from table(0xda444f0) +0x0.
+  3 such `lw` accesses load 4 bytes from [0x1010] +0xc, including `lw` at 0xd977188, `lw` at 0xd977198, `lw` at 0xd9779c4.
+  The `lw` at 0xd9771e4 loads 4 bytes from ret(__glLookUpTexture) +0xe8.
+  3 such `sw` accesses store 4 bytes to ?, including `sw` at 0xd9772dc, `sw` at 0xd9772fc, `sw` at 0xd977304.
+  2 such `lw` accesses load 4 bytes from [0x1010] +0x0, including `lw` at 0xd977324, `lw` at 0xd977338.
+  The `lw` at 0xd977350 loads 4 bytes from ([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x0.
+  The `lw` at 0xd977354 loads 4 bytes from ([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x10.
+  The `lw` at 0xd977368 loads 4 bytes from ([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x20.
+  The `lw` at 0xd977374 loads 4 bytes from ([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x4.
+  The `lw` at 0xd9773ac loads 4 bytes from [0x1010] +0x77b8.
+  7 such `lhu` accesses load 2 bytes from ?, including `lhu` at 0xd977478, `lhu` at 0xd9775fc, `lhu` at 0xd977614.
+  5 such `sh` accesses store 2 bytes to ?, including `sh` at 0xd977484, `sh` at 0xd977604, `sh` at 0xd977620.
+  The `sw` at 0xd977500 stores 4 bytes to [0x1010] +0x77b8.
+  The `lw` at 0xd977850 loads 4 bytes from ([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x14.
+  2 such `lw` accesses load 4 bytes from ([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0xc, including `lw` at 0xd9778e0, `lw` at 0xd977918.
+  The `jalr` at 0xd976fa8 calls __glLookUpTexture [0xda1e4b0] with a0=[0x1010], a1=a0 at entry (arg0), a2=0x8064, a3=0x8070, a5=0x1.
+  The `jalr` at 0xd97716c calls __glim_GetTexImage [0xd9da620] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd977190 calls (unknown callee) with a0=[0x1010], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9771a0 calls (unknown callee) with a0=[0x1010], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd977204 calls __glInitImagePack [0xd9da580] with a0=[0x1010], a1=sp-720, a2=?, a3=?, a4=a2 at entry (arg2), a5=a3 at entry (arg3), a6=a4 at entry (arg4), a7=[ret(__glLookUpTexture)+232].
+  The `jalr` at 0xd977234 calls __glInitPacker [0xd9a4320] with a0=[0x1010], a1=sp-720, a2=?, a3=?.
+  The `jalr` at 0xd977244 calls __glInitUnpacker [0xd9b4570] with a0=[0x1010], a1=sp-720, a2=?, a3=?.
+  The `jalr` at 0xd977260 calls __glGenericPickCopyImageSpan [0xd9b0450] with a0=[0x1010], a1=sp-720, a2=0x1, a3=?.
+  The `jalr` at 0xd977330 calls (unknown callee) with a0=[0x1010], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd977344 calls (unknown callee) with a0=[0x1010], a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9774e0 calls (unknown callee) with a0=[0x1010], a1=sp-720, a2=?, a3=?.
+  The `jalr` at 0xd977524 calls (unknown callee) with a0=[0x1010], a1=sp-720, a2=?, a3=?.
+  The `bgezall` at 0xd977658 calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=0x200, a3=?, a4=0xff.
+  The `bgezall` at 0xd9776e8 calls crmTileTexels [0xd974180] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd977744 calls bcopy with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd97779c calls __glSetError [0xd9cee50] with a0=0x500, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9777d8 calls __glSetError [0xd9cee50] with a0=0x502, a1=?, a2=?, a3=?, a5=0x1908, a6=0x8000.
+  The `jalr` at 0xd9777ec calls __glSetError [0xd9cee50] with a0=0x500, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd977800 calls __glSetError [0xd9cee50] with a0=0x501, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd977830 calls __glSetError [0xd9cee50] with a0=0x500, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd97787c calls __glSetError [0xd9cee50] with a0=0x502, a1=?, a2=?, a3=?.
+  The `jalr` at 0xd977890 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a5=0x1.
+  The `jalr` at 0xd977994 calls __glim_GetTexImage [0xd9da620] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a5=0x1.
+  The `beq` branch at 0xd976f68 targets 0xd97788c, is taken when at(=[0x1018]) == a5(=0x1), and falls through when at(=[0x1018]) != a5(=0x1).
+  The `beq` branch at 0xd976f74 targets 0xd977994, is taken when s0(=a0) == a0(=0x806f), and falls through when s0(=a0) != a0(=0x806f).
+  The `beq` branch at 0xd976f80 targets 0xd9777ec, is taken when s0(=a0) == a1(=0x8063), and falls through when s0(=a0) != a1(=0x8063).
+  The `beq` branch at 0xd976f8c targets 0xd9777ec, is taken when s0(=a0) == a2(=0x8064), and falls through when s0(=a0) != a2(=0x8064).
+  The `beq` branch at 0xd976f98 targets 0xd9777e8, is taken when s0(=a0) == a3(=0x8070), and falls through when s0(=a0) != a3(=0x8070).
+  The `beq` branch at 0xd976fb0 targets 0xd9777ec, is taken when v0(=ret(__glLookUpTexture)) == 0, and falls through when v0(=ret(__glLookUpTexture)) != 0.
+  The `bltz` branch at 0xd976fb8 targets 0xd977800, is taken when s3(=a1) < 0 (signed), and falls through when s3(=a1) >= 0 (signed).
+  The `beq` branch at 0xd976fc4 targets 0xd977800, is taken when s3(=a1) >= 0xb (signed), and falls through when s3(=a1) < 0xb (signed).
+  The `bne` branch at 0xd976fd0 targets 0xd97700c, is taken when s1(=a2) < 0x1907 (unsigned), and falls through when s1(=a2) >= 0x1907 (unsigned).
+  The `bne` branch at 0xd976fdc targets 0xd977044, is taken when s1(=a2) < 0x1908 (unsigned), and falls through when s1(=a2) >= 0x1908 (unsigned).
+  The `bne` branch at 0xd976fe8 targets 0xd977810, is taken when s1(=a2) < 0x190a (unsigned), and falls through when s1(=a2) >= 0x190a (unsigned).
+  The `bne` branch at 0xd976ff4 targets 0xd977040, is taken when s1(=a2) < 0x190b (unsigned), and falls through when s1(=a2) >= 0x190b (unsigned).
+  The `beq` branch at 0xd976ffc targets 0xd977044, is taken when s1(=a2) == t0(=0x8000), and falls through when s1(=a2) != t0(=0x8000).
+  The `beq` branch at 0xd977004 targets 0xd97779c and is always taken.
+  The `bne` branch at 0xd97700c targets 0xd977034, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `bne` branch at 0xd977018 targets 0xd977044, is taken when s1(=a2) < 0x1906 (unsigned), and falls through when s1(=a2) >= 0x1906 (unsigned).
+  The `beq` branch at 0xd977024 targets 0xd977044, is taken when s1(=a2) == t2(=0x1906), and falls through when s1(=a2) != t2(=0x1906).
+  The `beq` branch at 0xd97702c targets 0xd97779c and is always taken.
+  The `bne` branch at 0xd977034 targets 0xd977790, is taken when t3(?) != 0, and falls through when t3(?) == 0.
+  The `beq` branch at 0xd97703c targets 0xd977798, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xd977044 targets 0xd977090, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `bne` branch at 0xd977050 targets 0xd9770c0, is taken when s2(=a3) < 0x1407 (unsigned), and falls through when s2(=a3) >= 0x1407 (unsigned).
+  The `bne` branch at 0xd97705c targets 0xd9777ac, is taken when s2(=a3) < a0(=0x8034) (unsigned), and falls through when s2(=a3) >= a0(=0x8034) (unsigned).
+  The `beq` branch at 0xd977064 targets 0xd9777c8, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `bne` branch at 0xd977074 targets 0xd9779a4, is taken when s2(=a3) < a0(=0x8036) (unsigned), and falls through when s2(=a3) >= a0(=0x8036) (unsigned).
+  The `beq` branch at 0xd977080 targets 0xd9777c8, is taken when a0(=0x8036) >= s2(=a3) (unsigned), and falls through when a0(=0x8036) < s2(=a3) (unsigned).
+  The `beq` branch at 0xd977088 targets 0xd977830 and is always taken.
+  The `bne` branch at 0xd977090 targets 0xd977768, is taken when a1(?) != 0, and falls through when a1(?) == 0.
+  The `bne` branch at 0xd977098 targets 0xd9770c0, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `bne` branch at 0xd9770a0 targets 0xd977828, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `bne` branch at 0xd9770a8 targets 0xd9770c4, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd9770b0 targets 0xd977830 and is always taken.
+  The `bne` branch at 0xd9770b8 targets 0xd977830, is taken when s2(=a3) != a4(=0x1400), and falls through when s2(=a3) == a4(=0x1400).
+  The `bne` branch at 0xd9770f4 targets 0xd977158, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `beq` branch at 0xd977100 targets 0xd97715c, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xd97710c targets 0xd97715c, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xd977118 targets 0xd97715c, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `beq` branch at 0xd977144 targets 0xd9771dc, is taken when a2(=table(-0x803e)) >= 0x1b (unsigned), and falls through when a2(=table(-0x803e)) < 0x1b (unsigned).
+  The `beq` branch at 0xd977174 targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd977180 targets 0xd9771ac, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xd97726c targets 0xd9772a0, is taken when v0(=ret(__glGenericPickCopyImageSpan)) >= 0x3 (signed), and falls through when v0(=ret(__glGenericPickCopyImageSpan)) < 0x3 (signed).
+  The `bne` branch at 0xd97727c targets 0xd9772a0, is taken when ra(?) != at(?), and falls through when ra(?) == at(?).
+  The `bne` branch at 0xd977288 targets 0xd9772a0, is taken when v0(?) != v1(?), and falls through when v0(?) == v1(?).
+  The `beq` branch at 0xd977290 targets 0xd9779c8, is taken when s0(?) == 0, and falls through when s0(?) != 0.
+  The `beq` branch at 0xd977298 targets 0xd9772a4 and is always taken.
+  The `beq` branch at 0xd9772a0 targets 0xd977318, is taken when s0(?) == 0, and falls through when s0(?) != 0.
+  The `bltz` branch at 0xd9772ac targets 0xd977308, is taken when a0(?) < 0 (signed), and falls through when a0(?) >= 0 (signed).
+  The `beq` branch at 0xd9772cc targets 0xd9772e0, is taken when (t8(?) & 0x1) == 0, and falls through when (t8(?) & 0x1) != 0.
+  The `beq` branch at 0xd9772e4 targets 0xd977308, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `bne` branch at 0xd977300 targets 0xd9772f0, is taken when s3(?) != v0(=sp-724), and falls through when s3(?) == v0(=sp-724).
+  The `beq` branch at 0xd97731c targets 0xd977350, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xd977360 targets 0xd977850, is taken when (v0(=[([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x2) == 0, and falls through when (v0(=[([[ret(__glLookUpTexture)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x2) != 0.
+  The `beq` branch at 0xd9773b0 targets 0xd9773dc, is taken when (t8(?) & 0x80) == 0, and falls through when (t8(?) & 0x80) != 0.
+  The `blez` branch at 0xd9773e4 targets 0xd9779b4, is taken when s1(?) <= 0 (signed), and falls through when s1(?) > 0 (signed).
+  The `beq` branch at 0xd977438 targets 0xd9775a0 and is always taken.
+  The `beq` branch at 0xd977440 targets 0xd9776d4, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `blez` branch at 0xd977454 targets 0xd977498, is taken when a1(?) <= 0 (signed), and falls through when a1(?) > 0 (signed).
+  The `beq` branch at 0xd977468 targets 0xd977490, is taken when (a2(?) & 0x1) == 0, and falls through when (a2(?) & 0x1) != 0.
+  The `beq` branch at 0xd977480 targets 0xd977754, is taken when (v0(?) & 0x7) == 0, and falls through when (v0(?) & 0x7) != 0.
+  The `bne` branch at 0xd977490 targets 0xd9779e0, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `beq` branch at 0xd97749c targets 0xd977538, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `blez` branch at 0xd9774a8 targets 0xd9776f8, is taken when t1(?) <= 0 (signed), and falls through when t1(?) > 0 (signed).
+  The `bne` branch at 0xd9774fc targets 0xd9774c0, is taken when t9(?) != s2(?), and falls through when t9(?) == s2(?).
+  The `beq` branch at 0xd977550 targets 0xd97756c, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd977568 targets 0xd977704, is taken when (a2(?) & 0x3) == 0, and falls through when (a2(?) & 0x3) != 0.
+  The `blez` branch at 0xd977598 targets 0xd97717c, is taken when a3(?) <= 0 (signed), and falls through when a3(?) > 0 (signed).
+  The `blez` branch at 0xd9775b0 targets 0xd9776cc, is taken when s8(?) <= 0 (signed), and falls through when s8(?) > 0 (signed).
+  The `beq` branch at 0xd9775b8 targets 0xd9775d0 and is always taken.
+  The `beq` branch at 0xd9775c8 targets 0xd977440, is taken when s2(?) == s8(?), and falls through when s2(?) != s8(?).
+  The `beq` branch at 0xd9775d0 targets 0xd97764c, is taken when s7(?) == 0, and falls through when s7(?) != 0.
+  The `beq` branch at 0xd9775dc targets 0xd9779d0 and is always taken.
+  The `beq` branch at 0xd977600 targets 0xd977638, is taken when (v0(?) & 0x7) == 0, and falls through when (v0(?) & 0x7) != 0.
+  The `beq` branch at 0xd97760c targets 0xd9775c0, is taken when a4(?) == s0(=-0x1), and falls through when a4(?) != s0(=-0x1).
+  The `bne` branch at 0xd97761c targets 0xd9775f0, is taken when t9(?) != 0, and falls through when t9(?) == 0.
+  The `beq` branch at 0xd977630 targets 0xd9775f0 and is always taken.
+  The `beq` branch at 0xd977644 targets 0xd977608 and is always taken.
+  The `beq` branch at 0xd977660 targets 0xd9775c4 and is always taken.
+  The `beq` branch at 0xd977674 targets 0xd977498, is taken when a3(?) == s0(=-0x1), and falls through when a3(?) != s0(=-0x1).
+  The `beq` branch at 0xd977684 targets 0xd9776b8, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bne` branch at 0xd97769c targets 0xd977670, is taken when (v0(?) & 0x7) != 0, and falls through when (v0(?) & 0x7) == 0.
+  The `beq` branch at 0xd9776b0 targets 0xd977670 and is always taken.
+  The `beq` branch at 0xd9776c4 targets 0xd97768c and is always taken.
+  The `bne` branch at 0xd9776cc targets 0xd977448, is taken when s7(?) != 0, and falls through when s7(?) == 0.
+  The `beq` branch at 0xd9776d4 targets 0xd97773c, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd9776f0 targets 0xd97749c and is always taken.
+  The `beq` branch at 0xd9776fc targets 0xd97750c and is always taken.
+  The `bne` branch at 0xd977714 targets 0xd97756c, is taken when (t3(?) & 0xf) != 0, and falls through when (t3(?) & 0xf) == 0.
+  The `beq` branch at 0xd977734 targets 0xd97756c and is always taken.
+  The `beq` branch at 0xd97774c targets 0xd97749c and is always taken.
+  The `beq` branch at 0xd977760 targets 0xd977488 and is always taken.
+  The `bne` branch at 0xd97776c targets 0xd9770b8, is taken when s2(=a3) < 0x1401 (unsigned), and falls through when s2(=a3) >= 0x1401 (unsigned).
+  The `bne` branch at 0xd977778 targets 0xd9770c0, is taken when s2(=a3) < 0x1402 (unsigned), and falls through when s2(=a3) >= 0x1402 (unsigned).
+  The `beq` branch at 0xd977780 targets 0xd9770c4, is taken when s2(=a3) == a1(=0x1402), and falls through when s2(=a3) != a1(=0x1402).
+  The `beq` branch at 0xd977788 targets 0xd977830 and is always taken.
+  The `beq` branch at 0xd977790 targets 0xd977044, is taken when s1(=a2) == a2(=0x1903), and falls through when s1(=a2) != a2(=0x1903).
+  The `beq` branch at 0xd9777a4 targets 0xd9771ac and is always taken.
+  The `bne` branch at 0xd9777b4 targets 0xd97786c, is taken when s2(=a3) < a0(=0x8033) (unsigned), and falls through when s2(=a3) >= a0(=0x8033) (unsigned).
+  The `bne` branch at 0xd9777c0 targets 0xd97782c, is taken when a0(=0x8033) < s2(=a3) (unsigned), and falls through when a0(=0x8033) >= s2(=a3) (unsigned).
+  The `beq` branch at 0xd9777c8 targets 0xd9770c0, is taken when s1(=a2) == a5(=0x1908), and falls through when s1(=a2) != a5(=0x1908).
+  The `beq` branch at 0xd9777d0 targets 0xd9770c0, is taken when s1(=a2) == a6(=0x8000), and falls through when s1(=a2) != a6(=0x8000).
+  The `beq` branch at 0xd9777e0 targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd9777f4 targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd977808 targets 0xd9771ac and is always taken.
+  The `bne` branch at 0xd977810 targets 0xd977840, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `bne` branch at 0xd977818 targets 0xd977044, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xd977820 targets 0xd97779c and is always taken.
+  The `beq` branch at 0xd977828 targets 0xd9770c0, is taken when s2(=a3) == t0(=0x1404), and falls through when s2(=a3) != t0(=0x1404).
+  The `beq` branch at 0xd977838 targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd977840 targets 0xd977044, is taken when s1(=a2) == t1(=0x1908), and falls through when s1(=a2) != t1(=0x1908).
+  The `beq` branch at 0xd977848 targets 0xd97779c and is always taken.
+  The `beq` branch at 0xd977864 targets 0xd9773a0 and is always taken.
+  The `bne` branch at 0xd97786c targets 0xd97782c, is taken when s2(=a3) != t8(=0x8032), and falls through when s2(=a3) == t8(=0x8032).
+  The `beq` branch at 0xd977874 targets 0xd9770c0, is taken when s1(=a2) == t9(=0x1907), and falls through when s1(=a2) != t9(=0x1907).
+  The `beq` branch at 0xd977884 targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd977898 targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd9778b8 targets 0xd9771e0 and is always taken.
+  The `beq` branch at 0xd9778f0 targets 0xd9771e0 and is always taken.
+  The `beq` branch at 0xd977928 targets 0xd9771e0 and is always taken.
+  The `beq` branch at 0xd977948 targets 0xd9771e0 and is always taken.
+  The `beq` branch at 0xd977968 targets 0xd9771e0 and is always taken.
+  The `beq` branch at 0xd97798c targets 0xd9771e0 and is always taken.
+  The `beq` branch at 0xd97799c targets 0xd9771ac and is always taken.
+  The `beq` branch at 0xd9779a4 targets 0xd9777c8, is taken when s2(=a3) == at(=0x8035), and falls through when s2(=a3) != at(=0x8035).
+  The `beq` branch at 0xd9779ac targets 0xd977830 and is always taken.
+  The `beq` branch at 0xd9779b8 targets 0xd9771ac, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xd9779c0 targets 0xd97718c and is always taken.
+  The `beq` branch at 0xd9779c8 targets 0xd977350 and is always taken.
+  The `beq` branch at 0xd9779d8 targets 0xd977618 and is always taken.
+  The `beq` branch at 0xd9779e4 targets 0xd977680 and is always taken.
+  The return at 0xd9771d4 has v0 = one of ret(__glim_GetTexImage), ?, ret(?), ret(__glSetError).
+  The instructions from 0xd9775e4 to 0xd9775ec are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd977668 to 0xd97766c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xd9777fc to 0xd9777fc are not reached by any path from the entry, and their branches are not listed.
+  The indirect jump at 0xd977150 uses the jump table at 0xda444f0 with targets 0xd977970, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9778a0, 0xd9771dc, 0xd9771dc, 0xd977950, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9778a0, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd9771dc, 0xd977930, 0xd9778f8, 0xd9778c0.
+
+- `__glcrmim_TexSubImage1DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd978470 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd978470-0xd97864c (476 bytes).
+  It occupies 476 bytes.
+  The `lw` at 0xd978494 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd978498 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd9784dc loads 4 bytes from [0x1010] +0x2e08.
+  The `sw` at 0xd9784e8 stores 4 bytes to abs 0x1018.
+  The `lw` at 0xd978524 loads 4 bytes from ret(__glCheckTexSubImage1DArgs) +0xe4.
+  The `lw` at 0xd978534 loads 4 bytes from ?.
+  2 such `lw` accesses load 4 bytes from [0x1010] +0x6e30, including `lw` at 0xd978584, `lw` at 0xd9785e8.
+  The `lw` at 0xd97858c loads 4 bytes from ret(__glCheckTexSubImage1DArgs) +0x11c.
+  The `lw` at 0xd9785fc loads 4 bytes from [ret(__glCheckTexSubImage1DArgs)+284] +0x20.
+  The `lw` at 0xd97860c loads 4 bytes from ([[ret(__glCheckTexSubImage1DArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x0.
+  The `jalr` at 0xd9784c0 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9784e0 calls (unknown callee) with a0=[0x1010], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978508 calls __glCheckTexSubImage1DArgs [0xda302f0] with a0=[0x1010], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5).
+  The `jalr` at 0xd97855c calls __glim_TexSubImage1DEXT [0xda30810] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bgezall` at 0xd9785dc calls crmTexSubImageStore [0xd974f90] with a0=[0x1010], a1=ret(__glCheckTexSubImage1DArgs), a2=a1 at entry (arg1), a3=?, a4=0x0, a5=a3 at entry (arg3), a6=0x1, a7=a4 at entry (arg4).
+  The `jalr` at 0xd978628 calls crmUpdateSharedTiles [0xd96e5c0] with a0=[0x1010], a1=ret(__glCheckTexSubImage1DArgs), a2=?, a3=?.
+  The `jalr` at 0xd97863c calls __glCrmFlushAndConfirm [0xd944d80] with a0=[0x1010], a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd9784ac targets 0xd9784ec, is taken when v0(=[0x1018]) == 0, and falls through when v0(=[0x1018]) != 0.
+  The `beq` branch at 0xd9784b8 targets 0xd9784dc, is taken when v0(=[0x1018]) == v1(=0x2), and falls through when v0(=[0x1018]) != v1(=0x2).
+  The `beq` branch at 0xd978510 targets 0xd9784c8, is taken when v0(=ret(__glCheckTexSubImage1DArgs)) == 0, and falls through when v0(=ret(__glCheckTexSubImage1DArgs)) != 0.
+  The `beq` branch at 0xd978538 targets 0xd97856c, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd978564 targets 0xd9784cc and is always taken.
+  The `beq` branch at 0xd97856c targets 0xd9784cc, is taken when t8(=a6) == 0, and falls through when t8(=a6) != 0.
+  The `beq` branch at 0xd978578 targets 0xd9784cc, is taken when t9(=a3) == 0, and falls through when t9(=a3) != 0.
+  The `beq` branch at 0xd978590 targets 0xd978638, is taken when ra(=[[0x1010]+28208]) == v0(=ret(__glCheckTexSubImage1DArgs)), and falls through when ra(=[[0x1010]+28208]) != v0(=ret(__glCheckTexSubImage1DArgs)).
+  The `bne` branch at 0xd9785f0 targets 0xd9784c8, is taken when ra(=[[0x1010]+28208]) != v0(=ret(__glCheckTexSubImage1DArgs)), and falls through when ra(=[[0x1010]+28208]) == v0(=ret(__glCheckTexSubImage1DArgs)).
+  The `beq` branch at 0xd978614 targets 0xd9784cc, is taken when (at(=[([[ret(__glCheckTexSubImage1DArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) == 0, and falls through when (at(=[([[ret(__glCheckTexSubImage1DArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) != 0.
+  The `beq` branch at 0xd978630 targets 0xd9784cc and is always taken.
+  The `beq` branch at 0xd978644 targets 0xd97859c and is always taken.
+  The return at 0xd9784d4 has v0 = one of ?, ret(__glim_TexSubImage1DEXT), ret(__glCheckTexSubImage1DArgs), ret(crmUpdateSharedTiles).
+
+- `__glcrmim_TexSubImage2DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd978830 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd978830-0xd978a3c (524 bytes).
+  It occupies 524 bytes.
+  The `lw` at 0xd978854 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd978858 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd9788a8 loads 4 bytes from [0x1010] +0x2e08.
+  The `sw` at 0xd9788b4 stores 4 bytes to abs 0x1018.
+  The `lbu` at 0xd9788e0 loads 1 byte from [0x1010] +0x7dd1.
+  The `lw` at 0xd978910 loads 4 bytes from ret(__glCheckTexSubImage2DArgs) +0xe4.
+  The `lw` at 0xd978920 loads 4 bytes from ?.
+  2 such `lw` accesses load 4 bytes from [0x1010] +0x6e30, including `lw` at 0xd978978, `lw` at 0xd9789e0.
+  The `lw` at 0xd978980 loads 4 bytes from ret(__glCheckTexSubImage2DArgs) +0x11c.
+  The `lw` at 0xd9789f8 loads 4 bytes from [ret(__glCheckTexSubImage2DArgs)+284] +0x20.
+  The `lw` at 0xd978a00 loads 4 bytes from ([[ret(__glCheckTexSubImage2DArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x0.
+  The `jalr` at 0xd978888 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9788ac calls (unknown callee) with a0=[0x1010], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9788f0 calls __glCheckTexSubImage2DArgs [0xda303f0] with a0=[0x1010], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a7=a6 at entry (arg6).
+  The `jalr` at 0xd97894c calls __glim_TexSubImage2DEXT [0xda30a90] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bgezall` at 0xd9789d4 calls crmTexSubImageStore [0xd974f90] with a0=[0x1010], a1=ret(__glCheckTexSubImage2DArgs), a2=a1 at entry (arg1), a3=?, a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=a6 at entry (arg6).
+  The `jalr` at 0xd978a18 calls crmUpdateSharedTiles [0xd96e5c0] with a0=[0x1010], a1=ret(__glCheckTexSubImage2DArgs), a2=?, a3=?.
+  The `jalr` at 0xd978a2c calls __glCrmFlushAndConfirm [0xd944d80] with a0=[0x1010], a1=[[0x1010]+28208], a2=[ret(__glCheckTexSubImage2DArgs)+284], a3=?.
+  The `beq` branch at 0xd978878 targets 0xd9788b8, is taken when v0(=[0x1018]) == 0, and falls through when v0(=[0x1018]) != 0.
+  The `beq` branch at 0xd978880 targets 0xd9788a8, is taken when v0(=[0x1018]) == v1(=0x2), and falls through when v0(=[0x1018]) != v1(=0x2).
+  The `beq` branch at 0xd9788f8 targets 0xd978890, is taken when v0(=ret(__glCheckTexSubImage2DArgs)) == 0, and falls through when v0(=ret(__glCheckTexSubImage2DArgs)) != 0.
+  The `beq` branch at 0xd978924 targets 0xd97895c, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xd978954 targets 0xd978894 and is always taken.
+  The `beq` branch at 0xd97895c targets 0xd978894, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xd978964 targets 0xd978890, is taken when v1(=a4) == 0, and falls through when v1(=a4) != 0.
+  The `beq` branch at 0xd97896c targets 0xd978894, is taken when a0(=a5) == 0, and falls through when a0(=a5) != 0.
+  The `beq` branch at 0xd978984 targets 0xd978a28, is taken when a1(=[[0x1010]+28208]) == v0(=ret(__glCheckTexSubImage2DArgs)), and falls through when a1(=[[0x1010]+28208]) != v0(=ret(__glCheckTexSubImage2DArgs)).
+  The `bne` branch at 0xd9789f0 targets 0xd978890, is taken when ra(=[[0x1010]+28208]) != v0(=ret(__glCheckTexSubImage2DArgs)), and falls through when ra(=[[0x1010]+28208]) == v0(=ret(__glCheckTexSubImage2DArgs)).
+  The `beq` branch at 0xd978a08 targets 0xd978890, is taken when (at(=[([[ret(__glCheckTexSubImage2DArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) == 0, and falls through when (at(=[([[ret(__glCheckTexSubImage2DArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) != 0.
+  The `beq` branch at 0xd978a20 targets 0xd978894 and is always taken.
+  The `beq` branch at 0xd978a34 targets 0xd978990 and is always taken.
+  The return at 0xd9788a0 has v0 = one of ?, ret(__glim_TexSubImage2DEXT), ret(__glCheckTexSubImage2DArgs), ret(crmUpdateSharedTiles).
+
+- `__glcrmlei_TexSubImage2DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd978a40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd978a40-0xd978c5c (540 bytes).
+  It occupies 540 bytes.
+  The `lw` at 0xd978a64 loads 4 bytes from a0 (arg0 at entry) +0xc80.
+  The `lw` at 0xd978ab4 loads 4 bytes from a0 (arg0 at entry) +0x2e08.
+  The `sw` at 0xd978ac0 stores 4 bytes to a0 (arg0 at entry) +0xc80.
+  The `lbu` at 0xd978aec loads 1 byte from a0 (arg0 at entry) +0x7dd1.
+  The `lw` at 0xd978b1c loads 4 bytes from ret(__glCheckTexSubImage2DArgs) +0xe4.
+  The `lw` at 0xd978b2c loads 4 bytes from ?.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x6e30, including `lw` at 0xd978b94, `lw` at 0xd978c00.
+  The `lw` at 0xd978b9c loads 4 bytes from ret(__glCheckTexSubImage2DArgs) +0x11c.
+  The `lw` at 0xd978c18 loads 4 bytes from [ret(__glCheckTexSubImage2DArgs)+284] +0x20.
+  The `lw` at 0xd978c20 loads 4 bytes from ([[ret(__glCheckTexSubImage2DArgs)+284]+32] + (((a2 << 0x3) + a2) << 0x2)) +0x0.
+  The `jalr` at 0xd978a94 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978ab8 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978afc calls __glCheckTexSubImage2DArgs [0xda303f0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978b64 calls __gllei_TexSubImage2DEXT [0xda30bf0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bgezall` at 0xd978bf4 calls crmTexSubImageStore [0xd974f90] with a0=a0 at entry (arg0), a1=ret(__glCheckTexSubImage2DArgs), a2=a2 at entry (arg2), a3=?.
+  The `jalr` at 0xd978c38 calls crmUpdateSharedTiles [0xd96e5c0] with a0=a0 at entry (arg0), a1=ret(__glCheckTexSubImage2DArgs), a2=?, a3=?.
+  The `jalr` at 0xd978c4c calls __glCrmFlushAndConfirm [0xd944d80] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=?, a3=?.
+  The `beq` branch at 0xd978a84 targets 0xd978ac4, is taken when v0(=[a0+3200]) == 0, and falls through when v0(=[a0+3200]) != 0.
+  The `beq` branch at 0xd978a8c targets 0xd978ab4, is taken when v0(=[a0+3200]) == v1(=0x2), and falls through when v0(=[a0+3200]) != v1(=0x2).
+  The `beq` branch at 0xd978b04 targets 0xd978a9c, is taken when v0(=ret(__glCheckTexSubImage2DArgs)) == 0, and falls through when v0(=ret(__glCheckTexSubImage2DArgs)) != 0.
+  The `beq` branch at 0xd978b30 targets 0xd978b74, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xd978b6c targets 0xd978aa0 and is always taken.
+  The `beq` branch at 0xd978b74 targets 0xd978aa0, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd978b7c targets 0xd978aa0, is taken when t2(=a5) == 0, and falls through when t2(=a5) != 0.
+  The `beq` branch at 0xd978b88 targets 0xd978aa0, is taken when t3(=a6) == 0, and falls through when t3(=a6) != 0.
+  The `beq` branch at 0xd978ba0 targets 0xd978c48, is taken when t8(=[a0+28208]) == v0(=ret(__glCheckTexSubImage2DArgs)), and falls through when t8(=[a0+28208]) != v0(=ret(__glCheckTexSubImage2DArgs)).
+  The `bne` branch at 0xd978c10 targets 0xd978a9c, is taken when at(=[a0+28208]) != v0(=ret(__glCheckTexSubImage2DArgs)), and falls through when at(=[a0+28208]) == v0(=ret(__glCheckTexSubImage2DArgs)).
+  The `beq` branch at 0xd978c28 targets 0xd978a9c, is taken when (v1(=[([[ret(__glCheckTexSubImage2DArgs)+284]+32] + (((a2 << 0x3) + a2) << 0x2))]) & 0x1) == 0, and falls through when (v1(=[([[ret(__glCheckTexSubImage2DArgs)+284]+32] + (((a2 << 0x3) + a2) << 0x2))]) & 0x1) != 0.
+  The `beq` branch at 0xd978c40 targets 0xd978aa0 and is always taken.
+  The `beq` branch at 0xd978c54 targets 0xd978bac and is always taken.
+  The return at 0xd978aac has v0 = one of ?, ret(__gllei_TexSubImage2DEXT), ret(__glCheckTexSubImage2DArgs), ret(crmUpdateSharedTiles).
+
+- `__glcrmim_CopyTexImage1DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd978c60 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd978c60-0xd978ebc (604 bytes).
+  It occupies 604 bytes.
+  The `lw` at 0xd978c60 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd978c84 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd978cd0 loads 4 bytes from [0x1010] +0x2e08.
+  2 such `sw` accesses store 4 bytes to abs 0x1018, including `sw` at 0xd978cdc, `sw` at 0xd978e64.
+  The `lw` at 0xd978d38 loads 4 bytes from ret(__glCheckCopyTexImageArgs) +0xe4.
+  The `lw` at 0xd978d48 loads 4 bytes from ?.
+  The `lw` at 0xd978d90 loads 4 bytes from ret(__glLookUpTextureObject) +0x0.
+  The `lw` at 0xd978da4 loads 4 bytes from [0x1010] +0x2fc.
+  The `lw` at 0xd978da8 loads 4 bytes from [[0x1010]+764] +0x40.
+  The `lw` at 0xd978dbc loads 4 bytes from [[0x1010]+764] +0x0.
+  The `sb` at 0xd978e5c stores 1 byte to ret(__glLookUpTextureObject) +0xc.
+  The `lw` at 0xd978e70 loads 4 bytes from [0x1010] +0x2dec.
+  The `sw` at 0xd978e84 stores 4 bytes to [0x1010] +0x2dec.
+  The `jalr` at 0xd978cb0 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978cd4 calls (unknown callee) with a0=[0x1010], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978d10 calls __glCheckCopyTexImageArgs [0xda23890] with a0=[0x1010], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=0x1.
+  The `jalr` at 0xd978d70 calls __glim_CopyTexImage1DEXT [0xda31f80] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978d88 calls __glLookUpTextureObject [0xda1e540] with a0=[0x1010], a1=0xde0, a2=?, a3=?.
+  The `bgezall` at 0xd978e08 calls crmCreateLevel [0xd9710c0] with a0=[0x1010], a1=a0 at entry (arg0), a2=ret(__glCheckCopyTexImageArgs), a3=a1 at entry (arg1), a4=a2 at entry (arg2), a6=(a6 + a6)+1, a7=a6 at entry (arg6).
+  The `bgezall` at 0xd978e44 calls crmTexSubImageRead [0xd975f40] with a0=[0x1010], a1=ret(__glCheckCopyTexImageArgs), a2=a1 at entry (arg1), a3=0x0, a4=0x0, a5=a3 at entry (arg3), a6=a4 at entry (arg4), a7=a5 at entry (arg5).
+  The `jalr` at 0xd978e98 calls crmFreeTexImage [0xd96f8a0] with a0=[0x1010], a1=ret(__glCheckCopyTexImageArgs), a2=a1 at entry (arg1), a3=?.
+  The `jalr` at 0xd978eac calls __glSetError [0xd9cee50] with a0=0x502, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd978c9c targets 0xd978ce0, is taken when v0(=[0x1018]) == 0, and falls through when v0(=[0x1018]) != 0.
+  The `beq` branch at 0xd978ca8 targets 0xd978cc8, is taken when v0(=[0x1018]) == v1(=0x2), and falls through when v0(=[0x1018]) != v1(=0x2).
+  The `beq` branch at 0xd978d18 targets 0xd978cb8, is taken when v0(=ret(__glCheckCopyTexImageArgs)) == 0, and falls through when v0(=ret(__glCheckCopyTexImageArgs)) != 0.
+  The `beq` branch at 0xd978d20 targets 0xd978d80, is taken when v1(=a6) == 0, and falls through when v1(=a6) != 0.
+  The `beq` branch at 0xd978d4c targets 0xd978e88, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xd978d78 targets 0xd978cbc and is always taken.
+  The `beq` branch at 0xd978d98 targets 0xd978ea8, is taken when a2(=[ret(__glLookUpTextureObject)]) >= 0x3 (signed), and falls through when a2(=[ret(__glLookUpTextureObject)]) < 0x3 (signed).
+  The `beq` branch at 0xd978db0 targets 0xd978dd4, is taken when t2(=[[[0x1010]+764]+64]) == 0, and falls through when t2(=[[[0x1010]+764]+64]) != 0.
+  The `beq` branch at 0xd978e10 targets 0xd978e64, is taken when v0(=ret(crmCreateLevel)) == 0, and falls through when v0(=ret(crmCreateLevel)) != 0.
+  The `beq` branch at 0xd978e4c targets 0xd978cbc, is taken when v0(=ret(crmTexSubImageRead)) == 0, and falls through when v0(=ret(crmTexSubImageRead)) != 0.
+  The `beq` branch at 0xd978ea0 targets 0xd978d58 and is always taken.
+  The `beq` branch at 0xd978eb4 targets 0xd978cbc and is always taken.
+  The return at 0xd978cc0 has v0 = one of ?, ret(__glim_CopyTexImage1DEXT), ret(crmTexSubImageRead), ret(__glSetError).
+  The return at 0xd978e80 has v0 = ([[0x1010]+11756] | 0x1).
+
+- `__glcrmim_CopyTexImage2DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd978ec0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd978ec0-0xd979150 (656 bytes).
+  It occupies 656 bytes.
+  The `lw` at 0xd978ec0 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd978ee8 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd978f44 loads 4 bytes from [0x1010] +0x2e08.
+  2 such `sw` accesses store 4 bytes to abs 0x1018, including `sw` at 0xd978f50, `sw` at 0xd9790dc.
+  The `lbu` at 0xd978f74 loads 1 byte from [0x1010] +0x7dd1.
+  The `lw` at 0xd978fb4 loads 4 bytes from ret(__glCheckCopyTexImageArgs) +0xe4.
+  The `lw` at 0xd978fc4 loads 4 bytes from ?.
+  The `lw` at 0xd979010 loads 4 bytes from ret(__glLookUpTextureObject) +0x0.
+  The `lw` at 0xd979028 loads 4 bytes from [0x1010] +0x2fc.
+  The `lw` at 0xd97902c loads 4 bytes from [[0x1010]+764] +0x40.
+  The `lw` at 0xd97903c loads 4 bytes from [[0x1010]+764] +0x0.
+  The `sb` at 0xd9790cc stores 1 byte to ret(__glLookUpTextureObject) +0xc.
+  The `lw` at 0xd9790e8 loads 4 bytes from [0x1010] +0x2dec.
+  The `sw` at 0xd9790fc stores 4 bytes to [0x1010] +0x2dec.
+  The `lw` at 0xd979124 loads 4 bytes from [[0x1010]+764] +0x44.
+  The `jalr` at 0xd978f20 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978f48 calls (unknown callee) with a0=[0x1010], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd978f90 calls __glCheckCopyTexImageArgs [0xda23890] with a0=[0x1010], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5).
+  The `jalr` at 0xd978ff0 calls __glim_CopyTexImage2DEXT [0xda321a0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd979008 calls __glLookUpTextureObject [0xda1e540] with a0=[0x1010], a1=0xde1, a2=?, a3=?.
+  The `bgezall` at 0xd97907c calls crmCreateLevel [0xd9710c0] with a0=[0x1010], a1=a0 at entry (arg0), a2=ret(__glCheckCopyTexImageArgs), a3=a1 at entry (arg1), a4=a2 at entry (arg2).
+  The `bgezall` at 0xd9790b4 calls crmTexSubImageRead [0xd975f40] with a0=[0x1010], a1=ret(__glCheckCopyTexImageArgs), a2=a1 at entry (arg1), a3=0x0, a4=0x0, a5=a3 at entry (arg3), a6=a4 at entry (arg4), a7=a5 at entry (arg5).
+  The `jalr` at 0xd979110 calls crmFreeTexImage [0xd96f8a0] with a0=[0x1010], a1=ret(__glCheckCopyTexImageArgs), a2=a1 at entry (arg1), a3=?.
+  The `jalr` at 0xd979140 calls __glSetError [0xd9cee50] with a0=0x502, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd978f08 targets 0xd978f54, is taken when v0(=[0x1018]) == 0, and falls through when v0(=[0x1018]) != 0.
+  The `beq` branch at 0xd978f14 targets 0xd978f40, is taken when v0(=[0x1018]) == v1(=0x2), and falls through when v0(=[0x1018]) != v1(=0x2).
+  The `beq` branch at 0xd978f98 targets 0xd978f2c, is taken when v0(=ret(__glCheckCopyTexImageArgs)) == 0, and falls through when v0(=ret(__glCheckCopyTexImageArgs)) != 0.
+  The `beq` branch at 0xd978fa0 targets 0xd979000, is taken when s1(=a7) == 0, and falls through when s1(=a7) != 0.
+  The `beq` branch at 0xd978fc8 targets 0xd979100, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd978ff8 targets 0xd978f2c and is always taken.
+  The `beq` branch at 0xd97901c targets 0xd97913c, is taken when a1(=[ret(__glLookUpTextureObject)]) >= 0x3 (signed), and falls through when a1(=[ret(__glLookUpTextureObject)]) < 0x3 (signed).
+  The `beq` branch at 0xd979034 targets 0xd979050, is taken when t9(=[[[0x1010]+764]+64]) == 0, and falls through when t9(=[[[0x1010]+764]+64]) != 0.
+  The `beq` branch at 0xd979044 targets 0xd979120, is taken when t8(=[[[0x1010]+764]]) == ra(=0x8011), and falls through when t8(=[[[0x1010]+764]]) != ra(=0x8011).
+  The `beq` branch at 0xd97904c targets 0xd979120, is taken when t8(=[[[0x1010]+764]]) == at(=0x8012), and falls through when t8(=[[[0x1010]+764]]) != at(=0x8012).
+  The `beq` branch at 0xd979084 targets 0xd9790d0, is taken when v0(=ret(crmCreateLevel)) == 0, and falls through when v0(=ret(crmCreateLevel)) != 0.
+  The `beq` branch at 0xd9790bc targets 0xd978f2c, is taken when v0(=ret(crmTexSubImageRead)) == 0, and falls through when v0(=ret(crmTexSubImageRead)) != 0.
+  The `beq` branch at 0xd979118 targets 0xd978fd4 and is always taken.
+  The `beq` branch at 0xd979134 targets 0xd979050 and is always taken.
+  The `beq` branch at 0xd979148 targets 0xd978f2c and is always taken.
+  The return at 0xd978f38 has v0 = one of ret(__glSetError), ret(__glCheckCopyTexImageArgs), ret(__glim_CopyTexImage2DEXT), ret(crmTexSubImageRead).
+  The return at 0xd9790f8 has v0 = ([[0x1010]+11756] | 0x1).
+
+- `__glcrmim_CopyTexSubImage1DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd979150 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd979150-0xd979330 (480 bytes).
+  It occupies 480 bytes.
+  The `lw` at 0xd979150 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd979170 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd9791bc loads 4 bytes from [0x1010] +0x2e08.
+  The `sw` at 0xd9791c8 stores 4 bytes to abs 0x1018.
+  The `lw` at 0xd979220 loads 4 bytes from ret(__glCheckCopyTexSubImageArgs) +0xe4.
+  The `lw` at 0xd979230 loads 4 bytes from ?.
+  The `lw` at 0xd979274 loads 4 bytes from ret(__glLookUpTextureObject) +0x0.
+  The `lw` at 0xd9792b4 loads 4 bytes from ret(__glCheckCopyTexSubImageArgs) +0x11c.
+  The `lw` at 0xd9792dc loads 4 bytes from [0x1010] +0x6e30.
+  The `lw` at 0xd9792f4 loads 4 bytes from [ret(__glCheckCopyTexSubImageArgs)+284] +0x20.
+  The `lw` at 0xd979304 loads 4 bytes from ([[ret(__glCheckCopyTexSubImageArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x0.
+  The `jalr` at 0xd9791a0 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9791c0 calls (unknown callee) with a0=[0x1010], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd979200 calls __glCheckCopyTexSubImageArgs [0xda306a0] with a0=[0x1010], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=0x0, a5=0x0, a6=a3 at entry (arg3), a7=a4 at entry (arg4).
+  The `jalr` at 0xd979254 calls __glim_CopyTexSubImage1DEXT [0xda323f0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd97926c calls __glLookUpTextureObject [0xda1e540] with a0=[0x1010], a1=0xde0, a2=?, a3=?.
+  The `jalr` at 0xd979288 calls __glSetError [0xd9cee50] with a0=0x502, a1=?, a2=?, a3=?, a7=a5 at entry (arg5).
+  The `bgezall` at 0xd9792c8 calls crmTexSubImageRead [0xd975f40] with a0=[0x1010], a1=ret(__glCheckCopyTexSubImageArgs), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=0x0, a5=a3 at entry (arg3), a6=a4 at entry (arg4), a7=a5 at entry (arg5).
+  The `jalr` at 0xd979320 calls crmUpdateSharedTiles [0xd96e5c0] with a0=[0x1010], a1=ret(__glCheckCopyTexSubImageArgs), a2=?, a3=ret(__glCheckCopyTexSubImageArgs).
+  The `beq` branch at 0xd979188 targets 0xd9791cc, is taken when v0(=[0x1018]) == 0, and falls through when v0(=[0x1018]) != 0.
+  The `beq` branch at 0xd979194 targets 0xd9791b8, is taken when v0(=[0x1018]) == v1(=0x2), and falls through when v0(=[0x1018]) != v1(=0x2).
+  The `beq` branch at 0xd979208 targets 0xd9791ac, is taken when v0(=ret(__glCheckCopyTexSubImageArgs)) == 0, and falls through when v0(=ret(__glCheckCopyTexSubImageArgs)) != 0.
+  The `beq` branch at 0xd979234 targets 0xd979264, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xd97925c targets 0xd9791ac and is always taken.
+  The `bne` branch at 0xd97927c targets 0xd979298, is taken when a1(=[ret(__glLookUpTextureObject)]) < 0x3 (signed), and falls through when a1(=[ret(__glLookUpTextureObject)]) >= 0x3 (signed).
+  The `beq` branch at 0xd979290 targets 0xd9791ac and is always taken.
+  The `beq` branch at 0xd9792d0 targets 0xd9791a8, is taken when v0(=ret(crmTexSubImageRead)) == 0, and falls through when v0(=ret(crmTexSubImageRead)) != 0.
+  The `bne` branch at 0xd9792e0 targets 0xd9791ac, is taken when ra(=[[0x1010]+28208]) != a3(=ret(__glCheckCopyTexSubImageArgs)), and falls through when ra(=[[0x1010]+28208]) == a3(=ret(__glCheckCopyTexSubImageArgs)).
+  The `beq` branch at 0xd97930c targets 0xd9791ac, is taken when (at(=[([[ret(__glCheckCopyTexSubImageArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) == 0, and falls through when (at(=[([[ret(__glCheckCopyTexSubImageArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) != 0.
+  The `beq` branch at 0xd979328 targets 0xd9791ac and is always taken.
+  The return at 0xd9791b0 has v0 = one of ?, ret(__glCheckCopyTexSubImageArgs), ret(__glim_CopyTexSubImage1DEXT), ret(__glSetError), ret(crmTexSubImageRead), (((a1 << 0x3) + a1) << 0x2), ret(crmUpdateSharedTiles).
+
+- `__glcrmim_CopyTexSubImage2DEXT` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd979330 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd979330-0xd97959c (620 bytes).
+  It occupies 620 bytes.
+  The `lw` at 0xd979354 loads 4 bytes from abs 0x1010.
+  The `lw` at 0xd979358 loads 4 bytes from abs 0x1018.
+  The `lw` at 0xd9793a8 loads 4 bytes from [0x1010] +0x2e08.
+  The `sw` at 0xd9793b4 stores 4 bytes to abs 0x1018.
+  The `lbu` at 0xd9793cc loads 1 byte from [0x1010] +0x7dd1.
+  The `lw` at 0xd97941c loads 4 bytes from ret(__glCheckCopyTexSubImageArgs) +0xe4.
+  The `lw` at 0xd97942c loads 4 bytes from ?.
+  The `lw` at 0xd979478 loads 4 bytes from ret(__glLookUpTextureObject) +0x0.
+  The `lw` at 0xd97948c loads 4 bytes from [0x1010] +0x7d3c.
+  The `lw` at 0xd979490 loads 4 bytes from [[0x1010]+32060] +0x0.
+  The `lw` at 0xd979494 loads 4 bytes from ret(__glCheckCopyTexSubImageArgs) +0x11c.
+  The `lw` at 0xd9794dc loads 4 bytes from [0x1010] +0x6e30.
+  The `lw` at 0xd9794ec loads 4 bytes from [ret(__glCheckCopyTexSubImageArgs)+284] +0x20.
+  The `lw` at 0xd9794fc loads 4 bytes from ([[ret(__glCheckCopyTexSubImageArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2)) +0x0.
+  The `jalr` at 0xd979388 calls __glSetError [0xd9cee50] with a0=0x502, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd9793ac calls (unknown callee) with a0=[0x1010], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd979400 calls __glCheckCopyTexSubImageArgs [0xda306a0] with a0=[0x1010], a1=a0 at entry (arg0), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=0x0, a6=a4 at entry (arg4), a7=a5 at entry (arg5).
+  The `jalr` at 0xd979458 calls __glim_CopyTexSubImage2DEXT [0xda32580] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xd979470 calls __glLookUpTextureObject [0xda1e540] with a0=[0x1010], a1=0xde1, a2=?, a3=?.
+  The `bgezall` at 0xd9794cc calls crmTexSubImageRead [0xd975f40] with a0=[0x1010], a1=ret(__glCheckCopyTexSubImageArgs), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=a6 at entry (arg6).
+  The `jalr` at 0xd979518 calls crmUpdateSharedTiles [0xd96e5c0] with a0=[0x1010], a1=ret(__glCheckCopyTexSubImageArgs), a2=?, a3=?.
+  The `bgezall` at 0xd979554 calls crmTexSubImageCopyDMPbuffer [0xd976320] with a0=[0x1010], a1=ret(__glCheckCopyTexSubImageArgs), a2=a1 at entry (arg1), a3=a2 at entry (arg2), a4=a3 at entry (arg3), a5=a4 at entry (arg4), a6=a5 at entry (arg5), a7=a6 at entry (arg6).
+  The `jalr` at 0xd979578 calls printf with a0=0xda44560, a1=ret(__glCheckCopyTexSubImageArgs), a2=?, a3=?.
+  The `jalr` at 0xd97958c calls __glSetError [0xd9cee50] with a0=0x502, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xd979374 targets 0xd9793b8, is taken when v0(=[0x1018]) == 0, and falls through when v0(=[0x1018]) != 0.
+  The `beq` branch at 0xd979380 targets 0xd9793a8, is taken when v0(=[0x1018]) == v1(=0x2), and falls through when v0(=[0x1018]) != v1(=0x2).
+  The `beq` branch at 0xd979408 targets 0xd979394, is taken when v0(=ret(__glCheckCopyTexSubImageArgs)) == 0, and falls through when v0(=ret(__glCheckCopyTexSubImageArgs)) != 0.
+  The `beq` branch at 0xd979430 targets 0xd979468, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xd979460 targets 0xd979394 and is always taken.
+  The `beq` branch at 0xd979484 targets 0xd979588, is taken when ra(=[ret(__glLookUpTextureObject)]) >= 0x3 (signed), and falls through when ra(=[ret(__glLookUpTextureObject)]) < 0x3 (signed).
+  The `beq` branch at 0xd979498 targets 0xd979528, is taken when at(=[[[0x1010]+32060]]) == v0(=0x5), and falls through when at(=[[[0x1010]+32060]]) != v0(=0x5).
+  The `beq` branch at 0xd9794d4 targets 0xd979390, is taken when v0(=ret(crmTexSubImageRead)) == 0, and falls through when v0(=ret(crmTexSubImageRead)) != 0.
+  The `bne` branch at 0xd9794e0 targets 0xd979390, is taken when ra(=[[0x1010]+28208]) != at(=ret(__glCheckCopyTexSubImageArgs)), and falls through when ra(=[[0x1010]+28208]) == at(=ret(__glCheckCopyTexSubImageArgs)).
+  The `beq` branch at 0xd979504 targets 0xd979394, is taken when (v0(=[([[ret(__glCheckCopyTexSubImageArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) == 0, and falls through when (v0(=[([[ret(__glCheckCopyTexSubImageArgs)+284]+32] + (((a1 << 0x3) + a1) << 0x2))]) & 0x1) != 0.
+  The `beq` branch at 0xd979520 targets 0xd979394 and is always taken.
+  The `bne` branch at 0xd97955c targets 0xd979394, is taken when v0(=ret(crmTexSubImageCopyDMPbuffer)) != 0, and falls through when v0(=ret(crmTexSubImageCopyDMPbuffer)) == 0.
+  The `beq` branch at 0xd979568 targets 0xd9794a4, is taken when ra(=[0xda4b954]) == 0, and falls through when ra(=[0xda4b954]) != 0.
+  The `beq` branch at 0xd979580 targets 0xd9794a4 and is always taken.
+  The `beq` branch at 0xd979594 targets 0xd979394 and is always taken.
+  The return at 0xd9793a0 has v0 = one of ?, ret(__glCheckCopyTexSubImageArgs), ret(__glim_CopyTexSubImage2DEXT), ret(crmUpdateSharedTiles), ret(crmTexSubImageCopyDMPbuffer), ret(__glSetError).
+
+- `__glcrmim_MipsVertexInLine3fv` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9795a0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9795a0-0xd9796d8 (312 bytes).
+  It occupies 312 bytes.
+  The `lw` at 0xd9795a0 loads 4 bytes from abs 0x1010.
+  The `lwc1` at 0xd9795a4 loads 4 bytes from a0 (arg0 at entry) +0x0.
+  The `lw` at 0xd9795a8 loads 4 bytes from [0x1010] +0x3190.
+  The `lw` at 0xd9795ac loads 4 bytes from [0x1010] +0x73dc.
+  The `lwc1` at 0xd9795b0 loads 4 bytes from a0 (arg0 at entry) +0x4.
+  The `lwc1` at 0xd9795b4 loads 4 bytes from a0 (arg0 at entry) +0x8.
+  The `swc1` at 0xd9795bc stores 4 bytes to [[0x1010]+12688] +0x10.
+  The `swc1` at 0xd9795c0 stores 4 bytes to [[0x1010]+12688] +0x14.
+  The `lwc1` at 0xd9795c4 loads 4 bytes from [[0x1010]+29660] +0xdc.
+  The `lwc1` at 0xd9795c8 loads 4 bytes from [[0x1010]+29660] +0xec.
+  The `lwc1` at 0xd9795cc loads 4 bytes from [[0x1010]+29660] +0xd4.
+  The `swc1` at 0xd9795d0 stores 4 bytes to [[0x1010]+12688] +0x18.
+  The `lwc1` at 0xd9795d8 loads 4 bytes from [[0x1010]+29660] +0xe4.
+  The `lwc1` at 0xd9795dc loads 4 bytes from [[0x1010]+29660] +0xd8.
+  The `lwc1` at 0xd9795e4 loads 4 bytes from [[0x1010]+29660] +0xe8.
+  The `lwc1` at 0xd9795e8 loads 4 bytes from [[0x1010]+29660] +0xd0.
+  The `lwc1` at 0xd9795f0 loads 4 bytes from [[0x1010]+29660] +0xe0.
+  The `lwc1` at 0xd9795f4 loads 4 bytes from [[0x1010]+29660] +0xcc.
+  The `lwc1` at 0xd9795fc loads 4 bytes from [[0x1010]+29660] +0xc4.
+  The `lwc1` at 0xd979604 loads 4 bytes from [[0x1010]+29660] +0xc8.
+  The `lwc1` at 0xd97960c loads 4 bytes from [[0x1010]+29660] +0xc0.
+  The `lwc1` at 0xd979614 loads 4 bytes from [[0x1010]+29660] +0xbc.
+  The `lwc1` at 0xd97961c loads 4 bytes from [[0x1010]+29660] +0xb4.
+  The `lwc1` at 0xd979624 loads 4 bytes from [[0x1010]+29660] +0xb8.
+  The `lwc1` at 0xd97962c loads 4 bytes from [[0x1010]+29660] +0xb0.
+  The `lwc1` at 0xd979634 loads 4 bytes from [0x1010] +0x6b8.
+  The `lwc1` at 0xd97963c loads 4 bytes from [0x1010] +0x6c0.
+  The `swc1` at 0xd979644 stores 4 bytes to [[0x1010]+12688] +0x7c.
+  The `lwc1` at 0xd97964c loads 4 bytes from [0x1010] +0x6c8.
+  The `swc1` at 0xd979654 stores 4 bytes to [[0x1010]+12688] +0x74.
+  The `swc1` at 0xd97965c stores 4 bytes to [[0x1010]+12688] +0x78.
+  The `swc1` at 0xd979664 stores 4 bytes to [[0x1010]+12688] +0x70.
+  The `lwc1` at 0xd97966c loads 4 bytes from [0x1010] +0x6bc.
+  The `lwc1` at 0xd979674 loads 4 bytes from [0x1010] +0x6c4.
+  The `lwc1` at 0xd97967c loads 4 bytes from [0x1010] +0x6cc.
+  The `sw` at 0xd979684 stores 4 bytes to [[0x1010]+12688] +0x0.
+  The `lw` at 0xd979694 loads 4 bytes from [0x1010] +0x2ecc.
+  The `lw` at 0xd97969c loads 4 bytes from [0x1010] +0x2e90.
+  The `sw` at 0xd9796a8 stores 4 bytes to [[0x1010]+12688] +0xc.
+  The `sw` at 0xd9796b0 stores 4 bytes to [[0x1010]+12688] +0x1c.
+  The `sw` at 0xd9796c0 stores 4 bytes to [[0x1010]+12688] +0x4.
+  The `swc1` at 0xd9796c4 stores 4 bytes to [[0x1010]+12688] +0x8c.
+  The `swc1` at 0xd9796c8 stores 4 bytes to [[0x1010]+12688] +0x80.
+  The `swc1` at 0xd9796cc stores 4 bytes to [[0x1010]+12688] +0x84.
+  The `swc1` at 0xd9796d4 stores 4 bytes to [[0x1010]+12688] +0x88.
+  Calls (unknown callee) via register with a0=[0x1010], a1=[[0x1010]+12688], a2=[[0x1010]+29660], a3=[[0x1010]+29660]+176; fp f13=[[0x1010]+1732], f14=[[0x1010]+1740], f16=[[[0x1010]+29660]+196], f17=[[[0x1010]+29660]+200], f18=[[[0x1010]+29660]+192], f19=[[[0x1010]+29660]+188] (`jr` at 0xd9796d0).
+
+- `__glcrmim_MipsVertexInLineN3fv` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd9796d8 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd9796d8-0xd979820 (328 bytes).
+  It occupies 328 bytes.
+  The `lw` at 0xd9796d8 loads 4 bytes from abs 0x1010.
+  The `lwc1` at 0xd9796dc loads 4 bytes from a0 (arg0 at entry) +0x0.
+  The `lw` at 0xd9796e0 loads 4 bytes from [0x1010] +0x3190.
+  The `lw` at 0xd9796e4 loads 4 bytes from [0x1010] +0x73dc.
+  The `lwc1` at 0xd9796e8 loads 4 bytes from a0 (arg0 at entry) +0x4.
+  The `lwc1` at 0xd9796ec loads 4 bytes from a0 (arg0 at entry) +0x8.
+  The `swc1` at 0xd9796f4 stores 4 bytes to [[0x1010]+12688] +0x10.
+  The `swc1` at 0xd9796f8 stores 4 bytes to [[0x1010]+12688] +0x14.
+  The `lwc1` at 0xd9796fc loads 4 bytes from [[0x1010]+29660] +0xdc.
+  The `lwc1` at 0xd979700 loads 4 bytes from [[0x1010]+29660] +0xec.
+  The `lwc1` at 0xd979704 loads 4 bytes from [[0x1010]+29660] +0xd4.
+  The `swc1` at 0xd979708 stores 4 bytes to [[0x1010]+12688] +0x18.
+  The `lwc1` at 0xd979710 loads 4 bytes from [[0x1010]+29660] +0xe4.
+  The `lwc1` at 0xd979714 loads 4 bytes from [[0x1010]+29660] +0xd8.
+  The `lwc1` at 0xd97971c loads 4 bytes from [[0x1010]+29660] +0xe8.
+  The `lwc1` at 0xd979720 loads 4 bytes from [[0x1010]+29660] +0xd0.
+  The `lwc1` at 0xd979728 loads 4 bytes from [[0x1010]+29660] +0xe0.
+  The `lwc1` at 0xd97972c loads 4 bytes from [[0x1010]+29660] +0xcc.
+  The `lwc1` at 0xd979734 loads 4 bytes from [[0x1010]+29660] +0xc4.
+  The `lwc1` at 0xd97973c loads 4 bytes from [[0x1010]+29660] +0xc8.
+  The `lwc1` at 0xd979744 loads 4 bytes from [[0x1010]+29660] +0xc0.
+  The `lwc1` at 0xd97974c loads 4 bytes from [[0x1010]+29660] +0xbc.
+  The `lwc1` at 0xd979754 loads 4 bytes from [[0x1010]+29660] +0xb4.
+  The `lwc1` at 0xd97975c loads 4 bytes from [[0x1010]+29660] +0xb8.
+  The `lwc1` at 0xd979764 loads 4 bytes from [[0x1010]+29660] +0xb0.
+  The `lwc1` at 0xd97976c loads 4 bytes from [0x1010] +0x6b8.
+  The `lwc1` at 0xd979774 loads 4 bytes from [0x1010] +0x6c0.
+  The `swc1` at 0xd97977c stores 4 bytes to [[0x1010]+12688] +0x7c.
+  The `lwc1` at 0xd979784 loads 4 bytes from [0x1010] +0x6c8.
+  The `swc1` at 0xd97978c stores 4 bytes to [[0x1010]+12688] +0x74.
+  The `swc1` at 0xd979794 stores 4 bytes to [[0x1010]+12688] +0x78.
+  The `swc1` at 0xd97979c stores 4 bytes to [[0x1010]+12688] +0x70.
+  The `lwc1` at 0xd9797a4 loads 4 bytes from [0x1010] +0x6bc.
+  The `lwc1` at 0xd9797ac loads 4 bytes from [0x1010] +0x6c4.
+  The `lwc1` at 0xd9797b4 loads 4 bytes from [0x1010] +0x6cc.
+  The `sw` at 0xd9797bc stores 4 bytes to [[0x1010]+12688] +0x0.
+  The `lw` at 0xd9797cc loads 4 bytes from [0x1010] +0x2ecc.
+  The `lw` at 0xd9797d4 loads 4 bytes from [0x1010] +0x2eac.
+  The `sw` at 0xd9797e0 stores 4 bytes to [[0x1010]+12688] +0xc.
+  The `sw` at 0xd9797e8 stores 4 bytes to [[0x1010]+12688] +0x1c.
+  The `ldc1` at 0xd9797f8 loads 8 bytes from [0x1010] +0xd0.
+  The `sw` at 0xd9797fc stores 4 bytes to [[0x1010]+12688] +0x4.
+  The `swc1` at 0xd979800 stores 4 bytes to [[0x1010]+12688] +0x8c.
+  The `lw` at 0xd979804 loads 4 bytes from [0x1010] +0xd8.
+  The `swc1` at 0xd979808 stores 4 bytes to [[0x1010]+12688] +0x80.
+  The `swc1` at 0xd97980c stores 4 bytes to [[0x1010]+12688] +0x84.
+  The `swc1` at 0xd979810 stores 4 bytes to [[0x1010]+12688] +0x88.
+  The `sdc1` at 0xd979814 stores 8 bytes to [[0x1010]+12688] +0x20.
+  The `sw` at 0xd97981c stores 4 bytes to [[0x1010]+12688] +0x28.
+  Calls (unknown callee) via register with a0=[0x1010], a1=[[0x1010]+12688], a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=[[0x1010]+29660]+176, a5=[[0x1010]+11980], a6=0x3f800000, a7=[[0x1010]+216]; fp f12=[[[0x1010]+29660]+200], f13=[[[0x1010]+29660]+192], f14=[[[0x1010]+29660]+188], f15=[a0], f16=[[[0x1010]+29660]+180], f17=[[[0x1010]+29660]+184], f18=[[[0x1010]+29660]+176], f19=[[0x1010]+1720] (`jr` at 0xd979818).
+
+- `__glcrmim_MipsVertexInLineC3fv` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd979820 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd979820-0xd979968 (328 bytes).
+  It occupies 328 bytes.
+  The `lw` at 0xd979820 loads 4 bytes from abs 0x1010.
+  The `lwc1` at 0xd979824 loads 4 bytes from a0 (arg0 at entry) +0x0.
+  The `lw` at 0xd979828 loads 4 bytes from [0x1010] +0x3190.
+  The `lw` at 0xd97982c loads 4 bytes from [0x1010] +0x73dc.
+  The `lwc1` at 0xd979830 loads 4 bytes from a0 (arg0 at entry) +0x4.
+  The `lwc1` at 0xd979834 loads 4 bytes from a0 (arg0 at entry) +0x8.
+  The `swc1` at 0xd97983c stores 4 bytes to [[0x1010]+12688] +0x10.
+  The `swc1` at 0xd979840 stores 4 bytes to [[0x1010]+12688] +0x14.
+  The `lwc1` at 0xd979844 loads 4 bytes from [[0x1010]+29660] +0xdc.
+  The `lwc1` at 0xd979848 loads 4 bytes from [[0x1010]+29660] +0xec.
+  The `lwc1` at 0xd97984c loads 4 bytes from [[0x1010]+29660] +0xd4.
+  The `swc1` at 0xd979850 stores 4 bytes to [[0x1010]+12688] +0x18.
+  The `lwc1` at 0xd979858 loads 4 bytes from [[0x1010]+29660] +0xe4.
+  The `lwc1` at 0xd97985c loads 4 bytes from [[0x1010]+29660] +0xd8.
+  The `lwc1` at 0xd979864 loads 4 bytes from [[0x1010]+29660] +0xe8.
+  The `lwc1` at 0xd979868 loads 4 bytes from [[0x1010]+29660] +0xd0.
+  The `lwc1` at 0xd979870 loads 4 bytes from [[0x1010]+29660] +0xe0.
+  The `lwc1` at 0xd979874 loads 4 bytes from [[0x1010]+29660] +0xcc.
+  The `lwc1` at 0xd97987c loads 4 bytes from [[0x1010]+29660] +0xc4.
+  The `lwc1` at 0xd979884 loads 4 bytes from [[0x1010]+29660] +0xc8.
+  The `lwc1` at 0xd97988c loads 4 bytes from [[0x1010]+29660] +0xc0.
+  The `lwc1` at 0xd979894 loads 4 bytes from [[0x1010]+29660] +0xbc.
+  The `lwc1` at 0xd97989c loads 4 bytes from [[0x1010]+29660] +0xb4.
+  The `lwc1` at 0xd9798a4 loads 4 bytes from [[0x1010]+29660] +0xb8.
+  The `lwc1` at 0xd9798ac loads 4 bytes from [[0x1010]+29660] +0xb0.
+  The `lwc1` at 0xd9798b4 loads 4 bytes from [0x1010] +0x6b8.
+  The `lwc1` at 0xd9798bc loads 4 bytes from [0x1010] +0x6c0.
+  The `swc1` at 0xd9798c4 stores 4 bytes to [[0x1010]+12688] +0x7c.
+  The `lwc1` at 0xd9798cc loads 4 bytes from [0x1010] +0x6c8.
+  The `swc1` at 0xd9798d4 stores 4 bytes to [[0x1010]+12688] +0x74.
+  The `swc1` at 0xd9798dc stores 4 bytes to [[0x1010]+12688] +0x78.
+  The `swc1` at 0xd9798e4 stores 4 bytes to [[0x1010]+12688] +0x70.
+  The `lwc1` at 0xd9798ec loads 4 bytes from [0x1010] +0x6bc.
+  The `lwc1` at 0xd9798f4 loads 4 bytes from [0x1010] +0x6c4.
+  The `lwc1` at 0xd9798fc loads 4 bytes from [0x1010] +0x6cc.
+  The `sw` at 0xd979904 stores 4 bytes to [[0x1010]+12688] +0x0.
+  The `lw` at 0xd979914 loads 4 bytes from [0x1010] +0x2ecc.
+  The `lw` at 0xd97991c loads 4 bytes from [0x1010] +0x2eac.
+  The `ldc1` at 0xd979924 loads 8 bytes from [0x1010] +0xc0.
+  The `sw` at 0xd97992c stores 4 bytes to [[0x1010]+12688] +0xc.
+  The `sw` at 0xd979934 stores 4 bytes to [[0x1010]+12688] +0x1c.
+  The `ldc1` at 0xd979944 loads 8 bytes from [0x1010] +0xc8.
+  The `sw` at 0xd979948 stores 4 bytes to [[0x1010]+12688] +0x4.
+  The `swc1` at 0xd97994c stores 4 bytes to [[0x1010]+12688] +0x8c.
+  The `swc1` at 0xd979950 stores 4 bytes to [[0x1010]+12688] +0x80.
+  The `swc1` at 0xd979954 stores 4 bytes to [[0x1010]+12688] +0x84.
+  The `sdc1` at 0xd979958 stores 8 bytes to [[0x1010]+12688] +0x90.
+  The `sdc1` at 0xd97995c stores 8 bytes to [[0x1010]+12688] +0x98.
+  The `swc1` at 0xd979964 stores 4 bytes to [[0x1010]+12688] +0x88.
+  Calls (unknown callee) via register with a0=[0x1010], a1=[[0x1010]+12688], a2=0x3f800000, a3=a3 at entry (arg3); fp f12=[a0], f13=[[[0x1010]+29660]+180], f14=[[[0x1010]+29660]+184], f15=[[[0x1010]+29660]+176], f16=[[0x1010]+1720], f17=[[0x1010]+1728], f19=[[[0x1010]+29660]+228] (`jr` at 0xd979960).
+
+- `__glPixmapMakeCurrent` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xd993f00 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xd993f00-0xd994678 (1912 bytes).
+  It occupies 1912 bytes.
+  5 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x17b8, including `sw` at 0xd993f04, `sw` at 0xd994250, `sw` at 0xd9943ac.
+  29 such `ld` accesses load 8 bytes from ?, including `ld` at 0xd993f64, `ld` at 0xd994078, `ld` at 0xd99426c.
+  45 such `sd` accesses store 8 bytes to ?, including `sd` at 0xd993f70, `sd` at 0xd993fd0, `sd` at 0xd993fe0.
+  The `ld` at 0xd993fc8 loads 8 bytes from table(0xda469e8) +0x0.
+  The `ld` at 0xd993fd8 loads 8 bytes from table(0xda469f0) +0x0.
+  The `ld` at 0xd993fe8 loads 8 bytes from table(0xda469f8) +0x0.
+  The `ld` at 0xd993ff8 loads 8 bytes from table(0xda46a00) +0x0.
+  The `ld` at 0xd994008 loads 8 bytes from table(0xda46a08) +0x0.
+  The `ld` at 0xd994018 loads 8 bytes from table(0xda46a10) +0x0.
+  The `ld` at 0xd994028 loads 8 bytes from table(0xda46a18) +0x0.
+  The `ld` at 0xd99403c loads 8 bytes from table(0xda46a20) +0x0.
+  The `ld` at 0xd9940d8 loads 8 bytes from table(0xda47148) +0x0.
+  The `ld` at 0xd9940e8 loads 8 bytes from table(0xda47150) +0x0.
+  The `ld` at 0xd9940f8 loads 8 bytes from table(0xda47158) +0x0.
+  The `ld` at 0xd994108 loads 8 bytes from table(0xda47160) +0x0.
+  The `ld` at 0xd994118 loads 8 bytes from table(0xda47168) +0x0.
+  The `ld` at 0xd994128 loads 8 bytes from table(0xda47170) +0x0.
+  The `ld` at 0xd994138 loads 8 bytes from table(0xda47178) +0x0.
+  The `ld` at 0xd99414c loads 8 bytes from table(0xda47180) +0x0.
+  The `sw` at 0xd994160 stores 4 bytes to abs 0x1018.
+  5 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0xac, including `lw` at 0xd994164, `lw` at 0xd9941b0, `lw` at 0xd9941d8.
+  The `lw` at 0xd994168 loads 4 bytes from a0 (arg0 at entry) +0x2dec.
+  The `sw` at 0xd994178 stores 4 bytes to a0 (arg0 at entry) +0x2dec.
+  The `lw` at 0xd9941a0 loads 4 bytes from a0 (arg0 at entry) +0x7b0c.
+  The `lw` at 0xd9941a4 loads 4 bytes from [a0+31500] +0x1c.
+  The `sw` at 0xd9941a8 stores 4 bytes to a0 (arg0 at entry) +0x77d8.
+  The `sw` at 0xd9941ac stores 4 bytes to [[a0+31500]+28] +0x18.
+  The `sw` at 0xd9941bc stores 4 bytes to a0 (arg0 at entry) +0x77c4.
+  The `sw` at 0xd9941c8 stores 4 bytes to a0 (arg0 at entry) +0x77c0.
+  The `lw` at 0xd994204 loads 4 bytes from a0 (arg0 at entry) +0x2e08.
+  The `lw` at 0xd994210 loads 4 bytes from abs 0x1048.
+  The `lw` at 0xd994228 loads 4 bytes from a0 (arg0 at entry) +0x137c.
+  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0xac, including `sw` at 0xd994378, `sw` at 0xd994668.
+  The `lw` at 0xd9944b0 loads 4 bytes from a0 (arg0 at entry) +0xe78.
+  The `lw` at 0xd9944b4 loads 4 bytes from abs 0xda46c84 (__glPixImmedState+668).
+  The `lw` at 0xd9944bc loads 4 bytes from a0 (arg0 at entry) +0xe74.
+  The `lw` at 0xd9944d4 loads 4 bytes from abs 0xda46a80 (__glPixImmedState+152).
+  The `jalr` at 0xd99418c calls __glMakeCurrentBuffers [0xd9cf310] with a0=a0 at entry (arg0), a1=sp-128, a2=?, a3=?.
+  The `jalr` at 0xd9941d0 calls __glFindWindowSize [0xd9cf1e0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bgezall` at 0xd9941f0 calls (unnamed) [0xd993990] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9941fc calls __glContextSetColorScales [0xd9cdbb0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd994208 calls (unknown callee) with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9944a4 calls __glSoftResetContext [0xd9cdf40] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `jalr` at 0xd9944c8 calls (unknown callee) with a0=0x0, a1=0x0, a2=[a0+3700], a3=[a0+3704].
+  The `jalr` at 0xd9944e4 calls (unknown callee) with a0=0x0, a1=0x0, a2=[a0+3700], a3=[a0+3704].
+  The `bgezall` at 0xd994600 calls InitBuffers [0xd993da0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a6=entry(0xda47180).
+  The `bgezall` at 0xd994618 calls InitFnPtrs [0xd993ae0] with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The `bne` branch at 0xd993f6c targets 0xd993f54, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `bgtz` branch at 0xd994044 targets 0xd993fc0, is taken when a2(?) > 0 (signed), and falls through when a2(?) <= 0 (signed).
+  The `bne` branch at 0xd994080 targets 0xd994068, is taken when t1(?) != 0, and falls through when t1(?) == 0.
+  The `bgtz` branch at 0xd994154 targets 0xd9940d0, is taken when a3(?) > 0 (signed), and falls through when a3(?) <= 0 (signed).
+  The `beq` branch at 0xd99417c targets 0xd9945f4, is taken when (a7(=[a0+172]) & 0x4) == 0, and falls through when (a7(=[a0+172]) & 0x4) != 0.
+  The `beq` branch at 0xd994198 targets 0xd9941b0, is taken when (v0(=ret(__glMakeCurrentBuffers)) & 0xff) == 0, and falls through when (v0(=ret(__glMakeCurrentBuffers)) & 0xff) != 0.
+  The `beq` branch at 0xd9941c4 targets 0xd994610, is taken when (t8(=[a0+172]) & 0x4) == 0, and falls through when (t8(=[a0+172]) & 0x4) != 0.
+  The `beq` branch at 0xd9941e0 targets 0xd9944a4, is taken when (t9(=[a0+172]) & 0x6) == 0, and falls through when (t9(=[a0+172]) & 0x6) != 0.
+  The `beq` branch at 0xd994224 targets 0xd994388, is taken when ra(=[0x1048]) == 0, and falls through when ra(=[0x1048]) != 0.
+  The `beq` branch at 0xd99422c targets 0xd994628, is taken when a0(=[a0+4988]) == 0, and falls through when a0(=[a0+4988]) != 0.
+  The `bne` branch at 0xd994274 targets 0xd99425c, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `bgtz` branch at 0xd994334 targets 0xd9942b0, is taken when a2(?) > 0 (signed), and falls through when a2(?) <= 0 (signed).
+  The `beq` branch at 0xd994388 targets 0xd9944f4, is taken when a0(=[a0+4988]) == 0, and falls through when a0(=[a0+4988]) != 0.
+  The `bne` branch at 0xd9943d0 targets 0xd9943b8, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `bgtz` branch at 0xd994494 targets 0xd994410, is taken when a2(?) > 0 (signed), and falls through when a2(?) <= 0 (signed).
+  The `beq` branch at 0xd99449c targets 0xd994340 and is always taken.
+  The `beq` branch at 0xd9944ec targets 0xd9941fc and is always taken.
+  The `bne` branch at 0xd994514 targets 0xd9944fc, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `bgtz` branch at 0xd9945e4 targets 0xd994560, is taken when a0(?) > 0 (signed), and falls through when a0(?) <= 0 (signed).
+  The `beq` branch at 0xd9945ec targets 0xd994340 and is always taken.
+  The `beq` branch at 0xd994608 targets 0xd994188 and is always taken.
+  The `beq` branch at 0xd994620 targets 0xd9941d0 and is always taken.
+  The return at 0xd994380 has v0 = 0x1.
+  The return at 0xd994670 has v0 = 0x1.
+
+- `__glTextureRGB_F_F_Span` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda143e0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda143e0-0xda152ec (3852 bytes).
+  It occupies 3852 bytes.
+  The `lwc1` at 0xda143e0 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda143e4 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda143e8 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda143ec loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda143f8 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1443c loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd4, including `lwc1` at 0xda14440, `lwc1` at 0xda14558.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda14444, `lw` at 0xda147b0.
+  The `lw` at 0xda1445c loads 4 bytes from [a0+2484] +0x0.
+  59 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1457c, `lwc1` at 0xda14580, `lwc1` at 0xda145a4.
+  13 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda14670, `swc1` at 0xda14678, `swc1` at 0xda14680.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda146e4, `lwc1` at 0xda14710, `lwc1` at 0xda14748.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda146ec, `lwc1` at 0xda14718, `lwc1` at 0xda14750.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda146f0, `lwc1` at 0xda1471c, `lwc1` at 0xda14754.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda147b4, `lwc1` at 0xda147d0, `lwc1` at 0xda147ec.
+  The `lwc1` at 0xda147b8 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda147d4 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda147f0 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda14808 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1480c loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda14810 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lw` at 0xda14840 loads 4 bytes from [a0+28208] +0xe4.
+  The `lw` at 0xda14844 loads 4 bytes from [a0+28208] +0x4.
+  The `lwc1` at 0xda14848 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda14858 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda14860 loads 4 bytes from [[a0+28208]+228] +0x0.
+  5 such `lw` accesses load 4 bytes from [[a0+28208]+228] +0x18, including `lw` at 0xda14868, `lw` at 0xda149fc, `lw` at 0xda14d04.
+  The `lw` at 0xda14874 loads 4 bytes from [[a0+28208]+228] +0x14.
+  16 such `sw` accesses store 4 bytes to ?, including `sw` at 0xda148f0, `sw` at 0xda14a30, `sw` at 0xda14b84.
+  The `lwc1` at 0xda149b4 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `lw` at 0xda149c4 loads 4 bytes from [a0+28208] +0x8.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda14a3c, `lw` at 0xda14a88, `lw` at 0xda14ad8.
+  The `lwc1` at 0xda14e48 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda14e54 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda14e60 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda144d4 calls floor with a0=?, a1=?, a2=?, a3=?, a4=[[a0+28208]+8].
+  The `jalr` at 0xda14550 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda145b8 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda148d8 calls floor with a0=[[[a0+28208]+228]+20]-1, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1493c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14a14 calls floor with a0=?, a1=?, a2=?, a3=?, a4=[[a0+28208]+8], a5=[[[a0+28208]+228]+24]-1.
+  The `jalr` at 0xda14b70 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14bbc calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14bd8 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14c24 calls floor with a0=?, a1=table(0x1), a2=?, a3=?.
+  The `jalr` at 0xda14c40 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14c8c calls floor with a0=?, a1=?, a2=?, a3=?, a4=table(0x2).
+  The `jalr` at 0xda14ca8 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14ccc calls floor with a0=?, a1=?, a2=?, a3=?, a4=[[a0+28208]+8].
+  The `jalr` at 0xda14d1c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14d3c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14d8c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14dac calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda14dfc calls floor with a0=?, a1=[[[a0+28208]+228]+24]+2, a2=?, a3=?.
+  The `jalr` at 0xda14e1c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xda14460 targets 0xda1522c, is taken when t1(=[a0+30248]-1) < 0 (signed), and falls through when t1(=[a0+30248]-1) >= 0 (signed).
+  The `beq` branch at 0xda14488 targets 0xda1482c and is always taken.
+  The `beq` branch at 0xda144ac targets 0xda1517c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bc1f` branch at 0xda144bc targets 0xda14fd8, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xda14508 targets 0xda14514, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xda14514 targets 0xda14528, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xda14538 targets 0xda14548, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bne` branch at 0xda14688 targets 0xda14644, is taken when s0(?) != s6(=0x4), and falls through when s0(?) == s6(=0x4).
+  The `beq` branch at 0xda14690 targets 0xda14e70, is taken when s4(?) == 0, and falls through when s4(?) != 0.
+  The `beq` branch at 0xda14698 targets 0xda14ff8, is taken when s4(?) == v1(=0x2), and falls through when s4(?) != v1(=0x2).
+  The `beq` branch at 0xda146dc targets 0xda14a34, is taken when (s2(?) & v1(=0x8)) == 0, and falls through when (s2(?) & v1(=0x8)) != 0.
+  The `beq` branch at 0xda14708 targets 0xda14a80, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xda14740 targets 0xda14ad0, is taken when (s2(?) & a1(?)) == 0, and falls through when (s2(?) & a1(?)) != 0.
+  The `beq` branch at 0xda14764 targets 0xda14b20, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bne` branch at 0xda14788 targets 0xda146b8, is taken when s0(?) != s6(=0x4), and falls through when s0(?) == s6(=0x4).
+  The `beq` branch at 0xda14790 targets 0xda14f80, is taken when a7(?) == t2(=0x2100), and falls through when a7(?) != t2(=0x2100).
+  The `beq` branch at 0xda14798 targets 0xda14e48, is taken when a7(?) == a3(=0x8062), and falls through when a7(?) != a3(=0x8062).
+  The `beq` branch at 0xda147a0 targets 0xda14e48, is taken when a7(?) == a4(=0x1e01), and falls through when a7(?) != a4(=0x1e01).
+  The `beq` branch at 0xda147a8 targets 0xda14e48, is taken when a7(?) == a5(=0x2101), and falls through when a7(?) != a5(=0x2101).
+  The `beq` branch at 0xda14824 targets 0xda1522c, is taken when t1(?) == t3(=-0x1), and falls through when t1(?) != t3(=-0x1).
+  The `bne` branch at 0xda1488c targets 0xda148f4, is taken when t8(=0x2901) != t9(=[[a0+28208]+4]), and falls through when t8(=0x2901) == t9(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda148b8 targets 0xda14b6c, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda148ec targets 0xda14b88 and is always taken.
+  The `beq` branch at 0xda14908 targets 0xda15150, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bc1f` branch at 0xda14914 targets 0xda14fa8, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xda14958 targets 0xda14964, is taken when not (f6 < f22 (c.lt.s at 0xda14950)), and falls through when f6 < f22 (c.lt.s at 0xda14950).
+  The `bc1f` branch at 0xda14974 targets 0xda14988, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xda14998 targets 0xda149a8, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bne` branch at 0xda149d0 targets 0xda14490, is taken when v0(=0x2901) != a4(=[[a0+28208]+8]), and falls through when v0(=0x2901) == a4(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda149f4 targets 0xda14ccc, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda14a2c targets 0xda14ce8 and is always taken.
+  The `bne` branch at 0xda14a34 targets 0xda146e4, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda14a78 targets 0xda14700 and is always taken.
+  The `bne` branch at 0xda14a80 targets 0xda14710, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda14ac4 targets 0xda1472c and is always taken.
+  The `bne` branch at 0xda14ad0 targets 0xda14748, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda14b14 targets 0xda14764 and is always taken.
+  The `bne` branch at 0xda14b20 targets 0xda1476c, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda14b64 targets 0xda14788 and is always taken.
+  The `bc1f` branch at 0xda14b9c targets 0xda14bd8, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda14bd0 targets 0xda14bf0 and is always taken.
+  The `bc1f` branch at 0xda14c04 targets 0xda14c40, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda14c38 targets 0xda14c58 and is always taken.
+  The `bc1f` branch at 0xda14c6c targets 0xda14ca8, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda14ca0 targets 0xda14cc0 and is always taken.
+  The `beq` branch at 0xda14cc4 targets 0xda149ac and is always taken.
+  The `bc1f` branch at 0xda14cfc targets 0xda14d3c, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda14d34 targets 0xda14d58 and is always taken.
+  The `bc1f` branch at 0xda14d6c targets 0xda14dac, is taken when not (f5 < f22 (c.lt.s at 0xda14d68)), and falls through when f5 < f22 (c.lt.s at 0xda14d68).
+  The `beq` branch at 0xda14da4 targets 0xda14dc8 and is always taken.
+  The `bc1f` branch at 0xda14ddc targets 0xda14e1c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda14e14 targets 0xda14e38 and is always taken.
+  The `beq` branch at 0xda14e40 targets 0xda14548 and is always taken.
+  The `beq` branch at 0xda14e68 targets 0xda14808 and is always taken.
+  The `bne` branch at 0xda14e70 targets 0xda14698, is taken when s2(?) != 0, and falls through when s2(?) == 0.
+  The `bne` branch at 0xda14e78 targets 0xda14694, is taken when s7(?) != 0, and falls through when s7(?) == 0.
+  The `bne` branch at 0xda14f70 targets 0xda14ee0, is taken when a3(?) != t8(=0x10), and falls through when a3(?) == t8(=0x10).
+  The `bne` branch at 0xda14f78 targets 0xda14798, is taken when a7(?) != t2(=0x2100), and falls through when a7(?) == t2(=0x2100).
+  The `beq` branch at 0xda14fa0 targets 0xda14808 and is always taken.
+  The `bc1f` branch at 0xda14fb0 targets 0xda15110, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda14fd0 targets 0xda14938 and is always taken.
+  The `bc1f` branch at 0xda14fe0 targets 0xda15138, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda14ff0 targets 0xda144d0 and is always taken.
+  The `bne` branch at 0xda15100 targets 0xda15010, is taken when s0(?) != s6(=0x4), and falls through when s0(?) == s6(=0x4).
+  The `beq` branch at 0xda15108 targets 0xda14790 and is always taken.
+  The `bc1f` branch at 0xda15114 targets 0xda1519c, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda15130 targets 0xda14938 and is always taken.
+  The `bc1f` branch at 0xda1513c targets 0xda151c4, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda15148 targets 0xda144d0 and is always taken.
+  The `bc1t` branch at 0xda15158 targets 0xda14910, is taken when FP condition code 6 is true, and falls through when FP condition code 6 is false.
+  The `beq` branch at 0xda15174 targets 0xda14938 and is always taken.
+  The `bc1t` branch at 0xda15188 targets 0xda144b4, is taken when FP condition code 7 is true, and falls through when FP condition code 7 is false.
+  The `beq` branch at 0xda15194 targets 0xda144d0 and is always taken.
+  The `beq` branch at 0xda1519c targets 0xda151dc, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xda151bc targets 0xda14938 and is always taken.
+  The `beq` branch at 0xda151c4 targets 0xda1520c, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xda151d4 targets 0xda144d0 and is always taken.
+  The `bc1f` branch at 0xda151fc targets 0xda1527c, is taken when not (f10 < f5 (c.lt.d at 0xda151ec)), and falls through when f10 < f5 (c.lt.d at 0xda151ec).
+  The `beq` branch at 0xda15204 targets 0xda14938 and is always taken.
+  The `bc1f` branch at 0xda15214 targets 0xda15290, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda15224 targets 0xda144d0 and is always taken.
+  The `bc1f` branch at 0xda15280 targets 0xda152a8, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda15288 targets 0xda14938 and is always taken.
+  The `bc1f` branch at 0xda15294 targets 0xda152bc, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda152a0 targets 0xda144d0 and is always taken.
+  The `bc1f` branch at 0xda152ac targets 0xda152d0, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda152b4 targets 0xda14938 and is always taken.
+  The `bc1f` branch at 0xda152c0 targets 0xda152dc, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda152c8 targets 0xda144d4 and is always taken.
+  The `beq` branch at 0xda152d4 targets 0xda14938 and is always taken.
+  The `beq` branch at 0xda152e4 targets 0xda144d0 and is always taken.
+  The return at 0xda15274 has v0 = 0x0.
+  The instructions from 0xda14acc to 0xda14acc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda14b1c to 0xda14b1c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_F_F_StippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda152f0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda152f0-0xda161f8 (3848 bytes).
+  It occupies 3848 bytes.
+  The `lwc1` at 0xda152f0 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda152f4 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda152f8 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda152fc loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lwc1` at 0xda15308 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lw` at 0xda15314 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda15318 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd4, including `lwc1` at 0xda1535c, `lwc1` at 0xda154b4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda15360, `lw` at 0xda1571c.
+  The `lw` at 0xda15374 loads 4 bytes from [a0+2484] +0x0.
+  6 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda153d8, `lw` at 0xda15950, `lw` at 0xda159a8.
+  59 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda154e4, `lwc1` at 0xda154e8, `lwc1` at 0xda1550c.
+  13 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda155e8, `swc1` at 0xda155f0, `swc1` at 0xda155f8.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda15648, `lwc1` at 0xda1567c, `lwc1` at 0xda156a8.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda15650, `lwc1` at 0xda15684, `lwc1` at 0xda156b0.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda15654, `lwc1` at 0xda15688, `lwc1` at 0xda156b4.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda15720, `lwc1` at 0xda1573c, `lwc1` at 0xda15758.
+  The `lwc1` at 0xda15724 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda15740 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1575c loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda15774 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda15778 loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1577c loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lw` at 0xda157c4 loads 4 bytes from [a0+28208] +0xe4.
+  The `lwc1` at 0xda157c8 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda157d4 loads 4 bytes from [a0+28208] +0x4.
+  The `lw` at 0xda157d8 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda157e0 loads 4 bytes from [[a0+28208]+228] +0x0.
+  5 such `lw` accesses load 4 bytes from [[a0+28208]+228] +0x18, including `lw` at 0xda157e8, `lw` at 0xda1590c, `lw` at 0xda15afc.
+  The `lw` at 0xda157ec loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lwc1` at 0xda158c0 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `lw` at 0xda158d0 loads 4 bytes from [a0+28208] +0x8.
+  11 such `sw` accesses store 4 bytes to ?, including `sw` at 0xda15944, `sw` at 0xda15adc, `sw` at 0xda15b30.
+  The `lwc1` at 0xda15c40 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda15c4c loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda15c58 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda15434 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda154ac calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15520 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1584c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=[[a0+28208]+4], a3=[[[a0+28208]+228]+44], a4=[[[a0+28208]+228]+24]-1, a5=[[[a0+28208]+228]].
+  The `jalr` at 0xda15928 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15ac4 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15b14 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15b34 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15b84 calls floor with a0=?, a1=?, a2=?, a3=[[[a0+28208]+228]+24]+1.
+  The `jalr` at 0xda15ba4 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15bf4 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15c14 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15f5c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15fa0 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda15fe0 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xda15378 targets 0xda16178, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xda153a8 targets 0xda153b8 and is always taken.
+  The `beq` branch at 0xda153b4 targets 0xda16178, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bltz` branch at 0xda153e8 targets 0xda153b0, is taken when t1(?) < 0 (signed), and falls through when t1(?) >= 0 (signed).
+  The `beq` branch at 0xda153f0 targets 0xda161e0 and is always taken.
+  The `beq` branch at 0xda15410 targets 0xda1603c, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bc1f` branch at 0xda1541c targets 0xda15db8, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xda15468 targets 0xda15474, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xda15474 targets 0xda15488, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xda15498 targets 0xda154a8, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bne` branch at 0xda15600 targets 0xda155bc, is taken when s0(?) != s6(=0x4), and falls through when s0(?) == s6(=0x4).
+  The `beq` branch at 0xda15608 targets 0xda15c68, is taken when s4(?) == 0, and falls through when s4(?) != 0.
+  The `beq` branch at 0xda15610 targets 0xda15e00, is taken when s4(?) == v1(=0x2), and falls through when s4(?) != v1(=0x2).
+  The `beq` branch at 0xda15640 targets 0xda15948, is taken when (s2(?) & v1(=0x8)) == 0, and falls through when (s2(?) & v1(=0x8)) != 0.
+  The `beq` branch at 0xda15674 targets 0xda159a0, is taken when (s2(?) & a1(?)) == 0, and falls through when (s2(?) & a1(?)) != 0.
+  The `beq` branch at 0xda156a0 targets 0xda159f0, is taken when (s2(?) & a2(?)) == 0, and falls through when (s2(?) & a2(?)) != 0.
+  The `beq` branch at 0xda156cc targets 0xda15a40, is taken when (s2(?) & t9(?)) == 0, and falls through when (s2(?) & t9(?)) != 0.
+  The `bne` branch at 0xda156f0 targets 0xda15624, is taken when s0(?) != s6(=0x4), and falls through when s0(?) == s6(=0x4).
+  The `beq` branch at 0xda156f8 targets 0xda15d90, is taken when t0(?) == t8(=0x2100), and falls through when t0(?) != t8(=0x2100).
+  The `beq` branch at 0xda15704 targets 0xda15c40, is taken when t0(?) == ra(=0x8062), and falls through when t0(?) != ra(=0x8062).
+  The `beq` branch at 0xda1570c targets 0xda15c40, is taken when t0(?) == at(=0x1e01), and falls through when t0(?) != at(=0x1e01).
+  The `beq` branch at 0xda15714 targets 0xda15c40, is taken when t0(?) == v0(=0x2101), and falls through when t0(?) != v0(=0x2101).
+  The `beq` branch at 0xda157a4 targets 0xda153b0, is taken when t1(?) == t3(=-0x1), and falls through when t1(?) != t3(=-0x1).
+  The `beq` branch at 0xda157b4 targets 0xda15774, is taken when (a1(?) & a0(?)) == 0, and falls through when (a1(?) & a0(?)) != 0.
+  The `beq` branch at 0xda15800 targets 0xda15f30, is taken when s0(=0x2901) == a2(=[[a0+28208]+4]), and falls through when s0(=0x2901) != a2(=[[a0+28208]+4]).
+  The `beq` branch at 0xda15818 targets 0xda16010, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bc1f` branch at 0xda15824 targets 0xda15a8c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xda15878 targets 0xda15884, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xda15884 targets 0xda15898, is taken when (condition not analyzed), and falls through when (condition not analyzed).
+  The `bc1f` branch at 0xda158ac targets 0xda158bc, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bne` branch at 0xda158e0 targets 0xda15400, is taken when s0(=0x2901) != t0(=[[a0+28208]+8]), and falls through when s0(=0x2901) == t0(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda15904 targets 0xda15abc, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda15940 targets 0xda15ae0 and is always taken.
+  The `bne` branch at 0xda15948 targets 0xda15648, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda1598c targets 0xda15664 and is always taken.
+  The `bne` branch at 0xda159a0 targets 0xda1567c, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda159e4 targets 0xda15698 and is always taken.
+  The `bne` branch at 0xda159f0 targets 0xda156a8, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda15a34 targets 0xda156c4 and is always taken.
+  The `bne` branch at 0xda15a40 targets 0xda156d4, is taken when a5(?) != 0, and falls through when a5(?) == 0.
+  The `beq` branch at 0xda15a84 targets 0xda156f0 and is always taken.
+  The `bc1f` branch at 0xda15a94 targets 0xda15dd8, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda15ab4 targets 0xda15848 and is always taken.
+  The `bc1f` branch at 0xda15af4 targets 0xda15b34, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda15b2c targets 0xda15b50 and is always taken.
+  The `bc1f` branch at 0xda15b64 targets 0xda15ba4, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda15b9c targets 0xda15bc0 and is always taken.
+  The `bc1f` branch at 0xda15bd4 targets 0xda15c14, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda15c0c targets 0xda15c30 and is always taken.
+  The `beq` branch at 0xda15c38 targets 0xda154a8 and is always taken.
+  The `beq` branch at 0xda15c60 targets 0xda15774 and is always taken.
+  The `bne` branch at 0xda15c68 targets 0xda15610, is taken when s2(?) != 0, and falls through when s2(?) == 0.
+  The `bne` branch at 0xda15c70 targets 0xda15610, is taken when s7(?) != 0, and falls through when s7(?) == 0.
+  The `bne` branch at 0xda15d74 targets 0xda15ce0, is taken when a3(?) != t9(=0x10), and falls through when a3(?) == t9(=0x10).
+  The `bne` branch at 0xda15d7c targets 0xda15700, is taken when t0(?) != t8(=0x2100), and falls through when t0(?) == t8(=0x2100).
+  The `beq` branch at 0xda15db0 targets 0xda15774 and is always taken.
+  The `bc1f` branch at 0xda15dc0 targets 0xda15f18, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda15dd0 targets 0xda15430 and is always taken.
+  The `bc1f` branch at 0xda15ddc targets 0xda16058, is taken when not (f20 < f24 (c.lt.s at 0xda15dd8)), and falls through when f20 < f24 (c.lt.s at 0xda15dd8).
+  The `beq` branch at 0xda15df8 targets 0xda15848 and is always taken.
+  The `bne` branch at 0xda15f08 targets 0xda15e18, is taken when s0(?) != s6(=0x4), and falls through when s0(?) == s6(=0x4).
+  The `beq` branch at 0xda15f10 targets 0xda156f8 and is always taken.
+  The `bc1f` branch at 0xda15f1c targets 0xda16080, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda15f28 targets 0xda15430 and is always taken.
+  The `beq` branch at 0xda15f50 targets 0xda15f84 and is always taken.
+  The `beq` branch at 0xda15f7c targets 0xda16000, is taken when s0(?) == v0(=0x3), and falls through when s0(?) != v0(=0x3).
+  The `bc1f` branch at 0xda15fbc targets 0xda15f58, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda15ff8 targets 0xda15f78 and is always taken.
+  The `beq` branch at 0xda16008 targets 0xda158bc and is always taken.
+  The `bc1t` branch at 0xda16018 targets 0xda15820, is taken when FP condition code 3 is true, and falls through when FP condition code 3 is false.
+  The `beq` branch at 0xda16034 targets 0xda15848 and is always taken.
+  The `bc1t` branch at 0xda16044 targets 0xda15418, is taken when FP condition code 4 is true, and falls through when FP condition code 4 is false.
+  The `beq` branch at 0xda16050 targets 0xda15430 and is always taken.
+  The `beq` branch at 0xda16058 targets 0xda16098, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xda16078 targets 0xda15848 and is always taken.
+  The `beq` branch at 0xda16080 targets 0xda160c8, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xda16090 targets 0xda15430 and is always taken.
+  The `bc1f` branch at 0xda160a8 targets 0xda160e8, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda160c0 targets 0xda15848 and is always taken.
+  The `bc1f` branch at 0xda160d0 targets 0xda1610c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda160e0 targets 0xda15430 and is always taken.
+  The `bc1f` branch at 0xda160ec targets 0xda16124, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda16104 targets 0xda15848 and is always taken.
+  The `bc1f` branch at 0xda16110 targets 0xda16144, is taken when not (f5(=[[[a0+28208]+228]+36]) < f4 (c.lt.s at 0xda1610c)), and falls through when f5(=[[[a0+28208]+228]+36]) < f4 (c.lt.s at 0xda1610c).
+  The `beq` branch at 0xda1611c targets 0xda15430 and is always taken.
+  The `bc1f` branch at 0xda16128 targets 0xda16158, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda1613c targets 0xda15848 and is always taken.
+  The `bc1f` branch at 0xda16148 targets 0xda161c8, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda16150 targets 0xda15434 and is always taken.
+  The `beq` branch at 0xda16170 targets 0xda15848 and is always taken.
+  The `beq` branch at 0xda161d0 targets 0xda15430 and is always taken.
+  The `beq` branch at 0xda161f0 targets 0xda157b0 and is always taken.
+  The return at 0xda161c0 has v0 = 0x0.
+  The instructions from 0xda153f8 to 0xda153fc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda15994 to 0xda1599c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda159ec to 0xda159ec are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda15a3c to 0xda15a3c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda161d8 to 0xda161dc are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_F_LML_Span` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda16200 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda16200-0xda17ddc (7132 bytes).
+  It occupies 7132 bytes.
+  The `lwc1` at 0xda16200 loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lwc1` at 0xda16204 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lw` at 0xda16208 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lwc1` at 0xda16214 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1621c loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda16224 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1625c loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd4, including `lwc1` at 0xda16260, `lwc1` at 0xda1638c.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda16274, `lw` at 0xda165dc.
+  The `lw` at 0xda1628c loads 4 bytes from [a0+2484] +0x0.
+  125 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda163b4, `lwc1` at 0xda163b8, `lwc1` at 0xda163dc.
+  13 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda16498, `swc1` at 0xda164a0, `swc1` at 0xda164a8.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda16504, `lwc1` at 0xda16540, `lwc1` at 0xda16568.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda1650c, `lwc1` at 0xda16548, `lwc1` at 0xda16570.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda16510, `lwc1` at 0xda1654c, `lwc1` at 0xda16574.
+  7 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda165e0, `lwc1` at 0xda165fc, `lwc1` at 0xda16618.
+  The `lwc1` at 0xda165e4 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda16600 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1661c loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda16634 loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda16638 loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda1663c loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda16644 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda16674 loads 4 bytes from [a0+28208] +0xf0.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0x4, including `lw` at 0xda16680, `lw` at 0xda173b8.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0xe4, including `lw` at 0xda16688, `lw` at 0xda1745c.
+  The `lwc1` at 0xda16694 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda1669c loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda166a4 loads 4 bytes from [[a0+28208]+228] +0x0.
+  2 such `lw` accesses load 4 bytes from [[a0+28208]+228] +0x18, including `lw` at 0xda166ac, `lw` at 0xda16af8.
+  The `lw` at 0xda166b4 loads 4 bytes from [[a0+28208]+228] +0x14.
+  16 such `sw` accesses store 4 bytes to ?, including `sw` at 0xda16740, `sw` at 0xda16b30, `sw` at 0xda16dd8.
+  The `lw` at 0xda167c4 loads 4 bytes from [a0+28208] +0xec.
+  20 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda167fc, `lw` at 0xda16800, `lw` at 0xda16808.
+  4 such `lw` accesses load 4 bytes from [a0+28208] +0x8, including `lw` at 0xda16888, `lw` at 0xda16ac4, `lw` at 0xda172f0.
+  The `lwc1` at 0xda169cc loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda169d8 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda169e4 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `lwc1` at 0xda16ab8 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `jalr` at 0xda16304 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1637c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda163f0 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16724 calls floor with a0=[[[a0+28208]+228]+20], a1=[[[a0+28208]+228]], a2=[[[a0+28208]+228]+20]-1, a3=[[a0+28208]+4].
+  The `jalr` at 0xda16874 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda168cc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda168e0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda168f0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16a40 calls __glFloor [0xd991d40] with a0=[[[a0+28208]+228]+20], a1=[[[a0+28208]+228]], a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda16b14 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16dc0 calls floor with a0=[[[a0+28208]+228]+20], a1=[[[a0+28208]+228]], a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda16e10 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16e30 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16e80 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16ea0 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16ef0 calls floor with a0=?, a1=?, a2=table(0x2), a3=?.
+  The `jalr` at 0xda16f10 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16f4c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16f9c calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda16fc0 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17014 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17034 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17088 calls floor with a0=table(0x2), a1=?, a2=?, a3=?.
+  The `jalr` at 0xda170a8 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda172d4 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a6=0x2901.
+  The `jalr` at 0xda17334 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a7=0x2901.
+  The `jalr` at 0xda17348 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17358 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda174cc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17530 calls __glFloor [0xd991d40] with a0=0x2901, a1=[[a0+28208]+8], a2=?, a3=?.
+  The `jalr` at 0xda17544 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17554 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda177fc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda1782c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17c90 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a6=0x2901.
+  The `jalr` at 0xda17cc8 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a7=0x2901.
+  The `jalr` at 0xda17d04 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17d40 calls __glFloor [0xd991d40] with a0=0x2901, a1=[[a0+28208]+8], a2=?, a3=?.
+  The `bltz` branch at 0xda16288 targets 0xda17bdc, is taken when at(=[a0+30248]-1) < 0 (signed), and falls through when at(=[a0+30248]-1) >= 0 (signed).
+  The `beq` branch at 0xda162ac targets 0xda1666c and is always taken.
+  The `beq` branch at 0xda162e0 targets 0xda1779c, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bc1f` branch at 0xda162f0 targets 0xda17100, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xda16328 targets 0xda16334, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xda16344 targets 0xda16358, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xda16368 targets 0xda16378, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bne` branch at 0xda164b0 targets 0xda1646c, is taken when s0(?) != s8(=0x4), and falls through when s0(?) == s8(=0x4).
+  The `beq` branch at 0xda164b8 targets 0xda16c6c, is taken when s4(?) == 0, and falls through when s4(?) != 0.
+  The `beq` branch at 0xda164c0 targets 0xda17198, is taken when s4(?) == v1(=0x2), and falls through when s4(?) != v1(=0x2).
+  The `beq` branch at 0xda164fc targets 0xda16b34, is taken when (s2(?) & v1(=0x8)) == 0, and falls through when (s2(?) & v1(=0x8)) != 0.
+  The `beq` branch at 0xda16538 targets 0xda16b80, is taken when (s2(?) & a1(?)) == 0, and falls through when (s2(?) & a1(?)) != 0.
+  The `beq` branch at 0xda16560 targets 0xda16bd0, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xda1658c targets 0xda16c20, is taken when (s2(?) & t0(?)) == 0, and falls through when (s2(?) & t0(?)) != 0.
+  The `bne` branch at 0xda165b0 targets 0xda164e0, is taken when s0(?) != s8(=0x4), and falls through when s0(?) == s8(=0x4).
+  The `beq` branch at 0xda165bc targets 0xda16d90, is taken when s6(=[[a0+2484]]) == t1(=0x2100), and falls through when s6(=[[a0+2484]]) != t1(=0x2100).
+  The `beq` branch at 0xda165c4 targets 0xda169cc, is taken when s6(=[[a0+2484]]) == t2(=0x8062), and falls through when s6(=[[a0+2484]]) != t2(=0x8062).
+  The `beq` branch at 0xda165cc targets 0xda169cc, is taken when s6(=[[a0+2484]]) == t3(=0x1e01), and falls through when s6(=[[a0+2484]]) != t3(=0x1e01).
+  The `beq` branch at 0xda165d4 targets 0xda169cc, is taken when s6(=[[a0+2484]]) == t8(=0x2101), and falls through when s6(=[[a0+2484]]) != t8(=0x2101).
+  The `beq` branch at 0xda16664 targets 0xda17bdc, is taken when ra(?) == at(=-0x1), and falls through when ra(?) != at(=-0x1).
+  The `bc1f` branch at 0xda1668c targets 0xda16750, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bne` branch at 0xda166c8 targets 0xda169f4, is taken when s0(=0x2901) != a3(=[[a0+28208]+4]), and falls through when s0(=0x2901) == a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda16700 targets 0xda16db8, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda1673c targets 0xda16ddc and is always taken.
+  The `bc1t` branch at 0xda16754 targets 0xda167b8, is taken when FP condition code 7 is true, and falls through when FP condition code 7 is false.
+  The `beq` branch at 0xda1676c targets 0xda16790, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda16780 targets 0xda16790, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xda16788 targets 0xda16778, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda167dc targets 0xda17120, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xda16828 targets 0xda177e4, is taken when t1(=0x2901) == a3(=[[a0+28208]+4]), and falls through when t1(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda16834 targets 0xda16850, is taken when not (f0 < f26 (c.lt.s at 0xda16830)), and falls through when f0 < f26 (c.lt.s at 0xda16830).
+  The `beq` branch at 0xda16848 targets 0xda16868 and is always taken.
+  The `beq` branch at 0xda16890 targets 0xda17818, is taken when t8(=0x2901) == t9(=[[a0+28208]+8]), and falls through when t8(=0x2901) != t9(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1689c targets 0xda168ac, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda168a4 targets 0xda168b8 and is always taken.
+  The `beq` branch at 0xda16934 targets 0xda17688, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `beq` branch at 0xda1695c targets 0xda176c4, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xda16984 targets 0xda17700, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xda169a8 targets 0xda1773c, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xda169c4 targets 0xda165b8 and is always taken.
+  The `beq` branch at 0xda169ec targets 0xda16634 and is always taken.
+  The `beq` branch at 0xda16a10 targets 0xda17778, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `bc1f` branch at 0xda16a20 targets 0xda170d4, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xda16a5c targets 0xda16a68, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xda16a78 targets 0xda16a8c, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xda16a9c targets 0xda16aac, is taken when not (f20 < f14 (c.lt.s at 0xda16a98)), and falls through when f20 < f14 (c.lt.s at 0xda16a98).
+  The `bne` branch at 0xda16acc targets 0xda162c0, is taken when s0(=0x2901) != ra(=[[a0+28208]+8]), and falls through when s0(=0x2901) == ra(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda16aec targets 0xda16f44, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda16b2c targets 0xda16f68 and is always taken.
+  The `bne` branch at 0xda16b34 targets 0xda16504, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda16b78 targets 0xda16520 and is always taken.
+  The `bne` branch at 0xda16b80 targets 0xda16540, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda16bc4 targets 0xda1655c and is always taken.
+  The `bne` branch at 0xda16bd0 targets 0xda16568, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda16c14 targets 0xda16584 and is always taken.
+  The `bne` branch at 0xda16c20 targets 0xda16594, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda16c64 targets 0xda165b0 and is always taken.
+  The `bne` branch at 0xda16c6c targets 0xda164c0, is taken when s2(?) != 0, and falls through when s2(?) == 0.
+  The `bne` branch at 0xda16c74 targets 0xda164bc, is taken when a7(?) != 0, and falls through when a7(?) == 0.
+  The `bne` branch at 0xda16d70 targets 0xda16ce0, is taken when a3(?) != t0(=0x10), and falls through when a3(?) == t0(=0x10).
+  The `bne` branch at 0xda16d7c targets 0xda165c4, is taken when s6(=[[a0+2484]]) != t8(=0x2100), and falls through when s6(=[[a0+2484]]) == t8(=0x2100).
+  The `beq` branch at 0xda16db0 targets 0xda16634 and is always taken.
+  The `bc1f` branch at 0xda16df0 targets 0xda16e30, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda16e28 targets 0xda16e4c and is always taken.
+  The `bc1f` branch at 0xda16e60 targets 0xda16ea0, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda16e98 targets 0xda16ebc and is always taken.
+  The `bc1f` branch at 0xda16ed0 targets 0xda16f10, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda16f08 targets 0xda16f2c and is always taken.
+  The `beq` branch at 0xda16f3c targets 0xda16ab4 and is always taken.
+  The `bc1f` branch at 0xda16f7c targets 0xda16fbc, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda16fb4 targets 0xda16fdc and is always taken.
+  The `bc1f` branch at 0xda16ff0 targets 0xda17034, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda1702c targets 0xda17050 and is always taken.
+  The `bc1f` branch at 0xda17064 targets 0xda170a8, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda170a0 targets 0xda170c4 and is always taken.
+  The `beq` branch at 0xda170cc targets 0xda16378 and is always taken.
+  The `bc1f` branch at 0xda170e0 targets 0xda17654, is taken when not (f10 < f15 (c.lt.d at 0xda170dc)), and falls through when f10 < f15 (c.lt.d at 0xda170dc).
+  The `beq` branch at 0xda170f8 targets 0xda16a3c and is always taken.
+  The `bc1f` branch at 0xda17110 targets 0xda17674, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda17118 targets 0xda16300 and is always taken.
+  The `beq` branch at 0xda17174 targets 0xda17c78, is taken when a6(=0x2901) == a3(=[[a0+28208]+4]), and falls through when a6(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda17180 targets 0xda172b0, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda17190 targets 0xda172c8 and is always taken.
+  The `bne` branch at 0xda172a0 targets 0xda171b0, is taken when s0(?) != s8(=0x4), and falls through when s0(?) == s8(=0x4).
+  The `beq` branch at 0xda172a8 targets 0xda165bc and is always taken.
+  The `beq` branch at 0xda172fc targets 0xda17cb8, is taken when a7(=0x2901) == t0(=[[a0+28208]+8]), and falls through when a7(=0x2901) != t0(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda17308 targets 0xda17318, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda17310 targets 0xda17324 and is always taken.
+  The `beq` branch at 0xda173c0 targets 0xda1784c, is taken when t1(?) == t2(=0x2), and falls through when t1(?) != t2(=0x2).
+  The `beq` branch at 0xda173d4 targets 0xda179f0, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xda173f4 targets 0xda17a34, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xda17414 targets 0xda17a70, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xda17438 targets 0xda17aac, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xda17494 targets 0xda17cf4, is taken when t3(=0x2901) == t8(=[[a0+28208]+4]), and falls through when t3(=0x2901) != t8(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda174a0 targets 0xda174b0, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda174a8 targets 0xda174bc and is always taken.
+  The `beq` branch at 0xda174f8 targets 0xda17d30, is taken when a0(=0x2901) == a1(=[[a0+28208]+8]), and falls through when a0(=0x2901) != a1(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda17504 targets 0xda17514, is taken when not (f0 < f26 (c.lt.s at 0xda17500)), and falls through when f0 < f26 (c.lt.s at 0xda17500).
+  The `beq` branch at 0xda1750c targets 0xda17520 and is always taken.
+  The `beq` branch at 0xda175a4 targets 0xda17924, is taken when a2(?) == a3(=0x2), and falls through when a2(?) != a3(=0x2).
+  The `beq` branch at 0xda175bc targets 0xda17ae8, is taken when t0(?) == 0, and falls through when t0(?) != 0.
+  The `beq` branch at 0xda175ec targets 0xda17b24, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xda17610 targets 0xda17b64, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xda17630 targets 0xda17ba0, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xda1764c targets 0xda165b8 and is always taken.
+  The `bc1f` branch at 0xda17658 targets 0xda177b4, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda1766c targets 0xda16a3c and is always taken.
+  The `bc1f` branch at 0xda17678 targets 0xda177d4, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda17680 targets 0xda16300 and is always taken.
+  The `beq` branch at 0xda176bc targets 0xda16954 and is always taken.
+  The `beq` branch at 0xda176f8 targets 0xda1697c and is always taken.
+  The `beq` branch at 0xda17734 targets 0xda169a4 and is always taken.
+  The `beq` branch at 0xda17770 targets 0xda165b8 and is always taken.
+  The `bc1t` branch at 0xda17780 targets 0xda16a18, is taken when FP condition code 4 is true, and falls through when FP condition code 4 is false.
+  The `beq` branch at 0xda17794 targets 0xda16a3c and is always taken.
+  The `bc1t` branch at 0xda177a4 targets 0xda162ec, is taken when FP condition code 5 is true, and falls through when FP condition code 5 is false.
+  The `beq` branch at 0xda177ac targets 0xda16300 and is always taken.
+  The `beq` branch at 0xda177b4 targets 0xda17c2c, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xda177cc targets 0xda16a3c and is always taken.
+  The `beq` branch at 0xda177d4 targets 0xda17c54, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xda177dc targets 0xda16300 and is always taken.
+  The `beq` branch at 0xda17810 targets 0xda16884 and is always taken.
+  The `beq` branch at 0xda17844 targets 0xda168dc and is always taken.
+  The `beq` branch at 0xda1791c targets 0xda17458 and is always taken.
+  The `beq` branch at 0xda179e8 targets 0xda165b8 and is always taken.
+  The `beq` branch at 0xda17a2c targets 0xda173f4 and is always taken.
+  The `beq` branch at 0xda17a68 targets 0xda17414 and is always taken.
+  The `beq` branch at 0xda17aa4 targets 0xda17434 and is always taken.
+  The `beq` branch at 0xda17ae0 targets 0xda17458 and is always taken.
+  The `beq` branch at 0xda17b1c targets 0xda175dc and is always taken.
+  The `beq` branch at 0xda17b5c targets 0xda1760c and is always taken.
+  The `beq` branch at 0xda17b98 targets 0xda17630 and is always taken.
+  The `beq` branch at 0xda17bd4 targets 0xda165b8 and is always taken.
+  The `bc1f` branch at 0xda17c44 targets 0xda17d6c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda17c4c targets 0xda16a3c and is always taken.
+  The `bc1f` branch at 0xda17c68 targets 0xda17d80, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda17c70 targets 0xda16300 and is always taken.
+  The `beq` branch at 0xda17cb0 targets 0xda172ec and is always taken.
+  The `beq` branch at 0xda17cec targets 0xda17344 and is always taken.
+  The `beq` branch at 0xda17d28 targets 0xda174e8 and is always taken.
+  The `beq` branch at 0xda17d64 targets 0xda17540 and is always taken.
+  The `bc1f` branch at 0xda17d70 targets 0xda17d94, is taken when not (f20(=[[[a0+28208]+228]+32]) < f0 (c.lt.s at 0xda17d6c)), and falls through when f20(=[[[a0+28208]+228]+32]) < f0 (c.lt.s at 0xda17d6c).
+  The `beq` branch at 0xda17d78 targets 0xda16a3c and is always taken.
+  The `bc1f` branch at 0xda17d84 targets 0xda17da8, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda17d8c targets 0xda16300 and is always taken.
+  The `bc1f` branch at 0xda17d98 targets 0xda17dbc, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda17da0 targets 0xda16a40 and is always taken.
+  The `bc1f` branch at 0xda17dac targets 0xda17dcc, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda17db4 targets 0xda16300 and is always taken.
+  The `beq` branch at 0xda17dc4 targets 0xda16a3c and is always taken.
+  The `beq` branch at 0xda17dd4 targets 0xda16300 and is always taken.
+  The return at 0xda17c24 has v0 = 0x0.
+  The instructions from 0xda162b4 to 0xda162bc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda16744 to 0xda1674c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda16bcc to 0xda16bcc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda16c1c to 0xda16c1c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_F_LML_StippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda17de0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda17de0-0xda19aa8 (7368 bytes).
+  It occupies 7368 bytes.
+  The `lwc1` at 0xda17de0 loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lwc1` at 0xda17de4 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lw` at 0xda17de8 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lwc1` at 0xda17df4 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda17dfc loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda17e08 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda17e10 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda17e14 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd4, including `lwc1` at 0xda17e4c, `lwc1` at 0xda17fc4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda17e58, `lw` at 0xda18224.
+  The `lw` at 0xda17e70 loads 4 bytes from [a0+2484] +0x0.
+  21 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda17ec8, `lw` at 0xda18454, `lw` at 0xda18458.
+  125 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda17fe8, `lwc1` at 0xda17fec, `lwc1` at 0xda18010.
+  13 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda180d8, `swc1` at 0xda180e0, `swc1` at 0xda180e8.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda1814c, `lwc1` at 0xda18188, `lwc1` at 0xda181b0.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda18154, `lwc1` at 0xda18190, `lwc1` at 0xda181b8.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda18158, `lwc1` at 0xda18194, `lwc1` at 0xda181bc.
+  7 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda18228, `lwc1` at 0xda18244, `lwc1` at 0xda18260.
+  The `lwc1` at 0xda1822c loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda18248 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda18264 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1827c loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda18280 loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda18284 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1828c loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda182cc loads 4 bytes from [a0+28208] +0xf0.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0x4, including `lw` at 0xda182dc, `lw` at 0xda190c4.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0xe4, including `lw` at 0xda182e4, `lw` at 0xda190c0.
+  The `lwc1` at 0xda182f0 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda182f8 loads 4 bytes from [[a0+28208]+228] +0x0.
+  2 such `lw` accesses load 4 bytes from [[a0+28208]+228] +0x18, including `lw` at 0xda182fc, `lw` at 0xda18748.
+  The `lw` at 0xda18304 loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lw` at 0xda18308 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  16 such `sw` accesses store 4 bytes to ?, including `sw` at 0xda18398, `sw` at 0xda18784, `sw` at 0xda18a38.
+  The `lw` at 0xda18418 loads 4 bytes from [a0+28208] +0xec.
+  4 such `lw` accesses load 4 bytes from [a0+28208] +0x8, including `lw` at 0xda184d8, `lw` at 0xda1870c, `lw` at 0xda18f5c.
+  The `lwc1` at 0xda18614 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda18620 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1862c loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `lwc1` at 0xda18704 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `jalr` at 0xda17f38 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda17fb4 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18024 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1837c calls floor with a0=[[[a0+28208]+228]+44], a1=0x2901, a2=?, a3=?, a4=[[[a0+28208]+228]], a5=[[[a0+28208]+228]+20].
+  The `jalr` at 0xda184bc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a6=0x2901.
+  The `jalr` at 0xda18510 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18528 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18538 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18690 calls __glFloor [0xd991d40] with a0=[[[a0+28208]+228]+44], a1=0x2901, a2=?, a3=?, a4=[[[a0+28208]+228]], a5=[[[a0+28208]+228]+20].
+  The `jalr` at 0xda18768 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18a20 calls floor with a0=[[[a0+28208]+228]+44], a1=0x2901, a2=?, a3=?, a4=[[[a0+28208]+228]], a5=[[[a0+28208]+228]+20].
+  The `jalr` at 0xda18a70 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18a90 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18adc calls floor with a0=?, a1=table(0x1), a2=?, a3=?.
+  The `jalr` at 0xda18b00 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18b50 calls floor with a0=?, a1=?, a2=?, a3=?, a4=table(0x2).
+  The `jalr` at 0xda18b70 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18bac calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18c00 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18c20 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18c74 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18c94 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18ce4 calls floor with a0=?, a1=?, a2=table(0x2), a3=?.
+  The `jalr` at 0xda18d08 calls floor with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18f3c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda18fa0 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a7=0x2901.
+  The `jalr` at 0xda18fb8 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda18fc8 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1913c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a7=0x2901.
+  The `jalr` at 0xda191a4 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda191c0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda191d0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1949c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a6=0x2901.
+  The `jalr` at 0xda194cc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda198fc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda19934 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a7=0x2901.
+  The `jalr` at 0xda19974 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a7=0x2901.
+  The `jalr` at 0xda199b0 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xda17e6c targets 0xda19a10, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xda17e8c targets 0xda17ea8 and is always taken.
+  The `beq` branch at 0xda17ea4 targets 0xda19a10, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `bltz` branch at 0xda17ee0 targets 0xda17ea0, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda17ee8 targets 0xda182b4 and is always taken.
+  The `beq` branch at 0xda17f10 targets 0xda19430, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bc1f` branch at 0xda17f20 targets 0xda18d68, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `bc1f` branch at 0xda17f5c targets 0xda17f68, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `bc1f` branch at 0xda17f78 targets 0xda17f8c, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `bc1f` branch at 0xda17f9c targets 0xda17fac, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `bne` branch at 0xda180f0 targets 0xda180a8, is taken when s0(?) != a4(=0x4), and falls through when s0(?) == a4(=0x4).
+  The `beq` branch at 0xda180f8 targets 0xda188cc, is taken when s4(?) == 0, and falls through when s4(?) != 0.
+  The `beq` branch at 0xda18104 targets 0xda18e10, is taken when s4(?) == v1(=0x2), and falls through when s4(?) != v1(=0x2).
+  The `beq` branch at 0xda18144 targets 0xda18788, is taken when (s2(?) & v1(=0x8)) == 0, and falls through when (s2(?) & v1(=0x8)) != 0.
+  The `beq` branch at 0xda18180 targets 0xda187e0, is taken when (s2(?) & a1(?)) == 0, and falls through when (s2(?) & a1(?)) != 0.
+  The `beq` branch at 0xda181a8 targets 0xda18830, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xda181d4 targets 0xda18880, is taken when (s2(?) & t1(?)) == 0, and falls through when (s2(?) & t1(?)) != 0.
+  The `bne` branch at 0xda181f8 targets 0xda18128, is taken when s0(?) != t0(=0x4), and falls through when s0(?) == t0(=0x4).
+  The `beq` branch at 0xda18204 targets 0xda189f0, is taken when s8(=[[a0+2484]]) == t2(=0x2100), and falls through when s8(=[[a0+2484]]) != t2(=0x2100).
+  The `beq` branch at 0xda1820c targets 0xda18614, is taken when s8(=[[a0+2484]]) == t8(=0x8062), and falls through when s8(=[[a0+2484]]) != t8(=0x8062).
+  The `beq` branch at 0xda18214 targets 0xda18614, is taken when s8(=[[a0+2484]]) == t9(=0x1e01), and falls through when s8(=[[a0+2484]]) != t9(=0x1e01).
+  The `beq` branch at 0xda1821c targets 0xda18614, is taken when s8(=[[a0+2484]]) == ra(=0x2101), and falls through when s8(=[[a0+2484]]) != ra(=0x2101).
+  The `beq` branch at 0xda182ac targets 0xda17ea0, is taken when v0(?) == t3(=-0x1), and falls through when v0(?) != t3(=-0x1).
+  The `beq` branch at 0xda182bc targets 0xda1827c, is taken when (v1(?) & s6(?)) == 0, and falls through when (v1(?) & s6(?)) != 0.
+  The `bc1f` branch at 0xda182e8 targets 0xda183a0, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bne` branch at 0xda18318 targets 0xda1863c, is taken when a1(=0x2901) != a3(=[[a0+28208]+4]), and falls through when a1(=0x2901) == a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda18358 targets 0xda18a18, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda18394 targets 0xda18a3c and is always taken.
+  The `bc1t` branch at 0xda183a4 targets 0xda18408, is taken when FP condition code 7 is true, and falls through when FP condition code 7 is false.
+  The `beq` branch at 0xda183bc targets 0xda183e0, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda183d0 targets 0xda183e0, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xda183d8 targets 0xda183c8, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda18400 targets 0xda1840c and is always taken.
+  The `beq` branch at 0xda18430 targets 0xda18d9c, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1847c targets 0xda1948c, is taken when a6(=0x2901) == a3(=[[a0+28208]+4]), and falls through when a6(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda18488 targets 0xda184a0, is taken when not (f0 < f26 (c.lt.s at 0xda18484)), and falls through when f0 < f26 (c.lt.s at 0xda18484).
+  The `beq` branch at 0xda18498 targets 0xda184b4 and is always taken.
+  The `beq` branch at 0xda184e0 targets 0xda194c0, is taken when at(=0x2901) == v0(=[[a0+28208]+8]), and falls through when at(=0x2901) != v0(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda184ec targets 0xda184fc, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda184f4 targets 0xda18508 and is always taken.
+  The `beq` branch at 0xda1857c targets 0xda19314, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda185a4 targets 0xda19350, is taken when a2(?) == 0, and falls through when a2(?) != 0.
+  The `beq` branch at 0xda185cc targets 0xda1938c, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xda185f0 targets 0xda193c8, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xda1860c targets 0xda18200 and is always taken.
+  The `beq` branch at 0xda18634 targets 0xda1827c and is always taken.
+  The `beq` branch at 0xda18658 targets 0xda19404, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bc1f` branch at 0xda18668 targets 0xda18d34, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `bc1f` branch at 0xda186b0 targets 0xda186bc, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `bc1f` branch at 0xda186cc targets 0xda186e0, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `bc1f` branch at 0xda186f0 targets 0xda18700, is taken when not (f20 < f14 (c.lt.s at 0xda186ec)), and falls through when f20 < f14 (c.lt.s at 0xda186ec).
+  The `bne` branch at 0xda18718 targets 0xda17ef0, is taken when v0(=0x2901) != t8(=[[a0+28208]+8]), and falls through when v0(=0x2901) == t8(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1873c targets 0xda18ba0, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda18780 targets 0xda18bc8 and is always taken.
+  The `bne` branch at 0xda18788 targets 0xda1814c, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda187cc targets 0xda18168 and is always taken.
+  The `bne` branch at 0xda187e0 targets 0xda18188, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda18824 targets 0xda181a4 and is always taken.
+  The `bne` branch at 0xda18830 targets 0xda181b0, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda18874 targets 0xda181cc and is always taken.
+  The `bne` branch at 0xda18880 targets 0xda181dc, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda188c4 targets 0xda181f8 and is always taken.
+  The `bne` branch at 0xda188cc targets 0xda18104, is taken when s2(?) != 0, and falls through when s2(?) == 0.
+  The `bne` branch at 0xda188d4 targets 0xda18104, is taken when a6(?) != 0, and falls through when a6(?) == 0.
+  The `bne` branch at 0xda189d0 targets 0xda18940, is taken when a3(?) != t1(=0x10), and falls through when a3(?) == t1(=0x10).
+  The `bne` branch at 0xda189dc targets 0xda18208, is taken when s8(=[[a0+2484]]) != ra(=0x2100), and falls through when s8(=[[a0+2484]]) == ra(=0x2100).
+  The `beq` branch at 0xda18a10 targets 0xda1827c and is always taken.
+  The `bc1f` branch at 0xda18a50 targets 0xda18a90, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda18a88 targets 0xda18aac and is always taken.
+  The `bc1f` branch at 0xda18ac0 targets 0xda18afc, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda18af4 targets 0xda18b1c and is always taken.
+  The `bc1f` branch at 0xda18b30 targets 0xda18b70, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda18b68 targets 0xda18b8c and is always taken.
+  The `beq` branch at 0xda18b98 targets 0xda18704 and is always taken.
+  The `bc1f` branch at 0xda18bdc targets 0xda18c20, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda18c18 targets 0xda18c3c and is always taken.
+  The `bc1f` branch at 0xda18c50 targets 0xda18c94, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda18c8c targets 0xda18cb0 and is always taken.
+  The `bc1f` branch at 0xda18cc4 targets 0xda18d04, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda18cfc targets 0xda18d24 and is always taken.
+  The `beq` branch at 0xda18d2c targets 0xda17fac and is always taken.
+  The `bc1f` branch at 0xda18d40 targets 0xda192d4, is taken when not (f10 < f15 (c.lt.d at 0xda18d3c)), and falls through when f10 < f15 (c.lt.d at 0xda18d3c).
+  The `beq` branch at 0xda18d60 targets 0xda1868c and is always taken.
+  The `bc1f` branch at 0xda18d80 targets 0xda192fc, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda18d94 targets 0xda17f34 and is always taken.
+  The `beq` branch at 0xda18dec targets 0xda198ec, is taken when t1(=0x2901) == a3(=[[a0+28208]+4]), and falls through when t1(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda18df8 targets 0xda18f24, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda18e08 targets 0xda18f34 and is always taken.
+  The `bne` branch at 0xda18f14 targets 0xda18e24, is taken when s0(?) != t0(=0x4), and falls through when s0(?) == t0(=0x4).
+  The `beq` branch at 0xda18f1c targets 0xda18204 and is always taken.
+  The `beq` branch at 0xda18f6c targets 0xda19924, is taken when a7(=0x2901) == t0(=[[a0+28208]+8]), and falls through when a7(=0x2901) != t0(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda18f78 targets 0xda18f88, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda18f80 targets 0xda18f94 and is always taken.
+  The `beq` branch at 0xda19024 targets 0xda194ec, is taken when t3(?) == t8(=0x2), and falls through when t3(?) != t8(=0x2).
+  The `beq` branch at 0xda1902c targets 0xda19694, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xda19050 targets 0xda196d8, is taken when a7(?) == 0, and falls through when a7(?) != 0.
+  The `beq` branch at 0xda1907c targets 0xda19714, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xda190a0 targets 0xda19754, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xda19104 targets 0xda19964, is taken when a7(=0x2901) == t0(=[[a0+28208]+4]), and falls through when a7(=0x2901) != t0(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda19110 targets 0xda19120, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda19118 targets 0xda1912c and is always taken.
+  The `beq` branch at 0xda1916c targets 0xda1999c, is taken when at(=0x2901) == v0(=[[a0+28208]+8]), and falls through when at(=0x2901) != v0(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda19178 targets 0xda19188, is taken when not (f0 < f26 (c.lt.s at 0xda19174)), and falls through when f0 < f26 (c.lt.s at 0xda19174).
+  The `beq` branch at 0xda19180 targets 0xda19194 and is always taken.
+  The `beq` branch at 0xda1923c targets 0xda195c4, is taken when a1(?) == a2(=0x2), and falls through when a1(?) != a2(=0x2).
+  The `beq` branch at 0xda19244 targets 0xda19794, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda19264 targets 0xda197d4, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xda1928c targets 0xda19810, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `beq` branch at 0xda192b0 targets 0xda19850, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xda192cc targets 0xda18200 and is always taken.
+  The `bc1f` branch at 0xda192d8 targets 0xda1944c, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda192f4 targets 0xda1868c and is always taken.
+  The `bc1f` branch at 0xda19300 targets 0xda19474, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda1930c targets 0xda17f34 and is always taken.
+  The `beq` branch at 0xda19348 targets 0xda1859c and is always taken.
+  The `beq` branch at 0xda19384 targets 0xda185c4 and is always taken.
+  The `beq` branch at 0xda193c0 targets 0xda185ec and is always taken.
+  The `beq` branch at 0xda193fc targets 0xda18200 and is always taken.
+  The `bc1t` branch at 0xda1940c targets 0xda18660, is taken when FP condition code 4 is true, and falls through when FP condition code 4 is false.
+  The `beq` branch at 0xda19428 targets 0xda1868c and is always taken.
+  The `bc1t` branch at 0xda19438 targets 0xda17f18, is taken when FP condition code 5 is true, and falls through when FP condition code 5 is false.
+  The `beq` branch at 0xda19444 targets 0xda17f34 and is always taken.
+  The `beq` branch at 0xda1944c targets 0xda19890, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1946c targets 0xda1868c and is always taken.
+  The `beq` branch at 0xda19474 targets 0xda198c0, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `beq` branch at 0xda19484 targets 0xda17f34 and is always taken.
+  The `beq` branch at 0xda194b8 targets 0xda184d0 and is always taken.
+  The `beq` branch at 0xda194e4 targets 0xda18524 and is always taken.
+  The `beq` branch at 0xda195bc targets 0xda190c0 and is always taken.
+  The `beq` branch at 0xda1968c targets 0xda18200 and is always taken.
+  The `beq` branch at 0xda196d0 targets 0xda19050 and is always taken.
+  The `beq` branch at 0xda1970c targets 0xda19070 and is always taken.
+  The `beq` branch at 0xda1974c targets 0xda1909c and is always taken.
+  The `beq` branch at 0xda1978c targets 0xda190c0 and is always taken.
+  The `beq` branch at 0xda197cc targets 0xda19264 and is always taken.
+  The `beq` branch at 0xda19808 targets 0xda19284 and is always taken.
+  The `beq` branch at 0xda19848 targets 0xda192ac and is always taken.
+  The `beq` branch at 0xda19888 targets 0xda18200 and is always taken.
+  The `bc1f` branch at 0xda198a8 targets 0xda199e4, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda198b8 targets 0xda1868c and is always taken.
+  The `bc1f` branch at 0xda198dc targets 0xda199fc, is taken when FP condition code 7 is false, and falls through when FP condition code 7 is true.
+  The `beq` branch at 0xda198e4 targets 0xda17f34 and is always taken.
+  The `beq` branch at 0xda1991c targets 0xda18f54 and is always taken.
+  The `beq` branch at 0xda1995c targets 0xda18fb4 and is always taken.
+  The `beq` branch at 0xda19994 targets 0xda19154 and is always taken.
+  The `beq` branch at 0xda199dc targets 0xda191bc and is always taken.
+  The `bc1f` branch at 0xda199ec targets 0xda19a60, is taken when not (f20(=[[[a0+28208]+228]+32]) < f7 (c.lt.s at 0xda199e4)), and falls through when f20(=[[[a0+28208]+228]+32]) < f7 (c.lt.s at 0xda199e4).
+  The `beq` branch at 0xda199f4 targets 0xda1868c and is always taken.
+  The `bc1f` branch at 0xda19a00 targets 0xda19a74, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda19a08 targets 0xda17f34 and is always taken.
+  The `bc1f` branch at 0xda19a64 targets 0xda19a88, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda19a6c targets 0xda18690 and is always taken.
+  The `bc1f` branch at 0xda19a78 targets 0xda19a98, is taken when FP condition code 3 is false, and falls through when FP condition code 3 is true.
+  The `beq` branch at 0xda19a80 targets 0xda17f34 and is always taken.
+  The `beq` branch at 0xda19a90 targets 0xda1868c and is always taken.
+  The `beq` branch at 0xda19aa0 targets 0xda17f34 and is always taken.
+  The return at 0xda19a58 has v0 = 0x0.
+  The instructions from 0xda17e94 to 0xda17e9c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda1839c to 0xda1839c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda187d4 to 0xda187dc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda1882c to 0xda1882c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda1887c to 0xda1887c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_L_NML_Span` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda19ab0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda19ab0-0xda1a4b8 (2568 bytes).
+  It occupies 2568 bytes.
+  The `lwc1` at 0xda19ab8 loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lwc1` at 0xda19ac0 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda19ac8 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda19ad0 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda19ad8 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda19ae0 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda19b08 loads 4 bytes from a0 (arg0 at entry) +0xdd4.
+  The `lw` at 0xda19b10 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda19b14, `lw` at 0xda19cb4.
+  The `lw` at 0xda19b38 loads 4 bytes from [a0+2484] +0x0.
+  6 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda19ba4, `lwc1` at 0xda19cb8, `lwc1` at 0xda19cd4.
+  6 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda19c08, `lwc1` at 0xda19c34, `lwc1` at 0xda19c58.
+  6 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda19c0c, `lwc1` at 0xda19c38, `lwc1` at 0xda19c5c.
+  6 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda19c10, `lwc1` at 0xda19c3c, `lwc1` at 0xda19c60.
+  The `lwc1` at 0xda19cbc loads 4 bytes from [a0+2484] +0x4.
+  43 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda19cc0, `lwc1` at 0xda19cdc, `lwc1` at 0xda19cf8.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda19cd0, `swc1` at 0xda19cec, `swc1` at 0xda19d08.
+  The `lwc1` at 0xda19cd8 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda19cf4 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda19d0c loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda19d10 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda19d14 loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda19d18 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda19d4c loads 4 bytes from [a0+28208] +0xf0.
+  The `lw` at 0xda19d58 loads 4 bytes from [a0+28208] +0x4.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0xe4, including `lw` at 0xda19d5c, `lw` at 0xda1a2fc.
+  The `lw` at 0xda19d70 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda19d74 loads 4 bytes from [[a0+28208]+228] +0x0.
+  The `lw` at 0xda19d80 loads 4 bytes from [[a0+28208]+228] +0x18.
+  The `lwc1` at 0xda19d84 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda19d88 loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lw` at 0xda19e20 loads 4 bytes from [a0+28208] +0xec.
+  16 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda19e6c, `lw` at 0xda19e94, `lw` at 0xda19ec0.
+  3 such `lw` accesses load 4 bytes from [a0+28208] +0x8, including `lw` at 0xda19e90, `lw` at 0xda19f28, `lw` at 0xda1a100.
+  The `lwc1` at 0xda19f24 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `lwc1` at 0xda19f4c loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda19f58 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda19f64 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda19b74 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+8].
+  The `jalr` at 0xda19b8c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda19b9c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda19f10 calls __glFloor [0xd991d40] with a0=[[a0+28208]+4], a1=?, a2=0x0, a3=?, a5=[[[a0+28208]+228]+20]-1, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1a270 calls __glFloor [0xd991d40] with a0=[[a0+28208]+4], a1=?, a2=0x0, a3=?, a5=[[[a0+28208]+228]+20]-1, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1a2a8 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+8].
+  The `jalr` at 0xda1a388 calls __glFrac [0xd991d30] with a0=[[a0+28208]+4], a1=?, a2=[[a0+28208]+236], a3=?, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1a3b8 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1a444 calls __glFrac [0xd991d30] with a0=[[a0+28208]+4], a1=?, a2=[[a0+28208]+236], a3=?, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1a474 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a6=-0x1, a7=0x2100.
+  The `bltz` branch at 0xda19b34 targets 0xda1a3f0, is taken when s6(=[a0+30248]-1) < 0 (signed), and falls through when s6(=[a0+30248]-1) >= 0 (signed).
+  The `beq` branch at 0xda19b54 targets 0xda1a4a4 and is always taken.
+  The `beq` branch at 0xda19bf8 targets 0xda19f74, is taken when v1(=one of 0x0, 0x1, 0x2) == a5(=0x2), and falls through when v1(=one of 0x0, 0x1, 0x2) != a5(=0x2).
+  The `beq` branch at 0xda19c00 targets 0xda1a168, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda19c2c targets 0xda1a1a4, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda19c50 targets 0xda1a1e0, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda19c74 targets 0xda1a220, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda19c94 targets 0xda1a040, is taken when s2(=[[a0+2484]]) == a7(=0x2100), and falls through when s2(=[[a0+2484]]) != a7(=0x2100).
+  The `beq` branch at 0xda19c9c targets 0xda19f4c, is taken when s2(=[[a0+2484]]) == s8(=0x8062), and falls through when s2(=[[a0+2484]]) != s8(=0x8062).
+  The `beq` branch at 0xda19ca4 targets 0xda19f4c, is taken when s2(=[[a0+2484]]) == t0(=0x1e01), and falls through when s2(=[[a0+2484]]) != t0(=0x1e01).
+  The `beq` branch at 0xda19cac targets 0xda19f4c, is taken when s2(=[[a0+2484]]) == t1(=0x2101), and falls through when s2(=[[a0+2484]]) != t1(=0x2101).
+  The `beq` branch at 0xda19d3c targets 0xda1a3f0, is taken when s6(?) == a6(=-0x1), and falls through when s6(?) != a6(=-0x1).
+  The `bc1f` branch at 0xda19d68 targets 0xda19db8, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda19d9c targets 0xda1a264, is taken when s7(=0x2901) == a0(=[[a0+28208]+4]), and falls through when s7(=0x2901) != a0(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda19da8 targets 0xda19ef8, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda19db0 targets 0xda19f04 and is always taken.
+  The `bc1t` branch at 0xda19dbc targets 0xda19e1c, is taken when FP condition code 3 is true, and falls through when FP condition code 3 is false.
+  The `beq` branch at 0xda19dd0 targets 0xda19df4, is taken when t9(?) == 0, and falls through when t9(?) != 0.
+  The `beq` branch at 0xda19de4 targets 0xda19df4, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xda19dec targets 0xda19ddc, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xda19e14 targets 0xda19e20 and is always taken.
+  The `beq` branch at 0xda19e5c targets 0xda1a0b0, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xda19e64 targets 0xda1a384, is taken when s7(=0x2901) == a0(=[[a0+28208]+4]), and falls through when s7(=0x2901) != a0(=[[a0+28208]+4]).
+  The `bltz` branch at 0xda19e84 targets 0xda1a25c, is taken when a0(?) < 0 (signed), and falls through when a0(?) >= 0 (signed).
+  The `beq` branch at 0xda19e9c targets 0xda1a3b4, is taken when s7(=0x2901) == ra(=[[a0+28208]+8]), and falls through when s7(=0x2901) != ra(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda19eb4 targets 0xda1a068, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda19ee0 targets 0xda1a080, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda19ef0 targets 0xda19c94 and is always taken.
+  The `beq` branch at 0xda19f30 targets 0xda1a298, is taken when s7(=0x2901) == a3(=[[a0+28208]+8]), and falls through when s7(=0x2901) != a3(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda19f3c targets 0xda19b60, is taken when FP condition code 5 is false, and falls through when FP condition code 5 is true.
+  The `beq` branch at 0xda19f44 targets 0xda19b68 and is always taken.
+  The `beq` branch at 0xda19f6c targets 0xda19d0c and is always taken.
+  The `bne` branch at 0xda1a038 targets 0xda19c9c, is taken when s2(=[[a0+2484]]) != a7(=0x2100), and falls through when s2(=[[a0+2484]]) == a7(=0x2100).
+  The `beq` branch at 0xda1a060 targets 0xda19d0c and is always taken.
+  The `bne` branch at 0xda1a078 targets 0xda19ee8, is taken when (s5(?) & t9(?)) != 0, and falls through when (s5(?) & t9(?)) == 0.
+  The `beq` branch at 0xda1a0a8 targets 0xda19c94 and is always taken.
+  The `beq` branch at 0xda1a0d4 targets 0xda1a440, is taken when s7(=0x2901) == a0(=[[a0+28208]+4]), and falls through when s7(=0x2901) != a0(=[[a0+28208]+4]).
+  The `bltz` branch at 0xda1a0f4 targets 0xda1a3e8, is taken when a0(?) < 0 (signed), and falls through when a0(?) >= 0 (signed).
+  The `beq` branch at 0xda1a10c targets 0xda1a470, is taken when s7(=0x2901) == ra(=[[a0+28208]+8]), and falls through when s7(=0x2901) != ra(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1a124 targets 0xda1a2dc, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda1a150 targets 0xda1a2f4, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda1a160 targets 0xda19c94 and is always taken.
+  The `beq` branch at 0xda1a19c targets 0xda19c20 and is always taken.
+  The `beq` branch at 0xda1a1d8 targets 0xda19c4c and is always taken.
+  The `beq` branch at 0xda1a218 targets 0xda19c70 and is always taken.
+  The `beq` branch at 0xda1a254 targets 0xda19c94 and is always taken.
+  The `beq` branch at 0xda1a25c targets 0xda19e90 and is always taken.
+  The `beq` branch at 0xda1a290 targets 0xda19f24 and is always taken.
+  The `beq` branch at 0xda1a2d4 targets 0xda19b88 and is always taken.
+  The `bne` branch at 0xda1a2ec targets 0xda1a158, is taken when (s5(?) & a0(?)) != 0, and falls through when (s5(?) & a0(?)) == 0.
+  The `beq` branch at 0xda1a37c targets 0xda19c94 and is always taken.
+  The `beq` branch at 0xda1a3ac targets 0xda19e90 and is always taken.
+  The `beq` branch at 0xda1a3e0 targets 0xda19ec0 and is always taken.
+  The `beq` branch at 0xda1a3e8 targets 0xda1a100 and is always taken.
+  The `beq` branch at 0xda1a468 targets 0xda1a100 and is always taken.
+  The `beq` branch at 0xda1a49c targets 0xda1a130 and is always taken.
+  The `beq` branch at 0xda1a4b0 targets 0xda19d48 and is always taken.
+  The return at 0xda1a438 has v0 = 0x0.
+  The instructions from 0xda19b5c to 0xda19b5c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_L_NML_StippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1a4c0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1a4c0-0xda1af3c (2684 bytes).
+  It occupies 2684 bytes.
+  The `lw` at 0xda1a4c0 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lwc1` at 0xda1a4cc loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lwc1` at 0xda1a4d4 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1a4dc loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1a4e4 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda1a4f0 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1a4f8 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1a4fc loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lwc1` at 0xda1a52c loads 4 bytes from a0 (arg0 at entry) +0xdd4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1a538, `lw` at 0xda1a6c4.
+  The `lw` at 0xda1a550 loads 4 bytes from [a0+2484] +0x0.
+  17 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda1a5ac, `lw` at 0xda1a61c, `lw` at 0xda1a644.
+  The `lw` at 0xda1a5d0 loads 4 bytes from [a0+28208] +0xec.
+  43 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1a618, `lwc1` at 0xda1a648, `lwc1` at 0xda1a6d0.
+  3 such `lw` accesses load 4 bytes from [a0+28208] +0x8, including `lw` at 0xda1a640, `lw` at 0xda1a86c, `lw` at 0xda1ab78.
+  6 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda1a698, `lwc1` at 0xda1a944, `lwc1` at 0xda1a970.
+  6 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda1a69c, `lwc1` at 0xda1a948, `lwc1` at 0xda1a974.
+  6 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda1a6a0, `lwc1` at 0xda1a94c, `lwc1` at 0xda1a978.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1a6c8, `lwc1` at 0xda1a6e4, `lwc1` at 0xda1a700.
+  The `lwc1` at 0xda1a6cc loads 4 bytes from [a0+2484] +0x4.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1a6e0, `swc1` at 0xda1a6fc, `swc1` at 0xda1a718.
+  The `lwc1` at 0xda1a6e8 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1a704 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1a71c loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda1a720 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1a724 loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1a728 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda1a768 loads 4 bytes from [a0+28208] +0xf0.
+  The `lw` at 0xda1a774 loads 4 bytes from [a0+28208] +0x4.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0xe4, including `lw` at 0xda1a77c, `lw` at 0xda1ad6c.
+  The `lw` at 0xda1a788 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda1a78c loads 4 bytes from [[a0+28208]+228] +0x0.
+  The `lw` at 0xda1a794 loads 4 bytes from [[a0+28208]+228] +0x18.
+  The `lwc1` at 0xda1a798 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda1a79c loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lwc1` at 0xda1a868 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `lwc1` at 0xda1a9cc loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1a9d8 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1a9e4 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1a854 calls __glFloor [0xd991d40] with a0=[[a0+28208]+4], a1=?, a2=?, a3=?, a4=0x8062, a5=-0x1.
+  The `jalr` at 0xda1a8ac calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3540].
+  The `jalr` at 0xda1a8c0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1a8d0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1acdc calls __glFloor [0xd991d40] with a0=[[a0+28208]+4], a1=?, a2=?, a3=?, a4=0x8062, a5=-0x1.
+  The `jalr` at 0xda1ad1c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1adf8 calls __glFrac [0xd991d30] with a0=[[a0+28208]+4], a1=?, a2=[[a0+28208]+236], a3=?, a4=0x8062, a5=-0x1.
+  The `jalr` at 0xda1ae2c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a4=0x8062, a5=-0x1.
+  The `jalr` at 0xda1ae6c calls __glFrac [0xd991d30] with a0=[[a0+28208]+4], a1=?, a2=[[a0+28208]+236], a3=?, a4=0x8062, a5=-0x1.
+  The `jalr` at 0xda1aea0 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a4=0x8062, a5=-0x1.
+  The `beq` branch at 0xda1a54c targets 0xda1aed4, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xda1a56c targets 0xda1a588 and is always taken.
+  The `beq` branch at 0xda1a584 targets 0xda1aed4, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bltz` branch at 0xda1a5bc targets 0xda1a580, is taken when s7(?) < 0 (signed), and falls through when s7(?) >= 0 (signed).
+  The `beq` branch at 0xda1a5c4 targets 0xda1af30 and is always taken.
+  The `beq` branch at 0xda1a60c targets 0xda1ab28, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xda1a614 targets 0xda1adf4, is taken when s8(=0x2901) == a0(=[[a0+28208]+4]), and falls through when s8(=0x2901) != a0(=[[a0+28208]+4]).
+  The `bltz` branch at 0xda1a634 targets 0xda1acc8, is taken when a0(?) < 0 (signed), and falls through when a0(?) >= 0 (signed).
+  The `beq` branch at 0xda1a64c targets 0xda1ae28, is taken when s8(=0x2901) == ra(=[[a0+28208]+8]), and falls through when s8(=0x2901) != ra(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1a664 targets 0xda1aae0, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda1a690 targets 0xda1aaf8, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda1a6a4 targets 0xda1aab8, is taken when s4(=[[a0+2484]]) == t0(=0x2100), and falls through when s4(=[[a0+2484]]) != t0(=0x2100).
+  The `beq` branch at 0xda1a6ac targets 0xda1a9cc, is taken when s4(=[[a0+2484]]) == a4(=0x8062), and falls through when s4(=[[a0+2484]]) != a4(=0x8062).
+  The `beq` branch at 0xda1a6b4 targets 0xda1a9cc, is taken when s4(=[[a0+2484]]) == t1(=0x1e01), and falls through when s4(=[[a0+2484]]) != t1(=0x1e01).
+  The `beq` branch at 0xda1a6bc targets 0xda1a9cc, is taken when s4(=[[a0+2484]]) == t2(=0x2101), and falls through when s4(=[[a0+2484]]) != t2(=0x2101).
+  The `beq` branch at 0xda1a748 targets 0xda1a580, is taken when s7(?) == a5(=-0x1), and falls through when s7(?) != a5(=-0x1).
+  The `beq` branch at 0xda1a758 targets 0xda1a71c, is taken when (a3(?) & s1(?)) == 0, and falls through when (a3(?) & s1(?)) != 0.
+  The `bc1f` branch at 0xda1a780 targets 0xda1a7cc, is taken when not (f5 <= f1(=[[a0+28208]+240]) (c.le.s at 0xda1a770)), and falls through when f5 <= f1(=[[a0+28208]+240]) (c.le.s at 0xda1a770).
+  The `beq` branch at 0xda1a7b0 targets 0xda1acd0, is taken when s8(=0x2901) == a0(=[[a0+28208]+4]), and falls through when s8(=0x2901) != a0(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1a7bc targets 0xda1a83c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda1a7c4 targets 0xda1a848 and is always taken.
+  The `bc1t` branch at 0xda1a7d4 targets 0xda1a5d0, is taken when FP condition code 2 is true, and falls through when FP condition code 2 is false.
+  The `beq` branch at 0xda1a7f0 targets 0xda1a814, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xda1a804 targets 0xda1a814, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xda1a80c targets 0xda1a7fc, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xda1a834 targets 0xda1a5d0 and is always taken.
+  The `beq` branch at 0xda1a874 targets 0xda1ad00, is taken when s8(=0x2901) == v1(=[[a0+28208]+8]), and falls through when s8(=0x2901) != v1(=[[a0+28208]+8]).
+  The `bc1t` branch at 0xda1a880 targets 0xda1a894, is taken when FP condition code 4 is true, and falls through when FP condition code 4 is false.
+  The `beq` branch at 0xda1a924 targets 0xda1a9f4, is taken when a0(=one of 0x0, 0x1, 0x2) == a7(=0x2), and falls through when a0(=one of 0x0, 0x1, 0x2) != a7(=0x2).
+  The `beq` branch at 0xda1a93c targets 0xda1abe0, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1a968 targets 0xda1ac18, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1a988 targets 0xda1ac54, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1a9a8 targets 0xda1ac90, is taken when a6(?) == 0, and falls through when a6(?) != 0.
+  The `beq` branch at 0xda1a9c4 targets 0xda1a6a4 and is always taken.
+  The `beq` branch at 0xda1a9ec targets 0xda1a71c and is always taken.
+  The `bne` branch at 0xda1aab0 targets 0xda1a6ac, is taken when s4(=[[a0+2484]]) != t0(=0x2100), and falls through when s4(=[[a0+2484]]) == t0(=0x2100).
+  The `beq` branch at 0xda1aad8 targets 0xda1a71c and is always taken.
+  The `bne` branch at 0xda1aaf0 targets 0xda1a698, is taken when (s6(?) & a1(?)) != 0, and falls through when (s6(?) & a1(?)) == 0.
+  The `beq` branch at 0xda1ab20 targets 0xda1a6a4 and is always taken.
+  The `beq` branch at 0xda1ab4c targets 0xda1ae68, is taken when s8(=0x2901) == a0(=[[a0+28208]+4]), and falls through when s8(=0x2901) != a0(=[[a0+28208]+4]).
+  The `bltz` branch at 0xda1ab6c targets 0xda1ae60, is taken when a0(?) < 0 (signed), and falls through when a0(?) >= 0 (signed).
+  The `beq` branch at 0xda1ab84 targets 0xda1ae9c, is taken when s8(=0x2901) == ra(=[[a0+28208]+8]), and falls through when s8(=0x2901) != ra(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1ab9c targets 0xda1ad4c, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda1abc8 targets 0xda1ad64, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda1abd8 targets 0xda1a6a4 and is always taken.
+  The `beq` branch at 0xda1ac10 targets 0xda1a95c and is always taken.
+  The `beq` branch at 0xda1ac4c targets 0xda1a988 and is always taken.
+  The `beq` branch at 0xda1ac88 targets 0xda1a9a8 and is always taken.
+  The `beq` branch at 0xda1acc0 targets 0xda1a6a4 and is always taken.
+  The `beq` branch at 0xda1acc8 targets 0xda1a640 and is always taken.
+  The `beq` branch at 0xda1acf8 targets 0xda1a868 and is always taken.
+  The `beq` branch at 0xda1ad44 targets 0xda1a8bc and is always taken.
+  The `bne` branch at 0xda1ad5c targets 0xda1abd0, is taken when (s6(?) & ra(?)) != 0, and falls through when (s6(?) & ra(?)) == 0.
+  The `beq` branch at 0xda1adec targets 0xda1a6a4 and is always taken.
+  The `beq` branch at 0xda1ae20 targets 0xda1a640 and is always taken.
+  The `beq` branch at 0xda1ae58 targets 0xda1a670 and is always taken.
+  The `beq` branch at 0xda1ae60 targets 0xda1ab78 and is always taken.
+  The `beq` branch at 0xda1ae94 targets 0xda1ab78 and is always taken.
+  The `beq` branch at 0xda1aecc targets 0xda1aba8 and is always taken.
+  The `beq` branch at 0xda1af34 targets 0xda1a754 and is always taken.
+  The return at 0xda1af1c has v0 = 0x0.
+  The instructions from 0xda1a574 to 0xda1a57c are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda1a5cc to 0xda1a5cc are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0xda1af24 to 0xda1af2c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_L_LML_Span` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1af40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1af40-0xda1c128 (4584 bytes).
+  It occupies 4584 bytes.
+  The `lwc1` at 0xda1af40 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1af44 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1af48 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lwc1` at 0xda1af54 loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lw` at 0xda1af5c loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1af64 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1af9c loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lwc1` at 0xda1afa0 loads 4 bytes from a0 (arg0 at entry) +0xdd4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1afb4, `lw` at 0xda1b128.
+  The `lw` at 0xda1afcc loads 4 bytes from [a0+2484] +0x0.
+  7 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1b020, `lwc1` at 0xda1b144, `lwc1` at 0xda1b160.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda1b078, `lwc1` at 0xda1b0a0, `lwc1` at 0xda1b0c8.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda1b07c, `lwc1` at 0xda1b0a4, `lwc1` at 0xda1b0cc.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda1b080, `lwc1` at 0xda1b0a8, `lwc1` at 0xda1b0d0.
+  The `lwc1` at 0xda1b12c loads 4 bytes from [a0+2484] +0x4.
+  96 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1b130, `lwc1` at 0xda1b14c, `lwc1` at 0xda1b168.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1b140, `swc1` at 0xda1b15c, `swc1` at 0xda1b178.
+  The `lwc1` at 0xda1b148 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1b164 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1b17c loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1b180 loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda1b184 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1b18c loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda1b1bc loads 4 bytes from [a0+28208] +0xf0.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0x4, including `lw` at 0xda1b1c8, `lw` at 0xda1b774.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0xe4, including `lw` at 0xda1b1d0, `lw` at 0xda1b814.
+  The `lw` at 0xda1b1dc loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda1b1e0 loads 4 bytes from [[a0+28208]+228] +0x0.
+  The `lw` at 0xda1b1e8 loads 4 bytes from [[a0+28208]+228] +0x18.
+  The `lwc1` at 0xda1b1ec loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda1b1f4 loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lw` at 0xda1b2a8 loads 4 bytes from [a0+28208] +0xec.
+  12 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda1b2e0, `lw` at 0xda1b2e4, `lw` at 0xda1b2ec.
+  The `lwc1` at 0xda1b368 loads 4 bytes from [[a0+28208]+228] +0x24.
+  4 such `lw` accesses load 4 bytes from [a0+28208] +0x8, including `lw` at 0xda1b36c, `lw` at 0xda1b3c4, `lw` at 0xda1b6c0.
+  The `lwc1` at 0xda1b4f8 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1b504 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1b510 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1aff4 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b008 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b018 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b354 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda1b3b0 calls __glFloor [0xd991d40] with a0=[[a0+28208]+236], a1=?, a2=?, a3=[[a0+28208]+4], a5=0x2901; fp f14=[a0+3540].
+  The `jalr` at 0xda1b400 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?; fp f16=[a0+3540].
+  The `jalr` at 0xda1b414 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b424 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b6a8 calls __glFloor [0xd991d40] with a0=[[a0+28208]+236], a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda1b6fc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b710 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b720 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b880 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a5=0x2901, a6=[[a0+28208]+4].
+  The `jalr` at 0xda1b8d8 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b8ec calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1b8fc calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1bbe0 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda1bc10 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1bc54 calls __glFloor [0xd991d40] with a0=[[a0+28208]+236], a1=?, a2=?, a3=[[a0+28208]+4], a5=0x2901.
+  The `jalr` at 0xda1bc7c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c060 calls __glFloor [0xd991d40] with a0=[[a0+28208]+236], a1=?, a2=?, a3=[[a0+28208]+4].
+  The `jalr` at 0xda1c090 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c0c8 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a5=0x2901, a6=[[a0+28208]+4].
+  The `jalr` at 0xda1c0fc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `bltz` branch at 0xda1afc8 targets 0xda1bff8, is taken when at(=[a0+30248]-1) < 0 (signed), and falls through when at(=[a0+30248]-1) >= 0 (signed).
+  The `beq` branch at 0xda1afd0 targets 0xda1b1b4 and is always taken.
+  The `beq` branch at 0xda1b050 targets 0xda1b520, is taken when v1(=one of 0x0, 0x1, 0x2) == a5(=0x2), and falls through when v1(=one of 0x0, 0x1, 0x2) != a5(=0x2).
+  The `beq` branch at 0xda1b070 targets 0xda1b9f8, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1b098 targets 0xda1ba30, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1b0c0 targets 0xda1ba68, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1b0e4 targets 0xda1baa0, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1b108 targets 0xda1b5e8, is taken when s2(=[[a0+2484]]) == a5(=0x2100), and falls through when s2(=[[a0+2484]]) != a5(=0x2100).
+  The `beq` branch at 0xda1b110 targets 0xda1b4f8, is taken when s2(=[[a0+2484]]) == a6(=0x8062), and falls through when s2(=[[a0+2484]]) != a6(=0x8062).
+  The `beq` branch at 0xda1b118 targets 0xda1b4f8, is taken when s2(=[[a0+2484]]) == a7(=0x1e01), and falls through when s2(=[[a0+2484]]) != a7(=0x1e01).
+  The `beq` branch at 0xda1b120 targets 0xda1b4f8, is taken when s2(=[[a0+2484]]) == t0(=0x2101), and falls through when s2(=[[a0+2484]]) != t0(=0x2101).
+  The `beq` branch at 0xda1b1ac targets 0xda1bff8, is taken when t2(?) == t3(=-0x1), and falls through when t2(?) != t3(=-0x1).
+  The `bc1f` branch at 0xda1b1d4 targets 0xda1b230, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda1b208 targets 0xda1bbc8, is taken when s5(=0x2901) == a3(=[[a0+28208]+4]), and falls through when s5(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1b214 targets 0xda1b334, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda1b228 targets 0xda1b348 and is always taken.
+  The `bc1t` branch at 0xda1b238 targets 0xda1b29c, is taken when FP condition code 3 is true, and falls through when FP condition code 3 is false.
+  The `beq` branch at 0xda1b250 targets 0xda1b274, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda1b264 targets 0xda1b274, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xda1b26c targets 0xda1b25c, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda1b2c0 targets 0xda1b610, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1b30c targets 0xda1bc3c, is taken when a5(=0x2901) == a3(=[[a0+28208]+4]), and falls through when a5(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1b318 targets 0xda1b390, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda1b32c targets 0xda1b3a4 and is always taken.
+  The `beq` branch at 0xda1b370 targets 0xda1bc04, is taken when s5(=0x2901) == t8(=[[a0+28208]+8]), and falls through when s5(=0x2901) != t8(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1b380 targets 0xda1afe0, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda1b388 targets 0xda1afe8 and is always taken.
+  The `beq` branch at 0xda1b3cc targets 0xda1bc70, is taken when t9(=0x2901) == ra(=[[a0+28208]+8]), and falls through when t9(=0x2901) != ra(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1b3dc targets 0xda1b3ec, is taken when not (f0 < f15 (c.lt.s at 0xda1b3d8)), and falls through when f0 < f15 (c.lt.s at 0xda1b3d8).
+  The `beq` branch at 0xda1b3e4 targets 0xda1b3f4 and is always taken.
+  The `beq` branch at 0xda1b460 targets 0xda1bad8, is taken when at(?) == 0, and falls through when at(?) != 0.
+  The `beq` branch at 0xda1b488 targets 0xda1bb14, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1b4b0 targets 0xda1bb50, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1b4d4 targets 0xda1bb8c, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1b4f0 targets 0xda1b104 and is always taken.
+  The `beq` branch at 0xda1b518 targets 0xda1b17c and is always taken.
+  The `bne` branch at 0xda1b5e0 targets 0xda1b10c, is taken when s2(=[[a0+2484]]) != a5(=0x2100), and falls through when s2(=[[a0+2484]]) == a5(=0x2100).
+  The `beq` branch at 0xda1b608 targets 0xda1b17c and is always taken.
+  The `beq` branch at 0xda1b660 targets 0xda1c048, is taken when t9(=0x2901) == a3(=[[a0+28208]+4]), and falls through when t9(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1b66c targets 0xda1b684, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda1b67c targets 0xda1b69c and is always taken.
+  The `beq` branch at 0xda1b6cc targets 0xda1c084, is taken when t8(=0x2901) == t9(=[[a0+28208]+8]), and falls through when t8(=0x2901) != t9(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1b6d8 targets 0xda1b6e8, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda1b6e0 targets 0xda1b6f0 and is always taken.
+  The `beq` branch at 0xda1b77c targets 0xda1bc9c, is taken when ra(=one of 0x0, 0x1, 0x2) == at(=0x2), and falls through when ra(=one of 0x0, 0x1, 0x2) != at(=0x2).
+  The `beq` branch at 0xda1b78c targets 0xda1be30, is taken when v0(?) == 0, and falls through when v0(?) != 0.
+  The `beq` branch at 0xda1b7b0 targets 0xda1be70, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1b7d0 targets 0xda1bea8, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1b7f0 targets 0xda1bee0, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1b850 targets 0xda1c0bc, is taken when a5(=0x2901) == a6(=[[a0+28208]+4]), and falls through when a5(=0x2901) != a6(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1b85c targets 0xda1b86c, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda1b864 targets 0xda1b874 and is always taken.
+  The `beq` branch at 0xda1b8ac targets 0xda1c0ec, is taken when v0(=0x2901) == v1(=[[a0+28208]+8]), and falls through when v0(=0x2901) != v1(=[[a0+28208]+8]).
+  The `bc1t` branch at 0xda1b8b8 targets 0xda1b8cc, is taken when f0 < f1 (c.lt.s at 0xda1b8b4), and falls through when not (f0 < f1 (c.lt.s at 0xda1b8b4)).
+  The `beq` branch at 0xda1b948 targets 0xda1bd6c, is taken when a0(=one of 0x0, 0x1, 0x2) == a1(=0x2), and falls through when a0(=one of 0x0, 0x1, 0x2) != a1(=0x2).
+  The `beq` branch at 0xda1b960 targets 0xda1bf18, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xda1b988 targets 0xda1bf50, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1b9b0 targets 0xda1bf88, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1b9d4 targets 0xda1bfc0, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1b9f0 targets 0xda1b104 and is always taken.
+  The `beq` branch at 0xda1ba28 targets 0xda1b090 and is always taken.
+  The `beq` branch at 0xda1ba60 targets 0xda1b0b8 and is always taken.
+  The `beq` branch at 0xda1ba98 targets 0xda1b0e0 and is always taken.
+  The `beq` branch at 0xda1bad0 targets 0xda1b104 and is always taken.
+  The `beq` branch at 0xda1bb0c targets 0xda1b480 and is always taken.
+  The `beq` branch at 0xda1bb48 targets 0xda1b4a8 and is always taken.
+  The `beq` branch at 0xda1bb84 targets 0xda1b4d0 and is always taken.
+  The `beq` branch at 0xda1bbc0 targets 0xda1b104 and is always taken.
+  The `beq` branch at 0xda1bbfc targets 0xda1b368 and is always taken.
+  The `beq` branch at 0xda1bc34 targets 0xda1b004 and is always taken.
+  The `beq` branch at 0xda1bc68 targets 0xda1b3c0 and is always taken.
+  The `beq` branch at 0xda1bc94 targets 0xda1b410 and is always taken.
+  The `beq` branch at 0xda1bd64 targets 0xda1b810 and is always taken.
+  The `beq` branch at 0xda1be28 targets 0xda1b104 and is always taken.
+  The `beq` branch at 0xda1be68 targets 0xda1b7ac and is always taken.
+  The `beq` branch at 0xda1bea0 targets 0xda1b7d0 and is always taken.
+  The `beq` branch at 0xda1bed8 targets 0xda1b7f0 and is always taken.
+  The `beq` branch at 0xda1bf10 targets 0xda1b810 and is always taken.
+  The `beq` branch at 0xda1bf48 targets 0xda1b980 and is always taken.
+  The `beq` branch at 0xda1bf80 targets 0xda1b9a8 and is always taken.
+  The `beq` branch at 0xda1bfb8 targets 0xda1b9d0 and is always taken.
+  The `beq` branch at 0xda1bff0 targets 0xda1b104 and is always taken.
+  The `beq` branch at 0xda1c07c targets 0xda1b6bc and is always taken.
+  The `beq` branch at 0xda1c0b4 targets 0xda1b70c and is always taken.
+  The `beq` branch at 0xda1c0e4 targets 0xda1b894 and is always taken.
+  The `beq` branch at 0xda1c120 targets 0xda1b8e8 and is always taken.
+  The return at 0xda1c040 has v0 = 0x0.
+  The instructions from 0xda1afd8 to 0xda1afdc are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_L_LML_StippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1c130 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1c130-0xda1d3c8 (4760 bytes).
+  It occupies 4760 bytes.
+  The `lwc1` at 0xda1c130 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1c134 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1c138 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda1c13c loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lwc1` at 0xda1c148 loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lw` at 0xda1c154 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1c15c loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1c160 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lwc1` at 0xda1c19c loads 4 bytes from a0 (arg0 at entry) +0xdd4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1c1a8, `lw` at 0xda1c388.
+  The `lw` at 0xda1c1c0 loads 4 bytes from [a0+2484] +0x0.
+  13 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda1c208, `lw` at 0xda1c54c, `lw` at 0xda1c550.
+  7 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1c274, `lwc1` at 0xda1c3a4, `lwc1` at 0xda1c3c0.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa4, including `lwc1` at 0xda1c2d8, `lwc1` at 0xda1c300, `lwc1` at 0xda1c328.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0xa0, including `lwc1` at 0xda1c2dc, `lwc1` at 0xda1c304, `lwc1` at 0xda1c32c.
+  16 such `lwc1` accesses load 4 bytes from [a0+28208] +0x9c, including `lwc1` at 0xda1c2e0, `lwc1` at 0xda1c308, `lwc1` at 0xda1c330.
+  The `lwc1` at 0xda1c38c loads 4 bytes from [a0+2484] +0x4.
+  96 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1c390, `lwc1` at 0xda1c3ac, `lwc1` at 0xda1c3c8.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1c3a0, `swc1` at 0xda1c3bc, `swc1` at 0xda1c3d8.
+  The `lwc1` at 0xda1c3a8 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1c3c4 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1c3dc loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1c3e0 loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda1c3e4 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1c3ec loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda1c42c loads 4 bytes from [a0+28208] +0xf0.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0x4, including `lw` at 0xda1c438, `lw` at 0xda1c9e4.
+  2 such `lw` accesses load 4 bytes from [a0+28208] +0xe4, including `lw` at 0xda1c440, `lw` at 0xda1c9ac.
+  The `lw` at 0xda1c44c loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda1c450 loads 4 bytes from [[a0+28208]+228] +0x0.
+  The `lw` at 0xda1c458 loads 4 bytes from [[a0+28208]+228] +0x18.
+  The `lwc1` at 0xda1c45c loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda1c460 loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lw` at 0xda1c514 loads 4 bytes from [a0+28208] +0xec.
+  The `lwc1` at 0xda1c5d4 loads 4 bytes from [[a0+28208]+228] +0x24.
+  4 such `lw` accesses load 4 bytes from [a0+28208] +0x8, including `lw` at 0xda1c5d8, `lw` at 0xda1c634, `lw` at 0xda1c938.
+  The `lwc1` at 0xda1c774 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1c780 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1c78c loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1c248 calls __glFloor [0xd991d40] with a0=0x2901, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c25c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c26c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c5c0 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a5=one of 0x20, 0x2100, a6=-0x1, a7=0x2901.
+  The `jalr` at 0xda1c620 calls __glFloor [0xd991d40] with a0=[[a0+28208]+236], a1=?, a2=?, a3=[[a0+28208]+4], a6=-0x1, a7=0x2901; fp f14=[a0+3540].
+  The `jalr` at 0xda1c670 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?; fp f16=[a0+3540].
+  The `jalr` at 0xda1c684 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c694 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c920 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a5=one of 0x20, 0x2100, a6=-0x1, a7=0x2901.
+  The `jalr` at 0xda1c974 calls __glFloor [0xd991d40] with a0=?, a1=0x2901, a2=[[a0+28208]+8], a3=?.
+  The `jalr` at 0xda1c988 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1c998 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1cafc calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a5=0x2901, a7=[[a0+28208]+4].
+  The `jalr` at 0xda1cb54 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1cb68 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1cb78 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1ce64 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a5=one of 0x20, 0x2100, a6=-0x1, a7=0x2901.
+  The `jalr` at 0xda1ce98 calls __glFloor [0xd991d40] with a0=0x2901, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1cedc calls __glFloor [0xd991d40] with a0=[[a0+28208]+236], a1=?, a2=?, a3=[[a0+28208]+4], a6=-0x1, a7=0x2901.
+  The `jalr` at 0xda1cf08 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xda1d2a8 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=[[a0+28208]+4], a5=one of 0x20, 0x2100, a6=-0x1, a7=0x2901.
+  The `jalr` at 0xda1d2dc calls __glFloor [0xd991d40] with a0=?, a1=0x2901, a2=[[a0+28208]+8], a3=?.
+  The `jalr` at 0xda1d314 calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?, a5=0x2901, a7=[[a0+28208]+4].
+  The `jalr` at 0xda1d34c calls __glFloor [0xd991d40] with a0=?, a1=?, a2=?, a3=?.
+  The `beq` branch at 0xda1c1bc targets 0xda1d378, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xda1c1cc targets 0xda1c1e8 and is always taken.
+  The `beq` branch at 0xda1c1e4 targets 0xda1d378, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bltz` branch at 0xda1c220 targets 0xda1c1e0, is taken when a1(?) < 0 (signed), and falls through when a1(?) >= 0 (signed).
+  The `beq` branch at 0xda1c228 targets 0xda1c414 and is always taken.
+  The `beq` branch at 0xda1c2ac targets 0xda1c79c, is taken when t0(=one of 0x0, 0x1, 0x2) == a5(=0x2), and falls through when t0(=one of 0x0, 0x1, 0x2) != a5(=0x2).
+  The `beq` branch at 0xda1c2d0 targets 0xda1cc7c, is taken when t1(?) == 0, and falls through when t1(?) != 0.
+  The `beq` branch at 0xda1c2f8 targets 0xda1ccb4, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1c320 targets 0xda1ccec, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1c344 targets 0xda1cd24, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1c368 targets 0xda1c864, is taken when s4(=[[a0+2484]]) == a5(=0x2100), and falls through when s4(=[[a0+2484]]) != a5(=0x2100).
+  The `beq` branch at 0xda1c370 targets 0xda1c774, is taken when s4(=[[a0+2484]]) == t0(=0x8062), and falls through when s4(=[[a0+2484]]) != t0(=0x8062).
+  The `beq` branch at 0xda1c378 targets 0xda1c774, is taken when s4(=[[a0+2484]]) == t1(=0x1e01), and falls through when s4(=[[a0+2484]]) != t1(=0x1e01).
+  The `beq` branch at 0xda1c380 targets 0xda1c774, is taken when s4(=[[a0+2484]]) == t2(=0x2101), and falls through when s4(=[[a0+2484]]) != t2(=0x2101).
+  The `beq` branch at 0xda1c40c targets 0xda1c1e0, is taken when t8(?) == a6(=-0x1), and falls through when t8(?) != a6(=-0x1).
+  The `beq` branch at 0xda1c41c targets 0xda1c3dc, is taken when (t9(?) & s2(?)) == 0, and falls through when (t9(?) & s2(?)) != 0.
+  The `bc1f` branch at 0xda1c444 targets 0xda1c49c, is taken when FP condition code 1 is false, and falls through when FP condition code 1 is true.
+  The `beq` branch at 0xda1c474 targets 0xda1ce4c, is taken when a7(=0x2901) == a3(=[[a0+28208]+4]), and falls through when a7(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1c480 targets 0xda1c5a0, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda1c494 targets 0xda1c5b4 and is always taken.
+  The `bc1t` branch at 0xda1c4a4 targets 0xda1c508, is taken when FP condition code 3 is true, and falls through when FP condition code 3 is false.
+  The `beq` branch at 0xda1c4bc targets 0xda1c4e0, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda1c4d0 targets 0xda1c4e0, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bne` branch at 0xda1c4d8 targets 0xda1c4c8, is taken when a0(?) != 0, and falls through when a0(?) == 0.
+  The `beq` branch at 0xda1c52c targets 0xda1c88c, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1c578 targets 0xda1cec4, is taken when a7(=0x2901) == a3(=[[a0+28208]+4]), and falls through when a7(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1c584 targets 0xda1c600, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda1c598 targets 0xda1c614 and is always taken.
+  The `beq` branch at 0xda1c5e0 targets 0xda1ce88, is taken when a0(=0x2901) == ra(=[[a0+28208]+8]), and falls through when a0(=0x2901) != ra(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1c5f0 targets 0xda1c230, is taken when FP condition code 6 is false, and falls through when FP condition code 6 is true.
+  The `beq` branch at 0xda1c5f8 targets 0xda1c238 and is always taken.
+  The `beq` branch at 0xda1c640 targets 0xda1cefc, is taken when at(=0x2901) == v0(=[[a0+28208]+8]), and falls through when at(=0x2901) != v0(=[[a0+28208]+8]).
+  The `bc1t` branch at 0xda1c650 targets 0xda1c664, is taken when f0 < f15 (c.lt.s at 0xda1c64c), and falls through when not (f0 < f15 (c.lt.s at 0xda1c64c)).
+  The `beq` branch at 0xda1c6dc targets 0xda1cd5c, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `beq` branch at 0xda1c704 targets 0xda1cd98, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1c72c targets 0xda1cdd4, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1c750 targets 0xda1ce10, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1c76c targets 0xda1c364 and is always taken.
+  The `beq` branch at 0xda1c794 targets 0xda1c3dc and is always taken.
+  The `bne` branch at 0xda1c85c targets 0xda1c36c, is taken when s4(=[[a0+2484]]) != a5(=0x2100), and falls through when s4(=[[a0+2484]]) == a5(=0x2100).
+  The `beq` branch at 0xda1c884 targets 0xda1c3dc and is always taken.
+  The `beq` branch at 0xda1c8d4 targets 0xda1d28c, is taken when a7(=0x2901) == a3(=[[a0+28208]+4]), and falls through when a7(=0x2901) != a3(=[[a0+28208]+4]).
+  The `bc1f` branch at 0xda1c8e0 targets 0xda1c8fc, is taken when FP condition code 2 is false, and falls through when FP condition code 2 is true.
+  The `beq` branch at 0xda1c8f4 targets 0xda1c910 and is always taken.
+  The `beq` branch at 0xda1c944 targets 0xda1d2d0, is taken when a1(=0x2901) == a2(=[[a0+28208]+8]), and falls through when a1(=0x2901) != a2(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1c950 targets 0xda1c960, is taken when FP condition code 4 is false, and falls through when FP condition code 4 is true.
+  The `beq` branch at 0xda1c958 targets 0xda1c968 and is always taken.
+  The `beq` branch at 0xda1c9fc targets 0xda1cf28, is taken when a3(=one of 0x0, 0x1, 0x2) == a4(=0x2), and falls through when a3(=one of 0x0, 0x1, 0x2) != a4(=0x2).
+  The `beq` branch at 0xda1ca1c targets 0xda1d0bc, is taken when a5(?) == 0, and falls through when a5(?) != 0.
+  The `beq` branch at 0xda1ca4c targets 0xda1d0fc, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1ca6c targets 0xda1d138, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1ca8c targets 0xda1d170, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1cacc targets 0xda1d308, is taken when a5(=0x2901) == a7(=[[a0+28208]+4]), and falls through when a5(=0x2901) != a7(=[[a0+28208]+4]).
+  The `bc1t` branch at 0xda1cadc targets 0xda1caf0, is taken when FP condition code 6 is true, and falls through when FP condition code 6 is false.
+  The `beq` branch at 0xda1cb24 targets 0xda1d33c, is taken when t2(=0x2901) == t3(=[[a0+28208]+8]), and falls through when t2(=0x2901) != t3(=[[a0+28208]+8]).
+  The `bc1f` branch at 0xda1cb30 targets 0xda1cb40, is taken when not (f0 < f1 (c.lt.s at 0xda1cb2c)), and falls through when f0 < f1 (c.lt.s at 0xda1cb2c).
+  The `beq` branch at 0xda1cb38 targets 0xda1cb48 and is always taken.
+  The `beq` branch at 0xda1cbe0 targets 0xda1cff8, is taken when t8(=one of 0x0, 0x1, 0x2) == t9(=0x2), and falls through when t8(=one of 0x0, 0x1, 0x2) != t9(=0x2).
+  The `beq` branch at 0xda1cbe8 targets 0xda1d1a8, is taken when ra(?) == 0, and falls through when ra(?) != 0.
+  The `beq` branch at 0xda1cc18 targets 0xda1d1e0, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1cc38 targets 0xda1d21c, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1cc58 targets 0xda1d254, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `beq` branch at 0xda1cc74 targets 0xda1c364 and is always taken.
+  The `beq` branch at 0xda1ccac targets 0xda1c2f0 and is always taken.
+  The `beq` branch at 0xda1cce4 targets 0xda1c318 and is always taken.
+  The `beq` branch at 0xda1cd1c targets 0xda1c340 and is always taken.
+  The `beq` branch at 0xda1cd54 targets 0xda1c364 and is always taken.
+  The `beq` branch at 0xda1cd90 targets 0xda1c6fc and is always taken.
+  The `beq` branch at 0xda1cdcc targets 0xda1c724 and is always taken.
+  The `beq` branch at 0xda1ce08 targets 0xda1c74c and is always taken.
+  The `beq` branch at 0xda1ce44 targets 0xda1c364 and is always taken.
+  The `beq` branch at 0xda1ce80 targets 0xda1c5d4 and is always taken.
+  The `beq` branch at 0xda1cebc targets 0xda1c258 and is always taken.
+  The `beq` branch at 0xda1cef4 targets 0xda1c630 and is always taken.
+  The `beq` branch at 0xda1cf20 targets 0xda1c680 and is always taken.
+  The `beq` branch at 0xda1cff0 targets 0xda1caac and is always taken.
+  The `beq` branch at 0xda1d0b4 targets 0xda1c364 and is always taken.
+  The `beq` branch at 0xda1d0f4 targets 0xda1ca3c and is always taken.
+  The `beq` branch at 0xda1d130 targets 0xda1ca6c and is always taken.
+  The `beq` branch at 0xda1d168 targets 0xda1ca8c and is always taken.
+  The `beq` branch at 0xda1d1a0 targets 0xda1caac and is always taken.
+  The `beq` branch at 0xda1d1d8 targets 0xda1cc08 and is always taken.
+  The `beq` branch at 0xda1d214 targets 0xda1cc38 and is always taken.
+  The `beq` branch at 0xda1d24c targets 0xda1cc58 and is always taken.
+  The `beq` branch at 0xda1d284 targets 0xda1c364 and is always taken.
+  The `beq` branch at 0xda1d2c8 targets 0xda1c934 and is always taken.
+  The `beq` branch at 0xda1d300 targets 0xda1c984 and is always taken.
+  The `beq` branch at 0xda1d334 targets 0xda1cb10 and is always taken.
+  The `beq` branch at 0xda1d370 targets 0xda1cb64 and is always taken.
+  The return at 0xda1d3c0 has v0 = 0x0.
+  The instructions from 0xda1c1d4 to 0xda1c1dc are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_N_N_Span` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1d3d0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1d3d0-0xda1d714 (836 bytes).
+  It occupies 836 bytes.
+  The `lwc1` at 0xda1d3d8 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1d3e0 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1d3e8 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda1d3f0 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1d3f8 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1d404 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1d408, `lw` at 0xda1d470.
+  The `lw` at 0xda1d42c loads 4 bytes from [a0+2484] +0x0.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1d474, `lwc1` at 0xda1d490, `lwc1` at 0xda1d4ac.
+  The `lwc1` at 0xda1d478 loads 4 bytes from [a0+2484] +0x4.
+  9 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1d47c, `lwc1` at 0xda1d498, `lwc1` at 0xda1d4b4.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1d48c, `swc1` at 0xda1d4a8, `swc1` at 0xda1d4c4.
+  The `lwc1` at 0xda1d494 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1d4b0 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1d4c8 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1d4cc loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1d4d0 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lw` at 0xda1d4f8 loads 4 bytes from [a0+28208] +0xe4.
+  The `lwc1` at 0xda1d4fc loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda1d500 loads 4 bytes from [a0+28208] +0x4.
+  The `lw` at 0xda1d504 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda1d508 loads 4 bytes from [[a0+28208]+228] +0x0.
+  2 such `lw` accesses load 4 bytes from [[a0+28208]+228] +0x18, including `lw` at 0xda1d50c, `lw` at 0xda1d550.
+  The `lw` at 0xda1d510 loads 4 bytes from [[a0+28208]+228] +0x14.
+  The `lw` at 0xda1d54c loads 4 bytes from [a0+28208] +0x8.
+  The `lwc1` at 0xda1d55c loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `lwc1` at 0xda1d59c loads 4 bytes from [a0+28208] +0xa4.
+  The `lwc1` at 0xda1d5a0 loads 4 bytes from [a0+28208] +0xa0.
+  The `lwc1` at 0xda1d5a8 loads 4 bytes from [a0+28208] +0x9c.
+  The `lwc1` at 0xda1d5c4 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1d5d0 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1d5dc loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1d658 calls __glFrac [0xd991d30] with a0=[[[a0+28208]+228]+20], a1=[[[a0+28208]+228]+44], a2=?, a3=0x2901, a4=0x8062, a5=0x2100, a6=-0x1, a7=0x1e01.
+  The `jalr` at 0xda1d68c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=0x2901, a4=0x8062, a5=0x2100, a6=-0x1, a7=0x1e01.
+  The `bltz` branch at 0xda1d428 targets 0xda1d6d8, is taken when s8(=[a0+30248]-1) < 0 (signed), and falls through when s8(=[a0+30248]-1) >= 0 (signed).
+  The `beq` branch at 0xda1d460 targets 0xda1d708 and is always taken.
+  The `beq` branch at 0xda1d4e8 targets 0xda1d6bc, is taken when s8(?) == a6(=-0x1), and falls through when s8(?) != a6(=-0x1).
+  The `beq` branch at 0xda1d524 targets 0xda1d654, is taken when a3(=0x2901) == v1(=[[a0+28208]+4]), and falls through when a3(=0x2901) != v1(=[[a0+28208]+4]).
+  The `beq` branch at 0xda1d558 targets 0xda1d688, is taken when a3(=0x2901) == v0(=[[a0+28208]+8]), and falls through when a3(=0x2901) != v0(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1d570 targets 0xda1d5ec, is taken when a2(?) < 0 (signed), and falls through when a2(?) >= 0 (signed).
+  The `beq` branch at 0xda1d594 targets 0xda1d600, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1d5a4 targets 0xda1d62c, is taken when s0(=[[a0+2484]]) == a5(=0x2100), and falls through when s0(=[[a0+2484]]) != a5(=0x2100).
+  The `beq` branch at 0xda1d5ac targets 0xda1d5c4, is taken when s0(=[[a0+2484]]) == a4(=0x8062), and falls through when s0(=[[a0+2484]]) != a4(=0x8062).
+  The `beq` branch at 0xda1d5b4 targets 0xda1d5c4, is taken when s0(=[[a0+2484]]) == a7(=0x1e01), and falls through when s0(=[[a0+2484]]) != a7(=0x1e01).
+  The `bne` branch at 0xda1d5bc targets 0xda1d470, is taken when s0(=[[a0+2484]]) != t0(=0x2101), and falls through when s0(=[[a0+2484]]) == t0(=0x2101).
+  The `beq` branch at 0xda1d5e4 targets 0xda1d4c8 and is always taken.
+  The `bne` branch at 0xda1d5f4 targets 0xda1d59c, is taken when (s7(?) & a2(?)) != 0, and falls through when (s7(?) & a2(?)) == 0.
+  The `bne` branch at 0xda1d624 targets 0xda1d5ac, is taken when s0(=[[a0+2484]]) != a5(=0x2100), and falls through when s0(=[[a0+2484]]) == a5(=0x2100).
+  The `beq` branch at 0xda1d64c targets 0xda1d4c8 and is always taken.
+  The `beq` branch at 0xda1d680 targets 0xda1d54c and is always taken.
+  The `beq` branch at 0xda1d6b4 targets 0xda1d580 and is always taken.
+  The `beq` branch at 0xda1d70c targets 0xda1d4f4 and is always taken.
+  The return at 0xda1d700 has v0 = 0x0.
+  The instructions from 0xda1d468 to 0xda1d46c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_N_N_StippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1d720 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1d720-0xda1dae4 (964 bytes).
+  It occupies 964 bytes.
+  The `lwc1` at 0xda1d728 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1d730 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1d738 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda1d740 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1d748 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1d758 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lw` at 0xda1d760 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1d768, `lw` at 0xda1d820.
+  The `lw` at 0xda1d780 loads 4 bytes from [a0+2484] +0x0.
+  The `lw` at 0xda1d7f0 loads 4 bytes from ?.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1d824, `lwc1` at 0xda1d840, `lwc1` at 0xda1d85c.
+  The `lwc1` at 0xda1d828 loads 4 bytes from [a0+2484] +0x4.
+  9 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1d82c, `lwc1` at 0xda1d848, `lwc1` at 0xda1d864.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1d83c, `swc1` at 0xda1d858, `swc1` at 0xda1d874.
+  The `lwc1` at 0xda1d844 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1d860 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1d878 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1d87c loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1d880 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lw` at 0xda1d8bc loads 4 bytes from [a0+28208] +0xe4.
+  The `lwc1` at 0xda1d8c0 loads 4 bytes from [[a0+28208]+228] +0x20.
+  The `lw` at 0xda1d8c4 loads 4 bytes from [a0+28208] +0x4.
+  The `lw` at 0xda1d8c8 loads 4 bytes from [[a0+28208]+228] +0x14.
+  2 such `lw` accesses load 4 bytes from [[a0+28208]+228] +0x18, including `lw` at 0xda1d8cc, `lw` at 0xda1d914.
+  The `lw` at 0xda1d8d0 loads 4 bytes from [[a0+28208]+228] +0x0.
+  The `lw` at 0xda1d8d8 loads 4 bytes from [[a0+28208]+228] +0x2c.
+  The `lw` at 0xda1d910 loads 4 bytes from [a0+28208] +0x8.
+  The `lwc1` at 0xda1d920 loads 4 bytes from [[a0+28208]+228] +0x24.
+  The `lwc1` at 0xda1d968 loads 4 bytes from [a0+28208] +0xa4.
+  The `lwc1` at 0xda1d96c loads 4 bytes from [a0+28208] +0xa0.
+  The `lwc1` at 0xda1d974 loads 4 bytes from [a0+28208] +0x9c.
+  The `lwc1` at 0xda1d990 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1d99c loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1d9a8 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1da1c calls __glFrac [0xd991d30] with a0=0x0, a1=?, a2=[[[a0+28208]+228]+20], a3=?, a4=0x2901, a5=0x8062, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1da50 calls __glFrac [0xd991d30] with a0=?, a1=[[[a0+28208]+228]+24], a2=?, a3=?, a4=0x2901, a5=0x8062, a6=-0x1, a7=0x2100.
+  The `beq` branch at 0xda1d77c targets 0xda1daa4, is taken when v0(=[a0+30248]) == 0, and falls through when v0(=[a0+30248]) != 0.
+  The `beq` branch at 0xda1d7b8 targets 0xda1dad8 and is always taken.
+  The `beq` branch at 0xda1d7c4 targets 0xda1da84, is taken when v1(?) == 0, and falls through when v1(?) != 0.
+  The `bgez` branch at 0xda1d804 targets 0xda1dad0, is taken when s8(?) >= 0 (signed), and falls through when s8(?) < 0 (signed).
+  The `beq` branch at 0xda1d80c targets 0xda1d7c0 and is always taken.
+  The `beq` branch at 0xda1d89c targets 0xda1d7c0, is taken when s8(?) == a6(=-0x1), and falls through when s8(?) != a6(=-0x1).
+  The `beq` branch at 0xda1d8ac targets 0xda1d878, is taken when (t3(?) & s0(?)) == 0, and falls through when (t3(?) & s0(?)) != 0.
+  The `beq` branch at 0xda1d8e8 targets 0xda1da18, is taken when a4(=0x2901) == t8(=[[a0+28208]+4]), and falls through when a4(=0x2901) != t8(=[[a0+28208]+4]).
+  The `beq` branch at 0xda1d91c targets 0xda1da4c, is taken when a4(=0x2901) == v1(=[[a0+28208]+8]), and falls through when a4(=0x2901) != v1(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1d93c targets 0xda1d9b8, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda1d960 targets 0xda1d9c4, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `beq` branch at 0xda1d970 targets 0xda1d9f0, is taken when s2(=[[a0+2484]]) == a7(=0x2100), and falls through when s2(=[[a0+2484]]) != a7(=0x2100).
+  The `beq` branch at 0xda1d978 targets 0xda1d990, is taken when s2(=[[a0+2484]]) == a5(=0x8062), and falls through when s2(=[[a0+2484]]) != a5(=0x8062).
+  The `beq` branch at 0xda1d980 targets 0xda1d990, is taken when s2(=[[a0+2484]]) == t0(=0x1e01), and falls through when s2(=[[a0+2484]]) != t0(=0x1e01).
+  The `bne` branch at 0xda1d988 targets 0xda1d820, is taken when s2(=[[a0+2484]]) != t1(=0x2101), and falls through when s2(=[[a0+2484]]) == t1(=0x2101).
+  The `beq` branch at 0xda1d9b0 targets 0xda1d878 and is always taken.
+  The `bne` branch at 0xda1d9b8 targets 0xda1d968, is taken when t2(?) != 0, and falls through when t2(?) == 0.
+  The `bne` branch at 0xda1d9e8 targets 0xda1d978, is taken when s2(=[[a0+2484]]) != a7(=0x2100), and falls through when s2(=[[a0+2484]]) == a7(=0x2100).
+  The `beq` branch at 0xda1da10 targets 0xda1d878 and is always taken.
+  The `beq` branch at 0xda1da44 targets 0xda1d910 and is always taken.
+  The `beq` branch at 0xda1da7c targets 0xda1d94c and is always taken.
+  The `beq` branch at 0xda1dad0 targets 0xda1d8a8 and is always taken.
+  The `beq` branch at 0xda1dadc targets 0xda1d7d0 and is always taken.
+  The return at 0xda1dac8 has v0 = 0x0.
+  The instructions from 0xda1d814 to 0xda1d81c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_N_NMN_Span` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1daf0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1daf0-0xda1df48 (1112 bytes).
+  It occupies 1112 bytes.
+  The `lwc1` at 0xda1daf8 loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lwc1` at 0xda1db00 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1db08 loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1db10 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda1db18 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1db20 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda1db48 loads 4 bytes from a0 (arg0 at entry) +0xdd4.
+  The `lw` at 0xda1db50 loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1db54, `lw` at 0xda1dc80.
+  The `lw` at 0xda1db78 loads 4 bytes from [a0+2484] +0x0.
+  11 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1dbb4, `lwc1` at 0xda1dc10, `lwc1` at 0xda1dc8c.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda1dbb8, `lw` at 0xda1dbbc, `lw` at 0xda1dbc0.
+  The `lw` at 0xda1dc00 loads 4 bytes from [a0+28208] +0x8.
+  The `lwc1` at 0xda1dc58 loads 4 bytes from [a0+28208] +0xa4.
+  The `lwc1` at 0xda1dc5c loads 4 bytes from [a0+28208] +0xa0.
+  The `lwc1` at 0xda1dc64 loads 4 bytes from [a0+28208] +0x9c.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1dc84, `lwc1` at 0xda1dca0, `lwc1` at 0xda1dcbc.
+  The `lwc1` at 0xda1dc88 loads 4 bytes from [a0+2484] +0x4.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1dc9c, `swc1` at 0xda1dcb8, `swc1` at 0xda1dcd4.
+  The `lwc1` at 0xda1dca4 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1dcc0 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1dcd8 loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda1dcdc loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1dce0 loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1dce4 loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda1dd14 loads 4 bytes from [a0+28208] +0xf0.
+  The `lw` at 0xda1dd20 loads 4 bytes from [a0+28208] +0x4.
+  The `lw` at 0xda1dd2c loads 4 bytes from [a0+28208] +0xe4.
+  The `lw` at 0xda1dda8 loads 4 bytes from [a0+28208] +0xec.
+  The `lwc1` at 0xda1de38 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1de44 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1de50 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1de64 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a4=0x2901, a5=0x8062, a6=0x2100, a7=-0x1.
+  The `jalr` at 0xda1dea8 calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a4=0x2901, a5=0x8062, a6=0x2100, a7=-0x1.
+  The `bltz` branch at 0xda1db74 targets 0xda1dee8, is taken when s8(=[a0+30248]-1) < 0 (signed), and falls through when s8(=[a0+30248]-1) >= 0 (signed).
+  The `beq` branch at 0xda1dba0 targets 0xda1df38 and is always taken.
+  The `beq` branch at 0xda1dbd8 targets 0xda1de60, is taken when a4(=0x2901) == v0(=[[a0+28208]+4]), and falls through when a4(=0x2901) != v0(=[[a0+28208]+4]).
+  The `beq` branch at 0xda1dc0c targets 0xda1dea4, is taken when a4(=0x2901) == v0(=[[a0+28208]+8]), and falls through when a4(=0x2901) != v0(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1dc2c targets 0xda1ddd8, is taken when a2(?) < 0 (signed), and falls through when a2(?) >= 0 (signed).
+  The `beq` branch at 0xda1dc50 targets 0xda1dde4, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1dc60 targets 0xda1de10, is taken when s2(=[[a0+2484]]) == a6(=0x2100), and falls through when s2(=[[a0+2484]]) != a6(=0x2100).
+  The `beq` branch at 0xda1dc68 targets 0xda1de38, is taken when s2(=[[a0+2484]]) == a5(=0x8062), and falls through when s2(=[[a0+2484]]) != a5(=0x8062).
+  The `beq` branch at 0xda1dc70 targets 0xda1de38, is taken when s2(=[[a0+2484]]) == t0(=0x1e01), and falls through when s2(=[[a0+2484]]) != t0(=0x1e01).
+  The `beq` branch at 0xda1dc78 targets 0xda1de38, is taken when s2(=[[a0+2484]]) == t1(=0x2101), and falls through when s2(=[[a0+2484]]) != t1(=0x2101).
+  The `beq` branch at 0xda1dd04 targets 0xda1dee8, is taken when s8(?) == a7(=-0x1), and falls through when s8(?) != a7(=-0x1).
+  The `bc1t` branch at 0xda1dd28 targets 0xda1dbb0, is taken when f4 <= f25(=[[a0+28208]+240]) (c.le.s at 0xda1dd1c), and falls through when not (f4 <= f25(=[[a0+28208]+240]) (c.le.s at 0xda1dd1c)).
+  The `bc1t` branch at 0xda1dd34 targets 0xda1dd94, is taken when FP condition code 1 is true, and falls through when FP condition code 1 is false.
+  The `beq` branch at 0xda1dd4c targets 0xda1dd70, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xda1dd60 targets 0xda1dd70, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xda1dd68 targets 0xda1dd58, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `bc1t` branch at 0xda1dd98 targets 0xda1ddbc, is taken when FP condition code 2 is true, and falls through when FP condition code 2 is false.
+  The `beq` branch at 0xda1ddd0 targets 0xda1dbb4 and is always taken.
+  The `bne` branch at 0xda1ddd8 targets 0xda1dc58, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `bne` branch at 0xda1de08 targets 0xda1dc68, is taken when s2(=[[a0+2484]]) != a6(=0x2100), and falls through when s2(=[[a0+2484]]) == a6(=0x2100).
+  The `beq` branch at 0xda1de30 targets 0xda1dcd8 and is always taken.
+  The `beq` branch at 0xda1de58 targets 0xda1dcd8 and is always taken.
+  The `beq` branch at 0xda1de9c targets 0xda1dc00 and is always taken.
+  The `beq` branch at 0xda1dee0 targets 0xda1dc3c and is always taken.
+  The `beq` branch at 0xda1df40 targets 0xda1dd10 and is always taken.
+  The return at 0xda1df30 has v0 = 0x0.
+  The instructions from 0xda1dba8 to 0xda1dbac are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureRGB_N_NMN_StippledSpan` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1df50 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1df50-0xda1e40c (1212 bytes).
+  It occupies 1212 bytes.
+  The `lw` at 0xda1df50 loads 4 bytes from a0 (arg0 at entry) +0x7708.
+  The `lwc1` at 0xda1df5c loads 4 bytes from a0 (arg0 at entry) +0x7620.
+  The `lwc1` at 0xda1df64 loads 4 bytes from a0 (arg0 at entry) +0x761c.
+  The `lwc1` at 0xda1df6c loads 4 bytes from a0 (arg0 at entry) +0x7614.
+  The `lwc1` at 0xda1df74 loads 4 bytes from a0 (arg0 at entry) +0x7610.
+  The `lw` at 0xda1df80 loads 4 bytes from a0 (arg0 at entry) +0x7700.
+  The `lw` at 0xda1df88 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda1df8c loads 4 bytes from a0 (arg0 at entry) +0x7628.
+  The `lwc1` at 0xda1dfbc loads 4 bytes from a0 (arg0 at entry) +0xdd4.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x9b4, including `lw` at 0xda1dfc8, `lw` at 0xda1e138.
+  The `lw` at 0xda1dfe0 loads 4 bytes from [a0+2484] +0x0.
+  6 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda1e03c, `lw` at 0xda1e068, `lw` at 0xda1e06c.
+  11 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda1e064, `lwc1` at 0xda1e0c8, `lwc1` at 0xda1e144.
+  The `lw` at 0xda1e074 loads 4 bytes from [a0+28208] +0x4.
+  The `lw` at 0xda1e0b8 loads 4 bytes from [a0+28208] +0x8.
+  The `lwc1` at 0xda1e110 loads 4 bytes from [a0+28208] +0xa4.
+  The `lwc1` at 0xda1e114 loads 4 bytes from [a0+28208] +0xa0.
+  The `lwc1` at 0xda1e11c loads 4 bytes from [a0+28208] +0x9c.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1e13c, `lwc1` at 0xda1e158, `lwc1` at 0xda1e174.
+  The `lwc1` at 0xda1e140 loads 4 bytes from [a0+2484] +0x4.
+  9 such `swc1` accesses store 4 bytes to ?, including `swc1` at 0xda1e154, `swc1` at 0xda1e170, `swc1` at 0xda1e18c.
+  The `lwc1` at 0xda1e15c loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda1e178 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda1e190 loads 4 bytes from a0 (arg0 at entry) +0x76bc.
+  The `lwc1` at 0xda1e194 loads 4 bytes from a0 (arg0 at entry) +0x76b8.
+  The `lwc1` at 0xda1e198 loads 4 bytes from a0 (arg0 at entry) +0x76b0.
+  The `lwc1` at 0xda1e19c loads 4 bytes from a0 (arg0 at entry) +0x76ac.
+  The `lwc1` at 0xda1e1dc loads 4 bytes from [a0+28208] +0xf0.
+  The `lw` at 0xda1e1ec loads 4 bytes from [a0+28208] +0xe4.
+  The `lw` at 0xda1e26c loads 4 bytes from [a0+28208] +0xec.
+  The `lwc1` at 0xda1e2fc loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda1e308 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda1e314 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `jalr` at 0xda1e328 calls __glFrac [0xd991d30] with a0=0x0, a1=?, a2=?, a3=?, a4=0x2901, a5=0x8062, a6=-0x1, a7=0x2100.
+  The `jalr` at 0xda1e36c calls __glFrac [0xd991d30] with a0=?, a1=?, a2=?, a3=?, a4=0x2901, a5=0x8062, a6=-0x1, a7=0x2100.
+  The `beq` branch at 0xda1dfdc targets 0xda1e3b0, is taken when at(=[a0+30248]) == 0, and falls through when at(=[a0+30248]) != 0.
+  The `beq` branch at 0xda1e008 targets 0xda1e018 and is always taken.
+  The `beq` branch at 0xda1e014 targets 0xda1e3b0, is taken when a0(?) == 0, and falls through when a0(?) != 0.
+  The `bltz` branch at 0xda1e04c targets 0xda1e010, is taken when s8(?) < 0 (signed), and falls through when s8(?) >= 0 (signed).
+  The `beq` branch at 0xda1e054 targets 0xda1e400 and is always taken.
+  The `beq` branch at 0xda1e090 targets 0xda1e324, is taken when a4(=0x2901) == t3(=[[a0+28208]+4]), and falls through when a4(=0x2901) != t3(=[[a0+28208]+4]).
+  The `beq` branch at 0xda1e0c4 targets 0xda1e368, is taken when a4(=0x2901) == v0(=[[a0+28208]+8]), and falls through when a4(=0x2901) != v0(=[[a0+28208]+8]).
+  The `bltz` branch at 0xda1e0e4 targets 0xda1e29c, is taken when a3(?) < 0 (signed), and falls through when a3(?) >= 0 (signed).
+  The `beq` branch at 0xda1e108 targets 0xda1e2a8, is taken when a1(?) == 0, and falls through when a1(?) != 0.
+  The `beq` branch at 0xda1e118 targets 0xda1e2d4, is taken when s4(=[[a0+2484]]) == a7(=0x2100), and falls through when s4(=[[a0+2484]]) != a7(=0x2100).
+  The `beq` branch at 0xda1e120 targets 0xda1e2fc, is taken when s4(=[[a0+2484]]) == a5(=0x8062), and falls through when s4(=[[a0+2484]]) != a5(=0x8062).
+  The `beq` branch at 0xda1e128 targets 0xda1e2fc, is taken when s4(=[[a0+2484]]) == t0(=0x1e01), and falls through when s4(=[[a0+2484]]) != t0(=0x1e01).
+  The `beq` branch at 0xda1e130 targets 0xda1e2fc, is taken when s4(=[[a0+2484]]) == t1(=0x2101), and falls through when s4(=[[a0+2484]]) != t1(=0x2101).
+  The `beq` branch at 0xda1e1bc targets 0xda1e010, is taken when s8(?) == a6(=-0x1), and falls through when s8(?) != a6(=-0x1).
+  The `beq` branch at 0xda1e1cc targets 0xda1e190, is taken when (a3(?) & s2(?)) == 0, and falls through when (a3(?) & s2(?)) != 0.
+  The `bc1t` branch at 0xda1e1e8 targets 0xda1e060, is taken when f4 <= f25(=[[a0+28208]+240]) (c.le.s at 0xda1e1e4), and falls through when not (f4 <= f25(=[[a0+28208]+240]) (c.le.s at 0xda1e1e4)).
+  The `bc1t` branch at 0xda1e1f4 targets 0xda1e254, is taken when FP condition code 1 is true, and falls through when FP condition code 1 is false.
+  The `beq` branch at 0xda1e208 targets 0xda1e22c, is taken when t3(?) == 0, and falls through when t3(?) != 0.
+  The `beq` branch at 0xda1e21c targets 0xda1e22c, is taken when a3(?) == 0, and falls through when a3(?) != 0.
+  The `bne` branch at 0xda1e224 targets 0xda1e214, is taken when a3(?) != 0, and falls through when a3(?) == 0.
+  The `beq` branch at 0xda1e24c targets 0xda1e258 and is always taken.
+  The `bc1t` branch at 0xda1e25c targets 0xda1e280, is taken when FP condition code 2 is true, and falls through when FP condition code 2 is false.
+  The `beq` branch at 0xda1e294 targets 0xda1e064 and is always taken.
+  The `bne` branch at 0xda1e29c targets 0xda1e110, is taken when t8(?) != 0, and falls through when t8(?) == 0.
+  The `bne` branch at 0xda1e2cc targets 0xda1e120, is taken when s4(=[[a0+2484]]) != a7(=0x2100), and falls through when s4(=[[a0+2484]]) == a7(=0x2100).
+  The `beq` branch at 0xda1e2f4 targets 0xda1e190 and is always taken.
+  The `beq` branch at 0xda1e31c targets 0xda1e190 and is always taken.
+  The `beq` branch at 0xda1e360 targets 0xda1e0b8 and is always taken.
+  The `beq` branch at 0xda1e3a8 targets 0xda1e0f4 and is always taken.
+  The `beq` branch at 0xda1e404 targets 0xda1e1c8 and is always taken.
+  The return at 0xda1e3f8 has v0 = 0x0.
+  The instructions from 0xda1e05c to 0xda1e05c are not reached by any path from the entry, and their branches are not listed.
+
+- `InitTextureMachine` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda1e890 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda1e890-0xda1ea68 (472 bytes).
+  It occupies 472 bytes.
+  The `sw` at 0xda1e89c stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `sw` at 0xda1e8a4 stores 4 bytes to a2 (arg2 at entry) +0xc.
+  The `sw` at 0xda1e8a8 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `sw` at 0xda1e8ac stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `sw` at 0xda1e8b0 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `sw` at 0xda1e8bc stores 4 bytes to a2 (arg2 at entry) +0x14.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda1e8c0, `lwc1` at 0xda1e8cc, `lwc1` at 0xda1e8d8.
+  The `swc1` at 0xda1e8c8 stores 4 bytes to a2 (arg2 at entry) +0xac.
+  The `swc1` at 0xda1e8d4 stores 4 bytes to a2 (arg2 at entry) +0xb0.
+  The `swc1` at 0xda1e8e0 stores 4 bytes to a2 (arg2 at entry) +0xb4.
+  The `swc1` at 0xda1e904 stores 4 bytes to a2 (arg2 at entry) +0xb8.
+  The `lw` at 0xda1e940 loads 4 bytes from a0 (arg0 at entry) +0x4.
+  The `lw` at 0xda1e944 loads 4 bytes from a0 (arg0 at entry) +0xe94.
+  The `sw` at 0xda1e968 stores 4 bytes to a2 (arg2 at entry) +0xe4.
+  5 such `lw` accesses load 4 bytes from a2 (arg2 at entry) +0xe4, including `lw` at 0xda1e988, `lw` at 0xda1e9b0, `lw` at 0xda1e9bc.
+  5 such `sw` accesses store 4 bytes to ?, including `sw` at 0xda1e99c, `sw` at 0xda1e9b8, `sw` at 0xda1e9c8.
+  6 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0xe8, including `sw` at 0xda1ea08, `sw` at 0xda1ea18, `sw` at 0xda1ea28.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x6e3c, including `lw` at 0xda1ea0c, `lw` at 0xda1ea1c, `lw` at 0xda1ea2c.
+  6 such `sw` accesses store 4 bytes to a2 (arg2 at entry) +0xf4, including `sw` at 0xda1ea14, `sw` at 0xda1ea24, `sw` at 0xda1ea34.
+  3 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x6e40, including `lw` at 0xda1ea3c, `lw` at 0xda1ea4c, `lw` at 0xda1ea5c.
+  The `bgezall` at 0xda1e900 calls __glLoadDefaultFilterFuncSGIS [0xda247b0] with a0=a2+24, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xda1e950 calls (unknown callee) with a0=a0 at entry (arg0), a1=[a0+3732], a2=0x64, a3=?.
+  The `beq` branch at 0xda1e908 targets 0xda1ea08, is taken when s2(=a1) == 0, and falls through when s2(=a1) != 0.
+  The `beq` branch at 0xda1e914 targets 0xda1ea18, is taken when s1(=0x1) == s2(=a1), and falls through when s1(=0x1) != s2(=a1).
+  The `beq` branch at 0xda1e91c targets 0xda1ea28, is taken when a0(=0x2) == s2(=a1), and falls through when a0(=0x2) != s2(=a1).
+  The `beq` branch at 0xda1e924 targets 0xda1ea38, is taken when a1(=0x3) == s2(=a1), and falls through when a1(=0x3) != s2(=a1).
+  The `beq` branch at 0xda1e92c targets 0xda1ea48, is taken when s2(=a1) == v1(=0x4), and falls through when s2(=a1) != v1(=0x4).
+  The `beq` branch at 0xda1e938 targets 0xda1ea58, is taken when s2(=a1) == a0(=0x5), and falls through when s2(=a1) != a0(=0x5).
+  The `blez` branch at 0xda1e964 targets 0xda1e9f4, is taken when s2(=[a0+3732]) <= 0 (signed), and falls through when s2(=[a0+3732]) > 0 (signed).
+  The `beq` branch at 0xda1e980 targets 0xda1e9a0, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `bne` branch at 0xda1e998 targets 0xda1e988, is taken when a4(?) != 0, and falls through when a4(?) == 0.
+  The `beq` branch at 0xda1e9a4 targets 0xda1e9f4, is taken when a4(?) == 0, and falls through when a4(?) != 0.
+  The `bne` branch at 0xda1e9ec targets 0xda1e9b0, is taken when a0(?) != a2(?), and falls through when a0(?) == a2(?).
+  The `beq` branch at 0xda1ea10 targets 0xda1e940 and is always taken.
+  The `beq` branch at 0xda1ea20 targets 0xda1e940 and is always taken.
+  The `beq` branch at 0xda1ea30 targets 0xda1e940 and is always taken.
+  The `beq` branch at 0xda1ea40 targets 0xda1e940 and is always taken.
+  The `beq` branch at 0xda1ea50 targets 0xda1e940 and is always taken.
+  The `beq` branch at 0xda1ea60 targets 0xda1e940 and is always taken.
+  The return at 0xda1ea00 has v0 = ret(?).
+
+- `IsTextureConsistent` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda21c60 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda21c60-0xda21da4 (324 bytes).
+  It occupies 324 bytes.
+  The `lw` at 0xda21c60 loads 4 bytes from a1 (arg1 at entry) +0xe4.
+  The `lw` at 0xda21c64 loads 4 bytes from [a1+228] +0x4.
+  The `lw` at 0xda21c70 loads 4 bytes from [a1+228] +0x8.
+  The `lw` at 0xda21c7c loads 4 bytes from [a1+228] +0xc.
+  The `lw` at 0xda21c88 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lw` at 0xda21c8c loads 4 bytes from [a1+228] +0x38.
+  The `lw` at 0xda21c90 loads 4 bytes from [a0+2484] +0x0.
+  The `lw` at 0xda21c94 loads 4 bytes from a0 (arg0 at entry) +0xe94.
+  The `lw` at 0xda21c9c loads 4 bytes from [a1+228] +0x40.
+  The `lw` at 0xda21ca8 loads 4 bytes from [a1+228] +0x3c.
+  The `lw` at 0xda21cb4 loads 4 bytes from a1 (arg1 at entry) +0x10.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0xda21d08, `lw` at 0xda21d24, `lw` at 0xda21d30.
+  The `beq` branch at 0xda21c68 targets 0xda21d78, is taken when a7(=[[a1+228]+4]) == 0, and falls through when a7(=[[a1+228]+4]) != 0.
+  The `beq` branch at 0xda21c74 targets 0xda21d78, is taken when t2(=[[a1+228]+8]) == 0, and falls through when t2(=[[a1+228]+8]) != 0.
+  The `beq` branch at 0xda21c80 targets 0xda21d78, is taken when t8(=[[a1+228]+12]) == 0, and falls through when t8(=[[a1+228]+12]) != 0.
+  The `beq` branch at 0xda21cac targets 0xda21d88, is taken when at(=[[a0+2484]]) == v0(=0x2101), and falls through when at(=[[a0+2484]]) != v0(=0x2101).
+  The `beq` branch at 0xda21cc4 targets 0xda21d80, is taken when a0(=[a1+16]) == v0(=0x2600), and falls through when a0(=[a1+16]) != v0(=0x2600).
+  The `beq` branch at 0xda21ccc targets 0xda21d80, is taken when a0(=[a1+16]) == v1(=0x2601), and falls through when a0(=[a1+16]) != v1(=0x2601).
+  The `beq` branch at 0xda21cd4 targets 0xda21d80, is taken when a0(=[a1+16]) == a1(=0x8146), and falls through when a0(=[a1+16]) != a1(=0x8146).
+  The `bne` branch at 0xda21cdc targets 0xda21d68, is taken when a2(?) != 0, and falls through when a2(?) == 0.
+  The `beq` branch at 0xda21ce4 targets 0xda21d58 and is always taken.
+  The `bne` branch at 0xda21d18 targets 0xda21d70, is taken when t8(?) != t1(=[[a1+228]+56]), and falls through when t8(?) == t1(=[[a1+228]+56]).
+  The `bne` branch at 0xda21d28 targets 0xda21d70, is taken when v0(?) != t2(=[[a1+228]+60]), and falls through when v0(?) == t2(=[[a1+228]+60]).
+  The `bne` branch at 0xda21d38 targets 0xda21d70, is taken when v1(?) != a2(?), and falls through when v1(?) == a2(?).
+  The `bne` branch at 0xda21d40 targets 0xda21d70, is taken when t3(?) != t8(?), and falls through when t3(?) == t8(?).
+  The `bne` branch at 0xda21d48 targets 0xda21d70, is taken when t9(?) != at(?), and falls through when t9(?) == at(?).
+  The `beq` branch at 0xda21d50 targets 0xda21d68, is taken when t0(=[a0+3732]) == a1(?), and falls through when t0(=[a0+3732]) != a1(?).
+  The `bne` branch at 0xda21d58 targets 0xda21cf0, is taken when a3(?) != a7(=0x1), and falls through when a3(?) == a7(=0x1).
+  The `bne` branch at 0xda21d60 targets 0xda21cf4, is taken when a4(?) != a7(=0x1), and falls through when a4(?) == a7(=0x1).
+  The `beq` branch at 0xda21d8c targets 0xda21cb4, is taken when t9(=[[a1+228]+64]) == v0(=0x1907), and falls through when t9(=[[a1+228]+64]) != v0(=0x1907).
+  The `beq` branch at 0xda21d94 targets 0xda21cb4, is taken when t9(=[[a1+228]+64]) == v1(=0x1908), and falls through when t9(=[[a1+228]+64]) != v1(=0x1908).
+  The return at 0xda21d68 has v0 = 0x1.
+  The return at 0xda21d70 has v0 = 0x0.
+  The return at 0xda21d78 has v0 = 0x0.
+  The return at 0xda21d80 has v0 = 0x1.
+  The return at 0xda21d9c has v0 = 0x0.
+  The instructions from 0xda21cec to 0xda21cec are not reached by any path from the entry, and their branches are not listed.
+
+- `__glIsTextureConsistent` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda21db0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda21db0-0xda21e04 (84 bytes).
+  It occupies 84 bytes.
+  The `bgezall` at 0xda21dd4 calls __glLookUpTexture [0xda1e4b0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `bgezall` at 0xda21de8 calls IsTextureConsistent [0xda21c60] with a0=a0 at entry (arg0), a1=ret(__glLookUpTexture), a2=?, a3=?.
+  The return at 0xda21dfc has v0 = ret(IsTextureConsistent).
+
+- `__glTextureModulateLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda277f0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda277f0-0xda27834 (68 bytes).
+  It occupies 68 bytes.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0xc, including `lwc1` at 0xda277f0, `lwc1` at 0xda27804, `lwc1` at 0xda27814.
+  The `lwc1` at 0xda277f4 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda277f8 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27800 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27808 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27810 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27818 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda27820 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27824 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `swc1` at 0xda27830 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The return at 0xda2782c has v0 = ?.
+
+- `__glTextureModulateRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27840 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27840-0xda27874 (52 bytes).
+  It occupies 52 bytes.
+  The `lwc1` at 0xda27840 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda27844 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27848 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27850 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27854 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda27858 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27860 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27864 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `swc1` at 0xda27870 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The return at 0xda2786c has v0 = ?.
+
+- `__glTextureModulateRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27880 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27880-0xda278c4 (68 bytes).
+  It occupies 68 bytes.
+  The `lwc1` at 0xda27880 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda27884 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27888 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27890 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27894 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda27898 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda278a0 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda278a4 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda278a8 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda278b0 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda278b4 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `swc1` at 0xda278c0 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The return at 0xda278bc has v0 = ?.
+
+- `__glTextureDecalRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27940 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27940-0xda27974 (52 bytes).
+  It occupies 52 bytes.
+  The `lwc1` at 0xda27940 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda27944 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda2794c stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27950 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda27954 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `swc1` at 0xda2795c stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27960 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `lwc1` at 0xda27964 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `swc1` at 0xda27970 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The return at 0xda2796c has v0 = ?.
+
+- `__glTextureBlendL` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda279f0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda279f0-0xda27a40 (80 bytes).
+  It occupies 80 bytes.
+  The `lwc1` at 0xda279f0 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda279f4 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lwc1` at 0xda279f8 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lwc1` at 0xda279fc loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda27a00 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda27a10 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27a14 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda27a18 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27a24 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27a28 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda27a2c loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27a3c stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The return at 0xda27a38 has v0 = ?.
+
+- `__glTextureBlendLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27a40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27a40-0xda27aa0 (96 bytes).
+  It occupies 96 bytes.
+  The `lwc1` at 0xda27a40 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda27a44 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lwc1` at 0xda27a48 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lwc1` at 0xda27a4c loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda27a50 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda27a60 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27a64 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda27a68 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27a74 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27a78 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda27a7c loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27a88 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda27a8c stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27a90 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `swc1` at 0xda27a9c stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The return at 0xda27a98 has v0 = ?.
+
+- `__glTextureBlendRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27aa0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27aa0-0xda27b08 (104 bytes).
+  It occupies 104 bytes.
+  The `lwc1` at 0xda27aa0 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lw` at 0xda27aa4 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  3 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda27aa8, `lwc1` at 0xda27acc, `lwc1` at 0xda27ae8.
+  The `lwc1` at 0xda27aac loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda27ab0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27ac0 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda27ac4 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `swc1` at 0xda27ac8 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27ad0 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda27ad4 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27ae4 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27aec loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda27af0 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27b04 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The return at 0xda27b00 has v0 = ?.
+
+- `__glTextureBlendRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27b10 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27b10-0xda27b88 (120 bytes).
+  It occupies 120 bytes.
+  The `lwc1` at 0xda27b10 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lw` at 0xda27b14 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  3 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda27b18, `lwc1` at 0xda27b3c, `lwc1` at 0xda27b58.
+  The `lwc1` at 0xda27b1c loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda27b20 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27b30 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda27b34 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `swc1` at 0xda27b38 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27b40 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda27b44 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27b54 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27b5c loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda27b60 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27b70 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda27b74 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27b78 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `swc1` at 0xda27b84 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The return at 0xda27b80 has v0 = ?.
+
+- `__glTextureBlendI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27bb0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27bb0-0xda27c14 (100 bytes).
+  It occupies 100 bytes.
+  The `lwc1` at 0xda27bb0 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  The `lw` at 0xda27bb4 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lwc1` at 0xda27bb8 loads 4 bytes from a0 (arg0 at entry) +0xdd8.
+  The `lwc1` at 0xda27bbc loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda27bc0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda27bd0 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27bd4 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda27bd8 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27be4 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27be8 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda27bec loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27bf8 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27bfc loads 4 bytes from [a0+2484] +0x10.
+  The `lwc1` at 0xda27c00 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda27c10 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The return at 0xda27c0c has v0 = ?.
+
+- `__glTextureReplaceRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27cb0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27cb0-0xda27ce4 (52 bytes).
+  It occupies 52 bytes.
+  The `lwc1` at 0xda27cb0 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda27cb4 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda27cbc stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27cc0 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda27cc4 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `swc1` at 0xda27ccc stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27cd0 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `lwc1` at 0xda27cd4 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `swc1` at 0xda27ce0 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The return at 0xda27cdc has v0 = ?.
+
+- `__glTextureReplaceRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27cf0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27cf0-0xda27d34 (68 bytes).
+  It occupies 68 bytes.
+  The `lwc1` at 0xda27cf0 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda27cf4 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda27cfc stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27d00 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda27d04 loads 4 bytes from a2 (arg2 at entry) +0x4.
+  The `swc1` at 0xda27d0c stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda27d10 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `lwc1` at 0xda27d14 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `swc1` at 0xda27d1c stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda27d20 loads 4 bytes from a0 (arg0 at entry) +0x7848.
+  The `lwc1` at 0xda27d24 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `swc1` at 0xda27d30 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The return at 0xda27d2c has v0 = ?.
+
+- `__glTextureSBModulateL` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27de0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27de0-0xda27ef0 (272 bytes).
+  It occupies 272 bytes.
+  The `lwc1` at 0xda27df4 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda27e00 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda27e04, `swc1` at 0xda27e9c.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda27e0c, `swc1` at 0xda27e78.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda27e14, `swc1` at 0xda27e54.
+  The `lwc1` at 0xda27e24 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda27e38 loads 4 bytes from [a0+28208] +0xbc.
+  3 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda27e40, `lwc1` at 0xda27e68, `lwc1` at 0xda27e8c.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda27e50, `lwc1` at 0xda27eb4.
+  The `lwc1` at 0xda27e58 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda27e64 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda27e74, `lwc1` at 0xda27ecc.
+  The `lwc1` at 0xda27e7c loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda27e88 loads 4 bytes from [a0+28208] +0xc4.
+  The `lwc1` at 0xda27e98 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda27ea0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27ea8 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27eb0 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27ec0 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27ec8 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27ee0 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda27e48 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f30, f14=[a0+3544], f15=[a2+12], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda27e6c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda27e90 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The return at 0xda27ee8 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBModulateLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda27ef0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda27ef0-0xda28034 (324 bytes).
+  It occupies 324 bytes.
+  The `lwc1` at 0xda27f04 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda27f10 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda27f14, `swc1` at 0xda27fac.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda27f1c, `swc1` at 0xda27f88.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda27f24, `swc1` at 0xda27f64.
+  The `lwc1` at 0xda27f34 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda27f48 loads 4 bytes from [a0+28208] +0xbc.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda27f50, `lwc1` at 0xda27f78, `lwc1` at 0xda27f9c.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda27f60, `lwc1` at 0xda27fe4.
+  The `lwc1` at 0xda27f68 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda27f74 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda27f84, `lwc1` at 0xda27ff8.
+  The `lwc1` at 0xda27f8c loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda27f98 loads 4 bytes from [a0+28208] +0xc4.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda27fa8, `lwc1` at 0xda28010.
+  The `lwc1` at 0xda27fb0 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda27fbc loads 4 bytes from [a0+28208] +0xc8.
+  The `lwc1` at 0xda27fcc loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda27fd0 stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda27fd4 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27fd8 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda27fe0 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda27fec loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda27ff4 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28004 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda2800c stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28024 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda27f58 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2+12], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda27f7c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda27fa0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda27fc4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda2802c has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBModulateRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28040 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28040-0xda28144 (260 bytes).
+  It occupies 260 bytes.
+  3 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28040, `lwc1` at 0xda280bc, `lwc1` at 0xda280e0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda28050, `lwc1` at 0xda280ec.
+  The `lw` at 0xda28068 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda28078 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda2808c loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda280a4, `lwc1` at 0xda28108.
+  The `swc1` at 0xda280a8 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda280ac loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda280b8 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda280c8, `lwc1` at 0xda28120.
+  The `swc1` at 0xda280cc stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda280d0 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda280dc loads 4 bytes from [a0+28208] +0xc4.
+  The `swc1` at 0xda280f0 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda280f4 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda280fc loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28104 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28114 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda2811c stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28134 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda2809c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f30, f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda280c0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda280e4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The return at 0xda2813c has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBModulateRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28150 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28150-0xda28288 (312 bytes).
+  It occupies 312 bytes.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28150, `lwc1` at 0xda281cc, `lwc1` at 0xda281f0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda28160, `lwc1` at 0xda28220.
+  The `lw` at 0xda28178 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda28188 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda2819c loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda281b4, `lwc1` at 0xda28238.
+  The `swc1` at 0xda281b8 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda281bc loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda281c8 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda281d8, `lwc1` at 0xda2824c.
+  The `swc1` at 0xda281dc stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda281e0 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda281ec loads 4 bytes from [a0+28208] +0xc4.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda281fc, `lwc1` at 0xda28264.
+  The `swc1` at 0xda28200 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda28204 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda28210 loads 4 bytes from [a0+28208] +0xc8.
+  The `swc1` at 0xda28224 stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda28228 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda2822c loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28234 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28240 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28248 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28258 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda28260 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28278 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda281ac calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda281d0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda281f4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda28218 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda28280 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBModulateI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28300 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28300-0xda28448 (328 bytes).
+  It occupies 328 bytes.
+  The `lwc1` at 0xda28314 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  The `lw` at 0xda28320 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda28324, `swc1` at 0xda283e4.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda28328, `swc1` at 0xda283c0.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda28330, `swc1` at 0xda2839c.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda28338, `swc1` at 0xda28378.
+  The `lwc1` at 0xda28348 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda2835c loads 4 bytes from [a0+28208] +0xbc.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28364, `lwc1` at 0xda2838c, `lwc1` at 0xda283b0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda28374, `lwc1` at 0xda283f8.
+  The `lwc1` at 0xda2837c loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28388 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda28398, `lwc1` at 0xda2840c.
+  The `lwc1` at 0xda283a0 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda283ac loads 4 bytes from [a0+28208] +0xc4.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda283bc, `lwc1` at 0xda28424.
+  The `lwc1` at 0xda283c4 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda283d0 loads 4 bytes from [a0+28208] +0xc8.
+  The `lwc1` at 0xda283e0 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda283e8 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda283ec loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda283f4 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28400 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28408 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28418 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda28420 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28438 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda2836c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2+20], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28390 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda283b4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda283d8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda28440 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBDecalRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28560 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28560-0xda286b4 (340 bytes).
+  It occupies 340 bytes.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28560, `lwc1` at 0xda285dc, `lwc1` at 0xda28600.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda28570, `lwc1` at 0xda28630.
+  The `lw` at 0xda28588 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda28598 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda285ac loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda285c4, `lwc1` at 0xda28658.
+  The `swc1` at 0xda285c8 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda285cc loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda285d8 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda285e8, `lwc1` at 0xda28674.
+  The `swc1` at 0xda285ec stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda285f0 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda285fc loads 4 bytes from [a0+28208] +0xc4.
+  The `lwc1` at 0xda2860c loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `swc1` at 0xda28610 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda28614 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda28620 loads 4 bytes from [a0+28208] +0xc8.
+  The `swc1` at 0xda28634 stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda2863c loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda28640 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda28654 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda2865c loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `lwc1` at 0xda28660 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28670 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28678 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `lwc1` at 0xda2867c loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda286a4 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda285bc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda285e0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda28604 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda28628 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda286ac has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBBlendL` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda286c0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda286c0-0xda28804 (324 bytes).
+  It occupies 324 bytes.
+  The `lw` at 0xda286d8 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lw` at 0xda286e0 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda286e4 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda286ec, `swc1` at 0xda2878c.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda286f0, `swc1` at 0xda28764.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda286f8, `swc1` at 0xda28740.
+  The `lwc1` at 0xda28704 loads 4 bytes from [a0+28208] +0xac.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28718, `lwc1` at 0xda28754, `lwc1` at 0xda28778.
+  The `lwc1` at 0xda28724 loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2873c, `lwc1` at 0xda287a8.
+  The `lwc1` at 0xda28744 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28750 loads 4 bytes from [a0+28208] +0xc0.
+  The `lwc1` at 0xda28760 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda28768 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda28774 loads 4 bytes from [a0+28208] +0xc4.
+  The `lwc1` at 0xda28784 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda28794 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda28798 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda287ac stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda287b0 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda287b4 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda287c4 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda287c8 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda287cc loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda287f4 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda28734 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f30, f14=[a0+3544], f15=[a2+12], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28758 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2877c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The return at 0xda287fc has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBBlendLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28810 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28810-0xda28988 (376 bytes).
+  It occupies 376 bytes.
+  The `lw` at 0xda28828 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lw` at 0xda28830 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda28834 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2883c, `swc1` at 0xda288d8.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda28840, `swc1` at 0xda288b4.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda28848, `swc1` at 0xda28890.
+  The `lwc1` at 0xda28854 loads 4 bytes from [a0+28208] +0xac.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28868, `lwc1` at 0xda288a4, `lwc1` at 0xda288c8.
+  The `lwc1` at 0xda28874 loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2888c, `lwc1` at 0xda28920.
+  The `lwc1` at 0xda28894 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda288a0 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda288b0, `lwc1` at 0xda2891c.
+  The `lwc1` at 0xda288b8 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda288c4 loads 4 bytes from [a0+28208] +0xc4.
+  The `lwc1` at 0xda288d4 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda288dc loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda288e8 loads 4 bytes from [a0+28208] +0xc8.
+  The `lwc1` at 0xda288f8 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda28900 stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda28908 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda2890c loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda28924 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28928 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda2892c loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28940 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28944 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda28948 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda2895c loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda28974 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda28978 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda28884 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2+12], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda288a8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda288cc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda288f0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda28980 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBBlendRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28990 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28990-0xda28ac8 (312 bytes).
+  It occupies 312 bytes.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28990, `lwc1` at 0xda28a18, `lwc1` at 0xda28a3c.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda289ac, `lwc1` at 0xda28a48.
+  The `lw` at 0xda289b4 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda289c8 loads 4 bytes from [a0+28208] +0xac.
+  The `lw` at 0xda289dc loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lwc1` at 0xda289e8 loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda28a00, `lwc1` at 0xda28a6c.
+  The `swc1` at 0xda28a04 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda28a08 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28a14 loads 4 bytes from [a0+28208] +0xc0.
+  The `lwc1` at 0xda28a24 loads 4 bytes from a2 (arg2 at entry) +0x8.
+  The `swc1` at 0xda28a28 stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda28a2c loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda28a38 loads 4 bytes from [a0+28208] +0xc4.
+  The `swc1` at 0xda28a50 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda28a58 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda28a5c loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda28a70 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28a74 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda28a78 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28a88 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28a8c loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda28a90 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28ab8 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda289f8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f30, f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28a1c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda28a40 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The return at 0xda28ac0 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBBlendRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28ad0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28ad0-0xda28c40 (368 bytes).
+  It occupies 368 bytes.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28ad0, `lwc1` at 0xda28b58, `lwc1` at 0xda28b7c.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda28aec, `lwc1` at 0xda28bac.
+  The `lw` at 0xda28af4 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda28b08 loads 4 bytes from [a0+28208] +0xac.
+  The `lw` at 0xda28b1c loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lwc1` at 0xda28b28 loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda28b40, `lwc1` at 0xda28bd4.
+  The `swc1` at 0xda28b44 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda28b48 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28b54 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda28b64, `lwc1` at 0xda28bd0.
+  The `swc1` at 0xda28b68 stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda28b6c loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda28b78 loads 4 bytes from [a0+28208] +0xc4.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda28b88, `lwc1` at 0xda28c1c.
+  The `swc1` at 0xda28b8c stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda28b90 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda28b9c loads 4 bytes from [a0+28208] +0xc8.
+  The `swc1` at 0xda28bb4 stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda28bbc loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda28bc0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda28bd8 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28bdc loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda28be0 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28bf0 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28bf4 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda28bf8 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda28c14 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda28c18 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28c30 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda28b38 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28b5c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda28b80 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda28ba4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda28c38 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBBlendI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28cb0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28cb0-0xda28e38 (392 bytes).
+  It occupies 392 bytes.
+  The `lw` at 0xda28cc8 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lw` at 0xda28cd0 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda28cd4 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda28cdc, `swc1` at 0xda28da4.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda28ce0, `swc1` at 0xda28d7c.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda28ce4, `swc1` at 0xda28d58.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda28cec, `swc1` at 0xda28d34.
+  The `lwc1` at 0xda28cf8 loads 4 bytes from [a0+28208] +0xac.
+  5 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28d0c, `lwc1` at 0xda28d48, `lwc1` at 0xda28d6c.
+  The `lwc1` at 0xda28d18 loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda28d30, `lwc1` at 0xda28dc4.
+  The `lwc1` at 0xda28d38 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28d44 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda28d54, `lwc1` at 0xda28dc0.
+  The `lwc1` at 0xda28d5c loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda28d68 loads 4 bytes from [a0+28208] +0xc4.
+  The `lwc1` at 0xda28d78 loads 4 bytes from a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda28d80 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda28d8c loads 4 bytes from [a0+28208] +0xc8.
+  The `lwc1` at 0xda28d9c loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda28dac loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda28db0 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda28dc8 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28dcc loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda28dd0 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda28de0 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28de4 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda28de8 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda28df8 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda28dfc loads 4 bytes from [a0+2484] +0x10.
+  The `lwc1` at 0xda28e00 loads 4 bytes from a1 (arg1 at entry) +0xc.
+  The `swc1` at 0xda28e28 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda28d28 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2+20], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28d4c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda28d70 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda28d94 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda28e30 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBReplaceL` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28e40 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28e40-0xda28f50 (272 bytes).
+  It occupies 272 bytes.
+  The `lwc1` at 0xda28e54 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda28e60 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda28e64, `swc1` at 0xda28ef8.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda28e6c, `swc1` at 0xda28ed8.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda28e74, `swc1` at 0xda28eb4.
+  The `lwc1` at 0xda28e84 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda28e98 loads 4 bytes from [a0+28208] +0xbc.
+  3 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28ea0, `lwc1` at 0xda28ec8, `lwc1` at 0xda28eec.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda28eb0, `lwc1` at 0xda28f10.
+  The `lwc1` at 0xda28eb8 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28ec4 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda28ed4, `lwc1` at 0xda28f2c.
+  The `lwc1` at 0xda28edc loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda28ee8 loads 4 bytes from [a0+28208] +0xc4.
+  The `lwc1` at 0xda28efc loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda28f00 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda28f08 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda28f0c loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `swc1` at 0xda28f24 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda28f28 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `swc1` at 0xda28f40 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `bgezall` at 0xda28ea8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f30, f14=[a0+3544], f15=[a2+12], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28ecc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda28ef0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f30, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The return at 0xda28f48 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBReplaceLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda28f50 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda28f50-0xda29094 (324 bytes).
+  It occupies 324 bytes.
+  The `lwc1` at 0xda28f64 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda28f70 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda28f74, `swc1` at 0xda2900c.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda28f7c, `swc1` at 0xda28fe8.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda28f84, `swc1` at 0xda28fc4.
+  The `lwc1` at 0xda28f94 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda28fa8 loads 4 bytes from [a0+28208] +0xbc.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda28fb0, `lwc1` at 0xda28fd8, `lwc1` at 0xda28ffc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda28fc0, `lwc1` at 0xda29044.
+  The `lwc1` at 0xda28fc8 loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda28fd4 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda28fe4, `lwc1` at 0xda29054.
+  The `lwc1` at 0xda28fec loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda28ff8 loads 4 bytes from [a0+28208] +0xc4.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda29008, `lwc1` at 0xda29070.
+  The `lwc1` at 0xda29010 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda2901c loads 4 bytes from [a0+28208] +0xc8.
+  The `swc1` at 0xda2902c stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda29030 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `lwc1` at 0xda29034 loads 4 bytes from a2 (arg2 at entry) +0x0.
+  The `swc1` at 0xda2903c stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda29040 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `swc1` at 0xda2904c stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda29050 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `swc1` at 0xda29068 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda2906c loads 4 bytes from a0 (arg0 at entry) +0x7848.
+  The `swc1` at 0xda29084 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda28fb8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2+12], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda28fdc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda29000 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda29024 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda2908c has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureSBReplaceRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda291b0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda291b0-0xda292e8 (312 bytes).
+  It occupies 312 bytes.
+  4 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda291b0, `lwc1` at 0xda2922c, `lwc1` at 0xda29250.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda291c0, `lwc1` at 0xda29288.
+  The `lw` at 0xda291d8 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda291e8 loads 4 bytes from [a0+28208] +0xac.
+  The `lwc1` at 0xda291fc loads 4 bytes from [a0+28208] +0xbc.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda29214, `lwc1` at 0xda29298.
+  The `swc1` at 0xda29218 stores 4 bytes to a2 (arg2 at entry) +0x0.
+  The `lwc1` at 0xda2921c loads 4 bytes from [a0+28208] +0xb0.
+  The `lwc1` at 0xda29228 loads 4 bytes from [a0+28208] +0xc0.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda29238, `lwc1` at 0xda292a8.
+  The `swc1` at 0xda2923c stores 4 bytes to a2 (arg2 at entry) +0x4.
+  The `lwc1` at 0xda29240 loads 4 bytes from [a0+28208] +0xb4.
+  The `lwc1` at 0xda2924c loads 4 bytes from [a0+28208] +0xc4.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2925c, `lwc1` at 0xda292c4.
+  The `swc1` at 0xda29260 stores 4 bytes to a2 (arg2 at entry) +0x8.
+  The `lwc1` at 0xda29264 loads 4 bytes from [a0+28208] +0xb8.
+  The `lwc1` at 0xda29270 loads 4 bytes from [a0+28208] +0xc8.
+  The `swc1` at 0xda29280 stores 4 bytes to a2 (arg2 at entry) +0x10.
+  The `lwc1` at 0xda29284 loads 4 bytes from a0 (arg0 at entry) +0x7820.
+  The `swc1` at 0xda29290 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda29294 loads 4 bytes from a0 (arg0 at entry) +0x7824.
+  The `swc1` at 0xda292a0 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda292a4 loads 4 bytes from a0 (arg0 at entry) +0x7828.
+  The `swc1` at 0xda292bc stores 4 bytes to a1 (arg1 at entry) +0x8.
+  The `lwc1` at 0xda292c0 loads 4 bytes from a0 (arg0 at entry) +0x7848.
+  The `swc1` at 0xda292d8 stores 4 bytes to a1 (arg1 at entry) +0xc.
+  The `bgezall` at 0xda2920c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3); fp f13=f20, f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda29230 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda29254 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda29278 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f13=f20, f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The return at 0xda292e0 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTModulateLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda29850 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda29850-0xda29eac (1628 bytes).
+  It occupies 1628 bytes.
+  The `lwc1` at 0xda29860 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda29864 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda29868, `swc1` at 0xda29a5c, `swc1` at 0xda29be0.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda29870, `swc1` at 0xda299fc, `swc1` at 0xda29b80.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2987c, `swc1` at 0xda29998, `swc1` at 0xda29b1c.
+  The `lw` at 0xda29888 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda298dc, `lwc1` at 0xda29a60.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda298e0, `lwc1` at 0xda29a64.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda298e8, `swc1` at 0xda29a6c.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda298ec, `lwc1` at 0xda29980, `lwc1` at 0xda29a70.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda298f0, `lwc1` at 0xda29a74.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda298f8, `swc1` at 0xda29a7c.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda298fc, `lwc1` at 0xda299e4, `lwc1` at 0xda29a80.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc, including `lwc1` at 0xda29904, `lwc1` at 0xda29a88.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2990c, `swc1` at 0xda29a90.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda29910, `lwc1` at 0xda29a94, `lwc1` at 0xda29be4.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2992c, `swc1` at 0xda29ab0.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda29938, `lwc1` at 0xda29abc, `lwc1` at 0xda29d1c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda29940, `lwc1` at 0xda29ac4, `lwc1` at 0xda29d28.
+  13 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda29944, `lwc1` at 0xda299a8, `lwc1` at 0xda29a0c.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda29950, `lw` at 0xda299b4, `lw` at 0xda29a18.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2996c, `lw` at 0xda299d0, `lw` at 0xda29a34.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda29978, `lw` at 0xda299dc, `lw` at 0xda29a40.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda29990, `lwc1` at 0xda299f4, `lwc1` at 0xda29a54.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2999c, `lwc1` at 0xda29b20, `lwc1` at 0xda29d84.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda299a4, `lwc1` at 0xda29b28, `lwc1` at 0xda29d8c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda29a00, `lwc1` at 0xda29b84, `lwc1` at 0xda29de8.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda29a08, `lwc1` at 0xda29b8c, `lwc1` at 0xda29df0.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda29a4c, `lwc1` at 0xda29bd8, `lwc1` at 0xda29c40.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda29be8, `lwc1` at 0xda29c50, `lwc1` at 0xda29cb8.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda29bf4, `lwc1` at 0xda29c5c, `lwc1` at 0xda29cc4.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda29c48, `swc1` at 0xda29cb0, `swc1` at 0xda29d18.
+  The `bgezall` at 0xda29948 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda299ac calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda29a10 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda29acc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda29b30 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda29b94 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda29bfc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda29c64 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda29ccc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906, a7=a1 at entry (arg1); fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda29d30 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda29d94 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda29df8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda29e5c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda298a8 targets 0xda29be4, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda298b4 targets 0xda29930, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda298bc targets 0xda29d1c, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda298c4 targets 0xda29c4c, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda298cc targets 0xda29ab4, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda298d4 targets 0xda29cb4, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda29bdc targets 0xda298d8 and is always taken.
+  The `beq` branch at 0xda29c44 targets 0xda29930 and is always taken.
+  The `beq` branch at 0xda29cac targets 0xda29ab4 and is always taken.
+  The `beq` branch at 0xda29d14 targets 0xda298d8 and is always taken.
+  The `beq` branch at 0xda29ea4 targets 0xda298d8 and is always taken.
+  The return at 0xda29928 has v0 = one of 0x2753c, ?.
+  The return at 0xda29aac has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTModulateRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2a220 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2a220-0xda2a86c (1612 bytes).
+  It occupies 1612 bytes.
+  The `lw` at 0xda2a23c loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2a248 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2a2a0, `lwc1` at 0xda2a2f8, `lwc1` at 0xda2a418.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda2a2a4, `lwc1` at 0xda2a42c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda2a2a8, `lwc1` at 0xda2a430.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2a2b0, `swc1` at 0xda2a438.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2a2b4, `lwc1` at 0xda2a34c, `lwc1` at 0xda2a43c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda2a2b8, `lwc1` at 0xda2a440.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2a2c0, `swc1` at 0xda2a448.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2a2c4, `lwc1` at 0xda2a3b0, `lwc1` at 0xda2a44c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc, including `lwc1` at 0xda2a2cc, `lwc1` at 0xda2a454.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2a2d4, `swc1` at 0xda2a45c.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2a2d8, `lwc1` at 0xda2a460, `lwc1` at 0xda2a5b0.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2a2f4, `swc1` at 0xda2a47c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2a304, `lwc1` at 0xda2a48c, `lwc1` at 0xda2a6dc.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2a30c, `lwc1` at 0xda2a494, `lwc1` at 0xda2a6ec.
+  13 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2a310, `lwc1` at 0xda2a374, `lwc1` at 0xda2a3d8.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2a31c, `lw` at 0xda2a380, `lw` at 0xda2a3e4.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2a338, `lw` at 0xda2a39c, `lw` at 0xda2a400.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2a344, `lw` at 0xda2a3a8, `lw` at 0xda2a40c.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2a35c, `lwc1` at 0xda2a3c0, `lwc1` at 0xda2a420.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2a364, `swc1` at 0xda2a4ec, `swc1` at 0xda2a744.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2a368, `lwc1` at 0xda2a4f0, `lwc1` at 0xda2a748.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2a370, `lwc1` at 0xda2a4f8, `lwc1` at 0xda2a750.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2a3c8, `swc1` at 0xda2a550, `swc1` at 0xda2a7a8.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2a3cc, `lwc1` at 0xda2a554, `lwc1` at 0xda2a7ac.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2a3d4, `lwc1` at 0xda2a55c, `lwc1` at 0xda2a7b4.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2a428, `swc1` at 0xda2a5ac, `swc1` at 0xda2a80c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2a5b4, `lwc1` at 0xda2a618, `lwc1` at 0xda2a67c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2a5c0, `lwc1` at 0xda2a624, `lwc1` at 0xda2a688.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2a610, `swc1` at 0xda2a674, `swc1` at 0xda2a6d8.
+  The `bgezall` at 0xda2a314 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2a378 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2a3dc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2a49c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2a500 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2a564 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2a5c8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2a62c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2a690 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906, a7=a1 at entry (arg1); fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2a6f4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2a758 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2a7bc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2a820 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2a268 targets 0xda2a5b0, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2a274 targets 0xda2a2f8, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda2a27c targets 0xda2a6dc, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2a288 targets 0xda2a614, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda2a290 targets 0xda2a480, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda2a298 targets 0xda2a678, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda2a5a8 targets 0xda2a29c and is always taken.
+  The `beq` branch at 0xda2a60c targets 0xda2a2f8 and is always taken.
+  The `beq` branch at 0xda2a670 targets 0xda2a480 and is always taken.
+  The `beq` branch at 0xda2a6d4 targets 0xda2a29c and is always taken.
+  The `beq` branch at 0xda2a864 targets 0xda2a29c and is always taken.
+  The return at 0xda2a2f0 has v0 = one of 0x26b6c, ?.
+  The return at 0xda2a478 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTModulateI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2aa50 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2aa50-0xda2b0a0 (1616 bytes).
+  It occupies 1616 bytes.
+  The `lwc1` at 0xda2aa60 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  The `lw` at 0xda2aa64 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  5 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2aa68, `swc1` at 0xda2ae44, `swc1` at 0xda2aea8.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2aa6c, `swc1` at 0xda2ac5c, `swc1` at 0xda2ade0.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2aa70, `swc1` at 0xda2abfc, `swc1` at 0xda2ad80.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2aa7c, `swc1` at 0xda2ab98, `swc1` at 0xda2ad1c.
+  The `lw` at 0xda2aa88 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda2aadc, `lwc1` at 0xda2ac60.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda2aae0, `lwc1` at 0xda2ac64.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2aae8, `swc1` at 0xda2ac6c.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2aaec, `lwc1` at 0xda2ab80, `lwc1` at 0xda2ac70.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda2aaf0, `lwc1` at 0xda2ac74.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2aaf8, `swc1` at 0xda2ac7c.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2aafc, `lwc1` at 0xda2abe4, `lwc1` at 0xda2ac80.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc, including `lwc1` at 0xda2ab04, `lwc1` at 0xda2ac88.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2ab0c, `swc1` at 0xda2ac90.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2ab10, `lwc1` at 0xda2ac94, `lwc1` at 0xda2b024.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2ab2c, `swc1` at 0xda2acb0.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2ab38, `lwc1` at 0xda2acbc, `lwc1` at 0xda2af10.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2ab40, `lwc1` at 0xda2acc4, `lwc1` at 0xda2af1c.
+  13 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2ab44, `lwc1` at 0xda2aba8, `lwc1` at 0xda2ac0c.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2ab50, `lw` at 0xda2abb4, `lw` at 0xda2ac18.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2ab6c, `lw` at 0xda2abd0, `lw` at 0xda2ac34.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2ab78, `lw` at 0xda2abdc, `lw` at 0xda2ac40.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2ab90, `lwc1` at 0xda2abf4, `lwc1` at 0xda2ac54.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2ab9c, `lwc1` at 0xda2ad20, `lwc1` at 0xda2af78.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2aba4, `lwc1` at 0xda2ad28, `lwc1` at 0xda2af80.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2ac00, `lwc1` at 0xda2ad84, `lwc1` at 0xda2afdc.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2ac08, `lwc1` at 0xda2ad8c, `lwc1` at 0xda2afe4.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2ac4c, `lwc1` at 0xda2add8, `lwc1` at 0xda2ae3c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2ade4, `lwc1` at 0xda2ae48, `lwc1` at 0xda2aeac.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2adf0, `lwc1` at 0xda2ae54, `lwc1` at 0xda2aeb8.
+  The `bgezall` at 0xda2ab48 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2abac calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2ac10 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2accc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2ad30 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2ad94 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2adf8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2ae5c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2aec0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906, a7=a1 at entry (arg1); fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2af24 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2af88 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2afec calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2b050 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2aaa8 targets 0xda2ade4, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2aab4 targets 0xda2ab30, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda2aabc targets 0xda2af10, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2aac4 targets 0xda2ae48, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda2aacc targets 0xda2acb4, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda2aad4 targets 0xda2aeac, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda2addc targets 0xda2aad8 and is always taken.
+  The `beq` branch at 0xda2ae40 targets 0xda2ab30 and is always taken.
+  The `beq` branch at 0xda2aea4 targets 0xda2acb4 and is always taken.
+  The `beq` branch at 0xda2af08 targets 0xda2aad8 and is always taken.
+  The `beq` branch at 0xda2b098 targets 0xda2aad8 and is always taken.
+  The return at 0xda2ab28 has v0 = one of 0x2633c, ?.
+  The return at 0xda2acac has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTDecalRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2b0a0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2b0a0-0xda2b3fc (860 bytes).
+  It occupies 860 bytes.
+  The `lw` at 0xda2b0b0 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2b0bc loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2b108, `lwc1` at 0xda2b284.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2b10c, `lwc1` at 0xda2b154, `lwc1` at 0xda2b27c.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2b118, `swc1` at 0xda2b290.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2b11c, `lwc1` at 0xda2b294.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2b120, `lwc1` at 0xda2b1a8, `lwc1` at 0xda2b298.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2b12c, `swc1` at 0xda2b2a4.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2b130, `lwc1` at 0xda2b2a8.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2b134, `lwc1` at 0xda2b20c, `lwc1` at 0xda2b2ac.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2b150, `swc1` at 0xda2b2c8.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2b160, `lwc1` at 0xda2b2d8.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2b168, `lwc1` at 0xda2b2e0.
+  6 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2b16c, `lwc1` at 0xda2b1d0, `lwc1` at 0xda2b234.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2b178, `lw` at 0xda2b1dc, `lw` at 0xda2b240.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2b194, `lw` at 0xda2b1f8, `lw` at 0xda2b25c.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2b1a0, `lw` at 0xda2b204, `lw` at 0xda2b268.
+  6 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2b1b8, `lwc1` at 0xda2b21c, `lwc1` at 0xda2b278.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2b1c0, `swc1` at 0xda2b338.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2b1c4, `lwc1` at 0xda2b33c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2b1cc, `lwc1` at 0xda2b344.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2b224, `swc1` at 0xda2b39c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2b228, `lwc1` at 0xda2b3a0.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2b230, `lwc1` at 0xda2b3a8.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2b280, `swc1` at 0xda2b3f8.
+  The `bgezall` at 0xda2b170 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x190a, a1=0x8049, a2=0x1907, a3=0x1908, a4=[a0+5924], a5=[a0+28208]+4; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2b1d4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2b238 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2b2e8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=a3 at entry (arg3), a4=[a0+5924], a6=[a0+28208]+4; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2b34c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a7=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2b3b0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5864]-1, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `beq` branch at 0xda2b0dc targets 0xda2b2cc, is taken when a4(=[a0+5924]) == at(=0x1909), and falls through when a4(=[a0+5924]) != at(=0x1909).
+  The `beq` branch at 0xda2b0e8 targets 0xda2b2cc, is taken when a4(=[a0+5924]) == a0(=0x190a), and falls through when a4(=[a0+5924]) != a0(=0x190a).
+  The `beq` branch at 0xda2b0f0 targets 0xda2b2cc, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2b0f8 targets 0xda2b154, is taken when a4(=[a0+5924]) == a2(=0x1907), and falls through when a4(=[a0+5924]) != a2(=0x1907).
+  The `beq` branch at 0xda2b100 targets 0xda2b154, is taken when a4(=[a0+5924]) == a3(=0x1908), and falls through when a4(=[a0+5924]) != a3(=0x1908).
+  The `beq` branch at 0xda2b3f4 targets 0xda2b108 and is always taken.
+  The return at 0xda2b14c has v0 = one of 0x25cec, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2b2c4 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTDecalRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2b400 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2b400-0xda2ba8c (1676 bytes).
+  It occupies 1676 bytes.
+  The `lw` at 0xda2b41c loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2b428 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2b47c, `lwc1` at 0xda2b61c, `lwc1` at 0xda2b7c8.
+  15 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2b480, `lwc1` at 0xda2b510, `lwc1` at 0xda2b574.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2b484, `lwc1` at 0xda2b4f8, `lwc1` at 0xda2b628.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2b48c, `lwc1` at 0xda2b634.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda2b490, `lwc1` at 0xda2b63c.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2b4a4, `swc1` at 0xda2b64c.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2b4a8, `lwc1` at 0xda2b54c, `lwc1` at 0xda2b650.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2b4ac, `lwc1` at 0xda2b654.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda2b4b0, `lwc1` at 0xda2b658.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2b4c0, `swc1` at 0xda2b668.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2b4c4, `lwc1` at 0xda2b5b0, `lwc1` at 0xda2b66c.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2b4c8, `lwc1` at 0xda2b670.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda2b4cc, `lwc1` at 0xda2b674.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2b4f4, `swc1` at 0xda2b69c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2b504, `lwc1` at 0xda2b6ac, `lwc1` at 0xda2b8fc.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2b50c, `lwc1` at 0xda2b6b4, `lwc1` at 0xda2b90c.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2b51c, `lw` at 0xda2b580, `lw` at 0xda2b5e4.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2b538, `lw` at 0xda2b59c, `lw` at 0xda2b600.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2b544, `lw` at 0xda2b5a8, `lw` at 0xda2b60c.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2b55c, `lwc1` at 0xda2b5c0, `lwc1` at 0xda2b624.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2b564, `swc1` at 0xda2b70c, `swc1` at 0xda2b964.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2b568, `lwc1` at 0xda2b710, `lwc1` at 0xda2b968.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2b570, `lwc1` at 0xda2b718, `lwc1` at 0xda2b970.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2b5c8, `swc1` at 0xda2b770, `swc1` at 0xda2b9c8.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2b5cc, `lwc1` at 0xda2b774, `lwc1` at 0xda2b9cc.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2b5d4, `lwc1` at 0xda2b77c, `lwc1` at 0xda2b9d4.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2b62c, `swc1` at 0xda2b7d0, `swc1` at 0xda2ba2c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2b7d8, `lwc1` at 0xda2b83c, `lwc1` at 0xda2b89c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2b7e4, `lwc1` at 0xda2b848, `lwc1` at 0xda2b8a8.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2b834, `swc1` at 0xda2b898, `swc1` at 0xda2b8f8.
+  The `bgezall` at 0xda2b514 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2b578 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2b5dc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2b6bc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2b720 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2b784 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2b7ec calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2b850 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2b8b0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2b914 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2b978 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2b9dc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2ba40 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2b448 targets 0xda2b7d4, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2b454 targets 0xda2b4f8, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda2b45c targets 0xda2b8fc, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2b468 targets 0xda2b838, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda2b470 targets 0xda2b6a0, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda2b478 targets 0xda2b89c, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda2b7cc targets 0xda2b480 and is always taken.
+  The `beq` branch at 0xda2b830 targets 0xda2b4f8 and is always taken.
+  The `beq` branch at 0xda2b894 targets 0xda2b6a0 and is always taken.
+  The `beq` branch at 0xda2b8f4 targets 0xda2b480 and is always taken.
+  The `beq` branch at 0xda2ba84 targets 0xda2b480 and is always taken.
+  The return at 0xda2b4f0 has v0 = one of 0x2598c, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2b698 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTBlendL` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2ba90 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2ba90-0xda2be0c (892 bytes).
+  It occupies 892 bytes.
+  The `lw` at 0xda2baa4 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda2baa8 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda2baac loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2bab0, `swc1` at 0xda2bcc8, `swc1` at 0xda2be08.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2bab4, `swc1` at 0xda2bc60, `swc1` at 0xda2bda0.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2bab8, `swc1` at 0xda2bbf8, `swc1` at 0xda2bd38.
+  The `lw` at 0xda2bac4 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  7 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2bb24, `lwc1` at 0xda2bba0, `lwc1` at 0xda2bc08.
+  The `lwc1` at 0xda2bb30 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda2bb34 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  The `swc1` at 0xda2bb44 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda2bb48 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda2bb4c loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda2bb5c stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda2bb60 loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda2bb64 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda2bb88 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2bb94, `lwc1` at 0xda2bcd4.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2bb9c, `lwc1` at 0xda2bcdc.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2bbac, `lw` at 0xda2bc14, `lw` at 0xda2bc7c.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2bbc8, `lw` at 0xda2bc30, `lw` at 0xda2bc98.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2bbd8, `lw` at 0xda2bc40, `lw` at 0xda2bca8.
+  6 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2bbf0, `lwc1` at 0xda2bc58, `lwc1` at 0xda2bcbc.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2bbf4, `lwc1` at 0xda2bcb4, `lwc1` at 0xda2bd34.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2bbfc, `lwc1` at 0xda2bd3c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2bc04, `lwc1` at 0xda2bd44.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2bc5c, `lwc1` at 0xda2bd9c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2bc64, `lwc1` at 0xda2bda4.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2bc6c, `lwc1` at 0xda2bdac.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2bcc0, `lwc1` at 0xda2be00.
+  The `bgezall` at 0xda2bba4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=[a0+28208], a4=[a0+5924], a5=0x190a, a6=0x8049, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2bc0c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5864]-1, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2bc74 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=[a0+28208]+4, a3=a2 at entry (arg2), a6=[a0+5928]; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2bce4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=[a0+28208], a4=[a0+5924]; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2bd4c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=[a0+5928], a3=?, a4=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2bdb4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a5=[a0+28208]+4, a6=a2 at entry (arg2); fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `beq` branch at 0xda2baec targets 0xda2bccc, is taken when a4(=[a0+5924]) == at(=0x1909), and falls through when a4(=[a0+5924]) != at(=0x1909).
+  The `beq` branch at 0xda2baf8 targets 0xda2bcd0, is taken when a4(=[a0+5924]) == a5(=0x190a), and falls through when a4(=[a0+5924]) != a5(=0x190a).
+  The `beq` branch at 0xda2bb04 targets 0xda2bcd0, is taken when a4(=[a0+5924]) == a6(=0x8049), and falls through when a4(=[a0+5924]) != a6(=0x8049).
+  The `beq` branch at 0xda2bb10 targets 0xda2bb90, is taken when a4(=[a0+5924]) == a7(=0x1907), and falls through when a4(=[a0+5924]) != a7(=0x1907).
+  The `beq` branch at 0xda2bb1c targets 0xda2bb90, is taken when a4(=[a0+5924]) == t0(=0x1908), and falls through when a4(=[a0+5924]) != t0(=0x1908).
+  The `beq` branch at 0xda2bcc4 targets 0xda2bb24 and is always taken.
+  The `beq` branch at 0xda2be04 targets 0xda2bb24 and is always taken.
+  The return at 0xda2bb84 has v0 = one of 0x252fc, ret(__GL_TEXENV_CLAMP), ?.
+  The instructions from 0xda2bb8c to 0xda2bb8c are not reached by any path from the entry, and their branches are not listed.
+
+- `__glTextureCTBlendLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2be10 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2be10-0xda2c4dc (1740 bytes).
+  It occupies 1740 bytes.
+  The `lw` at 0xda2be24 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lwc1` at 0xda2be28 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda2be2c loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2be30, `swc1` at 0xda2c054, `swc1` at 0xda2c204.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2be38, `swc1` at 0xda2bff0, `swc1` at 0xda2c19c.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2be44, `swc1` at 0xda2bf8c, `swc1` at 0xda2c138.
+  The `lw` at 0xda2be50 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2bea8, `lwc1` at 0xda2c070, `lwc1` at 0xda2c1e8.
+  15 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2beac, `lwc1` at 0xda2bf38, `lwc1` at 0xda2bf9c.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x4, including `lwc1` at 0xda2beb8, `lwc1` at 0xda2c05c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda2bebc, `lwc1` at 0xda2c060.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2becc, `swc1` at 0xda2c078.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x8, including `lwc1` at 0xda2bed0, `lwc1` at 0xda2c07c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda2bed4, `lwc1` at 0xda2c080.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2bee4, `swc1` at 0xda2c090.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0xc, including `lwc1` at 0xda2bee8, `lwc1` at 0xda2c094.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda2beec, `lwc1` at 0xda2c098.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc, including `lwc1` at 0xda2befc, `lwc1` at 0xda2c0a8.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2bf14, `swc1` at 0xda2c0c0.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2bf20, `swc1` at 0xda2c0cc.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2bf2c, `lwc1` at 0xda2c0d8, `lwc1` at 0xda2c344.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2bf34, `lwc1` at 0xda2c0e0, `lwc1` at 0xda2c350.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2bf44, `lw` at 0xda2bfa8, `lw` at 0xda2c00c.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2bf60, `lw` at 0xda2bfc4, `lw` at 0xda2c028.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2bf6c, `lw` at 0xda2bfd0, `lw` at 0xda2c034.
+  7 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2bf74, `lwc1` at 0xda2c074, `lwc1` at 0xda2c120.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2bf84, `lwc1` at 0xda2bfe8, `lwc1` at 0xda2c04c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2bf90, `lwc1` at 0xda2c13c, `lwc1` at 0xda2c3ac.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2bf98, `lwc1` at 0xda2c144, `lwc1` at 0xda2c3b4.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2bfd8, `lwc1` at 0xda2c184, `lwc1` at 0xda2c324.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2bff4, `lwc1` at 0xda2c1a0, `lwc1` at 0xda2c410.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2bffc, `lwc1` at 0xda2c1a8, `lwc1` at 0xda2c418.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2c03c, `lwc1` at 0xda2c1fc, `lwc1` at 0xda2c264.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2c20c, `lwc1` at 0xda2c274, `lwc1` at 0xda2c2d8.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2c218, `lwc1` at 0xda2c280, `lwc1` at 0xda2c2e4.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2c26c, `swc1` at 0xda2c2d4, `swc1` at 0xda2c340.
+  The `bgezall` at 0xda2bf3c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2bfa0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2c004 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2c0e8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2c14c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2c1b0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=[a0+28208]+4, a6=[a0+5928]; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2c220 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=[a0+5924], a5=[a0+28208], a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2c288 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2c2ec calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2c358 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2c3bc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2c420 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=[a0+5928], a3=?, a4=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2c484 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a5=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2be78 targets 0xda2c208, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2be84 targets 0xda2bf24, is taken when a4(=[a0+5924]) == a2(=0x1909), and falls through when a4(=[a0+5924]) != a2(=0x1909).
+  The `beq` branch at 0xda2be8c targets 0xda2c344, is taken when a4(=[a0+5924]) == a3(=0x8049), and falls through when a4(=[a0+5924]) != a3(=0x8049).
+  The `beq` branch at 0xda2be94 targets 0xda2c270, is taken when a4(=[a0+5924]) == a6(=0x1908), and falls through when a4(=[a0+5924]) != a6(=0x1908).
+  The `beq` branch at 0xda2be9c targets 0xda2c0d0, is taken when a4(=[a0+5924]) == a7(=0x1907), and falls through when a4(=[a0+5924]) != a7(=0x1907).
+  The `beq` branch at 0xda2bea4 targets 0xda2c2d8, is taken when a4(=[a0+5924]) == t0(=0x1906), and falls through when a4(=[a0+5924]) != t0(=0x1906).
+  The `beq` branch at 0xda2c200 targets 0xda2beac and is always taken.
+  The `beq` branch at 0xda2c268 targets 0xda2bf24 and is always taken.
+  The `beq` branch at 0xda2c2d0 targets 0xda2c0d0 and is always taken.
+  The `beq` branch at 0xda2c33c targets 0xda2beac and is always taken.
+  The `beq` branch at 0xda2c4d4 targets 0xda2beac and is always taken.
+  The return at 0xda2bf1c has v0 = one of 0x24f7c, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2c0c8 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTBlendRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2c4e0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2c4e0-0xda2c82c (844 bytes).
+  It occupies 844 bytes.
+  The `lw` at 0xda2c4f4 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lw` at 0xda2c4fc loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2c508 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2c554, `lwc1` at 0xda2c684, `lwc1` at 0xda2c7b4.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2c558, `lwc1` at 0xda2c5cc, `lwc1` at 0xda2c6fc.
+  7 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2c55c, `lwc1` at 0xda2c5e4, `lwc1` at 0xda2c648.
+  The `lwc1` at 0xda2c568 loads 4 bytes from [a0+2484] +0x4.
+  The `lwc1` at 0xda2c56c loads 4 bytes from a1 (arg1 at entry) +0x0.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2c57c, `lwc1` at 0xda2c620, `lwc1` at 0xda2c750.
+  The `swc1` at 0xda2c580 stores 4 bytes to a1 (arg1 at entry) +0x0.
+  The `lwc1` at 0xda2c584 loads 4 bytes from [a0+2484] +0x8.
+  The `lwc1` at 0xda2c588 loads 4 bytes from a1 (arg1 at entry) +0x4.
+  The `swc1` at 0xda2c598 stores 4 bytes to a1 (arg1 at entry) +0x4.
+  The `lwc1` at 0xda2c59c loads 4 bytes from [a0+2484] +0xc.
+  The `lwc1` at 0xda2c5a0 loads 4 bytes from a1 (arg1 at entry) +0x8.
+  The `swc1` at 0xda2c5c8 stores 4 bytes to a1 (arg1 at entry) +0x8.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2c5d8, `lwc1` at 0xda2c708.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2c5e0, `lwc1` at 0xda2c710.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2c5f0, `lw` at 0xda2c654, `lw` at 0xda2c6b8.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2c60c, `lw` at 0xda2c670, `lw` at 0xda2c6d4.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2c618, `lw` at 0xda2c67c, `lw` at 0xda2c6e0.
+  6 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2c630, `lwc1` at 0xda2c694, `lwc1` at 0xda2c6f0.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2c638, `swc1` at 0xda2c768.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2c63c, `lwc1` at 0xda2c76c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2c644, `lwc1` at 0xda2c774.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2c69c, `swc1` at 0xda2c7cc.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2c6a0, `lwc1` at 0xda2c7d0.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2c6a8, `lwc1` at 0xda2c7d8.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2c6f8, `swc1` at 0xda2c828.
+  The `bgezall` at 0xda2c5e8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=[a0+28208], a4=[a0+5924], a5=0x190a, a6=0x8049, a7=0x1907; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2c64c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2c6b0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2c718 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=[a0+28208], a4=[a0+5924]; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2c77c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2c7e0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `beq` branch at 0xda2c528 targets 0xda2c6fc, is taken when a4(=[a0+5924]) == at(=0x1909), and falls through when a4(=[a0+5924]) != at(=0x1909).
+  The `beq` branch at 0xda2c534 targets 0xda2c6fc, is taken when a4(=[a0+5924]) == a5(=0x190a), and falls through when a4(=[a0+5924]) != a5(=0x190a).
+  The `beq` branch at 0xda2c53c targets 0xda2c6fc, is taken when a4(=[a0+5924]) == a6(=0x8049), and falls through when a4(=[a0+5924]) != a6(=0x8049).
+  The `beq` branch at 0xda2c544 targets 0xda2c5cc, is taken when a4(=[a0+5924]) == a7(=0x1907), and falls through when a4(=[a0+5924]) != a7(=0x1907).
+  The `beq` branch at 0xda2c54c targets 0xda2c5cc, is taken when a4(=[a0+5924]) == t0(=0x1908), and falls through when a4(=[a0+5924]) != t0(=0x1908).
+  The `beq` branch at 0xda2c6f4 targets 0xda2c558 and is always taken.
+  The `beq` branch at 0xda2c824 targets 0xda2c558 and is always taken.
+  The return at 0xda2c5c4 has v0 = one of 0x248ac, ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTBlendRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2c830 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2c830-0xda2cedc (1708 bytes).
+  It occupies 1708 bytes.
+  The `lw` at 0xda2c844 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lw` at 0xda2c850 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2c85c loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2c8b0, `lwc1` at 0xda2c9f0, `lwc1` at 0xda2cba0.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2c8b4, `lwc1` at 0xda2c938, `lwc1` at 0xda2ca54.
+  15 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2c8b8, `lwc1` at 0xda2c950, `lwc1` at 0xda2c9b4.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x4, including `lwc1` at 0xda2c8c4, `lwc1` at 0xda2ca74.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda2c8c8, `lwc1` at 0xda2ca78.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2c8d8, `lwc1` at 0xda2c98c, `lwc1` at 0xda2ca88.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2c8dc, `swc1` at 0xda2ca8c.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x8, including `lwc1` at 0xda2c8e0, `lwc1` at 0xda2ca90.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda2c8e4, `lwc1` at 0xda2ca94.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2c8f4, `swc1` at 0xda2caa4.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0xc, including `lwc1` at 0xda2c8f8, `lwc1` at 0xda2caa8.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda2c8fc, `lwc1` at 0xda2caac.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc, including `lwc1` at 0xda2c910, `lwc1` at 0xda2cac0.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2c914, `swc1` at 0xda2cac4.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2c918, `lwc1` at 0xda2cac8, `lwc1` at 0xda2cc18.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2c934, `swc1` at 0xda2cae4.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2c944, `lwc1` at 0xda2caf4, `lwc1` at 0xda2cd48.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2c94c, `lwc1` at 0xda2cafc, `lwc1` at 0xda2cd58.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2c95c, `lw` at 0xda2c9c0, `lw` at 0xda2ca24.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2c978, `lw` at 0xda2c9dc, `lw` at 0xda2ca40.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2c984, `lw` at 0xda2c9e8, `lw` at 0xda2ca4c.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2c99c, `lwc1` at 0xda2ca00, `lwc1` at 0xda2ca64.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2c9a4, `swc1` at 0xda2cb54, `swc1` at 0xda2cdb0.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2c9a8, `lwc1` at 0xda2cb58, `lwc1` at 0xda2cdb4.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2c9b0, `lwc1` at 0xda2cb60, `lwc1` at 0xda2cdbc.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2ca08, `swc1` at 0xda2cbb8, `swc1` at 0xda2ce14.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2ca0c, `lwc1` at 0xda2cbbc, `lwc1` at 0xda2ce18.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2ca14, `lwc1` at 0xda2cbc4, `lwc1` at 0xda2ce20.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2ca6c, `swc1` at 0xda2cc14, `swc1` at 0xda2ce78.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2cc1c, `lwc1` at 0xda2cc80, `lwc1` at 0xda2cce4.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2cc28, `lwc1` at 0xda2cc8c, `lwc1` at 0xda2ccf0.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2cc78, `swc1` at 0xda2ccdc, `swc1` at 0xda2cd44.
+  The `bgezall` at 0xda2c954 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2c9b8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2ca1c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2cb04 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2cb68 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2cbcc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=[a0+28208]+4, a6=[a0+5928]; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2cc30 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=[a0+5924], a5=[a0+28208]; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2cc94 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2ccf8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2cd60 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2cdc4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2ce28 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=[a0+5928], a3=?, a4=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2ce8c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a5=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2c87c targets 0xda2cc18, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2c888 targets 0xda2c938, is taken when a4(=[a0+5924]) == a2(=0x1909), and falls through when a4(=[a0+5924]) != a2(=0x1909).
+  The `beq` branch at 0xda2c890 targets 0xda2cd48, is taken when a4(=[a0+5924]) == a3(=0x8049), and falls through when a4(=[a0+5924]) != a3(=0x8049).
+  The `beq` branch at 0xda2c898 targets 0xda2cc7c, is taken when a4(=[a0+5924]) == a6(=0x1908), and falls through when a4(=[a0+5924]) != a6(=0x1908).
+  The `beq` branch at 0xda2c8a0 targets 0xda2cae8, is taken when a4(=[a0+5924]) == a7(=0x1907), and falls through when a4(=[a0+5924]) != a7(=0x1907).
+  The `beq` branch at 0xda2c8a8 targets 0xda2cce0, is taken when a4(=[a0+5924]) == t0(=0x1906), and falls through when a4(=[a0+5924]) != t0(=0x1906).
+  The `beq` branch at 0xda2cc10 targets 0xda2c8b4 and is always taken.
+  The `beq` branch at 0xda2cc74 targets 0xda2c938 and is always taken.
+  The `beq` branch at 0xda2ccd8 targets 0xda2cae8 and is always taken.
+  The `beq` branch at 0xda2cd40 targets 0xda2c8b4 and is always taken.
+  The `beq` branch at 0xda2ced4 targets 0xda2c8b4 and is always taken.
+  The return at 0xda2c930 has v0 = one of 0x2455c, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2cae0 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTBlendI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2d0c0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2d0c0-0xda2d7a0 (1760 bytes).
+  It occupies 1760 bytes.
+  The `lw` at 0xda2d0d4 loads 4 bytes from a0 (arg0 at entry) +0x9b4.
+  The `lwc1` at 0xda2d0d8 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  The `lw` at 0xda2d0dc loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2d0e0, `swc1` at 0xda2d24c, `swc1` at 0xda2d404.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2d0e4, `swc1` at 0xda2d2b0, `swc1` at 0xda2d468.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2d0e8, `swc1` at 0xda2d314, `swc1` at 0xda2d4d0.
+  5 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2d0f4, `swc1` at 0xda2d534, `swc1` at 0xda2d598.
+  The `lw` at 0xda2d100 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  15 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2d160, `lwc1` at 0xda2d1f8, `lwc1` at 0xda2d25c.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x4, including `lwc1` at 0xda2d16c, `lwc1` at 0xda2d31c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x0, including `lwc1` at 0xda2d170, `lwc1` at 0xda2d320.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2d180, `swc1` at 0xda2d338.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x8, including `lwc1` at 0xda2d184, `lwc1` at 0xda2d33c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lwc1` at 0xda2d188, `lwc1` at 0xda2d340.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2d198, `swc1` at 0xda2d350.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0xc, including `lwc1` at 0xda2d19c, `lwc1` at 0xda2d354.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0x8, including `lwc1` at 0xda2d1a0, `lwc1` at 0xda2d358.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2d1b0, `swc1` at 0xda2d368.
+  2 such `lwc1` accesses load 4 bytes from [a0+2484] +0x10, including `lwc1` at 0xda2d1b4, `lwc1` at 0xda2d36c.
+  2 such `lwc1` accesses load 4 bytes from a1 (arg1 at entry) +0xc, including `lwc1` at 0xda2d1b8, `lwc1` at 0xda2d370.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2d1e0, `swc1` at 0xda2d398.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2d1ec, `lwc1` at 0xda2d3a4, `lwc1` at 0xda2d608.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2d1f4, `lwc1` at 0xda2d3ac, `lwc1` at 0xda2d614.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2d204, `lw` at 0xda2d268, `lw` at 0xda2d2cc.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2d220, `lw` at 0xda2d284, `lw` at 0xda2d2e8.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2d22c, `lw` at 0xda2d290, `lw` at 0xda2d2f4.
+  7 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2d234, `lwc1` at 0xda2d334, `lwc1` at 0xda2d3ec.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2d244, `lwc1` at 0xda2d2a8, `lwc1` at 0xda2d30c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2d250, `lwc1` at 0xda2d408, `lwc1` at 0xda2d670.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2d258, `lwc1` at 0xda2d410, `lwc1` at 0xda2d678.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2d298, `lwc1` at 0xda2d450, `lwc1` at 0xda2d5e8.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2d2b4, `lwc1` at 0xda2d46c, `lwc1` at 0xda2d6d4.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2d2bc, `lwc1` at 0xda2d474, `lwc1` at 0xda2d6dc.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2d2fc, `lwc1` at 0xda2d4c8, `lwc1` at 0xda2d52c.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2d330, `lwc1` at 0xda2d4b4, `lwc1` at 0xda2d71c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2d4d4, `lwc1` at 0xda2d538, `lwc1` at 0xda2d59c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2d4e0, `lwc1` at 0xda2d544, `lwc1` at 0xda2d5a8.
+  The `bgezall` at 0xda2d1fc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2d260 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2d2c4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2d3b4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2d418 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2d47c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=[a0+28208]+4, a6=[a0+5928]; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2d4e8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=[a0+5924], a5=[a0+28208]; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2d54c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2d5b0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908, a7=0x1907; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2d61c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=[a0+28208]+4, a2=0x1909, a3=0x8049, a4=[a0+5924], a5=[a0+28208], a6=0x1908; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2d680 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2d6e4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=[a0+5928], a3=?, a4=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2d748 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a5=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2d12c targets 0xda2d4d4, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2d138 targets 0xda2d1e4, is taken when a4(=[a0+5924]) == a2(=0x1909), and falls through when a4(=[a0+5924]) != a2(=0x1909).
+  The `beq` branch at 0xda2d140 targets 0xda2d608, is taken when a4(=[a0+5924]) == a3(=0x8049), and falls through when a4(=[a0+5924]) != a3(=0x8049).
+  The `beq` branch at 0xda2d148 targets 0xda2d538, is taken when a4(=[a0+5924]) == a6(=0x1908), and falls through when a4(=[a0+5924]) != a6(=0x1908).
+  The `beq` branch at 0xda2d150 targets 0xda2d39c, is taken when a4(=[a0+5924]) == a7(=0x1907), and falls through when a4(=[a0+5924]) != a7(=0x1907).
+  The `beq` branch at 0xda2d158 targets 0xda2d59c, is taken when a4(=[a0+5924]) == t0(=0x1906), and falls through when a4(=[a0+5924]) != t0(=0x1906).
+  The `beq` branch at 0xda2d4cc targets 0xda2d160 and is always taken.
+  The `beq` branch at 0xda2d530 targets 0xda2d1e4 and is always taken.
+  The `beq` branch at 0xda2d594 targets 0xda2d39c and is always taken.
+  The `beq` branch at 0xda2d600 targets 0xda2d160 and is always taken.
+  The `beq` branch at 0xda2d798 targets 0xda2d160 and is always taken.
+  The return at 0xda2d1dc has v0 = one of 0x23ccc, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2d394 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTReplaceL` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2d7a0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2d7a0-0xda2db04 (868 bytes).
+  It occupies 868 bytes.
+  The `lwc1` at 0xda2d7b0 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda2d7b4 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2d7b8, `swc1` at 0xda2d988, `swc1` at 0xda2db00.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2d7bc, `swc1` at 0xda2d92c, `swc1` at 0xda2daa0.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2d7c0, `swc1` at 0xda2d8c8, `swc1` at 0xda2da3c.
+  The `lw` at 0xda2d7cc loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2d818, `lwc1` at 0xda2d98c.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2d824, `swc1` at 0xda2d998.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2d828, `lwc1` at 0xda2d99c.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2d82c, `lwc1` at 0xda2d8b0, `lwc1` at 0xda2d9a0.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2d838, `swc1` at 0xda2d9ac.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2d83c, `lwc1` at 0xda2d914, `lwc1` at 0xda2d9b0.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2d840, `lwc1` at 0xda2d9b4.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2d85c, `swc1` at 0xda2d9d0.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2d868, `lwc1` at 0xda2d9dc.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2d870, `lwc1` at 0xda2d9e4.
+  6 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2d874, `lwc1` at 0xda2d8d8, `lwc1` at 0xda2d93c.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2d880, `lw` at 0xda2d8e4, `lw` at 0xda2d948.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2d89c, `lw` at 0xda2d900, `lw` at 0xda2d964.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2d8a8, `lw` at 0xda2d90c, `lw` at 0xda2d970.
+  6 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2d8c0, `lwc1` at 0xda2d924, `lwc1` at 0xda2d980.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2d8cc, `lwc1` at 0xda2da40.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2d8d4, `lwc1` at 0xda2da48.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2d930, `lwc1` at 0xda2daa4.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2d938, `lwc1` at 0xda2daac.
+  2 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2d984, `lwc1` at 0xda2daf8.
+  The `bgezall` at 0xda2d878 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x190a, a1=0x8049, a2=0x1907, a3=0x1908, a4=[a0+5924], a5=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2d8dc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2d940 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2d9ec calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=a3 at entry (arg3), a4=[a0+5924], a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2da50 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a7=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2dab4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5864]-1, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `beq` branch at 0xda2d7ec targets 0xda2d9d4, is taken when a4(=[a0+5924]) == at(=0x1909), and falls through when a4(=[a0+5924]) != at(=0x1909).
+  The `beq` branch at 0xda2d7f8 targets 0xda2d9d4, is taken when a4(=[a0+5924]) == a0(=0x190a), and falls through when a4(=[a0+5924]) != a0(=0x190a).
+  The `beq` branch at 0xda2d800 targets 0xda2d9d4, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2d808 targets 0xda2d860, is taken when a4(=[a0+5924]) == a2(=0x1907), and falls through when a4(=[a0+5924]) != a2(=0x1907).
+  The `beq` branch at 0xda2d810 targets 0xda2d864, is taken when a4(=[a0+5924]) == a3(=0x1908), and falls through when a4(=[a0+5924]) != a3(=0x1908).
+  The `beq` branch at 0xda2dafc targets 0xda2d818 and is always taken.
+  The return at 0xda2d858 has v0 = one of 0x235ec, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2d9cc has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTReplaceLA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2db10 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2db10-0xda2e170 (1632 bytes).
+  It occupies 1632 bytes.
+  The `lwc1` at 0xda2db20 loads 4 bytes from a2 (arg2 at entry) +0xc.
+  The `lw` at 0xda2db24 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2db28, `swc1` at 0xda2dd1c, `swc1` at 0xda2dea4.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2db30, `swc1` at 0xda2dcc0, `swc1` at 0xda2de44.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2db3c, `swc1` at 0xda2dc5c, `swc1` at 0xda2dde0.
+  The `lw` at 0xda2db48 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2db9c, `lwc1` at 0xda2dd20.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2dba8, `swc1` at 0xda2dd2c.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2dbac, `lwc1` at 0xda2dd30.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2dbb0, `lwc1` at 0xda2dc44, `lwc1` at 0xda2dd34.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2dbb8, `swc1` at 0xda2dd3c.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2dbbc, `lwc1` at 0xda2dd40.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2dbc0, `lwc1` at 0xda2dca8, `lwc1` at 0xda2dd44.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2dbcc, `swc1` at 0xda2dd50.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2dbd0, `lwc1` at 0xda2dd54, `lwc1` at 0xda2dea8.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7848, including `lwc1` at 0xda2dbd4, `lwc1` at 0xda2dd58.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2dbf0, `swc1` at 0xda2dd74.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2dbfc, `lwc1` at 0xda2dd80, `lwc1` at 0xda2dfe0.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2dc04, `lwc1` at 0xda2dd88, `lwc1` at 0xda2dfec.
+  13 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2dc08, `lwc1` at 0xda2dc6c, `lwc1` at 0xda2dcd0.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2dc14, `lw` at 0xda2dc78, `lw` at 0xda2dcdc.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2dc30, `lw` at 0xda2dc94, `lw` at 0xda2dcf8.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2dc3c, `lw` at 0xda2dca0, `lw` at 0xda2dd04.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2dc54, `lwc1` at 0xda2dcb8, `lwc1` at 0xda2dd14.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2dc60, `lwc1` at 0xda2dde4, `lwc1` at 0xda2e048.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2dc68, `lwc1` at 0xda2ddec, `lwc1` at 0xda2e050.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2dcc4, `lwc1` at 0xda2de48, `lwc1` at 0xda2e0ac.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2dccc, `lwc1` at 0xda2de50, `lwc1` at 0xda2e0b4.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2dd18, `lwc1` at 0xda2de9c, `lwc1` at 0xda2df04.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2deac, `lwc1` at 0xda2df14, `lwc1` at 0xda2df7c.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2deb8, `lwc1` at 0xda2df20, `lwc1` at 0xda2df88.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2df0c, `swc1` at 0xda2df74, `swc1` at 0xda2dfdc.
+  The `bgezall` at 0xda2dc0c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2dc70 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2dcd4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2dd90 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2ddf4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2de58 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2dec0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2df28 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2df90 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2dff4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2e058 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2e0bc calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2e120 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2db68 targets 0xda2dea8, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2db74 targets 0xda2dbf4, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda2db7c targets 0xda2dfe0, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2db84 targets 0xda2df10, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda2db8c targets 0xda2dd78, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda2db94 targets 0xda2df78, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda2dea0 targets 0xda2db9c and is always taken.
+  The `beq` branch at 0xda2df08 targets 0xda2dbf4 and is always taken.
+  The `beq` branch at 0xda2df70 targets 0xda2dd78 and is always taken.
+  The `beq` branch at 0xda2dfd8 targets 0xda2db9c and is always taken.
+  The `beq` branch at 0xda2e168 targets 0xda2db9c and is always taken.
+  The return at 0xda2dbec has v0 = one of 0x2327c, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2dd70 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTReplaceRGB` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2e170 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2e170-0xda2e4cc (860 bytes).
+  It occupies 860 bytes.
+  The `lw` at 0xda2e180 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2e18c loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2e1d8, `lwc1` at 0xda2e354.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2e1dc, `lwc1` at 0xda2e224, `lwc1` at 0xda2e34c.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2e1e8, `swc1` at 0xda2e360.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2e1ec, `lwc1` at 0xda2e364.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2e1f0, `lwc1` at 0xda2e278, `lwc1` at 0xda2e368.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2e1fc, `swc1` at 0xda2e374.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2e200, `lwc1` at 0xda2e378.
+  4 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2e204, `lwc1` at 0xda2e2dc, `lwc1` at 0xda2e37c.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2e220, `swc1` at 0xda2e398.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2e230, `lwc1` at 0xda2e3a8.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2e238, `lwc1` at 0xda2e3b0.
+  6 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2e23c, `lwc1` at 0xda2e2a0, `lwc1` at 0xda2e304.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2e248, `lw` at 0xda2e2ac, `lw` at 0xda2e310.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2e264, `lw` at 0xda2e2c8, `lw` at 0xda2e32c.
+  6 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2e270, `lw` at 0xda2e2d4, `lw` at 0xda2e338.
+  6 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2e288, `lwc1` at 0xda2e2ec, `lwc1` at 0xda2e348.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2e290, `swc1` at 0xda2e408.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2e294, `lwc1` at 0xda2e40c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2e29c, `lwc1` at 0xda2e414.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2e2f4, `swc1` at 0xda2e46c.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2e2f8, `lwc1` at 0xda2e470.
+  2 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2e300, `lwc1` at 0xda2e478.
+  2 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2e350, `swc1` at 0xda2e4c8.
+  The `bgezall` at 0xda2e240 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x190a, a1=0x8049, a2=0x1907, a3=0x1908, a4=[a0+5924], a5=[a0+28208]+4; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2e2a4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2e308 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2e3b8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=a3 at entry (arg3), a4=[a0+5924], a6=[a0+28208]+4; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2e41c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a7=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2e480 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5864]-1, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `beq` branch at 0xda2e1ac targets 0xda2e39c, is taken when a4(=[a0+5924]) == at(=0x1909), and falls through when a4(=[a0+5924]) != at(=0x1909).
+  The `beq` branch at 0xda2e1b8 targets 0xda2e39c, is taken when a4(=[a0+5924]) == a0(=0x190a), and falls through when a4(=[a0+5924]) != a0(=0x190a).
+  The `beq` branch at 0xda2e1c0 targets 0xda2e39c, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2e1c8 targets 0xda2e224, is taken when a4(=[a0+5924]) == a2(=0x1907), and falls through when a4(=[a0+5924]) != a2(=0x1907).
+  The `beq` branch at 0xda2e1d0 targets 0xda2e224, is taken when a4(=[a0+5924]) == a3(=0x1908), and falls through when a4(=[a0+5924]) != a3(=0x1908).
+  The `beq` branch at 0xda2e4c4 targets 0xda2e1d8 and is always taken.
+  The return at 0xda2e21c has v0 = one of 0x22c1c, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2e394 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTReplaceRGBA` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2e4d0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2e4d0-0xda2eb20 (1616 bytes).
+  It occupies 1616 bytes.
+  The `lw` at 0xda2e4ec loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2e4f8 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2e550, `lwc1` at 0xda2e6dc.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2e554, `lwc1` at 0xda2e5ac, `lwc1` at 0xda2e6d4.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2e560, `swc1` at 0xda2e6e8.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2e564, `lwc1` at 0xda2e6ec.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2e568, `lwc1` at 0xda2e600, `lwc1` at 0xda2e6f0.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2e570, `swc1` at 0xda2e6f8.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2e574, `lwc1` at 0xda2e6fc.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2e578, `lwc1` at 0xda2e664, `lwc1` at 0xda2e700.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2e584, `swc1` at 0xda2e70c.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2e588, `lwc1` at 0xda2e710, `lwc1` at 0xda2e864.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7848, including `lwc1` at 0xda2e58c, `lwc1` at 0xda2e714.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2e5a8, `swc1` at 0xda2e730.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2e5b8, `lwc1` at 0xda2e740, `lwc1` at 0xda2e990.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2e5c0, `lwc1` at 0xda2e748, `lwc1` at 0xda2e9a0.
+  13 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2e5c4, `lwc1` at 0xda2e628, `lwc1` at 0xda2e68c.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2e5d0, `lw` at 0xda2e634, `lw` at 0xda2e698.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2e5ec, `lw` at 0xda2e650, `lw` at 0xda2e6b4.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2e5f8, `lw` at 0xda2e65c, `lw` at 0xda2e6c0.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2e610, `lwc1` at 0xda2e674, `lwc1` at 0xda2e6d0.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2e618, `swc1` at 0xda2e7a0, `swc1` at 0xda2e9f8.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2e61c, `lwc1` at 0xda2e7a4, `lwc1` at 0xda2e9fc.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2e624, `lwc1` at 0xda2e7ac, `lwc1` at 0xda2ea04.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2e67c, `swc1` at 0xda2e804, `swc1` at 0xda2ea5c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2e680, `lwc1` at 0xda2e808, `lwc1` at 0xda2ea60.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2e688, `lwc1` at 0xda2e810, `lwc1` at 0xda2ea68.
+  3 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2e6d8, `swc1` at 0xda2e860, `swc1` at 0xda2eac0.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2e868, `lwc1` at 0xda2e8cc, `lwc1` at 0xda2e930.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2e874, `lwc1` at 0xda2e8d8, `lwc1` at 0xda2e93c.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2e8c4, `swc1` at 0xda2e928, `swc1` at 0xda2e98c.
+  The `bgezall` at 0xda2e5c8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2e62c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2e690 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2e750 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2e7b4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2e818 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2e87c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2e8e0 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2e944 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `bgezall` at 0xda2e9a8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[a2], f16=[[a0+28208]+172].
+  The `bgezall` at 0xda2ea0c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2ea70 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2ead4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2e518 targets 0xda2e864, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2e524 targets 0xda2e5ac, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda2e52c targets 0xda2e990, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2e538 targets 0xda2e8c8, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda2e540 targets 0xda2e734, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda2e548 targets 0xda2e92c, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda2e85c targets 0xda2e550 and is always taken.
+  The `beq` branch at 0xda2e8c0 targets 0xda2e5ac and is always taken.
+  The `beq` branch at 0xda2e924 targets 0xda2e734 and is always taken.
+  The `beq` branch at 0xda2e988 targets 0xda2e550 and is always taken.
+  The `beq` branch at 0xda2eb18 targets 0xda2e550 and is always taken.
+  The return at 0xda2e5a4 has v0 = one of 0x228bc, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2e72c has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glTextureCTReplaceI` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2ecf0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2ecf0-0xda2f344 (1620 bytes).
+  It occupies 1620 bytes.
+  The `lwc1` at 0xda2ed00 loads 4 bytes from a2 (arg2 at entry) +0x14.
+  The `lw` at 0xda2ed04 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  5 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x10, including `swc1` at 0xda2ed08, `swc1` at 0xda2f0e8, `swc1` at 0xda2f14c.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x8, including `swc1` at 0xda2ed0c, `swc1` at 0xda2eefc, `swc1` at 0xda2f084.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x4, including `swc1` at 0xda2ed10, `swc1` at 0xda2eea0, `swc1` at 0xda2f024.
+  4 such `swc1` accesses store 4 bytes to a2 (arg2 at entry) +0x0, including `swc1` at 0xda2ed1c, `swc1` at 0xda2ee3c, `swc1` at 0xda2efc0.
+  The `lw` at 0xda2ed28 loads 4 bytes from a0 (arg0 at entry) +0x1724.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7820, including `lwc1` at 0xda2ed7c, `lwc1` at 0xda2ef00.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x0, including `swc1` at 0xda2ed88, `swc1` at 0xda2ef0c.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7824, including `lwc1` at 0xda2ed8c, `lwc1` at 0xda2ef10.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x4, including `lwc1` at 0xda2ed90, `lwc1` at 0xda2ee24, `lwc1` at 0xda2ef14.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x4, including `swc1` at 0xda2ed98, `swc1` at 0xda2ef1c.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7828, including `lwc1` at 0xda2ed9c, `lwc1` at 0xda2ef20.
+  5 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x8, including `lwc1` at 0xda2eda0, `lwc1` at 0xda2ee88, `lwc1` at 0xda2ef24.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0x8, including `swc1` at 0xda2edac, `swc1` at 0xda2ef30.
+  3 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x10, including `lwc1` at 0xda2edb0, `lwc1` at 0xda2ef34, `lwc1` at 0xda2f2c8.
+  2 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0x7848, including `lwc1` at 0xda2edb4, `lwc1` at 0xda2ef38.
+  2 such `swc1` accesses store 4 bytes to a1 (arg1 at entry) +0xc, including `swc1` at 0xda2edd0, `swc1` at 0xda2ef54.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xac, including `lwc1` at 0xda2eddc, `lwc1` at 0xda2ef60, `lwc1` at 0xda2f1b4.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xbc, including `lwc1` at 0xda2ede4, `lwc1` at 0xda2ef68, `lwc1` at 0xda2f1c0.
+  13 such `lwc1` accesses load 4 bytes from a0 (arg0 at entry) +0xdd8, including `lwc1` at 0xda2ede8, `lwc1` at 0xda2ee4c, `lwc1` at 0xda2eeb0.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e8, including `lw` at 0xda2edf4, `lw` at 0xda2ee58, `lw` at 0xda2eebc.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x1728, including `lw` at 0xda2ee10, `lw` at 0xda2ee74, `lw` at 0xda2eed8.
+  13 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x16e0, including `lw` at 0xda2ee1c, `lw` at 0xda2ee80, `lw` at 0xda2eee4.
+  13 such `lwc1` accesses load 4 bytes from ?, including `lwc1` at 0xda2ee34, `lwc1` at 0xda2ee98, `lwc1` at 0xda2eef4.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb0, including `lwc1` at 0xda2ee40, `lwc1` at 0xda2efc4, `lwc1` at 0xda2f21c.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc0, including `lwc1` at 0xda2ee48, `lwc1` at 0xda2efcc, `lwc1` at 0xda2f224.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb4, including `lwc1` at 0xda2eea4, `lwc1` at 0xda2f028, `lwc1` at 0xda2f280.
+  3 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc4, including `lwc1` at 0xda2eeac, `lwc1` at 0xda2f030, `lwc1` at 0xda2f288.
+  6 such `lwc1` accesses load 4 bytes from a2 (arg2 at entry) +0x0, including `lwc1` at 0xda2eef8, `lwc1` at 0xda2f07c, `lwc1` at 0xda2f0e0.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xb8, including `lwc1` at 0xda2f088, `lwc1` at 0xda2f0ec, `lwc1` at 0xda2f150.
+  4 such `lwc1` accesses load 4 bytes from [a0+28208] +0xc8, including `lwc1` at 0xda2f094, `lwc1` at 0xda2f0f8, `lwc1` at 0xda2f15c.
+  The `bgezall` at 0xda2edec calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2ee50 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2eeb4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+5928], a1=?, a2=[a0+5864]-1, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2ef70 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2efd4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2f038 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=[a0+5928], a2=?, a3=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2f09c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2f100 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2f164 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+184].
+  The `bgezall` at 0xda2f1c8 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=0x1909, a1=0x8049, a2=0x1908, a3=0x1907, a4=[a0+5924], a5=[a0+28208], a6=0x1906; fp f14=[a0+3544], f15=[[a0+28208]+172].
+  The `bgezall` at 0xda2f22c calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?, a6=[a0+28208]+4; fp f14=[a0+3544], f15=[[a0+28208]+176], f16=[a2+4].
+  The `bgezall` at 0xda2f290 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=?, a1=?, a2=?, a3=?; fp f14=[a0+3544], f15=[[a0+28208]+180], f16=[a2+8].
+  The `bgezall` at 0xda2f2f4 calls __GL_TEXENV_CLAMP [0xda27db0] with a0=[a0+28208]+4, a1=?, a2=?, a3=[a0+5928], a5=[a0+5864]-1; fp f14=[a0+3544], f15=[[a0+28208]+184], f16=[a2+16].
+  The `beq` branch at 0xda2ed48 targets 0xda2f088, is taken when a4(=[a0+5924]) == at(=0x190a), and falls through when a4(=[a0+5924]) != at(=0x190a).
+  The `beq` branch at 0xda2ed54 targets 0xda2edd4, is taken when a4(=[a0+5924]) == a0(=0x1909), and falls through when a4(=[a0+5924]) != a0(=0x1909).
+  The `beq` branch at 0xda2ed5c targets 0xda2f1b4, is taken when a4(=[a0+5924]) == a1(=0x8049), and falls through when a4(=[a0+5924]) != a1(=0x8049).
+  The `beq` branch at 0xda2ed64 targets 0xda2f0ec, is taken when a4(=[a0+5924]) == a2(=0x1908), and falls through when a4(=[a0+5924]) != a2(=0x1908).
+  The `beq` branch at 0xda2ed6c targets 0xda2ef58, is taken when a4(=[a0+5924]) == a3(=0x1907), and falls through when a4(=[a0+5924]) != a3(=0x1907).
+  The `beq` branch at 0xda2ed74 targets 0xda2f150, is taken when a4(=[a0+5924]) == a6(=0x1906), and falls through when a4(=[a0+5924]) != a6(=0x1906).
+  The `beq` branch at 0xda2f080 targets 0xda2ed7c and is always taken.
+  The `beq` branch at 0xda2f0e4 targets 0xda2edd4 and is always taken.
+  The `beq` branch at 0xda2f148 targets 0xda2ef58 and is always taken.
+  The `beq` branch at 0xda2f1ac targets 0xda2ed7c and is always taken.
+  The `beq` branch at 0xda2f33c targets 0xda2ed7c and is always taken.
+  The return at 0xda2edcc has v0 = one of 0x2209c, ret(__GL_TEXENV_CLAMP).
+  The return at 0xda2ef50 has v0 = ret(__GL_TEXENV_CLAMP).
+
+- `__glFastTextureFragment` in `usr/gfx/arch/IP32CRM32/libGLcore.so` at 0xda2f5f0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/arch/IP32CRM32/libGLcore.so`.
+  Range: 0xda2f5f0-0xda2f65c (108 bytes).
+  It occupies 108 bytes.
+  The `lw` at 0xda2f5f4 loads 4 bytes from a0 (arg0 at entry) +0x6e30.
+  The `lw` at 0xda2f60c loads 4 bytes from [a0+28208] +0x108.
+  The `lw` at 0xda2f634 loads 4 bytes from ?.
+  The `jalr` at 0xda2f628 calls (unknown callee) with a0=[a0+28208], a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a5=sp-64.
+  The `jalr` at 0xda2f640 calls (unknown callee) with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=sp-64, a3=?.
+  The return at 0xda2f654 has v0 = ret(?).

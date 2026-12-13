@@ -440,3 +440,38 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x402350 targets 0x4022f8 and is always taken.
   The return at 0x4022fc has v0 = one of -0x1, ?.
   The return at 0x40232c has v0 = ret(dmBufferSetImageType).
+
+- `_stub` in `usr/lib32/dmedia/imageconverters/vicers.so` at 0x401110 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/lib32/dmedia/imageconverters/vicers.so`.
+  Range: 0x401110-0x401358 (584 bytes).
+  It occupies 584 bytes.
+  The `jalr` at 0x40111c calls (unnamed) [0xfb602ac] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0x401130 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401144 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401158 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40116c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401180 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401194 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4011a8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4011bc calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4011d0 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4011e4 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4011f8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40120c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401220 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401234 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401248 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40125c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401270 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401284 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401298 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4012ac calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4012c0 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4012d4 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4012e8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4012fc calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401310 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401324 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x401338 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40134c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.

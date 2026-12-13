@@ -5217,3 +5217,18 @@ shape: Two words: jump to the return address and an empty delay slot.
 varies: Nothing; all eight bytes are fixed.
 role: Established. Returns at once with no register or memory change, so the caller's argument registers and v0 are untouched. Inferred: each is a hook or stub of the debugger that has no work to do on this board. Representative member sigignore at 0xa00249d8, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
 ```
+
+- `_r4600sc_enable_scache` in `sbin/stand/symmon.IP32` at 0xa002169c (n32).
+  Evidence grade: inferred.
+  Exact binary: `sbin/stand/symmon.IP32`.
+  Range: 0xa002169c-0xa0021840 (420 bytes).
+  It occupies 420 bytes.
+  The `lw` at 0xa0021708 loads 4 bytes from abs 0xffffffffa005a790.
+  The `sw` at 0xa002183c stores 4 bytes to ?.
+  Calls (unnamed) [0xffffffffa002173c] via register-constant with a0=0x0, a1=?, a2=a2 at entry (arg2), a3=a3 at entry (arg3), a4=0xffffffff80000000 (`jr` at 0xa0021734).
+  The `beq` branch at 0xa00216c4 targets 0xa00216e4, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `beq` branch at 0xa00216d0 targets 0xa00216e4, is taken when t2(?) == 0, and falls through when t2(?) != 0.
+  The `bne` branch at 0xa00216dc targets 0xa002182c, is taken when t2(?) != 0, and falls through when t2(?) == 0.
+  The `bne` branch at 0xa002170c targets 0xa002182c, is taken when (t2(?) & 0x1000) != 0, and falls through when (t2(?) & 0x1000) == 0.
+  The return at 0xa0021838 has v0 = ?.
+  The instructions from 0xa002173c to 0xa0021828 are not reached by any path from the entry, and their branches are not listed.

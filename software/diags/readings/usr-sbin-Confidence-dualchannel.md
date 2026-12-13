@@ -840,3 +840,288 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x408388 targets 0x4083b8 and is always taken.
   The `bnel` branch at 0x4083ac targets 0x4082e0, is taken when s1(?) != s3(=(ret(XFontsOfFontSet) << 0x2)), and falls through when s1(?) == s3(=(ret(XFontsOfFontSet) << 0x2)); its branch-likely delay slot `lw t7,100(sp)` at 0x4083b0 runs only when taken and is annulled on fall-through.
   The return at 0x4083e0 has v0 = one of -0x1, 0x0.
+
+- `__start` in `usr/sbin/Confidence/dualchannel` at 0x4033e0 (o32).
+  Evidence grade: inferred.
+  Exact binary: `usr/sbin/Confidence/dualchannel`.
+  Range: 0x4033e0-0x4034fc (284 bytes).
+  It occupies 284 bytes.
+  2 such `lw` accesses load 4 bytes from table(0xfbfd798) +0x0, including `lw` at 0x403404, `lw` at 0x403438.
+  The `lw` at 0x403410 loads 4 bytes from entry(0xfbfd798) +0x0.
+  The `sw` at 0x40343c stores 4 bytes to entry(0xfbfd798) +0x0.
+  The `lw` at 0x403448 loads 4 bytes from table(0xfbfda20) +0x0.
+  The `sw` at 0x403454 stores 4 bytes to entry(0xfbfda20) +0x0.
+  The `lw` at 0x40345c loads 4 bytes from table(0xfbfd984) +0x0.
+  The `lw` at 0x403464 loads 4 bytes from table(0xfbfda24) +0x0.
+  The `sw` at 0x403478 stores 4 bytes to entry(0xfbfda24) +0x0.
+  The `lw` at 0x403488 loads 4 bytes from table(-0x7f70) +0x0.
+  The `lw` at 0x4034ac loads 4 bytes from table(-0x7e14) +0x0.
+  The `lw` at 0x4034bc loads 4 bytes from table(-0x7cf4) +0x0.
+  The `lw` at 0x4034c0 loads 4 bytes from table(-0x7cf0) +0x0.
+  The `lw` at 0x4034c4 loads 4 bytes from table(-0x7f7c) +0x0.
+  The `lw` at 0x4034c8 loads 4 bytes from entry(-0x7cf4) +0x0.
+  The `lw` at 0x4034cc loads 4 bytes from entry(-0x7cf0) +0x0.
+  The `lw` at 0x4034d4 loads 4 bytes from entry(-0x7f7c) +0x0.
+  The `lw` at 0x4034e8 loads 4 bytes from table(-0x7f74) +0x0.
+  The `bal` at 0x4033e4 calls __start+12 [0x4033ec] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0x403474 calls (unknown callee) with a0=?, a1=sp+4, a2=?, a3=[entry(0xfbfd798)].
+  The `jalr` at 0x40348c calls (unknown callee) with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4034d0 calls (unknown callee) with a0=[entry(-0x7cf4)], a1=[entry(-0x7cf0)], a2=[entry(-0x7f7c)], a3=?.
+  The `jalr` at 0x4034ec calls (unknown callee) with a0=ret(?), a1=?, a2=?, a3=?.
+  The `bne` branch at 0x403428 targets 0x403440, is taken when a3(=[entry(0xfbfd798)]) != 0, and falls through when a3(=[entry(0xfbfd798)]) == 0.
+
+- `main` in `usr/sbin/Confidence/dualchannel` at 0x403520 (o32).
+  Evidence grade: inferred.
+  Exact binary: `usr/sbin/Confidence/dualchannel`.
+  Range: 0x403520-0x404370 (3664 bytes).
+  It occupies 3664 bytes.
+  The `lw` at 0x40354c loads 4 bytes from abs 0x10000ae0.
+  The `lw` at 0x403550 loads 4 bytes from abs 0x10000ae4.
+  The `lw` at 0x403560 loads 4 bytes from abs 0x10000aec.
+  The `lw` at 0x403564 loads 4 bytes from abs 0x10000ae8.
+  The `lw` at 0x403574 loads 4 bytes from abs 0x10000af0.
+  The `lw` at 0x403578 loads 4 bytes from abs 0x10000af4.
+  The `lw` at 0x403588 loads 4 bytes from abs 0x10000afc.
+  The `lw` at 0x40358c loads 4 bytes from abs 0x10000af8.
+  The `sw` at 0x4035f4 stores 4 bytes to sym(i2cfd) +0x0.
+  8 such `lw` accesses load 4 bytes from sym(i2cfd) +0x0, including `lw` at 0x4035f8, `lw` at 0x403630, `lw` at 0x403680.
+  2 such `sw` accesses store 4 bytes to sym(gfxType) +0x0, including `sw` at 0x4036c8, `sw` at 0x4037bc.
+  The `lwl` at 0x4036d0 loads 4 bytes from abs 0x10000068.
+  The `lwr` at 0x4036d8 loads 4 bytes from abs 0x1000006b.
+  The `lwl` at 0x4036dc loads 4 bytes from abs 0x1000006c.
+  The `lwr` at 0x4036e0 loads 4 bytes from abs 0x1000006f.
+  The `sw` at 0x4036e4 stores 4 bytes to sym(timing_file) +0x0.
+  The `lwl` at 0x4036e8 loads 4 bytes from abs 0x10000070.
+  The `lwr` at 0x4036ec loads 4 bytes from abs 0x10000073.
+  The `sw` at 0x4036f0 stores 4 bytes to sym(timing_file) +0x4.
+  The `lwl` at 0x4036f4 loads 4 bytes from abs 0x10000074.
+  The `sw` at 0x4036f8 stores 4 bytes to sym(timing_file) +0x8.
+  The `lwl` at 0x4036fc loads 4 bytes from abs 0x10000078.
+  The `lwr` at 0x403700 loads 4 bytes from abs 0x10000077.
+  The `lwr` at 0x403704 loads 4 bytes from abs 0x1000007b.
+  The `sw` at 0x40370c stores 4 bytes to sym(timing_file) +0xc.
+  The `sw` at 0x403710 stores 4 bytes to sym(timing_file) +0x10.
+  The `lwl` at 0x403714 loads 4 bytes from abs 0x1000007c.
+  The `lwl` at 0x403718 loads 4 bytes from abs 0x10000080.
+  The `lwr` at 0x40371c loads 4 bytes from abs 0x1000007f.
+  The `lwr` at 0x403720 loads 4 bytes from abs 0x10000083.
+  The `sw` at 0x403728 stores 4 bytes to sym(timing_file) +0x14.
+  The `sw` at 0x40372c stores 4 bytes to sym(timing_file) +0x18.
+  The `lbu` at 0x403730 loads 1 byte from abs 0x10000084.
+  The `lbu` at 0x403734 loads 1 byte from abs 0x10000085.
+  The `sb` at 0x40373c stores 1 byte to sym(timing_file) +0x1c.
+  The `sb` at 0x403740 stores 1 byte to sym(timing_file) +0x1d.
+  The `lwl` at 0x403744 loads 4 bytes from abs 0x10000088.
+  The `lwr` at 0x403748 loads 4 bytes from abs 0x1000008b.
+  The `lwl` at 0x40374c loads 4 bytes from abs 0x1000008c.
+  The `lwr` at 0x403750 loads 4 bytes from abs 0x1000008f.
+  2 such `sw` accesses store 4 bytes to sym(default_timing) +0x0, including `sw` at 0x403754, `sw` at 0x403834.
+  The `lwl` at 0x403758 loads 4 bytes from abs 0x10000090.
+  The `lwr` at 0x40375c loads 4 bytes from abs 0x10000093.
+  2 such `sw` accesses store 4 bytes to sym(default_timing) +0x4, including `sw` at 0x403760, `sw` at 0x403840.
+  The `lbu` at 0x403764 loads 1 byte from abs 0x10000095.
+  2 such `sw` accesses store 4 bytes to sym(default_timing) +0x8, including `sw` at 0x403768, `sw` at 0x403848.
+  The `lbu` at 0x40376c loads 1 byte from abs 0x10000094.
+  2 such `sb` accesses store 1 byte to sym(default_timing) +0xd, including `sb` at 0x403770, `sb` at 0x403850.
+  2 such `sb` accesses store 1 byte to sym(default_timing) +0xc, including `sb` at 0x403774, `sb` at 0x403854.
+  The `lbu` at 0x403778 loads 1 byte from abs 0x10000096.
+  2 such `sb` accesses store 1 byte to sym(default_timing) +0xe, including `sb` at 0x403780, `sb` at 0x403860.
+  5 such `lwl` accesses load 4 bytes from ?, including `lwl` at 0x4037c0, `lwl` at 0x4037d4, `lwl` at 0x4037e0.
+  5 such `lwr` accesses load 4 bytes from ?, including `lwr` at 0x4037c4, `lwr` at 0x4037d8, `lwr` at 0x4037e4.
+  5 such `sw` accesses store 4 bytes to ?, including `sw` at 0x4037d0, `sw` at 0x4037dc, `sw` at 0x4037ec.
+  2 such `lbu` accesses load 1 byte from ?, including `lbu` at 0x40380c, `lbu` at 0x403810.
+  2 such `sb` accesses store 1 byte to ?, including `sb` at 0x403818, `sb` at 0x40381c.
+  The `lwl` at 0x403820 loads 4 bytes from abs 0x100000c4.
+  The `lwr` at 0x403828 loads 4 bytes from abs 0x100000c7.
+  The `lwl` at 0x40382c loads 4 bytes from abs 0x100000c8.
+  The `lwr` at 0x403830 loads 4 bytes from abs 0x100000cb.
+  The `lwl` at 0x403838 loads 4 bytes from abs 0x100000cc.
+  The `lwr` at 0x40383c loads 4 bytes from abs 0x100000cf.
+  The `lbu` at 0x403844 loads 1 byte from abs 0x100000d1.
+  The `lbu` at 0x40384c loads 1 byte from abs 0x100000d0.
+  The `lbu` at 0x403858 loads 1 byte from abs 0x100000d2.
+  The `lw` at 0x4038b8 loads 4 bytes from a1 (arg1 at entry) +0x0.
+  2 such `sw` accesses store 4 bytes to sym(pname) +0x0, including `sw` at 0x4038bc, `sw` at 0x4038e8.
+  The `lbu` at 0x4038d4 loads 1 byte from ret(strrchr) +0x1.
+  2 such `lw` accesses load 4 bytes from a1 (arg1 at entry) +0x4, including `lw` at 0x4038f0, `lw` at 0x403964.
+  The `sw` at 0x403930 stores 4 bytes to sym(probe) +0x0.
+  The `sw` at 0x403998 stores 4 bytes to sym(conf_test) +0x0.
+  The `lw` at 0x403a04 loads 4 bytes from table(0x100009ac) +0x0.
+  The `lw` at 0x403a30 loads 4 bytes from sym(buscheck) +0x0.
+  The `sw` at 0x403a3c stores 4 bytes to sym(buscheck) +0x0.
+  2 such `lw` accesses load 4 bytes from sym(i2ctest) +0x0, including `lw` at 0x403a48, `lw` at 0x40428c.
+  The `sw` at 0x403a54 stores 4 bytes to sym(i2ctest) +0x0.
+  The `lw` at 0x403a60 loads 4 bytes from sym(failure_step) +0x0.
+  The `sw` at 0x403a6c stores 4 bytes to sym(failure_step) +0x0.
+  The `lw` at 0x403a78 loads 4 bytes from sym(continuous) +0x0.
+  The `sw` at 0x403a84 stores 4 bytes to sym(continuous) +0x0.
+  The `lw` at 0x403a90 loads 4 bytes from sym(single_step) +0x0.
+  The `sw` at 0x403a9c stores 4 bytes to sym(single_step) +0x0.
+  3 such `lw` accesses load 4 bytes from sym(optarg) +0x0, including `lw` at 0x403aac, `lw` at 0x403acc, `lw` at 0x403b28.
+  The `sw` at 0x403abc stores 4 bytes to sym(verbose) +0x0.
+  The `sw` at 0x403ae0 stores 4 bytes to sym(retests) +0x0.
+  The `lw` at 0x403ae4 loads 4 bytes from sym(retests) +0x0.
+  3 such `lw` accesses load 4 bytes from sym(verbose) +0x0, including `lw` at 0x403ae8, `lw` at 0x403b38, `lw` at 0x403c74.
+  The `sw` at 0x403af8 stores 4 bytes to sym(fail_limit) +0x0.
+  The `sw` at 0x403b3c stores 4 bytes to sym(pattern) +0x0.
+  The `lw` at 0x403b64 loads 4 bytes from sym(pattern) +0x0.
+  2 such `lw` accesses load 4 bytes from sym(pname) +0x0, including `lw` at 0x403bc4, `lw` at 0x403c30.
+  The `lw` at 0x403c00 loads 4 bytes from sym(optind) +0x0.
+  The `sw` at 0x403c60 stores 4 bytes to sym(dpy) +0x0.
+  20 such `lw` accesses load 4 bytes from sym(dpy) +0x0, including `lw` at 0x403c64, `lw` at 0x403d68, `lw` at 0x403dd8.
+  The `lw` at 0x403c70 loads 4 bytes from [sym(dpy)] +0x84.
+  The `sw` at 0x403c78 stores 4 bytes to sym(screen) +0x0.
+  4 such `lw` accesses load 4 bytes from sym(screen) +0x0, including `lw` at 0x403c7c, `lw` at 0x403d6c, `lw` at 0x403e90.
+  5 such `lw` accesses load 4 bytes from [sym(dpy)] +0x8c, including `lw` at 0x403c80, `lw` at 0x403ca0, `lw` at 0x403d74.
+  The `lw` at 0x403c94 loads 4 bytes from ([[sym(dpy)]+140] + ((([sym(screen)] << 0x2) + [sym(screen)]) << 0x4)) +0xc.
+  The `sw` at 0x403c9c stores 4 bytes to sym(winWidth) +0x0.
+  The `lw` at 0x403cac loads 4 bytes from ([[sym(dpy)]+140] + ((([sym(screen)] << 0x2) + [sym(screen)]) << 0x4)) +0x10.
+  The `sw` at 0x403cb0 stores 4 bytes to sym(winHeight) +0x0.
+  6 such `lw` accesses load 4 bytes from sym(winWidth) +0x0, including `lw` at 0x403cdc, `lw` at 0x403d34, `lw` at 0x403d98.
+  6 such `lw` accesses load 4 bytes from sym(winHeight) +0x0, including `lw` at 0x403d00, `lw` at 0x403d38, `lw` at 0x403d9c.
+  The `lw` at 0x403d0c loads 4 bytes from sym(image) +0x0.
+  The `sw` at 0x403d70 stores 4 bytes to sym(image) +0x0.
+  2 such `lw` accesses load 4 bytes from ([[sym(dpy)]+140] + ((([sym(screen)] << 0x2) + [sym(screen)]) << 0x4)) +0x8, including `lw` at 0x403d90, `lw` at 0x4040a0.
+  The `sw` at 0x403dd0 stores 4 bytes to sym(top) +0x0.
+  5 such `lw` accesses load 4 bytes from sym(top) +0x0, including `lw` at 0x403dfc, `lw` at 0x403e70, `lw` at 0x403fc0.
+  The `sw` at 0x403e20 stores 4 bytes to sym(size_hints) +0x4.
+  The `sw` at 0x403e24 stores 4 bytes to sym(size_hints) +0x8.
+  The `sw` at 0x403e34 stores 4 bytes to sym(size_hints) +0x3c.
+  The `sw` at 0x403e3c stores 4 bytes to sym(size_hints) +0x0.
+  The `sw` at 0x403e40 stores 4 bytes to sym(size_hints) +0x14.
+  The `sw` at 0x403e44 stores 4 bytes to sym(size_hints) +0x40.
+  The `sw` at 0x403e48 stores 4 bytes to sym(size_hints) +0x18.
+  2 such `lw` accesses load 4 bytes from sym(conf_test) +0x0, including `lw` at 0x403ec0, `lw` at 0x4041f8.
+  5 such `lw` accesses load 4 bytes from ?, including `lw` at 0x403f18, `lw` at 0x403f1c, `lw` at 0x403f38.
+  The `sw` at 0x403f5c stores 4 bytes to sym(cmap) +0x0.
+  The `sw` at 0x403fe0 stores 4 bytes to sym(win) +0x0.
+  3 such `lw` accesses load 4 bytes from sym(win) +0x0, including `lw` at 0x404118, `lw` at 0x404178, `lw` at 0x404194.
+  The `sw` at 0x404150 stores 4 bytes to sym(cx) +0x0.
+  The `lw` at 0x40419c loads 4 bytes from sym(cx) +0x0.
+  The `sw` at 0x4041b8 stores 4 bytes to abs 0x10000ff8.
+  The `sw` at 0x4041c8 stores 4 bytes to abs 0x10000ffc.
+  The `lw` at 0x4042a0 loads 4 bytes from sym(gfxType) +0x0.
+  The `lw` at 0x4042fc loads 4 bytes from sym(event) +0x0.
+  The `jalr` at 0x4035a0 calls setlocale with a0=0x6, a1=0x10000000, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0x4035b4 calls setcat with a0=0x10000004, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4035c8 calls setlabel with a0=0x10000014, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4035e0 calls open with a0=0x10000024, a1=0x802, a2=?, a3=?.
+  The `jalr` at 0x40360c calls perror with a0=0x10000030, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403620 calls exit with a0=0x1, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403650 calls ioctl with a0=[sym(i2cfd)], a1=0x66, a2=sp-12, a3=?.
+  The `jalr` at 0x403668 calls perror with a0=0x10000048, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40367c calls close with a0=[sym(i2cfd)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403690 calls exit with a0=0x1, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4036ac calls strncmp with a0=sp-52, a1=0x10000064, a2=0x3, a3=?.
+  The `jalr` at 0x403794 calls strncmp with a0=sp-52, a1=0x10000098, a2=0x7, a3=?.
+  The `jalr` at 0x403878 calls fprintf with a0=sym(__iob)+32, a1=0x100000d4, a2=sp-52, a3=?.
+  The `jalr` at 0x40388c calls close with a0=[sym(i2cfd)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x4038a0 calls exit with a0=0x1, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4038c4 calls strrchr with a0=[a1], a1=0x2f, a2=?, a3=?.
+  The `jalr` at 0x403904 calls strcmp with a0=[a1+4], a1=0x1000010c, a2=?, a3=?.
+  The `jalr` at 0x403918 calls probe_dcd with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40393c calls puts with a0=0x10000114, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403950 calls exit with a0=0x0, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403978 calls strcmp with a0=[a1+4], a1=0x10000148, a2=?, a3=?.
+  The `jalr` at 0x4039b0 calls set_timing with a0=0x1, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4039cc calls getopt with a0=?, a1=?, a2=0x10000150, a3=?.
+  The `jalr` at 0x403aa8 calls atoi with a0=[sym(optarg)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403ac8 calls atoi with a0=[sym(optarg)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403b0c calls fprintf with a0=sym(__iob)+32, a1=0x1000015c, a2=[sym(retests)], a3=?.
+  The `jalr` at 0x403b24 calls atoi with a0=[sym(optarg)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403b60 calls fprintf with a0=sym(__iob)+32, a1=0x1000016c, a2=[sym(pattern)], a3=?.
+  The `jalr` at 0x403b88 calls getopt with a0=?, a1=?, a2=0x10000150, a3=?.
+  The `jalr` at 0x403bc0 calls fprintf with a0=sym(__iob)+32, a1=0x1000017c, a2=[sym(pname)], a3=?.
+  The `jalr` at 0x403bd4 calls close with a0=[sym(i2cfd)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403be8 calls exit with a0=0x2, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403c34 calls XtVaAppInitialize with a0=sp-224, a1=[sym(pname)], a2=0x0, a3=0x0.
+  The `jalr` at 0x403c48 calls XtDisplay with a0=ret(XtVaAppInitialize), a1=?, a2=?, a3=?.
+  The `jalr` at 0x403cd8 calls fprintf with a0=sym(__iob)+32, a1=0x100001a8, a2=[sym(winWidth)], a3=?.
+  The `jalr` at 0x403cfc calls fprintf with a0=sym(__iob)+32, a1=0x100001bc, a2=[sym(winHeight)], a3=?.
+  The `jalr` at 0x403d1c calls free with a0=[sym(image)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403d48 calls malloc with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403db0 calls XCreateSimpleWindow with a0=[sym(dpy)], a1=[([[sym(dpy)]+140] + ((([sym(screen)] << 0x2) + [sym(screen)]) << 0x4))+8], a2=0x0, a3=0x0.
+  The `jalr` at 0x403ddc calls XSelectInput with a0=[sym(dpy)], a1=ret(XCreateSimpleWindow), a2=0x28000, a3=?.
+  The `jalr` at 0x403e00 calls XStoreName with a0=[sym(dpy)], a1=[sym(top)], a2=0x100001d0, a3=?.
+  The `jalr` at 0x403e6c calls XSetWMProperties with a0=[sym(dpy)], a1=[sym(top)], a2=0x0, a3=0x0.
+  The `jalr` at 0x403e8c calls glXChooseVisual with a0=[sym(dpy)], a1=[sym(screen)], a2=sp-132, a3=?.
+  The `jalr` at 0x403eb0 calls fprintf with a0=sym(__iob)+32, a1=0x100001e8, a2=?, a3=?.
+  The `jalr` at 0x403ed4 calls set_timing with a0=0x0, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403ee8 calls close with a0=[sym(i2cfd)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x403efc calls exit with a0=0x1, a1=?, a2=?, a3=?.
+  The `jalr` at 0x403f3c calls XCreateColormap with a0=[sym(dpy)], a1=?, a2=?, a3=0x0.
+  The `jalr` at 0x403fc4 calls XCreateWindow with a0=[sym(dpy)], a1=[sym(top)], a2=0x0, a3=0x0.
+  The `jalr` at 0x403fec calls XSetWindowBorderWidth with a0=[sym(dpy)], a1=ret(XCreateWindow), a2=0x0, a3=?.
+  The `jalr` at 0x40400c calls XInternAtom with a0=[sym(dpy)], a1=0x10000234, a2=0x0, a3=?.
+  The `jalr` at 0x404060 calls XChangeProperty with a0=[sym(dpy)], a1=[sym(top)], a2=ret(XInternAtom), a3=ret(XInternAtom).
+  The `jalr` at 0x4040a8 calls XCreateBitmapFromData with a0=[sym(dpy)], a1=[([[sym(dpy)]+140] + ((([sym(screen)] << 0x2) + [sym(screen)]) << 0x4))+8], a2=0x10000b00, a3=0x1.
+  The `jalr` at 0x4040d8 calls XCreatePixmapCursor with a0=[sym(dpy)], a1=ret(XCreateBitmapFromData), a2=ret(XCreateBitmapFromData), a3=sp-100.
+  The `jalr` at 0x4040f4 calls XFreePixmap with a0=[sym(dpy)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x404114 calls XDefineCursor with a0=[sym(dpy)], a1=[sym(win)], a2=?, a3=?.
+  The `jalr` at 0x404134 calls glXCreateContext with a0=[sym(dpy)], a1=?, a2=0x0, a3=0x1.
+  The `jalr` at 0x404158 calls XMapWindow with a0=[sym(dpy)], a1=[sym(top)], a2=?, a3=?.
+  The `jalr` at 0x404174 calls XMapWindow with a0=[sym(dpy)], a1=[sym(win)], a2=?, a3=?.
+  The `jalr` at 0x404198 calls glXMakeCurrent with a0=[sym(dpy)], a1=[sym(win)], a2=[sym(cx)], a3=?.
+  The `jalr` at 0x4041cc calls ioctl with a0=[sym(i2cfd)], a1=0x67, a2=0x10000ff8, a3=?.
+  The `jalr` at 0x4041e8 calls perror with a0=0x10000244, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40420c calls set_timing with a0=0x0, a1=?, a2=?, a3=?.
+  The `jalr` at 0x404220 calls close with a0=[sym(i2cfd)], a1=?, a2=?, a3=?.
+  The `jalr` at 0x404234 calls exit with a0=0x1, a1=?, a2=?, a3=?.
+  The `jalr` at 0x40424c calls signal with a0=0x2, a1=sym(clean_up), a2=?, a3=?.
+  The `jalr` at 0x404264 calls signal with a0=0x3, a1=sym(clean_up), a2=?, a3=?.
+  The `jalr` at 0x40427c calls signal with a0=0x1, a1=sym(clean_up), a2=?, a3=?.
+  The `jalr` at 0x4042b0 calls crime_i2c_test with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4042d0 calls odsy_i2c_test with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x4042e8 calls XNextEvent with a0=[sym(dpy)], a1=sym(event), a2=?, a3=?.
+  The `jalr` at 0x404318 calls reshape with a0=[sym(winWidth)], a1=[sym(winHeight)], a2=?, a3=?.
+  The `jalr` at 0x404328 calls runPattern with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x404338 calls runDiagnostic with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x404348 calls clean_up with a0=?, a1=?, a2=?, a3=?.
+  The `bgez` branch at 0x4035fc targets 0x403634, is taken when a0(=[sym(i2cfd)]) >= 0 (signed), and falls through when a0(=[sym(i2cfd)]) < 0 (signed).
+  The `bgez` branch at 0x403658 targets 0x40369c, is taken when v0(=ret(ioctl)) >= 0 (signed), and falls through when v0(=ret(ioctl)) < 0 (signed).
+  The `bne` branch at 0x4036b4 targets 0x403784, is taken when v0(=ret(strncmp)) != 0, and falls through when v0(=ret(strncmp)) == 0.
+  The `beq` branch at 0x40377c targets 0x4038ac and is always taken.
+  The `bne` branch at 0x40379c targets 0x403864, is taken when v0(=ret(strncmp)) != 0, and falls through when v0(=ret(strncmp)) == 0.
+  The `bne` branch at 0x4037e8 targets 0x4037c0, is taken when t7(?) != t2(=0x100000b8), and falls through when t7(?) == t2(=0x100000b8).
+  The `beq` branch at 0x40385c targets 0x4038ac and is always taken.
+  The `beq` branch at 0x4038cc targets 0x4038ec, is taken when v0(=ret(strrchr)) == 0, and falls through when v0(=ret(strrchr)) != 0.
+  The `beql` branch at 0x4038d8 targets 0x4038f0, is taken when t8(=[ret(strrchr)+1]:1) == 0, and falls through when t8(=[ret(strrchr)+1]:1) != 0; its branch-likely delay slot `lw t3,316(sp)` at 0x4038dc runs only when taken and is annulled on fall-through.
+  The `beql` branch at 0x4038f4 targets 0x403964, is taken when a0(=[a1+4]) == 0, and falls through when a0(=[a1+4]) != 0; its branch-likely delay slot `lw t5,316(sp)` at 0x4038f8 runs only when taken and is annulled on fall-through.
+  The `bne` branch at 0x40390c targets 0x403960, is taken when v0(=ret(strcmp)) != 0, and falls through when v0(=ret(strcmp)) == 0.
+  The `bne` branch at 0x40392c targets 0x403948, is taken when v0(=ret(probe_dcd)) != at(=0x1), and falls through when v0(=ret(probe_dcd)) == at(=0x1).
+  The `beq` branch at 0x403958 targets 0x4039bc and is always taken.
+  The `beq` branch at 0x403968 targets 0x4039bc, is taken when a0(=[a1+4]) == 0, and falls through when a0(=[a1+4]) != 0.
+  The `bne` branch at 0x403980 targets 0x4039bc, is taken when v0(=ret(strcmp)) != 0, and falls through when v0(=ret(strcmp)) == 0.
+  The `beq` branch at 0x4039d8 targets 0x403b9c, is taken when v0(=ret(getopt)) == at(=-0x1), and falls through when v0(=ret(getopt)) != at(=-0x1).
+  The `bne` branch at 0x4039e4 targets 0x403a14, is taken when v0(=ret(getopt)) < 0x40 (signed), and falls through when v0(=ret(getopt)) >= 0x40 (signed).
+  The `beq` branch at 0x4039f0 targets 0x403b78, is taken when t3(=ret(getopt)-98) >= 0x15 (unsigned), and falls through when t3(=ret(getopt)-98) < 0x15 (unsigned).
+  The `beq` branch at 0x403a18 targets 0x403b70, is taken when v0(=ret(getopt)) == at(=0x3f), and falls through when v0(=ret(getopt)) != at(=0x3f).
+  The `beq` branch at 0x403a20 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403a38 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403a50 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403a68 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403a80 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403a98 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403ab8 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403af4 targets 0x403b78, is taken when t5(=[sym(verbose)]) == 0, and falls through when t5(=[sym(verbose)]) != 0.
+  The `beq` branch at 0x403b14 targets 0x403b78 and is always taken.
+  The `beq` branch at 0x403b40 targets 0x403b78, is taken when t2(=[sym(verbose)]) == 0, and falls through when t2(=[sym(verbose)]) != 0.
+  The `beq` branch at 0x403b68 targets 0x403b78 and is always taken.
+  The `bne` branch at 0x403b94 targets 0x4039e0, is taken when v0(=ret(getopt)) != at(=-0x1), and falls through when v0(=ret(getopt)) == at(=-0x1).
+  The `beq` branch at 0x403ba0 targets 0x403bf4, is taken when t8(?) == 0, and falls through when t8(?) != 0.
+  The `bne` branch at 0x403cb8 targets 0x403d08, is taken when t2(=[sym(verbose)]) < 0x3 (unsigned), and falls through when t2(=[sym(verbose)]) >= 0x3 (unsigned).
+  The `beq` branch at 0x403d10 targets 0x403d28, is taken when a0(=[sym(image)]) == 0, and falls through when a0(=[sym(image)]) != 0.
+  The `bne` branch at 0x403e98 targets 0x403f08, is taken when v0(=ret(glXChooseVisual)) != 0, and falls through when v0(=ret(glXChooseVisual)) == 0.
+  The `beq` branch at 0x403ec4 targets 0x403ee0, is taken when t6(=[sym(conf_test)]) == 0, and falls through when t6(=[sym(conf_test)]) != 0.
+  The `bne` branch at 0x4041d8 targets 0x404240, is taken when v0(=ret(ioctl)) != at(=-0x1), and falls through when v0(=ret(ioctl)) == at(=-0x1).
+  The `beq` branch at 0x4041fc targets 0x404218, is taken when t9(=[sym(conf_test)]) == 0, and falls through when t9(=[sym(conf_test)]) != 0.
+  The `beq` branch at 0x404290 targets 0x4042dc, is taken when t4(=[sym(i2ctest)]) == 0, and falls through when t4(=[sym(i2ctest)]) != 0.
+  The `bnel` branch at 0x4042a4 targets 0x4042c4, is taken when v0(=[sym(gfxType)]) != at(=0x1), and falls through when v0(=[sym(gfxType)]) == at(=0x1); its branch-likely delay slot `addiu at,zero,2` at 0x4042a8 runs only when taken and is annulled on fall-through.
+  The `beq` branch at 0x4042b8 targets 0x4042dc and is always taken.
+  The `bne` branch at 0x4042c4 targets 0x4042dc, is taken when v0(=[sym(gfxType)]) != at(=0x2), and falls through when v0(=[sym(gfxType)]) == at(=0x2).
+  The `bne` branch at 0x404300 targets 0x4042dc, is taken when t8(=[sym(event)]) != at(=0xc), and falls through when t8(=[sym(event)]) == at(=0xc).
+  The `beq` branch at 0x404350 targets 0x4042dc and is always taken.
+  The instructions from 0x4042c0 to 0x4042c0 are not reached by any path from the entry, and their branches are not listed.
+  The instructions from 0x404358 to 0x40436c are not reached by any path from the entry, and their branches are not listed.
+  The indirect jump at 0x403a0c uses the jump table at 0x100009ac with targets 0x403a28, 0x403a70, 0x403b78, 0x403b78, 0x403a58, 0x403b78, 0x403b78, 0x403a40, 0x403b78, 0x403b78, 0x403b78, 0x403b78, 0x403b78, 0x403b78, 0x403b1c, 0x403b78, 0x403ac0, 0x403a88, 0x403b78, 0x403b78, 0x403aa0.
+  The indirect jump at 0x403a0c uses the jump table at 0x100009ac with targets 0x403a28, 0x403a70, 0x403b78, 0x403b78, 0x403a58, 0x403b78, 0x403b78, 0x403a40, 0x403b78, 0x403b78, 0x403b78, 0x403b78, 0x403b78, 0x403b78, 0x403b1c, 0x403b78, 0x403ac0, 0x403a88, 0x403b78, 0x403b78, 0x403aa0.

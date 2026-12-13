@@ -350,3 +350,14 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x4020dc targets 0x4020ec, is taken when v0(=ret(VerifyConvParams)) == 0, and falls through when v0(=ret(VerifyConvParams)) != 0.
   The `beq` branch at 0x4020e4 targets 0x4020f0 and is always taken.
   The return at 0x4020f8 has v0 = one of -0x1, 0x0.
+
+- `Close` in `usr/lib/dmedia/imageconverters/vicempeg.so` at 0x401270 (o32).
+  Evidence grade: inferred.
+  Exact binary: `usr/lib/dmedia/imageconverters/vicempeg.so`.
+  Range: 0x401270-0x4012e4 (116 bytes).
+  It occupies 116 bytes.
+  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x0, including `lw` at 0x401290, `lw` at 0x4012b0.
+  The `jalr` at 0x40129c calls vice_event_uninit with a0=[a0], a1=a0+232, a2=a0+272, a3=a0 at entry (arg0).
+  The `jalr` at 0x4012b4 calls vice_close with a0=[a0], a1=?, a2=?, a3=a0 at entry (arg0).
+  The `jalr` at 0x4012c8 calls free with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
+  The return at 0x4012dc has v0 = ret(free).

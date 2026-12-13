@@ -5482,3 +5482,28 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0x1001e318 targets 0x1001e300 and is always taken.
   The `beq` branch at 0x1001e328 targets 0x1001e300 and is always taken.
   The return at 0x1001e310 has v0 = one of ret(malloc), 0x0.
+
+- `__start` in `usr/gfx/gfxinit` at 0x10005770 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/gfx/gfxinit`.
+  Range: 0x10005770-0x1000587c (268 bytes).
+  It occupies 268 bytes.
+  3 such `lw` accesses load 4 bytes from table(0x21c18) +0x0, including `lw` at 0x100057a4, `lw` at 0x100057c8, `lw` at 0x1000584c.
+  2 such `lw` accesses load 4 bytes from entry(0x21c18) +0x0, including `lw` at 0x100057b0, `lw` at 0x1000585c.
+  The `sw` at 0x100057cc stores 4 bytes to entry(0x21c18) +0x0.
+  2 such `lw` accesses load 4 bytes from table(0x21ff8) +0x0, including `lw` at 0x100057d8, `lw` at 0x10005844.
+  The `sw` at 0x100057e4 stores 4 bytes to entry(0x21ff8) +0x0.
+  2 such `lw` accesses load 4 bytes from table(0x21ff4) +0x0, including `lw` at 0x100057f0, `lw` at 0x10005848.
+  The `sw` at 0x100057f8 stores 4 bytes to entry(0x21ff4) +0x0.
+  The `lw` at 0x100057fc loads 4 bytes from table(0x21f84) +0x0.
+  The `lw` at 0x10005814 loads 4 bytes from table(0x21c1c) +0x0.
+  The `lw` at 0x10005834 loads 4 bytes from table(0x21cb8) +0x0.
+  The `lw` at 0x10005850 loads 4 bytes from entry(0x21ff8) +0x0.
+  The `lw` at 0x10005854 loads 4 bytes from entry(0x21ff4) +0x0.
+  The `lw` at 0x10005868 loads 4 bytes from table(0x21c0c) +0x0.
+  The `bal` at 0x10005788 calls __start+32 [0x10005790] with a0=?, a1=sp+4, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0x10005804 calls (unknown callee) with a0=?, a1=?, a2=?, a3=[entry(0x21c18)].
+  The `jalr` at 0x10005818 calls (unknown callee) with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0x10005858 calls (unknown callee) with a0=[entry(0x21ff8)], a1=[entry(0x21ff4)], a2=[entry(0x21c18)], a3=?.
+  The `jalr` at 0x10005870 calls (unknown callee) with a0=ret(?), a1=?, a2=?, a3=?.
+  The `bne` branch at 0x100057bc targets 0x100057d0, is taken when a3(=[entry(0x21c18)]) != 0, and falls through when a3(=[entry(0x21c18)]) == 0.

@@ -2540,3 +2540,26 @@ shape: Sets gp from t9, builds the address of a shared routine from a global off
 varies: gp_disp, the gp displacement; helper, the offset that picks which of the two shared routines is called; branch, the branch distance where the build has one; control, the control number loaded into a3.
 role: Established. Thin wrapper for one video output attribute of the X video-control library. The Set names jump to the shared routine SetOneControl (0xf408cf0) and the Query names to QueryOneControl (0xf408840), with a fixed control number in a3 and the caller's fourth argument passed on: 6 for OutputPedestal, 7 for OutputPhaseH, 8 for OutputPhaseSCH, 9 for OutputPhaseV, 10 for ChannelGammaMap and 11 for OutputBlanking, the same numbers in both directions. Representative member XSGIvcSetOutputPedestal at 0xf4031c0. No hardware access.
 ```
+
+- `_stub` in `usr/lib32/libXsgivc.so` at 0xf4029d0 (n32).
+  Evidence grade: inferred.
+  Exact binary: `usr/lib32/libXsgivc.so`.
+  Range: 0xf4029d0-0xf402b28 (344 bytes).
+  It occupies 344 bytes.
+  The `jalr` at 0xf4029dc calls (unnamed) [0xfb602ac] with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
+  The `jalr` at 0xf4029f0 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a04 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a18 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a2c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a40 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a54 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a68 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a7c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402a90 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402aa4 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402ab8 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402acc calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402ae0 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402af4 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402b08 calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
+  The `jalr` at 0xf402b1c calls (unnamed) [0xfb602ac] with a0=?, a1=?, a2=?, a3=?.
