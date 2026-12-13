@@ -265,7 +265,15 @@ What a CPU that runs little-endian can assume when it reads or writes CRIME, the
 
 No source separates the first two rows: no little-endian software ran on a CRIME, the VHDL is not available, and the specification's endian text is a pin, a status bit and a to-do line. The first row is the simpler hardware (a register file that latches SysAD with no lane logic) and is where the CPU side points, so it is the working reading. The second is what an emulator that makes a byte address name the same byte for both byte orders builds.
 
-Read side of the lane row (inferred, same grade): a little-endian `lw` at engine `+0x4000` returns the word a big-endian `lw` reaches at `+0x4004`, the low half of the status doubleword, not the status word, because a little-endian word at an offset of 0 modulo 8 is on SysAD[31:0]. The status word needs the little-endian `lw` at `+0x4004`. What the low half holds is unknown (see the shipped reads of the status word below).
+Read side of the lane row (inferred, same grade). The engine status register sits at engine `+0x4000` and a big-endian `lw` there takes SysAD[63:32] of the doubleword, which is how every shipped load reads it. Under the lane rule a little-endian `lw` at `+0x4000` takes the other half, SysAD[31:0], which a big-endian `lw` reaches at `+0x4004`:
+
+| Access | Address | SysAD lanes used | Returns |
+|---|---|---|---|
+| big-endian `lw` | `+0x4000` | bytes 7:4 (bits 63:32) | the status word |
+| little-endian `lw` | `+0x4000` | bytes 3:0 (bits 31:0) | the low half of the status doubleword, not the status word |
+| little-endian `lw` | `+0x4004` | bytes 7:4 (bits 63:32) | the status word |
+
+So the answer to "what does a little-endian 32-bit load at `+0x4000` return" is the low half of the status doubleword. Under the address-invariant rule the same load returns the status word with its bytes reversed (unknown which rule the chip follows). What that half holds is unknown, because the specification gives the status registers only at `+0x4000` and no source reads the other half (see the shipped reads of the status word below).
 
 **A run-time test that decides it (inferred; no hardware read).** Three registers have contents fixed by documents and by shipped software, so one read of each says which rule the machine follows, without assuming either.
 
