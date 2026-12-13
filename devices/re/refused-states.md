@@ -156,6 +156,7 @@ Each entry: the state, what the specification and the shipped software establish
 
 ### R14 START, stipple and composition
 
+- The commit is one store per command with no RAM command list, and pixel data is read and written in place in host memory: see [interface-buffer.md](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list).
 - **Established** ([spec] PDF 186; [de-2d-drawing.md](de-2d-drawing.md#rules-that-apply-to-every-sequence)): a write to a register's offset plus `0x800` is the commit. Shipped code commits with the last vertex or the source address. Stipple: line stipple (bit 19) with `Stipple.mode = 0x001f0000` (maximum index 31) and a start index (the PROM uses 16), or polygon stipple (bit 18) for NetBSD rectangles; `crm.so` writes the pattern per row. Other mode words are not issued.
 - **Established** (`__glCrmAntiAliasLineRGB` `0x0d933200`, `__glCrmTexturedLine` `0x0d94cf20`): OpenGL issues an antialiased line together with flat or smooth colour, fog stepper, depth stepper and, for the textured form, the texture stage and a 64-bit coverage word at `+0x2190`. Only width at most 1, RGB, no line stipple lines are antialiased in hardware (`__glCrmPickLineProcs`). So any model that admits hardware antialiased lines must compose them with fog, depth, shade and texture, not alone. Composition rules between line stipple and the other stages are **unknown**: the library never issues them together.
 
