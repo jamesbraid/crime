@@ -1,7 +1,7 @@
 <!-- keep -->
 # Open questions
 
-Facts no source read so far settles. No hardware is available, so every question is settled from software and published material. Each entry gives the owning file, the routes already tried and the next route to try. Open questions are listed here; answered questions are listed below in the Answered section, each with a link to the page that holds the answer. A fact that every route leaves open is labelled "unknown: no shipped software or published source depends on it" in its owning file, with the routes listed, and leaves this file.
+Facts no source read so far settles. No hardware is available, so every question is settled from software and published material. Each entry gives the owning file, the routes already tried and the next route to try. Answered questions move into the owning header or chapter and are deleted from here. A fact that every route leaves open is labelled "unknown: no shipped software or published source depends on it" in its owning file, with the routes listed, and leaves this file.
 
 ## Triage (2026-11-21)
 
@@ -331,11 +331,3 @@ Each item has no shipped software or published source that depends on it. Owning
 - **SRC_ALPHA_SATURATE width, and factor 255 as 1.0.** Unknown: the 8-bit product width and rounding. Next: the specification's missing sentence at PDF 206, if a later revision of the document surfaces. Added 2026-12-10: the driver's complete factor and equation mapping, evaluated over every enumerant, is on the arithmetic page; it shows shipped GL does send constant-colour factors and MIN, MAX and subtract equations, so those need the same product rule.
 - **Depth truncation before the compare.** Unknown whether the fragment depth is truncated as the specification's one sentence says. Next: none in software.
 - **Transfer engine copy with columns differing inside a 32-byte word, and linear-to-tile copy.** Unknown: see the "Unknown" list in [mte.md](../devices/mte/mte.md). Routes tried are under "Address word" there. Next: none in software. Routes added 2026-12-10: `symmon.IP32` (no transfer-engine store) and the three PROM segments (one store: the FG colour write in the console colour method, recorded in [mte.md](../devices/mte/mte.md)). Next route: the PROM console driver's fill, scroll and copy methods, read in full, for any use of the engine's copy mode.
-
-## Answered
-
-Each answer links to the page that holds it and keeps the grade that page gives it.
-
-- **GBE shadow copy edge.** The live words follow their shadows at the start of blanking (specification, established). The copy happens at vertical blanking start, once per frame (inferred, strong, from the blanking handler). [gbe.md](../devices/gbe/gbe.md#shadow-register-copy-edge-rev-11-irix-6530-crime_retraceo-and-crime_inito)
-- **The high RAM alias at `0x20000000`.** The high 512 MiB alias maps into the upper half of the first gigabyte (specification, established). Reading it as the same memory as the full window's upper half is inferred. [memory.md](../devices/re/memory.md#cpu-address-windows-and-aliases-pass-6)
-- **Live video texture.** A video-buffer texture is not copied. Its tiles go straight into the texture TLB, so the engine samples the video memory in place and later DMbuffer changes show without a re-upload (inferred from the code path; not run). [published-sources.md, section 14](../references/documents/published-sources.md#14-recollections-and-history-leads-unverified)
