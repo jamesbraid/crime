@@ -156,15 +156,16 @@
  * 0xa00d2674..0xa00d2788; devices/gbe/gbe.md pass 7]: software reads the field as
  * free entries on both revisions; it waits for 63 on revision 2 and for 0
  * on revision 1 to see an empty FIFO, and wants more than 16 free (or 0 on
- * revision 1) before a batch. Inferred: revision 2 queues at most 63, so
- * 0 = full; revision 1's count wraps, so 0 = empty or full, which is why
+ * revision 1) before a batch. Established [IRIX 6.5.7 source, stand-alone
+ * graphics library; gbe.md pass 7]: revision 2 queues at most 63, so 0 = full
+ * and 63 = empty; revision 1's count wraps, so 0 = empty or full, which is why
  * its waits accept 0 and why the spec's reset value is 0. A model:
  * free = (64 - used) mod 64 on revision 1; 63 - used on revision 2.
  * The kernel textport path writes map 17 (entries 0x1100 + i) without
  * effectively waiting [E, k:crime_tp:crime_mapcolor].
  */
 #define GBE_CMAP_FIFO_LOW_WATER 48  /* [E, X server threshold] */
-#define GBE_CMAP_FIFO_DEPTH     64  /* revision 1 [E, gbe-spec]; 63 on revision 2 [I, ide.IP32 waits] */
+#define GBE_CMAP_FIFO_DEPTH     64  /* revision 1 [E, gbe-spec]; 63 on revision 2 [E, IRIX 6.5.7 source] */
 
 /* ---- Gamma ---------------------------------------------------------------- */
 #define GBE_GMAP(n)         (0x60000 + 4 * (n)) /* 256 entries [E] */

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "0023aea84682198875c8cd840923aab749482c5f5580b2a5183b36c767a3f8ab",
+ "input_sha256": "0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1",
  "schema": "defs-flat/1",
  "source": "devices/gbe/registers.toml",
  "profile": "public",
@@ -2131,8 +2131,23 @@
    "name": "CMAP_FIFO_DEPTH_REV2",
    "value": 63,
    "count": 1,
-   "grade": "inferred",
-   "from": "published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings"
+   "grade": "established"
+  },
+  {
+   "unit": "gbe",
+   "kind": "constant",
+   "name": "CMAP_FIFO_EMPTY_REV2",
+   "value": 63,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "gbe",
+   "kind": "constant",
+   "name": "CMAP_FIFO_FULL_REV2",
+   "value": 0,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "gbe",
@@ -2142,6 +2157,14 @@
    "count": 1,
    "grade": "established",
    "from": "published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings"
+  },
+  {
+   "unit": "gbe",
+   "kind": "constant",
+   "name": "CMAP_FIFO_ROOM_ABOVE",
+   "value": 16,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "gbe",

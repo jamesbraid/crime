@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0023aea84682198875c8cd840923aab749482c5f5580b2a5183b36c767a3f8ab */
+/* input sha256 0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1 */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H
@@ -334,8 +334,11 @@ FIELD(GBE_TILE_LIST_ENTRY, TILE, 0, 13) /* established */
 #define GBE_CMAP_ENTRIES_REV1 0x1200u /* established */
 #define GBE_CMAP_ENTRIES_REV2 0x1800u /* inferred */
 #define GBE_CMAP_FIFO_DEPTH_REV1 0x40u /* established */
-#define GBE_CMAP_FIFO_DEPTH_REV2 0x3fu /* inferred */
+#define GBE_CMAP_FIFO_DEPTH_REV2 0x3fu /* established */
+#define GBE_CMAP_FIFO_EMPTY_REV2 0x3fu /* established */
+#define GBE_CMAP_FIFO_FULL_REV2 0x0u /* established */
 #define GBE_CMAP_FIFO_LOW_WATER 0x30u /* established */
+#define GBE_CMAP_FIFO_ROOM_ABOVE 0x10u /* established */
 #define GBE_CMFIFO_BATCH 0x21u /* established */
 #define GBE_DEVICE_ID_VALUE 0x666u /* established */
 #define GBE_DID_BLOCK_BYTES 0x200u /* established */

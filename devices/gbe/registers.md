@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0023aea84682198875c8cd840923aab749482c5f5580b2a5183b36c767a3f8ab -->
+<!-- input sha256 0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1 -->
 
 # O2 GBE display back end register words
 
@@ -594,8 +594,11 @@ The shipped IRIX X module packs a line-table entry as index << 11 | xend, one pe
 | `CMAP_ENTRIES_REV1` | 0x1200 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | revision 1.1 |
 | `CMAP_ENTRIES_REV2` | 0x1800 | inferred | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | revision 2 |
 | `CMAP_FIFO_DEPTH_REV1` | 0x40 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
-| `CMAP_FIFO_DEPTH_REV2` | 0x3f | inferred | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
+| `CMAP_FIFO_DEPTH_REV2` | 0x3f | established |  | most entries the revision 2 colour-map FIFO holds; the source says the count is limited to 63 when full |
+| `CMAP_FIFO_EMPTY_REV2` | 0x3f | established |  | CMFIFO reads 63 when the revision 2 FIFO is empty |
+| `CMAP_FIFO_FULL_REV2` | 0x0 | established |  | CMFIFO reads 0 when the revision 2 FIFO is full (free entries) |
 | `CMAP_FIFO_LOW_WATER` | 0x30 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | free-slot threshold software waits for The shipped IRIX X module waits for this many free entries after each batch of 33 colour-map writes (CMFIFO_BATCH). |
+| `CMAP_FIFO_ROOM_ABOVE` | 0x10 | established |  | the stand-alone wait for room returns when the revision 2 count is above this |
 | `CMFIFO_BATCH` | 0x21 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Colour-map writes the shipped IRIX X module issues between FIFO checks. |
 | `DEVICE_ID_VALUE` | 0x666 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | the probe requires this The shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value. |
 | `DID_BLOCK_BYTES` | 0x200 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Size of one block of a display-ID table; line tables are packed in 16-bit units inside a block. |

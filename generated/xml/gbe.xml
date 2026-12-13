@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0023aea84682198875c8cd840923aab749482c5f5580b2a5183b36c767a3f8ab -->
+<!-- input sha256 0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1 -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -398,8 +398,11 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
   <constant name="CMAP_ENTRIES_REV1" value="0x1200" grade="established"/>
   <constant name="CMAP_ENTRIES_REV2" value="0x1800" grade="inferred"/>
   <constant name="CMAP_FIFO_DEPTH_REV1" value="0x40" grade="established"/>
-  <constant name="CMAP_FIFO_DEPTH_REV2" value="0x3f" grade="inferred"/>
+  <constant name="CMAP_FIFO_DEPTH_REV2" value="0x3f" grade="established"/>
+  <constant name="CMAP_FIFO_EMPTY_REV2" value="0x3f" grade="established"/>
+  <constant name="CMAP_FIFO_FULL_REV2" value="0x0" grade="established"/>
   <constant name="CMAP_FIFO_LOW_WATER" value="0x30" grade="established"/>
+  <constant name="CMAP_FIFO_ROOM_ABOVE" value="0x10" grade="established"/>
   <constant name="CMFIFO_BATCH" value="0x21" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
   <constant name="DEVICE_ID_VALUE" value="0x666" grade="established"/>
   <constant name="DID_BLOCK_BYTES" value="0x200" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>

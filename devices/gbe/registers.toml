@@ -780,7 +780,10 @@ doc = "Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x
 CMAP_ENTRIES_REV1 = { value = 0x1200, grade = "established", doc = "revision 1.1" }
 CMAP_ENTRIES_REV2 = { value = 0x1800, grade = "inferred", doc = "revision 2" }
 CMAP_FIFO_DEPTH_REV1 = { value = 0x40, grade = "established" }
-CMAP_FIFO_DEPTH_REV2 = { value = 0x3f, grade = "inferred" }
+CMAP_FIFO_DEPTH_REV2 = { value = 0x3f, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "most entries the revision 2 colour-map FIFO holds; the source says the count is limited to 63 when full" }
+CMAP_FIFO_FULL_REV2 = { value = 0x0, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "CMFIFO reads 0 when the revision 2 FIFO is full (free entries)" }
+CMAP_FIFO_EMPTY_REV2 = { value = 0x3f, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "CMFIFO reads 63 when the revision 2 FIFO is empty" }
+CMAP_FIFO_ROOM_ABOVE = { value = 0x10, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "the stand-alone wait for room returns when the revision 2 count is above this" }
 CMAP_FIFO_LOW_WATER = { value = 0x30, grade = "established", doc = "free-slot threshold software waits for The shipped IRIX X module waits for this many free entries after each batch of 33 colour-map writes (CMFIFO_BATCH)." }
 DEVICE_ID_VALUE = { value = 0x666, grade = "established", doc = "the probe requires this The shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value." }
 GMAP_ENTRIES = { value = 0x100, grade = "established" }

@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0023aea84682198875c8cd840923aab749482c5f5580b2a5183b36c767a3f8ab
+// input sha256 0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1806,8 +1806,11 @@ pub mod tile_list_entry {
 pub const CMAP_ENTRIES_REV1: u32 = 0x1200; // established
 pub const CMAP_ENTRIES_REV2: u32 = 0x1800; // inferred
 pub const CMAP_FIFO_DEPTH_REV1: u32 = 0x40; // established
-pub const CMAP_FIFO_DEPTH_REV2: u32 = 0x3f; // inferred
+pub const CMAP_FIFO_DEPTH_REV2: u32 = 0x3f; // established
+pub const CMAP_FIFO_EMPTY_REV2: u32 = 0x3f; // established
+pub const CMAP_FIFO_FULL_REV2: u32 = 0x0; // established
 pub const CMAP_FIFO_LOW_WATER: u32 = 0x30; // established
+pub const CMAP_FIFO_ROOM_ABOVE: u32 = 0x10; // established
 pub const CMFIFO_BATCH: u32 = 0x21; // established
 pub const DEVICE_ID_VALUE: u32 = 0x666; // established
 pub const DID_BLOCK_BYTES: u32 = 0x200; // established
