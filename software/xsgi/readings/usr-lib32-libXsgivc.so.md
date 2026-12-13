@@ -2525,3 +2525,18 @@ One entry per routine, filed here from the reading batches by binary.
   The `beq` branch at 0xf4098cc targets 0xf409888 and is always taken.
   The `beq` branch at 0xf4098d4 targets 0xf409888 and is always taken.
   The return at 0xf4098bc has v0 = one of 0xa83c, ret(SetOneControl).
+
+## One-control wrapper family
+
+```family
+binaries: usr/lib32/libXsgivc.so
+members: XSGIvc*
+match: 27 bd ff f0 ff bf 00 00 3c 1f 00 01 27 ff .. .. ff bc 00 08 03 3f e0 21 8f 99 80 18 27 39 .. .. 00 e0 40 25 04 13 .. .. 24 07 00 .. df bf 00 00 df bc 00 08 03 e0 00 08 27 bd 00 10
+field: gp_disp = u32be@12 & 0xffff
+field: helper = u32be@28 & 0xffff
+field: branch = u32be@36 & 0xffff
+field: control = u32be@40 & 0xff
+shape: Sets gp from t9, builds the address of a shared routine from a global offset table base plus an offset, moves the fourth argument into a4, loads a control number into a3 and branches to the routine with a link.
+varies: gp_disp, the gp displacement; helper, the offset that picks which of the two shared routines is called; branch, the branch distance where the build has one; control, the control number loaded into a3.
+role: Established. Thin wrapper for one video output attribute of the X video-control library. The Set names jump to the shared routine SetOneControl (0xf408cf0) and the Query names to QueryOneControl (0xf408840), with a fixed control number in a3 and the caller's fourth argument passed on: 6 for OutputPedestal, 7 for OutputPhaseH, 8 for OutputPhaseSCH, 9 for OutputPhaseV, 10 for ChannelGammaMap and 11 for OutputBlanking, the same numbers in both directions. Representative member XSGIvcSetOutputPedestal at 0xf4031c0. No hardware access.
+```

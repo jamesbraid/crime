@@ -357,7 +357,7 @@
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":356,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":357,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":358,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":359,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#empty-routines","grade":"understood","row":359,"section":"Empty routines","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-one-entry-each","grade":"understood","row":360,"section":"Routines of `symmon.IP32`, one entry each","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":361,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/kernel/functions.md#stand-alone-debugger-sbinstandsymmonip32","grade":"understood","row":362,"section":"Stand-alone debugger (`sbin/stand/symmon.IP32`)","state":"Done"}
@@ -447,7 +447,7 @@
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":446,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-cache-heap-string-device-and-debugger-command-routines","grade":"understood","row":447,"section":"Routines of `symmon.IP32`: cache, heap, string, device and debugger-command routines","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":448,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":449,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#empty-routines","grade":"understood","row":449,"section":"Empty routines","state":"Done"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":450,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":451,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/kernel/functions.md#stand-alone-debugger-sbinstandsymmonip32","grade":"understood","row":452,"section":"Stand-alone debugger (`sbin/stand/symmon.IP32`)","state":"Done"}
@@ -501,7 +501,7 @@
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-cache-heap-string-device-and-debugger-command-routines","grade":"understood","row":500,"section":"Routines of `symmon.IP32`: cache, heap, string, device and debugger-command routines","state":"Done"}
 {"doc":"software/kernel/functions.md#stand-alone-debugger-sbinstandsymmonip32","grade":"understood","row":501,"section":"Stand-alone debugger (`sbin/stand/symmon.IP32`)","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-cache-heap-string-device-and-debugger-command-routines","grade":"understood","row":502,"section":"Routines of `symmon.IP32`: cache, heap, string, device and debugger-command routines","state":"Done"}
-{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":503,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/diags/readings/sbin-stand-symmon.IP32.md#empty-routines","grade":"understood","row":503,"section":"Empty routines","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-firmware-vector-slots-empty-stubs-and-the-debuggers-own-helpers","grade":"understood","row":504,"section":"Routines of `symmon.IP32`: firmware-vector slots, empty stubs and the debugger's own helpers","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-exception-entry-timing-reset-and-accessors","grade":"understood","row":505,"section":"Routines of `symmon.IP32`: exception entry, timing, reset and accessors","state":"Done"}
 {"doc":"software/kernel/functions.md#routines-of-symmonip32-cache-heap-string-device-and-debugger-command-routines","grade":"understood","row":506,"section":"Routines of `symmon.IP32`: cache, heap, string, device and debugger-command routines","state":"Done"}
@@ -2222,7 +2222,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2262,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2263,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2264,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2266,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2266,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2269,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2271,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2272,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2294,7 +2294,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2384,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2386,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2394,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2396,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2396,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2397,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2398,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2400,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -2340,7 +2340,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2470,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2472,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2473,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2475,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2475,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2476,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2477,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2479,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2355,7 +2355,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2491,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2493,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2494,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2495,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2495,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2496,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2498,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2500,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2409,7 +2409,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2574,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2575,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2576,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2577,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2577,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2578,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2579,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2582,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2451,7 +2451,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2644,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2645,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2647,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2648,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2648,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2649,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2652,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2654,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2706,13 +2706,13 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3115,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3116,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3117,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3118,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":3118,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3120,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3121,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3125,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3126,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3127,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3131,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":3131,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/xsgi.md#double-buffer-tickets","grade":"understood","row":3135,"section":"Double-buffer tickets","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3137,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3138,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2759,7 +2759,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3228,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3229,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3230,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3231,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":3231,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3232,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3233,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3235,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2984,7 +2984,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3615,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3620,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3621,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3623,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":3623,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3624,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3625,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3628,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3207,7 +3207,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4012,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4015,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4017,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4019,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4019,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4020,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4021,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4022,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3316,7 +3316,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4211,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4212,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4213,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4214,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4214,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4215,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4216,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4220,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3339,7 +3339,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4258,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4259,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4263,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4265,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4265,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4266,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4268,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4269,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3376,7 +3376,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4325,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4326,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4327,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4328,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4328,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/xsgi.md#resource-manager-records","grade":"understood","row":4332,"section":"Resource-manager records","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4333,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4334,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -3436,7 +3436,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4429,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4433,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4434,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4436,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4436,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4438,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4439,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4440,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3596,7 +3596,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4716,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4720,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4721,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4722,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4722,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4723,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4724,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4726,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3681,7 +3681,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4859,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":4861,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4862,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4863,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4863,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4866,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4869,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4870,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3708,7 +3708,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4905,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4907,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4908,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4909,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4909,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4910,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4911,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4913,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3771,9 +3771,9 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5023,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5024,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5025,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5027,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":5027,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5028,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5031,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":5031,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5034,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5036,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5037,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3816,7 +3816,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5104,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5105,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5107,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5109,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":5109,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5110,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5112,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":5113,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
@@ -4238,13 +4238,13 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5550,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5551,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5552,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5553,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5553,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5554,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5555,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5555,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5556,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5557,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5557,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5558,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5559,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5559,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5560,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5561,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5562,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
@@ -4252,23 +4252,23 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5564,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5565,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5566,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5567,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5567,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5568,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5569,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5570,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5571,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5571,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5572,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5573,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5574,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5575,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5576,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5576,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5577,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5578,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5579,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5579,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5580,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5581,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5581,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5582,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5583,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5583,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5584,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#render-command-encoder-family","grade":"understood","row":5585,"section":"Render-command encoder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#render-command-encoder-family","grade":"understood","row":5586,"section":"Render-command encoder family","state":"Done"}
@@ -4419,10 +4419,10 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5731,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5732,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5733,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5734,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5734,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5735,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5736,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5737,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":5737,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5738,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5739,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5740,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
@@ -8324,13 +8324,13 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9636,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"software/kernel/ioctls.md#what-libglcore-sends","grade":"named-only","row":9637,"section":"What libGLcore sends","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9638,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9639,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9639,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9640,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9641,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9641,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9642,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9643,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9643,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9644,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9645,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9645,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9646,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglso","grade":"named-only","row":9647,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9648,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
@@ -8338,20 +8338,20 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9650,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"","grade":"named-only","row":9651,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9652,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9653,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9653,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9654,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9655,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9656,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9657,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9657,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9658,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9659,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9659,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"","grade":"named-only","row":9660,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":9661,"section":"","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9662,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9662,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9663,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9664,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9664,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9665,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9666,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9666,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"","grade":"named-only","row":9667,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#render-command-encoder-family","grade":"understood","row":9668,"section":"Render-command encoder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#render-command-encoder-family","grade":"understood","row":9669,"section":"Render-command encoder family","state":"Done"}
@@ -8555,10 +8555,10 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9867,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"","grade":"named-only","row":9868,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9869,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9870,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9870,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9871,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9872,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
-{"doc":"","grade":"named-only","row":9873,"section":"","state":"To do"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGL.so.md#size-routine-forwarder-family","grade":"understood","row":9873,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"","grade":"named-only","row":9874,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9875,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"named-only","row":9876,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"To do"}
@@ -13434,7 +13434,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14746,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14747,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14748,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14749,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14749,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14750,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14751,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14752,"section":"Render-request dispatcher families","state":"Done"}
@@ -13567,7 +13567,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14879,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14880,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14881,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14882,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14882,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14883,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14884,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14885,"section":"Render-request dispatcher families","state":"Done"}
@@ -13599,7 +13599,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14911,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14912,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14913,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14914,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14914,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14915,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14916,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14917,"section":"Render-request dispatcher families","state":"Done"}
@@ -13625,9 +13625,9 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14937,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14938,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14939,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14940,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14940,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14941,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14942,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14942,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14943,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14944,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14945,"section":"Render-request dispatcher families","state":"Done"}
@@ -13635,7 +13635,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14947,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14948,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14949,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14950,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14950,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14951,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14952,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14953,"section":"Render-request dispatcher families","state":"Done"}
@@ -13681,7 +13681,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14993,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14994,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14995,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14996,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":14996,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14997,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":14998,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":14999,"section":"Render-request dispatcher families","state":"Done"}
@@ -13714,7 +13714,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15026,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15027,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15028,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15029,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15029,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15030,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15031,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15032,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -13747,14 +13747,14 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15059,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15060,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15061,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15062,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15062,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15063,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15064,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15065,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15066,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15067,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15068,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15069,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15069,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15070,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15071,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15072,"section":"Render-request dispatcher families","state":"Done"}
@@ -13788,7 +13788,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15100,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15101,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15102,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15103,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15103,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15104,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15105,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15106,"section":"Render-request dispatcher families","state":"Done"}
@@ -13862,7 +13862,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15174,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15175,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15176,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15177,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15177,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15178,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15179,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15180,"section":"Render-request dispatcher families","state":"Done"}
@@ -13888,7 +13888,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15200,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15201,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15202,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15203,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15203,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15204,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15205,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15206,"section":"Render-request dispatcher families","state":"Done"}
@@ -13918,7 +13918,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15230,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15231,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15232,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15233,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15233,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15234,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15235,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15236,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -13927,7 +13927,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15239,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15240,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15241,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15242,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15242,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15243,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15244,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15245,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -14003,10 +14003,10 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15315,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15316,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15317,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15318,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15318,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15319,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15320,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15321,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15321,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15322,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15323,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"understood","row":15324,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Done"}
@@ -14032,7 +14032,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15344,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15345,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15346,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15347,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15347,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15348,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15349,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15350,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -14042,15 +14042,15 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15354,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15355,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15356,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15357,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15357,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15358,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15359,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15360,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15361,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15362,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15362,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15363,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15364,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15365,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15365,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15366,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15367,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15368,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -14095,7 +14095,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15407,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15408,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15409,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15410,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15410,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15411,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15412,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15413,"section":"Render-request dispatcher families","state":"Done"}
@@ -14130,10 +14130,10 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15442,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15443,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15444,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15445,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15445,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15446,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15447,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15448,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15448,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15449,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15450,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15451,"section":"Render-request dispatcher families","state":"Done"}
@@ -14145,7 +14145,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15457,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15458,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15459,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15460,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15460,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15461,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15462,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15463,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -14156,7 +14156,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15468,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15469,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15470,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15471,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15471,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15472,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15473,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15474,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -14206,7 +14206,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15518,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15519,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15520,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15521,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15521,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15522,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15523,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15524,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -14220,7 +14220,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15532,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15533,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15534,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15535,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15535,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15536,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15537,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15538,"section":"Render-request dispatcher families","state":"Done"}
@@ -14370,7 +14370,7 @@
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15682,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15683,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15684,"section":"Render-request dispatcher families","state":"Done"}
-{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15685,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#size-routine-forwarder-family","grade":"understood","row":15685,"section":"Size-routine forwarder family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15686,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#render-request-dispatcher-families","grade":"understood","row":15687,"section":"Render-request dispatcher families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-X11-dyDDX-glx.so.md#readings-usrlibx11dyddxglxso","grade":"located","row":15688,"section":"Readings: `usr/lib/X11/dyDDX/glx.so`","state":"Partial"}
@@ -15078,20 +15078,20 @@
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16390,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16391,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16392,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16393,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16394,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16395,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16396,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16397,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16398,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16393,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16394,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16395,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16396,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16397,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16398,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16399,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16400,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16401,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16402,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16403,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16404,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16405,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16406,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16401,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16402,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16403,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16404,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16405,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":16406,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16407,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16408,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib-libXsgivc.so.md#readings-usrliblibxsgivcso","grade":"located","row":16409,"section":"Readings: `usr/lib/libXsgivc.so`","state":"Partial"}
@@ -15800,22 +15800,22 @@
 {"doc":"devices/vice/readings/usr-lib32-internal-libvice.so.md#readings-usrlib32internallibviceso","grade":"located","row":17112,"section":"Readings: `usr/lib32/internal/libvice.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore.md#entry-labels-and-lazy-binding-stubs","grade":"named-only","row":17113,"section":"Entry labels and lazy-binding stubs","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17114,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17115,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17116,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17115,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17116,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17117,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17118,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17119,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17120,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17121,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17122,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17123,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17124,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17123,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17124,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17125,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17126,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17127,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17128,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17129,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17130,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17129,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17130,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17131,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17132,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17133,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
@@ -15824,7 +15824,7 @@
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17136,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17137,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17138,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17139,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17139,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17140,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17141,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17142,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
@@ -15837,8 +15837,8 @@
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17149,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17150,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17151,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17152,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17153,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17152,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17153,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17154,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17155,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17156,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
@@ -15847,7 +15847,7 @@
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17159,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17160,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17161,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17162,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17162,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17163,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17164,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17165,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
@@ -15858,28 +15858,28 @@
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17170,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17171,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17172,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17173,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17174,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17173,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17174,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17175,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib32-libXsgivc.so.md#readings-usrlib32libxsgivcso","grade":"located","row":17176,"section":"Readings: `usr/lib32/libXsgivc.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore.md#entry-labels-and-lazy-binding-stubs","grade":"named-only","row":17177,"section":"Entry labels and lazy-binding stubs","state":"To do"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17178,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17179,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17180,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17179,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17180,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17181,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17182,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17183,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17184,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17185,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17186,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17187,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17188,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17187,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17188,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17189,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17190,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17191,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17192,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17193,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17194,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17193,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17194,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17195,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17196,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17197,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
@@ -15888,7 +15888,7 @@
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17200,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17201,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17202,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17203,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17203,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17204,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17205,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17206,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
@@ -15901,8 +15901,8 @@
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17213,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17214,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17215,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17216,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17217,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17216,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17217,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17218,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17219,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17220,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
@@ -15911,7 +15911,7 @@
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17223,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17224,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17225,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17226,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17226,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17227,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17228,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17229,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
@@ -15922,8 +15922,8 @@
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17234,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17235,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17236,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17237,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17238,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17237,"section":"One-control wrapper family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#one-control-wrapper-family","grade":"understood","row":17238,"section":"One-control wrapper family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17239,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-lib64-libXsgivc.so.md#readings-usrlib64libxsgivcso","grade":"located","row":17240,"section":"Readings: `usr/lib64/libXsgivc.so`","state":"Partial"}
 {"doc":"questions/README.md#where-work-stopped","grade":"named-only","row":17241,"section":"Where work stopped","state":"To do"}

@@ -24478,3 +24478,17 @@ read: __glXDispSwap_Color4fv in usr/lib/X11/dyDDX/glx.so at 0x42d150; __glXDispS
 cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
 role: Established. Server-side handler for one GLX render request from a client of the opposite byte order: it reverses the bytes of the payload's multi-byte fields in place (a byte-load and byte-store sequence, or a loop over the elements of a vector) and then does what the non-swapping handler of the same name does, calling the same-named GL entry point through the global offset table. 229 of the 249 members contain byte stores; the other 20 (Color4bv, InitNames, PushMatrix, End and similar) have only one-byte elements or no payload and just call. Two members differ from the pattern: DrawArrays calls the DrawArraysEXT handler, and ConvolutionFilter1DEXT calls glConvolutionFilter2DEXT where its non-swapping sibling calls the 1D entry point. No hardware access.
 ```
+
+## Size-routine forwarder family
+
+```family
+binaries: usr/lib/X11/dyDDX/glx.so
+members: glx*Size
+match: 27 bd ff e0 ff bc 00 08 ff bf 00 00 3c 01 00 .. 24 21 .. .. 03 21 e0 21 af a4 00 14 8f a4 00 14 8f 99 .. .. 03 20 f8 09 00 00 00 00 df bc 00 08 df bf 00 00 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: gp_hi = u32be@12 & 0xff
+field: gp_lo = u32be@16 & 0xffff
+field: slot = u32be@32 & 0xffff
+shape: Sets gp from t9, loads a function address from a global offset table slot, calls it with the caller's arguments in a0 unchanged, restores gp and ra and returns the callee's result in v0.
+varies: gp_hi and gp_lo, the two halves of the gp displacement, and slot, the global offset table slot the callee address comes from.
+role: Established. Forwarder for the byte-count routine of one GL parameter command: it passes its argument straight to the size routine of a related command and returns that result, so the count for the integer-vector form is taken from the float-vector routine or the other way round (glxLightModelfvSize calls glxLightModelivSize, glxTexGenfvSize calls glxTexGenivSize, and the pixel-map forms glxGetPixelMapfvSize and glxGetPixelMapusvSize call glxGetPixelMapSize). The forwarding target is a size routine of the same family in every member checked, and each member is 64 bytes with one call through t9. Representative member glxLightModelfvSize at 0x42c8c0. No hardware access.
+```

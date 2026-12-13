@@ -5206,3 +5206,14 @@ One entry per routine, filed here from the reading batches by binary.
   Range: 0xa00247c8-0xa00247dc (20 bytes).
   It occupies 20 bytes.
   The return at 0xa00247d4 has v0 = ?.
+
+## Empty routines
+
+```family
+binaries: sbin/stand/symmon.IP32
+members: sigignore, flashFlush, check_gpdas
+match: 03 e0 00 08 00 00 00 00
+shape: Two words: jump to the return address and an empty delay slot.
+varies: Nothing; all eight bytes are fixed.
+role: Established. Returns at once with no register or memory change, so the caller's argument registers and v0 are untouched. Inferred: each is a hook or stub of the debugger that has no work to do on this board. Representative member sigignore at 0xa00249d8, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
+```

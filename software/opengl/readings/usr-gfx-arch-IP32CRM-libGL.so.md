@@ -19364,3 +19364,17 @@ read: __glx_Begin in usr/gfx/arch/IP32CRM/libGL.so at 0xd829abc; __glx_Accum in 
 cite: OpenGL Graphics System: A Specification, version 1.2; GLX Protocol Encoding specification
 role: Established. Client-side encoder for one GLX render command: it reads the current context from the fixed word at 0x1014, takes the render buffer descriptor at offset 276 of it, and at the buffer's write pointer (offset 4 of the descriptor) stores a halfword length at offset 0 and a halfword opcode at offset 2, then the command's arguments (for vector commands, a memcpy of the array after sizing it with the matching size routine). It advances the write pointer by the rounded length and, when the pointer passes the limit at offset 8 of the descriptor, calls __glXFlushRenderBuffer. The opcodes read (Begin 4, Vertex3f 70, Fogfv 81, LoadName 122, Accum 137) are the render-request numbers of the published GLX protocol encoding. Members listed here pass a mechanical check for both halfword stores and the flush call; the Get, Gen, Delete and Is commands, which wait for a reply, are not listed. No hardware access.
 ```
+
+## Size-routine forwarder family
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGL.so
+members: __glX*_size
+match: 3c 1c 00 .. 27 9c .. .. 03 99 e0 21 8f 99 83 .. 27 bd ff e0 af bf 00 1c 03 20 f8 09 af bc 00 18 8f bf 00 1c 8f bc 00 18 27 bd 00 20 03 e0 00 08 00 00 00 00
+field: gp_hi = u32be@0 & 0xff
+field: gp_lo = u32be@4 & 0xffff
+field: slot = u32be@12 & 0xff
+shape: Sets gp from t9, loads a function address from a global offset table slot, calls it with the caller's arguments in a0 unchanged, restores gp and ra and returns the callee's result in v0.
+varies: gp_hi and gp_lo, the two halves of the gp displacement, and slot, the global offset table slot the callee address comes from.
+role: Established. Forwarder for the byte-count routine of one GL parameter command: it passes its argument straight to the size routine of a related command and returns that result, so the count for the integer-vector form is taken from the float-vector routine or the other way round (__glXMaterialiv_size calls __glXMaterialfv_size, __glXFogfv_size calls __glXFogiv_size and __glXTexGenfv_size calls __glXTexGendv_size). The forwarding target is a size routine of the same family in every member checked, and each member is 52 bytes with one call through t9. Representative member __glXMaterialiv_size at 0xd827a08. No hardware access.
+```

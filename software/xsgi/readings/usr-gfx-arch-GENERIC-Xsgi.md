@@ -80837,3 +80837,14 @@ One entry per routine, filed here from the reading batches by binary.
   Exact binary: `usr/gfx/arch/GENERIC/Xsgi`.
   Range: 0x1028a0dc-0x1028a0e0 (4 bytes).
   It occupies 4 bytes.
+
+## Empty routines
+
+```family
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: SGIStereoResetProc..GMD, XvdiDestroyEncoding, PEX_FAKE_ExtReset..DOD, NoopDDA, XETSwNoOperation, DCStubResetProc, SGIResetProc..FAD, SGICapCloseDownProc..GOD, simpleBellControl..OGC, XTestResetProc..ACD, ResetProc..NFE, DPMSResetProc..JKD, XCMiscResetProc..GND, MITResetProc..PJE, ShapeResetProc..ANC, sp_curve_out, sp_end_contour_out, EVIResetProc..PED, NoopDestroySet..JLG, sp_end_sub_char_out, ESAStubResetProc
+match: 03 e0 00 08 00 00 00 00
+shape: Two words: jump to the return address and an empty delay slot.
+varies: Nothing; all eight bytes are fixed.
+role: Established. Returns at once with no register or memory change, so the caller's argument registers and v0 are untouched. Inferred: these are the do-nothing entries of the server's callback tables (the extension reset and close-down hooks, empty ddx entry points, the empty outline-font drawing callbacks), kept so a call through the table is harmless. Representative member NoopDDA at 0x1008dcb0, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
+```
