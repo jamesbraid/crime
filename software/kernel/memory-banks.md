@@ -59,3 +59,53 @@ The path from the sizing results to the page-frame database, and how `hinv` form
 read. `scrub_memory` is a doubleword load and store of the same location, called from the ECC error path
 and from a range scrub; the kernel has no boot-time scrub of all RAM in the routines read here (**inferred**,
 absence only in what was read).
+
+## How the PROM programs the banks
+
+Facts here come from the O2 system PROM as shipped (4.8 and 4.18), the PROM authors' own notes in the IRIX 6.5.7
+sources, and the chips workspace page
+[prom-memory.md](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/prom-memory.md). Ratings: **established**
+for what the PROM stores and compares; **software expectation** for what the PROM assumes the hardware does.
+
+**Bank control layout.** Bit 8 clear means a 16 Mbit part (32 MiB bank), set means a 64 Mbit part (128 MiB bank).
+Bits 4:0 are the selector, compared with physical address bits 29:25 of the CPU-visible address. In 128 MiB mode the
+low two selector bits are ignored, so the compare is on bits 29:27. Bits 7:5 are reserved; the IRIX header masks a
+bank control with `0x11f`. There is no valid bit and no subbank field (established, software expectation for the
+hardware compare).
+
+**Sizing sequence.**
+
+1. Clear the CRIME memory-control bit that the PROM's headers call ECC enable. The store lands in the CRIME control
+   register at bit 0, not in the memory-control register (established from the PROM's own notes).
+2. For each bank number `i` from 0 to 7, write banks `i` to 7 with `0x100 | ((A >> 25) & 0x1f)`, where `A` is the
+   candidate base address of bank `i`.
+3. Store four doublewords: at `A`, at `A + 32 MiB - 8`, at `A + 32 MiB` and at `A + 128 MiB - 8`, then read them
+   back. The pattern of matches classifies the bank as 128 MiB (all four hold), 32 MiB (only the first two hold) or
+   absent.
+4. Final passes: write every 128 MiB bank (selector from the running total), then every 32 MiB bank, then copy bank 0's
+   value into every absent bank. The kernel's equal-to-bank-0 test above depends on this last copy.
+
+**Bank 0 and size limits (q0215).** Bank 0 must hold a module, because the PROM's first stage, its stack and the
+sizing loop all live in it. The PROM needs at least 20 MiB for its own work, so the smallest legal configuration is
+one 32 MiB bank. The PROM reports the total and lists ARCS memory for the first 256 MiB only; nothing in it changes CPU
+behaviour with RAM size. The owner's guide says sockets 1 and 2 are always populated and that modules go in pairs of
+equal size.
+
+**Mixed sizes (q0216).** Any mix of 32 MiB and 128 MiB banks in any socket order is accepted. The layout is by size
+(128 MiB banks first) and then bank number, so the address of a socket's memory depends on what else is fitted. The
+PROM prints no per-bank report, only the total.
+
+**Absent bank behaviour (q0214).** The PROM never expects a bus error from the probe. For a bank with no module, the
+probe stores must come back unequal to the stored patterns and must not alias bank 0; the final copy-from-bank-0 step
+exists so that an address outside every bank fails the compare in the CRIME decoder and raises an error. The IRIX
+PROM authors' notes say that a bank whose control matches the address but has no module raises no error and returns
+stale memory-bus data (software expectation, from that comment only). A bank shorter than expected is not told apart
+from a missing one: only 32 MiB and 128 MiB are recognised.
+
+**Which socket is which bank (q0217).** The PROM prints bank numbers only. The IRIX 6.5.7 kernel's memory-error
+printer maps a bank to a socket: banks `2n` and `2n+1` belong to the socket pair numbered `2n+1` and `2n+2`, bank
+`2n` being the front side and bank `2n+1` the back side of a double-sided module, and which of the two sockets in the
+pair failed is taken from which half of the syndrome is nonzero (established from the kernel source; the owner's
+guide numbers the sockets 1 to 8 in four pairs and agrees). Whether a physical single-sided module sits on the front or
+the back side, and how a pair is wired to the CRIME data path, is **unknown**, no shipped software or published source depends on it. The
+board's memory schematic or a maintenance guide's memory diagram would settle it.
