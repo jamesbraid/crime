@@ -155,11 +155,13 @@ Not covered by any site: how long the engine takes for real work. No shipped sof
   (verdict item 7): the model must finish that transfer before the CPU's next access to RAM, with or without a drain.
   A PIO read flushing pending memory writes does not by itself imply that the engine queue drains; the specification
   does not say.
-- **Unified-memory interaction (established for software, unknown for the R5000 cache).** Engine, scan-out and VICE
-  reach RAM through the memory controller, not the processor bus, and IRIX flushes and invalidates around
-  them ([memory.md](../devices/re/memory.md#who-keeps-the-cpu-caches-coherent-with-rendering-and-display-writes)).
-  How an R5000's cached and uncached views of the same RAM interact with that is unknown: the specification covers the
-  R10000 family only, and a CRIME 1.1 specification would settle it.
+- **Unified-memory interaction (software expectation for both processors).** Engine, scan-out and VICE reach RAM
+  through the memory controller, not the processor bus. IRIX maps ordinary pages cached and non-coherent on R5000 and
+  R10000 alike and does explicit write-back, invalidate and write-buffer flush around I/O, never relying on an
+  uncached alias agreeing with a cached view
+  ([memory.md](../devices/re/memory.md#who-keeps-the-cpu-caches-coherent-with-rendering-and-display-writes)). What the
+  R5000 itself does with a cached and an uncached view of one line is unknown, since the specification covers the
+  R10000 family only; the CRIME 1.1 specification would settle it.
 
 ## Still unknown, and what would settle it
 
