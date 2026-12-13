@@ -80848,3 +80848,25 @@ shape: Two words: jump to the return address and an empty delay slot.
 varies: Nothing; all eight bytes are fixed.
 role: Established. Returns at once with no register or memory change, so the caller's argument registers and v0 are untouched. Inferred: these are the do-nothing entries of the server's callback tables (the extension reset and close-down hooks, empty ddx entry points, the empty outline-font drawing callbacks), kept so a call through the table is harmless. Representative member NoopDDA at 0x1008dcb0, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
 ```
+
+## Reply byte-swap family
+
+```family
+admit: binary
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: SGetPointerControlReply, SListFontsWithInfoReply, SQueryKeymapReply, STranslateCoordsReply, SGetGeometryReply, SAllocNamedColorReply, SQueryBestSizeReply, SGetPropertyReply, SAllocColorCellsReply, SGetKeyboardControlReply, SLookupColorReply, SGetWindowAttributesReply, SListFontsReply, SListHostsReply, SGetImageReply, SGetInputFocusReply, SGetAtomNameReply, SGetMotionEventsReply, SGetFontPathReply, SQueryFontReply, SGetSelectionOwnerReply, SGetKeyboardMappingReply, SListExtensionsReply, SGetScreenSaverReply, SListPropertiesReply, SInternAtomReply, SQueryTreeReply, SGetPointerMappingReply, SQueryTextExtentsReply, SGetModifierMappingReply, SAllocColorPlanesReply, SQueryColorsReply, SGenericReply, SListInstalledColormapsReply, SAllocColorReply, SQueryPointerReply
+read: SQueryKeymapReply in usr/gfx/arch/GENERIC/Xsgi at 0x100877a0; SListFontsReply in usr/gfx/arch/GENERIC/Xsgi at 0x10120cf0; SGetGeometryReply in usr/gfx/arch/GENERIC/Xsgi at 0x1009a1e0; SInternAtomReply in usr/gfx/arch/GENERIC/Xsgi at 0x101bf720; SGenericReply in usr/gfx/arch/GENERIC/Xsgi at 0x10233ec0
+cite: X Window System Protocol, X Consortium Standard, version 11 release 6
+role: Established. X server reply byte-swapper for clients of the opposite byte order: it takes the reply record in a2 (the third argument), reverses the bytes of the 16-bit sequence number at offset 2, then of the 32-bit length at offset 4 and of every further multi-byte field the reply carries (offsets 8 and 9 for the font and atom lists, offsets 8 to 21 for GetGeometry, and so on, by byte loads and stores), and calls WriteToClient at 0x100b3500 with the first two arguments unchanged to queue the reply. SGenericReply swaps only the sequence number. Every member listed here was checked mechanically for the call to WriteToClient; the routines are the server's per-request swap entries of the published X protocol. No hardware access.
+```
+
+## Request byte-swap family
+
+```family
+admit: binary
+binaries: usr/gfx/arch/GENERIC/Xsgi
+members: XETSwChangePointerControl, XETSwCopyArea, XETSwReparentWindow, XETSwGrabPointer, XETSwInternAtom, XETSwQueryBestSize, XETSwSetDashes, XETSwCreateColormap, XETSwChangeHosts, XETSwAllocColorPlanes, XETSwUngrabButton, XETSwGetProperty, XETSwCreateGlyphCursor, XETSwStoreNamedColor, XETSwOpenFont, XETSwGrabKey, XETSwAllocNamedColor, XETSwGetMotionEvents, XETSwWarpPointer, XETSwSimpleReq, XETSwAllocColorCells, XETSwConvertSelection, XETSwRecolorCursor, XETSwCreatePixmap, XETSwUngrabKey, XETSwSetFontPath, XETSwStoreColors, XETSwSetInputFocus, XETSwQueryExtension, XETSwResourceReq, XETSwClearToBackground, XETSwPolyText, XETSwSetScreenSaver, XETSwListFonts, XETSwChangeActivePointerGrab, XETSwCreateCursor, XETSwCopyPlane, XETSwDeleteProperty, XETSwTranslateCoords, XETSwImageText, XETSwListFontsWithInfo, XETSwGetImage, XETSwSetSelectionOwner, XETSwChangeKeyboardMapping, XETSwAllocColor, XETSwPutImage, XETSwLookupColor, XETSwCopyColormapAndFree, XETSwGrabKeyboard, XETSwGrabButton, XETSwCopyGC
+read: XETSwReparentWindow in usr/gfx/arch/GENERIC/Xsgi at 0x10070e10; XETSwOpenFont in usr/gfx/arch/GENERIC/Xsgi at 0x1012c3e0; XETSwQueryBestSize in usr/gfx/arch/GENERIC/Xsgi at 0x1009c190; XETSwSimpleReq in usr/gfx/arch/GENERIC/Xsgi at 0x1014a260; XETSwChangeKeyboardMapping in usr/gfx/arch/GENERIC/Xsgi at 0x1022ca40
+cite: X Window System Protocol, X Consortium Standard, version 11 release 6
+role: Established. Leaf routine that reverses the byte order of an X request in place: a0 points at the request, the routine exchanges the two bytes of the 16-bit length at offset 2 and then the bytes of each further multi-byte field the request carries (SimpleReq only the length, QueryBestSize the fields at offsets 4 to 11, ReparentWindow the fields at offsets 4 to 15), loops over the repeated items where the request has a list (ChangeKeyboardMapping swaps its count of keysyms, four bytes each), and returns without calling anything. Inferred: the table slot that holds it is used for requests from clients whose byte order differs from the server's. Members listed here passed a mechanical check for no calls, at least two byte stores and a closing return; the longer unrolled ones (CreateWindow, CreateGC, ChangeProperty and similar) are not listed. No hardware access.
+```

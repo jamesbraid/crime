@@ -2202,7 +2202,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2229,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2230,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2231,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2232,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2232,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2233,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2234,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2235,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2216,10 +2216,10 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2248,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2249,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2250,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2253,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2253,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2255,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2257,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2262,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2262,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2263,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2264,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2266,"section":"Empty routines","state":"Done"}
@@ -2250,7 +2250,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2315,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2316,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2318,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2319,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2319,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2321,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2322,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2323,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2271,7 +2271,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2342,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2343,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2344,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2346,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2346,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2348,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2350,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2351,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2285,7 +2285,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2367,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2369,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2372,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2374,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2374,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2378,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2379,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2380,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2326,7 +2326,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2445,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2446,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2447,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2448,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2448,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2450,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2452,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2453,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2343,7 +2343,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2475,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2476,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2477,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2479,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2479,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2480,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2481,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2482,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2396,7 +2396,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2556,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2557,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2558,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2562,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2562,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2563,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2564,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#double-buffer-tickets","grade":"understood","row":2565,"section":"Double-buffer tickets","state":"Done"}
@@ -2404,14 +2404,14 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2568,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2569,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2570,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2571,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2571,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2573,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2574,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2575,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2576,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2576,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":2577,"section":"Empty routines","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2578,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2579,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2579,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2582,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2583,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2584,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2431,7 +2431,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2610,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2613,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":2614,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2616,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2616,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2618,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2619,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2624,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2456,13 +2456,13 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2652,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2654,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2655,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2659,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2659,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2660,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2667,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2674,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2678,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2679,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2680,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2680,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2681,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2686,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2687,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2470,7 +2470,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2689,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2694,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2695,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2698,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":2698,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2699,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2700,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2702,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2488,7 +2488,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2724,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2725,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2726,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2727,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2727,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2729,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2731,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2732,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2540,7 +2540,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2816,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2817,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2819,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2820,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":2820,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2822,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":2823,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2827,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2651,7 +2651,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3014,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3018,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3019,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3020,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3020,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3024,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#double-buffer-tickets","grade":"understood","row":3027,"section":"Double-buffer tickets","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3029,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2670,7 +2670,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3054,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/sample-server.md#machine-independent-layer-mi","grade":"named-only","row":3057,"section":"Machine-independent layer (mi)","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3058,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3059,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3059,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3060,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3062,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3063,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2697,7 +2697,7 @@
 {"doc":"software/xsgi/sample-server.md#machine-independent-layer-mi","grade":"named-only","row":3102,"section":"Machine-independent layer (mi)","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3103,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3104,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3105,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3105,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3106,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3107,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3108,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2753,10 +2753,10 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3212,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3214,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3218,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3221,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3221,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3222,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3224,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3228,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3228,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3229,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3230,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":3231,"section":"Empty routines","state":"Done"}
@@ -2765,15 +2765,15 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3235,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3236,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3238,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3239,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3239,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3241,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3242,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3244,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3245,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3245,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3246,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3250,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3251,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3252,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3252,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3254,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3255,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3257,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2792,7 +2792,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3276,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3278,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3279,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3280,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3280,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3283,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3285,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3286,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2805,12 +2805,12 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3299,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3303,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3304,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3308,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3308,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3309,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3312,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#board-bring-up","grade":"understood","row":3313,"section":"Board bring-up","state":"Done"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3314,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3315,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3314,"section":"Request byte-swap family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3315,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3316,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3317,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3318,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -2823,14 +2823,14 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3332,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3333,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3338,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3340,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3340,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3342,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3343,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3344,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3345,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3348,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3350,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3351,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3351,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3352,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":3353,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3354,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2844,11 +2844,11 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3373,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3374,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xmodule.md#monitor-status-names-and-channel-origins-re-read-2026-11-21","grade":"named-only","row":3375,"section":"Monitor status, names and channel origins (re-read 2026-11-21)","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3376,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3376,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3378,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3379,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3386,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3388,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3388,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3389,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3391,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3392,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2883,7 +2883,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3428,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3430,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3431,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3433,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3433,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3434,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3436,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3437,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2897,7 +2897,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3455,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3457,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3458,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3460,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3460,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3464,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3466,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3467,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2923,7 +2923,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3499,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3500,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3504,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3505,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3505,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3507,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3508,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3512,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2937,8 +2937,8 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3525,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3526,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3527,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3528,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3530,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3528,"section":"Reply byte-swap family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3530,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3532,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3535,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3536,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2950,9 +2950,9 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3546,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3547,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3548,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3549,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3549,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3556,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3559,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3559,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3560,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3561,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3562,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2966,7 +2966,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3577,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3579,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3581,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3583,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3583,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3584,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3585,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3587,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2999,8 +2999,8 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3649,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":3650,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3651,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3652,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3653,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3652,"section":"Request byte-swap family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3653,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3654,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3655,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3657,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3047,7 +3047,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3731,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3733,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3735,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3736,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3736,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3738,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3739,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3740,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3062,9 +3062,9 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3754,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3755,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3756,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3757,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3757,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3762,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3764,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3764,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3766,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3767,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3768,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3080,13 +3080,13 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3785,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3786,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3789,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3790,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3790,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3791,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3792,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3793,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3795,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3796,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3799,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3799,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3800,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3802,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3803,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3101,9 +3101,9 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3817,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3818,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3821,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3822,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3822,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3825,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3826,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3826,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3828,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3830,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3831,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3129,7 +3129,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3870,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3872,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3873,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3874,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3874,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3875,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3876,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3877,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3168,15 +3168,15 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3940,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3941,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3942,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3944,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3944,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3945,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3947,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3952,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3954,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3956,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3958,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3960,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3961,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":3960,"section":"Reply byte-swap family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3961,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3964,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3965,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3967,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -3195,9 +3195,9 @@
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3991,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3992,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3994,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3995,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3995,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3998,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3999,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":3999,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":4000,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4004,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4007,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3250,12 +3250,12 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4085,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4091,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4093,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4094,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4094,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4096,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4097,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4098,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4100,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4102,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4102,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4103,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4104,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4105,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3287,7 +3287,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4145,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4147,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4149,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4151,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4151,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4152,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4156,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4157,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3295,7 +3295,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4165,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4166,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4167,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4171,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4171,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4172,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4174,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4178,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3358,7 +3358,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4293,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4298,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4301,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4305,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4305,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4306,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4307,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4308,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -3388,7 +3388,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4343,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4345,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4346,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4348,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4348,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4352,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":4353,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4355,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3411,7 +3411,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4386,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4387,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4389,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4391,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4391,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4392,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4395,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4401,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3428,7 +3428,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4418,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4420,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4421,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4423,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4423,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4424,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4425,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4426,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3437,7 +3437,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4433,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4434,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#empty-routines","grade":"understood","row":4436,"section":"Empty routines","state":"Done"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4438,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4438,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4439,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4440,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4441,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3455,8 +3455,8 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4460,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4461,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4464,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4465,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4466,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4465,"section":"Request byte-swap family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4466,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4468,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4469,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4470,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3477,7 +3477,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4491,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4492,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4493,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4494,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4494,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4496,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4498,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4500,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3485,7 +3485,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4505,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4506,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4507,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4508,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4508,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4509,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4510,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4513,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3512,7 +3512,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4574,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4579,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4580,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4581,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4581,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4582,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4586,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4587,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3530,7 +3530,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4610,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4611,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4615,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4616,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4616,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4621,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4624,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4626,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -3539,19 +3539,19 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4631,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4632,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4633,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4635,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4635,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4636,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4637,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4638,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4638,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4640,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4641,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4642,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4643,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4644,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4645,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4646,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4645,"section":"Request byte-swap family","state":"Done"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4646,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4648,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4651,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4651,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4652,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4653,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4654,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3572,7 +3572,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4679,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4680,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4681,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4682,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4682,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4684,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4687,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4688,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3600,7 +3600,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4723,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4724,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4726,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4729,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4729,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4731,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4732,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4733,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3617,7 +3617,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4754,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4755,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4756,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4757,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4757,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4760,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4762,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4763,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3640,7 +3640,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4793,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4795,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4796,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4798,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4798,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4800,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4802,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4807,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3665,7 +3665,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4835,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4836,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4837,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4839,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#reply-byte-swap-family","grade":"understood","row":4839,"section":"Reply byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4841,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4842,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4843,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3695,7 +3695,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4885,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4886,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4888,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4890,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":4890,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4891,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4892,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4893,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3761,7 +3761,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":4999,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5002,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":5005,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5007,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":5007,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5008,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5009,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5010,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3788,14 +3788,14 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5057,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5058,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5059,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5060,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":5060,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5061,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5062,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5065,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5067,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":5069,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5073,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5074,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":5074,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5075,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5076,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5077,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3806,7 +3806,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5085,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5088,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5089,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5090,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
+{"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#request-byte-swap-family","grade":"understood","row":5090,"section":"Request byte-swap family","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5091,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5093,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"understood","row":5095,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Done"}
