@@ -40459,3 +40459,14 @@ shape: Sets gp from t9 with lui, addiu and addu, loads the function pointer from
 varies: The gp displacement (low half of the addiu) and the gp-relative slot the function pointer is loaded from.
 role: Inferred. Immediate-mode glMultiTexCoord entry for the SGIS vector forms: it drops its first argument (the texture target in the published API), passes its second as the first to the glTexCoord stub of the same dimension and type (`glTexCoord1sv` for `glMultiTexCoord1svSGIS`), which it reaches through the global offset table slot, and returns that call's result. Representative member glMultiTexCoord1svSGIS at 0xda32c68.
 ```
+
+## No-op entry stubs
+
+```family
+binaries: usr/gfx/arch/IP32CRM/libGLcore.so
+members: __glNop, glApplyTextureSGIX, glBinormal3bSGIX, glBinormal3bvSGIX, glBinormal3dSGIX, glBinormal3dvSGIX, glBinormal3fSGIX, glBinormal3fvSGIX, glBinormal3iSGIX, glBinormal3ivSGIX, glBinormal3sSGIX, glBinormal3svSGIX, glFogLayersSGIX, glFragmentLightSpaceSGIX, glGetPixelTransformParameterfvSGI, glGetPixelTransformParameterivSGI, glMultiTexCoord1dSGIS, glMultiTexCoord1fSGIS, glMultiTexCoord1iSGIS, glMultiTexCoord1sSGIS, glMultiTexCoord2dSGIS, glMultiTexCoord2fSGIS, glMultiTexCoord2iSGIS, glMultiTexCoord2sSGIS, glMultiTexCoord3dSGIS, glMultiTexCoord3fSGIS, glMultiTexCoord3iSGIS, glMultiTexCoord3sSGIS, glMultiTexCoord4dSGIS, glMultiTexCoord4fSGIS, glMultiTexCoord4iSGIS, glMultiTexCoord4sSGIS, glMultiTexCoordPointerSGIS, glNurbsKnots1dSGIX, glNurbsKnots1fSGIX, glNurbsKnots2dSGIX, glNurbsKnots2fSGIX, glPixelTransformParameterfSGI, glPixelTransformParameterfvSGI, glPixelTransformParameteriSGI, glPixelTransformParameterivSGI, glPixelTransformSGI, glSelectTextureSGIS, glSubdivPatchParameterfSGIX, glSubdivPatchParameteriSGIX, glSubdivPatchSGIX, glTangent3bSGIX, glTangent3bvSGIX, glTangent3dSGIX, glTangent3dvSGIX, glTangent3fSGIX, glTangent3fvSGIX, glTangent3iSGIX, glTangent3ivSGIX, glTangent3sSGIX, glTangent3svSGIX, glTextureLightSGIX, glTextureMaterialSGIX
+match: 03 e0 00 08 00 00 00 00
+shape: Two words: jump to the return address and an empty delay slot.
+varies: Nothing; all eight bytes are fixed.
+role: Established. Returns at once with no register or memory change, so the caller's a0 to a3 and v0 are untouched. Inferred: the table slot belongs to a feature this board's build does not implement (the SGIX and SGIS extension entry points, the empty list-free and list-execute hooks) and is filled with an empty routine so a call through it is harmless. Representative member __glNop at 0xda014f4, where the jump to ra (opcode 0x03e00008) is the first word and the word at +4 is zero, so the whole routine is 8 bytes.
+```

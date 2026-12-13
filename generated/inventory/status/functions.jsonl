@@ -7351,7 +7351,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crmlibglcoreso","grade":"understood","row":8663,"section":"Role readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8664,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8665,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8666,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8666,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-primitive-source-unit","grade":"understood","row":8667,"section":"the software renderer primitive source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-primitive-source-unit","grade":"understood","row":8668,"section":"the software renderer primitive source unit","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crmlibglcoreso","grade":"understood","row":8669,"section":"Role readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Done"}
@@ -7451,63 +7451,63 @@
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-store-source-unit","grade":"understood","row":8763,"section":"the software renderer store source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-store-source-unit","grade":"located","row":8764,"section":"the software renderer store source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-store-source-unit","grade":"located","row":8765,"section":"the software renderer store source unit","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8766,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8767,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8768,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8769,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8770,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8771,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8772,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8773,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8774,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8775,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8776,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8777,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8778,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8779,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8780,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8781,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8782,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8783,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8784,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8785,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8786,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8787,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8788,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8789,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8790,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8791,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8792,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8793,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8794,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8795,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8796,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8797,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8798,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8799,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8800,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8801,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8802,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8803,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8804,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8805,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8806,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8807,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8808,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8809,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8810,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8811,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8812,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8813,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8814,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8815,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8816,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8817,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8818,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8819,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8820,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8821,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8822,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8766,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8767,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8768,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8769,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8770,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8771,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8772,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8773,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8774,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8775,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8776,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8777,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8778,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8779,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8780,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8781,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8782,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8783,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8784,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8785,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8786,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8787,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8788,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8789,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8790,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8791,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8792,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8793,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8794,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8795,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8796,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8797,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8798,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8799,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8800,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8801,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8802,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8803,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8804,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8805,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8806,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8807,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8808,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8809,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8810,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8811,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8812,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8813,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8814,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8815,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8816,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8817,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8818,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8819,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8820,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8821,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":8822,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8823,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8824,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":8825,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
@@ -9281,7 +9281,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10593,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10594,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/libglcore.md#the-software-renderer-accumulation-source-unit","grade":"understood","row":10595,"section":"the software renderer accumulation source unit","state":"Done"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10596,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":10596,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10597,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10598,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10599,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
@@ -9381,7 +9381,7 @@
 {"doc":"software/opengl/libglcore.md#the-crime-gl-driver-context-source-unit","grade":"understood","row":10693,"section":"the CRIME GL driver context source unit","state":"Done"}
 {"doc":"software/opengl/libglcore.md#routines-read-in-full-from-the-disassembly","grade":"understood","row":10694,"section":"Routines read in full from the disassembly","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10695,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10696,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":10696,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10697,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10698,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10699,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
@@ -9405,7 +9405,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10717,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore.md#routines-read-in-full-from-the-disassembly","grade":"understood","row":10718,"section":"Routines read in full from the disassembly","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10719,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10720,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":10720,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/libglcore-o32.md#tiny-driver-routines-read-in-full-backfill","grade":"located","row":10721,"section":"Tiny driver routines read in full (backfill)","state":"Partial"}
 {"doc":"software/opengl/libglcore-o32.md#tiny-driver-routines-read-in-full-backfill","grade":"located","row":10722,"section":"Tiny driver routines read in full (backfill)","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10723,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
@@ -9604,7 +9604,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so-roles-haiku.md#role-readings-usrgfxarchip32crm32libglcoreso","grade":"understood","row":10916,"section":"Role readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Done"}
 {"doc":"software/opengl/libglcore.md#routines-read-in-full-from-the-n32-disassembly-point-line-span-clear-and-scissor","grade":"understood","row":10917,"section":"Routines read in full from the N32 disassembly (point, line, span, clear and scissor)","state":"Done"}
 {"doc":"software/opengl/libglcore.md#the-crime-gl-driver-source-unit-9","grade":"understood","row":10918,"section":"the CRIME GL driver source unit 9","state":"Done"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10919,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":10919,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10920,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10921,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":10922,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
@@ -9745,8 +9745,8 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":11057,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":11058,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#dl_tablec","grade":"understood","row":11059,"section":"dl_table.c","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#dl_tablec","grade":"located","row":11060,"section":"dl_table.c","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#dl_tablec","grade":"located","row":11061,"section":"dl_table.c","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":11060,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":11061,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#dl_tablec","grade":"understood","row":11062,"section":"dl_table.c","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#dl_tablec","grade":"understood","row":11063,"section":"dl_table.c","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#dl_tablec","grade":"understood","row":11064,"section":"dl_table.c","state":"Done"}
@@ -10071,7 +10071,7 @@
 {"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-compile-source-unit","grade":"located","row":11383,"section":"the GL front end list compile source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-compile-source-unit","grade":"located","row":11384,"section":"the GL front end list compile source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-compile-source-unit","grade":"located","row":11385,"section":"the GL front end list compile source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11386,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11386,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11387,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11388,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11389,"section":"Dispatch stub and wrapper families","state":"Done"}
@@ -10143,164 +10143,164 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11455,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11456,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11457,"section":"Dispatch stub and wrapper families","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11458,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11459,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11460,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11461,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11462,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11463,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11464,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11465,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11466,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11467,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11468,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11469,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11470,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11471,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11472,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11473,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11474,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11475,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11476,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11477,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11478,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11479,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11480,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11481,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11482,"section":"N32 build","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11458,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11459,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11460,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11461,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11462,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11463,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11464,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11465,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11466,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11467,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11468,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11469,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11470,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11471,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11472,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11473,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11474,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11475,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11476,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11477,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11478,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11479,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11480,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11481,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11482,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"understood","row":11483,"section":"N32 build","state":"Done"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11484,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11485,"section":"N32 build","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11484,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11485,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11486,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11487,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11488,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11487,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11488,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11489,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11490,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11491,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11492,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11493,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11494,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11495,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11496,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11497,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11498,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11499,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11500,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11501,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11502,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11490,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11491,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11492,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11493,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11494,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11495,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11496,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11497,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11498,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11499,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11500,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11501,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11502,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11503,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11504,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11505,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11506,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11507,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11508,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11504,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11505,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11506,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11507,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11508,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11509,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11510,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11511,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11512,"section":"Dispatch stub and wrapper families","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11513,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11514,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11515,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11516,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11517,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11518,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11519,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11520,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11521,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11522,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11523,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11524,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11525,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11526,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11527,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11528,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11529,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11530,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11531,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11532,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11513,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11514,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11515,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11516,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11517,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11518,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11519,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11520,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11521,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11522,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11523,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11524,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11525,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11526,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11527,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11528,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11529,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11530,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11531,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11532,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11533,"section":"N32 build","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11534,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11535,"section":"Dispatch stub and wrapper families","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11536,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11536,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11537,"section":"Dispatch stub and wrapper families","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11538,"section":"Dispatch stub and wrapper families","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11539,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11539,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11540,"section":"N32 build","state":"Partial"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11541,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11542,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11543,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11544,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11545,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11546,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11547,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11548,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11549,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11550,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11551,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11552,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11553,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11554,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11555,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11556,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11557,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11558,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11559,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11560,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11561,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11562,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11563,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11564,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11565,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11566,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11567,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11568,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11569,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11542,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11543,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11544,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11545,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11546,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11547,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11548,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11549,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11550,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11551,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11552,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11553,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11554,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11555,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11556,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11557,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11558,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11559,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11560,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11561,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11562,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11563,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11564,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11565,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11566,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11567,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11568,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11569,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11570,"section":"Dispatch stub and wrapper families","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11571,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11572,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11571,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11572,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11573,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11574,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11575,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11576,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11577,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11578,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11579,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11580,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11581,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11582,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11583,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11584,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11585,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11586,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11587,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11588,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11574,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11575,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11576,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11577,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11578,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11579,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11580,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11581,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11582,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11583,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11584,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11585,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11586,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11587,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11588,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11589,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11590,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11590,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#dispatch-stub-and-wrapper-families","grade":"understood","row":11591,"section":"Dispatch stub and wrapper families","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11592,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11593,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11594,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11595,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11596,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11597,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11598,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11599,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11600,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11601,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11602,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11603,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11604,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11605,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11606,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11607,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11608,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11609,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11610,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11611,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11612,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/glcore-immediate-entry-points.md#n32-build","grade":"located","row":11613,"section":"N32 build","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11614,"section":"the GL front end list execute source unit","state":"Partial"}
-{"doc":"software/opengl/sample-implementation.md#the-gl-front-end-list-execute-source-unit","grade":"located","row":11615,"section":"the GL front end list execute source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11592,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11593,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11594,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11595,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11596,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11597,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11598,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11599,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11600,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11601,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11602,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11603,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11604,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11605,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11606,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11607,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11608,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11609,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11610,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11611,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11612,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11613,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11614,"section":"List-execute wrapper family","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#list-execute-wrapper-family","grade":"understood","row":11615,"section":"List-execute wrapper family","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":11616,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":11617,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":11618,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
@@ -11072,7 +11072,7 @@
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-display-list-source-unit","grade":"understood","row":12384,"section":"the software renderer display-list source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-display-list-source-unit","grade":"located","row":12385,"section":"the software renderer display-list source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-display-list-source-unit","grade":"understood","row":12386,"section":"the software renderer display-list source unit","state":"Done"}
-{"doc":"software/opengl/sample-implementation.md#the-software-renderer-display-list-source-unit","grade":"located","row":12387,"section":"the software renderer display-list source unit","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12387,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-display-list-source-unit","grade":"understood","row":12388,"section":"the software renderer display-list source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-display-list-source-unit","grade":"understood","row":12389,"section":"the software renderer display-list source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-evaluator-source-unit","grade":"located","row":12390,"section":"the software renderer evaluator source unit","state":"Partial"}
@@ -11476,7 +11476,7 @@
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-polygon-span-source-unit","grade":"located","row":12788,"section":"the software renderer polygon span source unit","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":12789,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":12790,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12791,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12791,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-primitive-source-unit","grade":"understood","row":12792,"section":"the software renderer primitive source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-primitive-source-unit","grade":"understood","row":12793,"section":"the software renderer primitive source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-raster-api-source-unit","grade":"located","row":12794,"section":"the software renderer raster API source unit","state":"Partial"}
@@ -11576,63 +11576,63 @@
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-store-source-unit","grade":"understood","row":12888,"section":"the software renderer store source unit","state":"Done"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-store-source-unit","grade":"located","row":12889,"section":"the software renderer store source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-store-source-unit","grade":"located","row":12890,"section":"the software renderer store source unit","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12891,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12892,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12893,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12894,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12895,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12896,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12897,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12898,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12899,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12900,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12901,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12902,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12903,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12904,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12905,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12906,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12907,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12908,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12909,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12910,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12911,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12912,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12913,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12914,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12915,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12916,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12917,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12918,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12919,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12920,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12921,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12922,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12923,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12924,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12925,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12926,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12927,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12928,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12929,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12930,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12931,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12932,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12933,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12934,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12935,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12936,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12937,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12938,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12939,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12940,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12941,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12942,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12943,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12944,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12945,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12946,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md#readings-usrgfxarchip32crmlibglcoreso","grade":"located","row":12947,"section":"Readings: `usr/gfx/arch/IP32CRM/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12891,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12892,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12893,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12894,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12895,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12896,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12897,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12898,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12899,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12900,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12901,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12902,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12903,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12904,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12905,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12906,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12907,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12908,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12909,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12910,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12911,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12912,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12913,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12914,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12915,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12916,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12917,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12918,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12919,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12920,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12921,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12922,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12923,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12924,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12925,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12926,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12927,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12928,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12929,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12930,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12931,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12932,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12933,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12934,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12935,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12936,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12937,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12938,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12939,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12940,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12941,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12942,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12943,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12944,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12945,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12946,"section":"No-op entry stubs","state":"Done"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":12947,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":12948,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":12949,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":12950,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
@@ -11894,7 +11894,7 @@
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-texture-source-unit","grade":"located","row":13206,"section":"the software renderer texture source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-texture-source-unit","grade":"located","row":13207,"section":"the software renderer texture source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-texture-source-unit","grade":"located","row":13208,"section":"the software renderer texture source unit","state":"Partial"}
-{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":13209,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
+{"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#no-op-entry-stubs","grade":"understood","row":13209,"section":"No-op entry stubs","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM32-libGLcore.so.md#readings-usrgfxarchip32crm32libglcoreso","grade":"located","row":13210,"section":"Readings: `usr/gfx/arch/IP32CRM32/libGLcore.so`","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-texture-source-unit","grade":"located","row":13211,"section":"the software renderer texture source unit","state":"Partial"}
 {"doc":"software/opengl/sample-implementation.md#the-software-renderer-texture-source-unit","grade":"located","row":13212,"section":"the software renderer texture source unit","state":"Partial"}
