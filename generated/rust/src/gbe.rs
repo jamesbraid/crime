@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1
+// input sha256 19b6789eefa509da9cb9c6fdc397d069ec2d48954c5b0b2ed9d6c10966451682
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -290,7 +290,7 @@ pub mod ctrlstat {
         }
     }
 }
-/// Bits 22 (out of range) and 23 (out of lock) are status bits. The table leaves their reset contents unspecified, and the spec gives no PLL lock time or (established)
+/// Bits 22 (out of range) and 23 (out of lock) are PLL status bits. The table leaves their reset contents and polarity unspecified, and the PLL text (pp. (established)
 pub mod dotclock {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4;

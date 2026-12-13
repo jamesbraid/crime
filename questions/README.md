@@ -137,6 +137,7 @@ Each item was left open because no shipped software, specification or published 
 - **Reset values** of the rendering and transfer registers, after power-on and after the soft reset ([reset.md](../software/kernel/reset.md)).
 - **GBE line interrupt** when its line is rewritten to the line the beam is on, or behind it ([gbe.md](../devices/gbe/gbe.md)).
 - **The counter the flat-panel enable compares**, and what **dot-clock word bit 20** does. The kernel's use of bit 20 is established (it clears the bit before a new PLL load and sets it after, [gbe.md](../devices/gbe/gbe.md#dot-clock-bit-20)); its function stays inferred.
+- **GBE dot-clock status bits** (`DOTCLK` 22 and 23): when lock asserts, how long out of range stays set, their polarity and reset contents, and the VCO limits. The specification prints the cycle counts and the phase limit as "TBD"; a later issue of it would settle them ([gbe.md](../devices/gbe/gbe.md#clock-status)).
 - **CPU error bit 2** after a rejected coherent load ([memory.md](../devices/re/memory.md)).
 - **A primitive in flight when the engine's context is reloaded** ([context.md](../software/kernel/context.md)).
 - **Performance claims** (fill rate, triangle rates, read-back cost, scan-out contention, texture upload cost): timing claims no source states.

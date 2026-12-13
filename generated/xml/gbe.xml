@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0b7759032562a2dbeb3f0d2cd2159267d3d1143aa7df9faae754a002778066b1 -->
+<!-- input sha256 19b6789eefa509da9cb9c6fdc397d069ec2d48954c5b0b2ed9d6c10966451682 -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -71,10 +71,17 @@ sync polarity) reset to zero. Bits 3:0 are the chip revision, read-only.</doc>
     </test>
   </struct>
   <struct name="DOTCLOCK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x4" access="rw" reset="unknown">
-    <doc>Bits 22 (out of range) and 23 (out of lock) are status bits. The table leaves their
-reset contents unspecified, and the spec gives no PLL lock time or frequency limits.
-Bits 25:24 are the PLL test inputs tdwni and tupi, described only as their normal
-operation state, with reset zero ([gbe-spec] p. 36). The shipped IRIX kernel clears the run bit, writes the timing words, then writes this word with the run bit set and waits 11 milliseconds (DOTCLK_SETTLE_MS). It stores M minus one, N minus one and P unchanged. What the run bit does in the hardware is inferred; the specification leaves it undefined.</doc>
+    <doc>Bits 22 (out of range) and 23 (out of lock) are PLL status bits. The table leaves their
+reset contents and polarity unspecified, and the PLL text (pp. 30-32) leaves the cycle
+count and phase-error limit that set them as "TBD", so no lock time is published. No
+IRIX code tests either bit; the only wait is a fixed 11 milliseconds (DOTCLK_SETTLE_MS)
+after the write that sets bit 20. Bits 25:24 are the PLL test inputs tdwni and tupi,
+described only as their normal operation state, with reset zero ([gbe-spec] p. 36).
+The shipped IRIX kernel clears bit 20, writes the timing words, then writes this word
+with bit 20 set. It stores M minus one, N minus one and P unchanged. The specification's
+diagram (p. 32) labels bit 20 BYP (bypass and power down) while the register table leaves
+it blank; software sets it to run, so the label's polarity is unresolved (the run reading
+is inferred). See devices/gbe/gbe.md, "Clock status".</doc>
     <field name="test" start="24" size="2" type="uint" grade="established"/>
     <field name="out_of_lock" start="23" size="1" type="uint" grade="established"/>
     <field name="out_of_range" start="22" size="1" type="uint" grade="established"/>

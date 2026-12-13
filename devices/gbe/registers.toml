@@ -198,10 +198,17 @@ access = "rw"
 width = 32
 grade = "established"
 doc = """
-Bits 22 (out of range) and 23 (out of lock) are status bits. The table leaves their
-reset contents unspecified, and the spec gives no PLL lock time or frequency limits.
-Bits 25:24 are the PLL test inputs tdwni and tupi, described only as their normal
-operation state, with reset zero ([gbe-spec] p. 36). The shipped IRIX kernel clears the run bit, writes the timing words, then writes this word with the run bit set and waits 11 milliseconds (DOTCLK_SETTLE_MS). It stores M minus one, N minus one and P unchanged. What the run bit does in the hardware is inferred; the specification leaves it undefined."""
+Bits 22 (out of range) and 23 (out of lock) are PLL status bits. The table leaves their
+reset contents and polarity unspecified, and the PLL text (pp. 30-32) leaves the cycle
+count and phase-error limit that set them as "TBD", so no lock time is published. No
+IRIX code tests either bit; the only wait is a fixed 11 milliseconds (DOTCLK_SETTLE_MS)
+after the write that sets bit 20. Bits 25:24 are the PLL test inputs tdwni and tupi,
+described only as their normal operation state, with reset zero ([gbe-spec] p. 36).
+The shipped IRIX kernel clears bit 20, writes the timing words, then writes this word
+with bit 20 set. It stores M minus one, N minus one and P unchanged. The specification's
+diagram (p. 32) labels bit 20 BYP (bypass and power down) while the register table leaves
+it blank; software sets it to run, so the label's polarity is unresolved (the run reading
+is inferred). See devices/gbe/gbe.md, "Clock status"."""
 
 [registers.dotclock.fields]
 out_of_lock = { bits = [23, 23], grade = "established" }
