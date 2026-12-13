@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 59b6f61d6f763eac908ab546578df2e80e3c2a82e8ff9c5e477d74dd76b191b1 -->
+<!-- input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989 -->
 
 # O2 GBE display back end register words
 
@@ -636,6 +636,11 @@ The shipped IRIX X module packs a line-table entry as index << 11 | xend, one pe
 | `OPT_PORT_ADDR` | 0x7e | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Write address of the option port on the flat-panel bus. A read uses the same address with bit 0 set. |
 | `OVERLAY_TRANSPARENT_INDEX` | 0x0 | inferred | published GBE 1.1 specification | Overlay pixel value that is transparent, so the normal planes show through. |
 | `REF_CLOCK_KHZ` | 0x4e20 | inferred | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | PLL reference clock behind the dot-clock table. The kernel states none; the source reading takes 20 MHz from a public Linux driver, not re-checked. |
+| `REV2_BIST_OFFSET` | 0x1c | inferred |  | built-in self-test status word; layout and effect unknown |
+| `REV2_CONFIG_OFFSET` | 0x18 | inferred |  | power-on configuration word; layout and effect unknown |
+| `REV2_FRM_LINEAR_BIT` | 0x1 | inferred |  | FRM_CONTROL bit 1, named linear mode by both drivers, which write it 0; effect unknown |
+| `REV2_GMAP10_ENTRIES` | 0x400 | inferred |  | entries of the 10-bit gamma map |
+| `REV2_GMAP10_OFFSET` | 0x68000 | inferred |  | 10-bit gamma map; the member is named and sized, never used by the Linux driver, entry layout unknown |
 | `TILE_LIST_ALIGN_BYTES` | 0x200 | inferred | published GBE 1.1 specification | Tile-list requests start on this boundary. |
 | `TILE_LIST_BYTES_UNIT` | 0x20 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | a changed tile pointer is seen by adding this |
 | `TILE_LIST_OUTSTANDING` | 0x8 | inferred | published GBE 1.1 specification | Tile-list requests that may be outstanding at once. |

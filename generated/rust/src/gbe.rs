@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 59b6f61d6f763eac908ab546578df2e80e3c2a82e8ff9c5e477d74dd76b191b1
+// input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1834,6 +1834,11 @@ pub const OPT_INSTALLED_LIMIT: u32 = 0x9; // established
 pub const OPT_PORT_ADDR: u32 = 0x7e; // established
 pub const OVERLAY_TRANSPARENT_INDEX: u32 = 0x0; // inferred
 pub const REF_CLOCK_KHZ: u32 = 0x4e20; // inferred
+pub const REV2_BIST_OFFSET: u32 = 0x1c; // inferred
+pub const REV2_CONFIG_OFFSET: u32 = 0x18; // inferred
+pub const REV2_FRM_LINEAR_BIT: u32 = 0x1; // inferred
+pub const REV2_GMAP10_ENTRIES: u32 = 0x400; // inferred
+pub const REV2_GMAP10_OFFSET: u32 = 0x68000; // inferred
 pub const TILE_LIST_ALIGN_BYTES: u32 = 0x200; // inferred
 pub const TILE_LIST_BYTES_UNIT: u32 = 0x20; // established
 pub const TILE_LIST_OUTSTANDING: u32 = 0x8; // inferred

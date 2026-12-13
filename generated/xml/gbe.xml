@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 59b6f61d6f763eac908ab546578df2e80e3c2a82e8ff9c5e477d74dd76b191b1 -->
+<!-- input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989 -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -440,6 +440,11 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
   <constant name="OPT_PORT_ADDR" value="0x7e" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
   <constant name="OVERLAY_TRANSPARENT_INDEX" value="0x0" grade="inferred" from="published GBE 1.1 specification"/>
   <constant name="REF_CLOCK_KHZ" value="0x4e20" grade="inferred" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
+  <constant name="REV2_BIST_OFFSET" value="0x1c" grade="inferred"/>
+  <constant name="REV2_CONFIG_OFFSET" value="0x18" grade="inferred"/>
+  <constant name="REV2_FRM_LINEAR_BIT" value="0x1" grade="inferred"/>
+  <constant name="REV2_GMAP10_ENTRIES" value="0x400" grade="inferred"/>
+  <constant name="REV2_GMAP10_OFFSET" value="0x68000" grade="inferred"/>
   <constant name="TILE_LIST_ALIGN_BYTES" value="0x200" grade="inferred" from="published GBE 1.1 specification"/>
   <constant name="TILE_LIST_BYTES_UNIT" value="0x20" grade="established"/>
   <constant name="TILE_LIST_OUTSTANDING" value="0x8" grade="inferred" from="published GBE 1.1 specification"/>

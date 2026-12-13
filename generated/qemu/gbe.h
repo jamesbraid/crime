@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 59b6f61d6f763eac908ab546578df2e80e3c2a82e8ff9c5e477d74dd76b191b1 */
+/* input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989 */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H
@@ -362,6 +362,11 @@ FIELD(GBE_TILE_LIST_ENTRY, TILE, 0, 13) /* established */
 #define GBE_OPT_PORT_ADDR 0x7eu /* established */
 #define GBE_OVERLAY_TRANSPARENT_INDEX 0x0u /* inferred */
 #define GBE_REF_CLOCK_KHZ 0x4e20u /* inferred */
+#define GBE_REV2_BIST_OFFSET 0x1cu /* inferred */
+#define GBE_REV2_CONFIG_OFFSET 0x18u /* inferred */
+#define GBE_REV2_FRM_LINEAR_BIT 0x1u /* inferred */
+#define GBE_REV2_GMAP10_ENTRIES 0x400u /* inferred */
+#define GBE_REV2_GMAP10_OFFSET 0x68000u /* inferred */
 #define GBE_TILE_LIST_ALIGN_BYTES 0x200u /* inferred */
 #define GBE_TILE_LIST_BYTES_UNIT 0x20u /* established */
 #define GBE_TILE_LIST_OUTSTANDING 0x8u /* inferred */

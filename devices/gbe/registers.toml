@@ -798,6 +798,11 @@ CMAP_FIFO_DEPTH_REV2 = { value = 0x3f, grade = "established", from = "IRIX 6.5.7
 CMAP_FIFO_FULL_REV2 = { value = 0x0, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "CMFIFO reads 0 when the revision 2 FIFO is full (free entries)" }
 CMAP_FIFO_EMPTY_REV2 = { value = 0x3f, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "CMFIFO reads 63 when the revision 2 FIFO is empty" }
 CMAP_FIFO_ROOM_ABOVE = { value = 0x10, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "the stand-alone wait for room returns when the revision 2 count is above this" }
+REV2_CONFIG_OFFSET = { value = 0x18, grade = "inferred", from = "public Linux include/video/gbe.h, member marked revision 2 and later", doc = "power-on configuration word; layout and effect unknown" }
+REV2_BIST_OFFSET = { value = 0x1c, grade = "inferred", from = "public Linux include/video/gbe.h, member marked revision 2 and later", doc = "built-in self-test status word; layout and effect unknown" }
+REV2_GMAP10_OFFSET = { value = 0x68000, grade = "inferred", from = "public Linux include/video/gbe.h, offset computed from its structure padding", doc = "10-bit gamma map; the member is named and sized, never used by the Linux driver, entry layout unknown" }
+REV2_GMAP10_ENTRIES = { value = 0x400, grade = "inferred", from = "public Linux include/video/gbe.h", doc = "entries of the 10-bit gamma map" }
+REV2_FRM_LINEAR_BIT = { value = 1, grade = "inferred", from = "public Linux include/video/gbe.h and NetBSD crmfbreg.h", doc = "FRM_CONTROL bit 1, named linear mode by both drivers, which write it 0; effect unknown" }
 CMAP_FIFO_LOW_WATER = { value = 0x30, grade = "established", doc = "free-slot threshold software waits for The shipped IRIX X module waits for this many free entries after each batch of 33 colour-map writes (CMFIFO_BATCH)." }
 DEVICE_ID_VALUE = { value = 0x666, grade = "established", doc = "the probe requires this The shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value." }
 GMAP_ENTRIES = { value = 0x100, grade = "established" }
