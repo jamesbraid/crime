@@ -221,3 +221,13 @@ Names count registers, words, fields, constants, enum types and enum values.
 | Unit | Names | public | ours | Excluded or renamed |
 |---|---|---|---|---|
 | vice | 220 | 139 | 81 | none |
+
+## What the O2 graphics subsystem is called
+
+IRIX has no name for CRIME plus GBE as one product. The inventory header shipped in the 6.5-base and 6.5.30 media
+defines a graphics-board type described as the on-board CRIME graphics of the O2 ("Moosehead", the machine's
+development name) together with a separate base type for the CRM family, so a hardware inventory lists it as CRM.
+`hinv` prints "CRM graphics installed", `gfxinit` and the graphics information tool print "CRM revision" and a letter,
+and the 1.5 specification's system table calls the unit CRM. The same names appear in the IRIX 6.5.7 source, so they
+are in both a shipped header and the source tree (**established**). What "CRM" abbreviates is not spelled out in any held header, binary string or document (**unknown**: no shipped
+software or published source depends on it).

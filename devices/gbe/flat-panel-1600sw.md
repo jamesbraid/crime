@@ -109,6 +109,18 @@ Established in `crime_init.o` `gbeSetTimingRegs` 0x8a0 to 0x96c (re-read) and in
 | Config files | `/var/X11/Xvc/Crm0_TimingTable` (and `Crm1_TimingTable` for a second channel) name the startup format and depth on separate lines (see [xmodule.md](../../software/xsgi/xmodule.md)); `/var/X11/Xvc/moninfo` has no 1600SW entry. No `.vfc` or `.vfs` source for the CRM formats is shipped; the compiled `.vfo` files are in `/usr/gfx/ucode/CRM/vof/`. | established |
 | `ircam` | No object named `ircam` exists in the 6.5.30 media set held here. Not applicable to the O2 as far as shipped files show. | established (file search) |
 
+## What the panel itself requires
+
+Answer to "what timing and pixel format does the panel need". The panel is 1600 by 1024 active. The three timings IRIX
+drives it with are in the table above, and the PROM uses the 50 Hz one alone. The 60 Hz timing in public lists
+(1670 by 1067 total at 106.91 MHz, negative syncs, from NetBSD's mode list and an SGI staff post) differs from IRIX's
+own 60 Hz format (1700 by 1066 at 108.7 MHz), so the panel accepts a range and no single number is its requirement
+(**inferred** from the three shipped formats that all drive it). The pixel format on the link is 24-bit RGB
+(**inferred** from the two 24-bit LVDS transmitters on the adapter in the photograph, and the kernel keeps the
+frame-buffer depth independent of the panel). The panel's own limits are not in any datasheet held here: the accepted pixel-clock range and
+whether positive syncs are accepted are **unknown**, would be settled by the owner's guide specification table (007-3869) or the
+decoded `.vfo` state tables, as listed below.
+
 ## Unknown
 
 - The adapter's I2C parts and the meaning of port bits 4:0 beyond bit 2 (and bit 3, which `i2cfp_DMI2_EnableSequel` clears and `i2cfp_DMI2_DisableSequel` sets for a `0x84` panel; purpose not decoded). Software never reads them. Routes tried: `crime_i2c.o`, `ide.IP32`, the PROM, the 6.5.7 stand-alone source, the Library photographs (markings not legible). Settling evidence: the adapter schematic or the scanned guide 007-3921-001 read by eye (no text layer), or a higher-resolution photo of the I2C parts. A model does not need it.
