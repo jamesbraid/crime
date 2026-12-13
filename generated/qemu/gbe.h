@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 19b6789eefa509da9cb9c6fdc397d069ec2d48954c5b0b2ed9d6c10966451682 */
+/* input sha256 59b6f61d6f763eac908ab546578df2e80e3c2a82e8ff9c5e477d74dd76b191b1 */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H

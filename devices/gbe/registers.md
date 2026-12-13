@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 19b6789eefa509da9cb9c6fdc397d069ec2d48954c5b0b2ed9d6c10966451682 -->
+<!-- input sha256 59b6f61d6f763eac908ab546578df2e80e3c2a82e8ff9c5e477d74dd76b191b1 -->
 
 # O2 GBE display back end register words
 
@@ -71,7 +71,9 @@ Pin pair n is data at bit 6+2n and an active-low output enable at bit 7+2n, for
 n = 0 to 9. Reset is 11 for every pair (data high, output disabled), so every pin
 is an input. Bit 4 is the monitor sense pin, an external read-only input whose
 polarity and wiring are not established. Bits 26 (half-phase) and 27 (composite
-sync polarity) reset to zero. Bits 3:0 are the chip revision, read-only.
+sync polarity, "1 makes csync active low") reset to zero. No IRIX source write sets
+bit 27; the diagnostics set bit 26 for the 1600SW panel. Bits 3:0 are the chip
+revision, read-only: 1 is the original part and 2 its successor (IRIX source).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -232,7 +234,12 @@ Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped I
 Output polarity and control bits 6:0 (VT_6). The register table ([gbe-spec] p. 39) names
 every bit and gives all of them a reset of zero: vsync invert, vsync forced low, hsync
 invert, hsync forced low, composite sync forced high (4) or low (5), and left/right
-signal forced high (6). The shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the board's panel set-up byte 132. What bit 1 does to the hardware is unknown. The value is undefined when the option lookup that feeds it fails.
+signal forced high (6). An output sits at its invert level when idle and when forced low,
+and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
+shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
+board's panel set-up byte 132. The IRIX source names the value 2 "power save on", so bit 1
+is the specification's vsync-forced-low DPMS control (established). The value is undefined
+when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync output polarity".
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

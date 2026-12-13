@@ -138,6 +138,7 @@ Each item was left open because no shipped software, specification or published 
 - **GBE line interrupt** when its line is rewritten to the line the beam is on, or behind it ([gbe.md](../devices/gbe/gbe.md)).
 - **The counter the flat-panel enable compares**, and what **dot-clock word bit 20** does. The kernel's use of bit 20 is established (it clears the bit before a new PLL load and sets it after, [gbe.md](../devices/gbe/gbe.md#dot-clock-bit-20)); its function stays inferred.
 - **GBE dot-clock status bits** (`DOTCLK` 22 and 23): when lock asserts, how long out of range stays set, their polarity and reset contents, and the VCO limits. The specification prints the cycle counts and the phase limit as "TBD"; a later issue of it would settle them ([gbe.md](../devices/gbe/gbe.md#clock-status)).
+- **GBE composite sync**: how `sync_n` is formed from the two syncs (before or after the invert bits), what both `VT_FLAGS` bits 4 and 5 set does, and which polarity `CTRLSTAT` bit 27 selects, since the specification calls the composite active low and the bit "makes csync active low" ([gbe.md](../devices/gbe/gbe.md#sync-output-polarity-vt_flags-and-ctrlstat-bit-27)).
 - **CPU error bit 2** after a rejected coherent load ([memory.md](../devices/re/memory.md)).
 - **A primitive in flight when the engine's context is reloaded** ([context.md](../software/kernel/context.md)).
 - **Performance claims** (fill rate, triangle rates, read-back cost, scan-out contention, texture upload cost): timing claims no source states.
