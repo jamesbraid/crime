@@ -191,8 +191,8 @@ Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft spec
 |---|---|
 | register map | [Registers](registers.md#registers) and [Address spaces](registers.md#address-spaces) |
 | reset values | Unknown: the power-on value of the rendering registers and the effect of the `+0x408` reset on the translation tables; would be settled by a CRIME hardware description or a register dump taken straight after reset ([reset section](#reset-ordering-errors-and-wiring)) |
-| bring-up sequence | [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [Command sequences for a 2D driver](de-2d-drawing.md#command-sequences-for-a-2d-driver-2026-11-27) |
-| interrupts | [Interface buffer, full-buffer view](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills) and [inputs IRIX registers](memory.md#inputs-irix-registers) |
+| bring-up sequence | Software expectation (IRIX kernel code, not a hardware source): [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [Command sequences for a 2D driver](de-2d-drawing.md#command-sequences-for-a-2d-driver-2026-11-27) |
+| interrupts | Software expectation for the inputs IRIX registers: [Interface buffer, full-buffer view](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills) and [inputs IRIX registers](memory.md#inputs-irix-registers) |
 | DMA and descriptor formats | [Rendering TLB formats](memory.md#details) and [the interface-buffer ring](interface-buffer.md#the-ring-and-the-status-word) |
 | byte order | [CPU access widths and a little-endian processor](memory.md#cpu-access-widths-and-a-little-endian-processor-2026-11-27) |
 | error behaviour | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring), [validity and misses](memory.md#validity-and-misses-pass-7) and [states an emulator may refuse](refused-states.md#answers-in-brief) |
