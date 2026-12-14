@@ -1,7 +1,7 @@
 """generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 ab72765fbe37f93e58409bb260a4fbe644fef1587b16cb7956d9199e74ff7e1b
+input sha256 9235de307b9e371aa60cfa4c1aeccc80585ddef71d00f77dc5de66cfad473c46
 O2 CRIME memory controller and CPU interface registers"""
 
 UNIT = 'crime'

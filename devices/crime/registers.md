@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ab72765fbe37f93e58409bb260a4fbe644fef1587b16cb7956d9199e74ff7e1b -->
+<!-- input sha256 9235de307b9e371aa60cfa4c1aeccc80585ddef71d00f77dc5de66cfad473c46 -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -265,7 +265,7 @@ Interrupt status bit positions, from the CRIME 1.5 specification's Table 5-5 (PD
 | `GBE_WINDOW_ADDR` | 0x16000000 | inferred | published CRIME 1.5 draft specification (rev 0.3), PDF pages 47-52 | CPU window the specification gives for the GBE block. Not confirmed by the binaries; the GBE page keeps the GBE block base as unknown. |
 | `ID_FAMILY_ACCEPTED` | 0xa | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Value of bits 7:4 of the identity byte that the graphics probe accepts. |
 | `ID_FAMILY_SHIPPED` | 0xa0 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | family nibble of every shipped part, revision nibble 1-15 |
-| `ID_LOW_BYTE_DRAFT` | 0xb1 | inferred | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | The shipped IRIX graphics probe refuses it. draft specification 1.5 value, never seen on shipped parts; the spec gives it as the 1.5 reset value (established, PDF 114), but no shipped part has been read |
+| `ID_LOW_BYTE_DRAFT` | 0xb1 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | The CRIME 1.5 specification's reset value for the ID/revision register: ID 0xb, revision 1 (established, [spec] Table 5-8, PDF 114; the note beside it gives 0xa1 for CRIME 1.1). The shipped IRIX graphics probe refuses it and no shipped part has been seen to read it, so it describes the documented 1.5 interface and not the parts in the field. |
 | `ID_LOW_BYTE_SHIPPED` | 0xa1 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | the only low byte accepted for graphics; the kernel probe itself tests family 0xa and refuses byte 0xa0, see ID_FAMILY_ACCEPTED and ID_REFUSED_BYTE |
 | `ID_REFUSED_BYTE` | 0xa0 | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Identity byte the graphics probe refuses even though its family is accepted. |
 | `IP2_CAUSES` | 0x8fc00038 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | INTBIT bits on processor level IP2: VICE (31), rendering engine (27 to 22), MACE misc, serial and parallel, Ethernet (5, 4, 3); Table 5-5, PDF 106 to 108 |

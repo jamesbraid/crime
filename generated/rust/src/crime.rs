@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ab72765fbe37f93e58409bb260a4fbe644fef1587b16cb7956d9199e74ff7e1b
+// input sha256 9235de307b9e371aa60cfa4c1aeccc80585ddef71d00f77dc5de66cfad473c46
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -814,7 +814,7 @@ pub const FRAME_APERTURE_ADDR: u32 = 0x10000000; // inferred
 pub const GBE_WINDOW_ADDR: u32 = 0x16000000; // inferred
 pub const ID_FAMILY_ACCEPTED: u32 = 0xa; // established
 pub const ID_FAMILY_SHIPPED: u32 = 0xa0; // established
-pub const ID_LOW_BYTE_DRAFT: u32 = 0xb1; // inferred
+pub const ID_LOW_BYTE_DRAFT: u32 = 0xb1; // established
 pub const ID_LOW_BYTE_SHIPPED: u32 = 0xa1; // established
 pub const ID_REFUSED_BYTE: u32 = 0xa0; // established
 pub const IP2_CAUSES: u32 = 0x8fc00038; // established

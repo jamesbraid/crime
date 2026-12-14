@@ -364,7 +364,7 @@ expect = { re_full = 1, re_empty = 0 }
 
 [constants]
 ID_FAMILY_SHIPPED = { value = 0xa0, grade = "established", doc = "family nibble of every shipped part, revision nibble 1-15" }
-ID_LOW_BYTE_DRAFT = { value = 0xb1, grade = "inferred", doc = "The shipped IRIX graphics probe refuses it. draft specification 1.5 value, never seen on shipped parts; the spec gives it as the 1.5 reset value (established, PDF 114), but no shipped part has been read" }
+ID_LOW_BYTE_DRAFT = { value = 0xb1, grade = "established", doc = "The CRIME 1.5 specification's reset value for the ID/revision register: ID 0xb, revision 1 (established, [spec] Table 5-8, PDF 114; the note beside it gives 0xa1 for CRIME 1.1). The shipped IRIX graphics probe refuses it and no shipped part has been seen to read it, so it describes the documented 1.5 interface and not the parts in the field." }
 IP2_CAUSES = { value = 0x8FC00038, grade = "established", doc = "INTBIT bits on processor level IP2: VICE (31), rendering engine (27 to 22), MACE misc, serial and parallel, Ethernet (5, 4, 3); Table 5-5, PDF 106 to 108" }
 IP3_CAUSES = { value = 0x000FFF07, grade = "established", doc = "INTBIT bits on IP3: GBE (19 to 16), MACE PCI inputs (15 to 8), MACE video (2 to 0)" }
 IP4_CAUSES = { value = 0x10000000, grade = "established", doc = "INTBIT bit on IP4: software interrupt 0 (28)" }
