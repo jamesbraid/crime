@@ -4,6 +4,8 @@ VICE imaging and compression engine chip, signal processor, bitstream processor,
 
 Source: published VICE design specification.
 
+Also called: VICE, ICE (the product literature's name), the O2 imaging and compression engine, the MVP unit (`hinv` prints `Video: MVP unit`), and `Vice: DX` or `Vice: TRE` by revision.
+
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
 ## Pages
@@ -14,3 +16,38 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 
 - [Functions by role](../../software/kernel/functions.md)
 - [libGLcore internal routines by unit](../../software/opengl/libglcore.md)
+
+## Reset, errors, ordering and wiring
+
+Source keys as in [VICE](vice.md): **[vice]** is the VICE design specification, **[spec]** the CRIME 1.5 specification.
+
+- Reset values, established ([vice] PDF 40-41, table 6, a design document for revision C): the register map gives every register a reset column. `VICE_ID` is `0xe1`, the revision A value of the table in PDF 44. The configuration, interrupt-cause, interrupt-enable, mailbox, MSP control, exception-flag, watchpoint, data-RAM arbitration, BSP control, watchpoint, program counter, halt/reset, cause and exception-PC registers and the DMA control are all `0x00`, except `DMA_CTL` and `DMA_STAT` of both channels, which are `0x10`, and `BSP_FIFO_CTL_STAT`, `0x05`. The MSP program counter, bad-address, exception PC and cause registers, the free-running counter, the BSP counters and `BSP_RPAGE` are marked `0xXX`, undefined at reset. Only part of this column is carried into [registers.toml](registers.toml); the table is the source for the rest. Unknown: the reset values of the DMA descriptor registers, which the map does not list; would be settled by a register dump of a freshly reset chip on hardware.
+- Reset sequence, established ([vice] sections 2.3.1 to 2.3.3): `ViceReset_n` is driven by CRIME, wired together with the processor reset. The PLL needs 100 ms to stabilise, then 16 clocks complete the reset. While it is asserted VICE tri-states its shared bus pins. The MSP, the DMA engine and the BSP each have a control bit that resets only that block after 16 clocks; the host interface can be reset only by the pin.
+- Bring-up of the signal processor, software expectation ([vice] chapter 2 overview says the driver will "most likely" work this way): the driver loads the instruction RAM, sets the program counter (it is undefined after reset and after an exception) and sets the go bit of `MSP_CTL_STAT`. The BSP restart order is in [vice] section 2.6.1: assert bit 0 of `BSP_HALT_RESET`, assert bit 2 of `BSP_FIFO_CTL_STAT`, load the program counter, negate the FIFO bit, negate bit 0, then negate bit 1 to run.
+- Errors, established ([vice] PDF 27-30, 45): an MSP exception halts the MSP at once and posts an interrupt cause; exceptions are imprecise, the pipeline drains, and after one the program counter is undefined and must be set before the next go. Seven causes exist (address error, breakpoint, watchpoint, scalar and vector reserved instruction, contention on a deselected data RAM bank, instruction fetch address); the exception-flag register records every cause that occurred and the priority table picks the reported one. An address error leaves the bad address in `MSP_BadAddr`; an instruction-fetch error does not. A bus data error (the check bit set on a received data cycle, if enabled in `VICE_CFG`) sets cause 6. A DMA error, a missing translation entry, a write to a read-only page or an address beyond 4 MB, halts the DMA engine and sets the channel's error cause. Conflicts and open points on the exception flags are listed in [the open points](vice.md#conflicts-and-open-points).
+- Timing, established ([vice] PDF 19, 199, and above): one 66 MHz clock throughout, with a 60 MHz characterised maximum ([the open point](vice.md#conflicts-and-open-points)). Interrupt causes latch regardless of the enable mask; the mask gates only the pin. A reset of a block needs 16 clocks held.
+- Revisions, established ([vice] PDF 44, 133, and the published `hinv` dumps in [reported behaviour](vice.md#reported-behaviour-from-software-users)): revision A (specification suffix 001), B "DX" (002) and C "TRE" (003). The specification describes C. The shipped microcode differs between DX and TRE for the JPEG, MPEG and resize programs and is the same for DV ([microcode](vice.md#microcode-shipped-with-the-irix-installation-media)). The DMA restriction on odd-line 4:2:0 splits was to be fixed in a later revision ([DMA restrictions](vice.md#dma-channels)); which revision fixed it is unknown, would be settled by the revision history of the specification (PDF 245), which the copy held does not cover for this item.
+- Byte order, established ([vice] PDF 133): big-endian only; the specification discourages a little-endian mode, and the layout of `VICE_CFG` has no bit for one.
+- Board wiring, established ([vice] PDF 22-25, [spec]): the chip sits on the CPU bus beside CRIME; CRIME decodes the window `0x17000000` and receives the interrupt on input 31; two address pins select one of four 1 MB blocks, and the O2's single window is the first block (inferred from the CRIME decode). `ViceInt_n` is an active-low pin into CRIME. The probe and its enable write are in the [identity probe](vice.md#irix-identity-probe).
+- Errata and driver workarounds: no erratum sheet is held. The known differences are the revision notes above and the specification's own "not implemented" bits. Unknown: whether IRIX works around a silicon bug in revision B or C; would be settled by reading the VICE driver in the IRIX kernel against the unit's revision.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](vice.md#registers) and [registers.md](registers.md#registers) |
+| reset values | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+| bring-up sequence | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) and [identity probe](vice.md#irix-identity-probe) |
+| interrupts | [Registers: chip](vice.md#chip) and [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+| DMA and descriptor formats | [Address map and translation](vice.md#address-map-and-translation) and [DMA channels](vice.md#dma-channels) |
+| byte order | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+| error behaviour | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+| timing and ordering | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+| revision differences | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) and [microcode](vice.md#microcode-shipped-with-the-irix-installation-media) |
+| software expectations | [Reported behaviour](vice.md#reported-behaviour-from-software-users) and [identity probe](vice.md#irix-identity-probe) |
+| pixel formats and arithmetic | [Block summary](vice.md#block-summary) and [DMA channels](vice.md#dma-channels) |
+| algorithms | Unknown: the scalar, vector and bitstream instruction sets and the microcode's algorithms; would be settled by the instruction-set appendix of the design specification (pages 250 to 391, absent from the copy held) or by disassembling the shipped microcode |
+| errata and driver workarounds | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+| board wiring | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
+
+Checklist: complete
