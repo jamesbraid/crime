@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4754ab602b22274040515b4f133d06ae33f83b8eb79b63997d4e68c9a3d3bbef */
+/* input sha256 27c31d0bed228add9e9f8832232ab5cdb895e8dcec47f51aacfe166c473c3861 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -105,10 +105,13 @@
  * 64-bit stores. A frame-buffer, texture or clip-ID doubleword holds four
  * 16-bit tile entries, tile column 0 in bits 63:48. The entry is the physical
  * address of a 64 KiB tile shifted right by 16 (the page number counted in
- * 64 KiB units). Shipped software sets the top bit of each frame-buffer and
- * texture entry it uses and writes clip-ID entries without it, so the top
- * bit is inferred to be a valid bit (and doubles as address bit 31 of the
- * tile). The register index of tile (x, y) in a frame-buffer table is
+ * 64 KiB units). The shipped kernel's texture loader sets the top bit of each
+ * entry,
+ * while its frame-buffer and clip-ID loaders write the tile number
+ * without it; the diagnostics and the public NetBSD driver set it on
+ * frame-buffer entries. The top bit is inferred to be a valid bit (and
+ * doubles as address bit 31 of the tile). The register index of tile (x, y) in
+ * a frame-buffer table is
  * y * 4 + x / 4. The linear tables further down use 32-bit entries.
  */
 /* tlb_fb_a: rw64, space re, reset unknown; published CRIME 1.5 draft
@@ -405,8 +408,15 @@
  * Table 7-3 and Table 7-9, which give no store-width rule for these words, and
  * the
  * public NetBSD driver, which writes both offsets with 32-bit stores (inferred,
- * software expectation). Not checked: whether a copy loop stores doublewords
- * across
+ * software expectation). The same driver (`sys/arch/sgimips/dev/crmfb.c`,
+ * commit
+ * 07004b2a9dac23a1cdd33b76dc45b65be56c6f1f) writes the source and destination
+ * buffer modes, the all-ones colour mask and the source X and Y steps with
+ * 32-bit
+ * stores and only the translation-table words with 64-bit stores; zero offsets
+ * and
+ * an all-ones mask do not show where the bytes land. Not checked: whether a
+ * copy loop stores doublewords across
  * these words.
  */
 /* winoffset_src: rw32, space re, reset unknown; published CRIME 1.5 draft
@@ -1374,10 +1384,19 @@
  * reserved, and list only depth values 0 to 2 for buf_depth and pix_depth, so
  * value 3 of either depth field is not defined. Whether the hardware ignores
  * bits 31:13 on write or returns them on read is unknown; no shipped software
- * or published source depends on it.
+ * or published source depends on it. The public NetBSD framebuffer header
+ * (`sys/arch/sgimips/dev/crmfbreg.h`, revision 1.16, commit
+ * `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`) defines matching low-field
+ * values and no meaning for bit 31, so bit 31 is not a published second
+ * double-pixel control or a workstation-revision identifier (software
+ * expectation, absence).
  * When doublePix is set, doublePixSel says which half of the word is selected
  * (established, [spec] PDF 171-172). The specification does not say which bit
- * value picks the front half and which the back, so that mapping is unknown.
+ * value picks the front half and which the back, so that mapping is unknown. It
+ * also does not say which halfword of a 32-bit word holds a 16-bit A1_RGB5
+ * pixel, how the other half is preserved, or how write masks apply to the
+ * selected half ([spec] Tables 7-4 and 7-5, PDF 171-172, and figure 7-5, PDF
+ * 188).
  * The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3)
  * draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8
  * only. So the bit positions of red, green and blue for pix_type 1 at 32 bits

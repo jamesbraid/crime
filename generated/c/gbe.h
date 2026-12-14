@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9 */
+/* input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -354,10 +354,9 @@
  * bit 1 is the
  * vsync-forced-low control used for DPMS power saving is inferred; the bit's
  * own meaning,
- * vsync forced low, is the specification's (established). The value is
- * undefined
- * when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync
- * output polarity".
+ * vsync forced low, is the specification's (established). The shipped kernel's
+ * option table always returns a string for that lookup, so the value is 0 or 2
+ * (see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity".
  */
 /* vt_flags: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -867,7 +866,7 @@
  * Both edges are inclusive. Reset state is zero for both fields, and bits 31:24
  * are unused (established, [gbe-spec] PDF 47).
  */
-/* vc_0: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* vc_0: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_0_OFFSET                              0x80000u /* established */
 #define GBE_VC_0_RIGHT_SHIFT                         12 /* established */
@@ -881,7 +880,7 @@
  * Both edges are inclusive. Reset state is zero for both fields, and bits 31:24
  * are unused (established, [gbe-spec] PDF 47).
  */
-/* vc_1: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* vc_1: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_1_OFFSET                              0x80004u /* established */
 #define GBE_VC_1_BOTTOM_SHIFT                        12 /* established */

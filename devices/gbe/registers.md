@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9 -->
+<!-- input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d -->
 
 # O2 GBE display back end register words
 
@@ -59,8 +59,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `crs_ctl` | 0x70004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_cm` | 0x70008 | rw | 32 | 3 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_gly` | 0x78000 | rw | 32 | 64 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vc_0` | 0x80000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vc_1` | 0x80004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vc_0` | 0x80000 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vc_1` | 0x80004 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_2` | 0x80008 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_3` | 0x8000c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_tiles` | 0x80010 | rw | 32 | 5 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
@@ -240,8 +240,9 @@ shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for
 board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
 never uses that constant (its only caller writes the off value 0), so that bit 1 is the
 vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
-vsync forced low, is the specification's (established). The value is undefined
-when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync output polarity".
+vsync forced low, is the specification's (established). The shipped kernel's
+option table always returns a string for that lookup, so the value is 0 or 2
+(see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity".
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

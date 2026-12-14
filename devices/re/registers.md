@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4754ab602b22274040515b4f133d06ae33f83b8eb79b63997d4e68c9a3d3bbef -->
+<!-- input sha256 27c31d0bed228add9e9f8832232ab5cdb895e8dcec47f51aacfe166c473c3861 -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -148,10 +148,11 @@ table 28 and the clip-ID table 4. Shipped software loads all of them with
 64-bit stores. A frame-buffer, texture or clip-ID doubleword holds four
 16-bit tile entries, tile column 0 in bits 63:48. The entry is the physical
 address of a 64 KiB tile shifted right by 16 (the page number counted in
-64 KiB units). Shipped software sets the top bit of each frame-buffer and
-texture entry it uses and writes clip-ID entries without it, so the top
-bit is inferred to be a valid bit (and doubles as address bit 31 of the
-tile). The register index of tile (x, y) in a frame-buffer table is
+64 KiB units). The shipped kernel's texture loader sets the top bit of each entry,
+while its frame-buffer and clip-ID loaders write the tile number
+without it; the diagnostics and the public NetBSD driver set it on
+frame-buffer entries. The top bit is inferred to be a valid bit (and
+doubles as address bit 31 of the tile). The register index of tile (x, y) in a frame-buffer table is
 y * 4 + x / 4. The linear tables further down use 32-bit entries.
 
 Array of 64 registers, stride 8.
@@ -321,7 +322,11 @@ constant-address scan shows. The scan records only 4-byte stores to the source
 and drawing window-offset registers (generated/inventory/mmio.jsonl). Routes tried: [spec]
 Table 7-3 and Table 7-9, which give no store-width rule for these words, and the
 public NetBSD driver, which writes both offsets with 32-bit stores (inferred,
-software expectation). Not checked: whether a copy loop stores doublewords across
+software expectation). The same driver (`sys/arch/sgimips/dev/crmfb.c`, commit
+07004b2a9dac23a1cdd33b76dc45b65be56c6f1f) writes the source and destination
+buffer modes, the all-ones colour mask and the source X and Y steps with 32-bit
+stores and only the translation-table words with 64-bit stores; zero offsets and
+an all-ones mask do not show where the bytes land. Not checked: whether a copy loop stores doublewords across
 these words.
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -764,8 +769,13 @@ them no function. They also mark buf_type 3 and 6 and pix_type 4 to 14
 reserved, and list only depth values 0 to 2 for buf_depth and pix_depth, so
 value 3 of either depth field is not defined. Whether the hardware ignores
 bits 31:13 on write or returns them on read is unknown; no shipped software
-or published source depends on it.
-When doublePix is set, doublePixSel says which half of the word is selected (established, [spec] PDF 171-172). The specification does not say which bit value picks the front half and which the back, so that mapping is unknown.
+or published source depends on it. The public NetBSD framebuffer header
+(`sys/arch/sgimips/dev/crmfbreg.h`, revision 1.16, commit
+`07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`) defines matching low-field
+values and no meaning for bit 31, so bit 31 is not a published second
+double-pixel control or a workstation-revision identifier (software
+expectation, absence).
+When doublePix is set, doublePixSel says which half of the word is selected (established, [spec] PDF 171-172). The specification does not say which bit value picks the front half and which the back, so that mapping is unknown. It also does not say which halfword of a 32-bit word holds a 16-bit A1_RGB5 pixel, how the other half is preserved, or how write masks apply to the selected half ([spec] Tables 7-4 and 7-5, PDF 171-172, and figure 7-5, PDF 188).
 The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3) draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8 only. So the bit positions of red, green and blue for pix_type 1 at 32 bits are unknown, and so is whether the low byte is unused. Routes tried: that figure. Not yet tried: the 32-bit RGB paths in the public NetBSD driver and in shipped libGLcore readbacks.
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -895,7 +905,7 @@ corner.
 | `TILE_PAGES` | 0x10 | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Page frames in one 64 KiB tile. The kernel maps tile entry v as frames v << 4 through (v << 4) + 15. |
 | `TLB_ENTRIES_PER_REG` | 0x4 | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | four 16-bit tile entries in each frame-buffer, texture and clip-ID doubleword |
 | `TLB_TILE_SHIFT` | 0x10 | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | entry is the physical address >> 16 (64 KiB tiles) |
-| `VTX_DEPTH_BASE` | 0x840000 | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Biased binary32 vertex word for depth clears; the same bias as triangles in bits 18:0. |
+| `VTX_DEPTH_BASE` | 0x840000 | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Integer vertex word for depth clears, (x + 0x21000) << 6, with bit 23 set; the same bias as triangles in bits 18:0 (the triangle form is a binary32 with exponent bits instead). Software expectation, instruction-level read of the depth clear in opengl.md. |
 | `VTX_STEP` | 0x40 | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Scale applied to a coordinate before it is ORed into a vertex word. |
 | `VTX_TRI_BASE` | 0x48040000 | established | shipped IRIX O2 graphics objects, per kudzu docs/crime.md | Biased binary32 vertex word for triangles; each step adds 64 times the coordinate. |
 

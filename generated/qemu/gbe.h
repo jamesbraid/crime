@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9 */
+/* input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H
@@ -289,12 +289,14 @@ REG32(GBE_CRS_GLY, 0x78000)
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_VC_0, 0x80000)
+#define GBE_VC_0_RESET 0x0u /* established */
 FIELD(GBE_VC_0, RIGHT, 12, 12) /* established */
 FIELD(GBE_VC_0, LEFT, 0, 12) /* established */
 
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_VC_1, 0x80004)
+#define GBE_VC_1_RESET 0x0u /* established */
 FIELD(GBE_VC_1, BOTTOM, 12, 12) /* established */
 FIELD(GBE_VC_1, TOP, 0, 12) /* established */
 
