@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 78a7821ad99c9461638de7a30e19eb630b7c9f6454a97ded31564a25578f0407 */
+/* input sha256 6dd5a1a22162b4049b1f6639c31c797b2b70b331f0f324fb1c5cae422ab183b5 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -196,7 +196,10 @@
  * written only; the others read back. Global registers apply once the pipe
  * has drained, non-global ones per primitive ([spec] PDF 164).
  * Writing any pixel pipeline register with the start-alias bit set commits
- * the queued state as one primitive. Writes after that commit do not change
+ * the queued state as one primitive (the alias of each register is in the
+ * start alias map,
+ * devices/re/interface-buffer.md#start-alias-map-of-the-pixel-pipeline). Writes
+ * after that commit do not change
  * the committed primitive, and committed primitives run in commit order, each
  * to completion (established, [spec] PDF 186, printed 7-30).
  */

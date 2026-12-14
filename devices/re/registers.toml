@@ -182,7 +182,8 @@ IRIX routine was found that does, so it is a software expectation. Registers mar
 written only; the others read back. Global registers apply once the pipe
 has drained, non-global ones per primitive ([spec] PDF 164).
 Writing any pixel pipeline register with the start-alias bit set commits
-the queued state as one primitive. Writes after that commit do not change
+the queued state as one primitive (the alias of each register is in the
+start alias map, devices/re/interface-buffer.md#start-alias-map-of-the-pixel-pipeline). Writes after that commit do not change
 the committed primitive, and committed primitives run in commit order, each
 to completion (established, [spec] PDF 186, printed 7-30)."""
 

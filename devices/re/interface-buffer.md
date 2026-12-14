@@ -37,6 +37,78 @@ Asked as "is there a doorbell, and does the engine take its commands and data fr
 - Established (translation tables: [memory.md](memory.md); the kernel loads physical tile numbers and pinned page numbers): pixel data lives in host RAM and is read and written in place. Colour, depth and stencil are 64 KiB tiles in main memory named by the three frame-buffer translation groups, textures are read from tiles named by the texture table, and host images and kernel clears or copies go through the two linear tables of pinned pages. No staging copy is made. Inferred: the engine's own state (registers, interface buffer, translation tables) is on chip.
 - State set by many writes before the commit: established that registers persist across commits, so a primitive uses whatever earlier writes left in every register it does not rewrite (the point routine in [refused-states.md](refused-states.md) leaves the texture slopes from the last primitive). Global registers (modes, clip, window offsets, tables, masks, flush) take effect only after all earlier work has been written out; non-global ones (vertices, primitive, source address, stipple) take effect as soon as the front of the pipeline is idle, so a mode write queued behind a commit never alters it. A client switch must save and replay the queued, uncommitted writes ([context.md](../../software/kernel/context.md#saving-and-replaying-uncommitted-writes)), which a one-shot RAM command list would not need.
 
+## Start alias map of the pixel pipeline
+
+Established ([spec] PDF 186; the public NetBSD O2 framebuffer driver's `CRIME_DE_START`, `0x800`): the host commits a primitive by making its last register write at that register's offset plus `0x800`. The specification gives no per-register list of aliases and names no register that has none, so the table below is the rule applied to every pixel-pipeline register of [registers.md](registers.md), not a list the manual prints. A register at offset `0x2xxx` is committed through `0x2xxx + 0x800`, which is `0x28xx` or `0x29xx` for this group (`0x2800` to `0x29fc`).
+
+Which aliases shipped software writes is a smaller set and is recorded on the register entries: the vertex words, the transfer source address, the depth start and slope words, the stencil words and the null word are written through their alias by the shipped X module, kernel or library (software expectation; see the register entries for the routines). The other aliases are not recorded as written by any shipped routine. Established ([spec] PDF 186, "its last register write"): the store through the alias is that register's own last write, so it supplies the register's value as well as committing. Unknown: whether the hardware commits on an alias store to every register in the table, including the registers the specification lists as global; the rule says it does and nothing contradicts it, no shipped software or published source depends on it. Routes tried: the specification (PDF 164 and 186), the NetBSD driver, and the writers cited on the register entries. The alias width is also unknown for the 64-bit words ([registers.md](registers.md#register-tex_sqs)).
+
+| Register | Offset | START alias | Width |
+|---|---|---|---|
+| `bufmode_src` (BufMode.src) | `0x2000` | `0x2800` | 32 |
+| `bufmode_dst` (BufMode.dst) | `0x2008` | `0x2808` | 32 |
+| `clipmode` (ClipMode) | `0x2010` | `0x2810` | 32 |
+| `drawmode` (DrawMode) | `0x2018` | `0x2818` | 32 |
+| `scrmask` (ScrMask[0..4]) | `0x2020` to `0x2040` by 8 | `0x2820` to `0x2840` by 8 | 64 |
+| `scissor` (Scissor) | `0x2048` | `0x2848` | 64 |
+| `winoffset_src` (WinOffset.src) | `0x2050` | `0x2850` | 32 |
+| `winoffset_dst` (WinOffset.dst) | `0x2058` | `0x2858` | 32 |
+| `primitive` (Primitive) | `0x2060` | `0x2860` | 32 |
+| `vertex_x` (Vertex.X[0..2]) | `0x2070` to `0x2078` by 4 | `0x2870` to `0x2878` by 4 | 32 |
+| `vertex_gl` (Vertex.GL[0..2] x and y) | `0x2080` to `0x2094` by 4 | `0x2880` to `0x2894` by 4 | 32 |
+| `xfer_src_addr` (PixelXfer.src.addr) | `0x20a0` | `0x28a0` | 32 |
+| `xfer_src_stride` (source stride (NetBSD name; no manual row)) | `0x20a4` | `0x28a4` | 32 |
+| `xfer_src_xstep` (PixelXfer.src.xStep) | `0x20a8` | `0x28a8` | 32 |
+| `xfer_src_ystep` (PixelXfer.src.yStep) | `0x20ac` | `0x28ac` | 32 |
+| `xfer_dst_addr` (PixelXfer.dst.linAddr) | `0x20b0` | `0x28b0` | 32 |
+| `xfer_dst_stride` (PixelXfer.dst.linStride) | `0x20b4` | `0x28b4` | 32 |
+| `stipple_mode` (Stipple.mode) | `0x20c0` | `0x28c0` | 32 |
+| `stipple_pattern` (Stipple.pattern) | `0x20c4` | `0x28c4` | 32 |
+| `fg_color` (Shade.fgColor) | `0x20d0` | `0x28d0` | 32 |
+| `bg_color` (Shade.bgColor) | `0x20d8` | `0x28d8` | 32 |
+| `shade_start` | `0x20e0` to `0x20ec` by 4 | `0x28e0` to `0x28ec` by 4 | 32 |
+| `shade_drdx` | `0x20f0` | `0x28f0` | 32 |
+| `shade_dgdx` | `0x20f4` | `0x28f4` | 32 |
+| `shade_drdy` | `0x20f8` | `0x28f8` | 32 |
+| `shade_dgdy` | `0x20fc` | `0x28fc` | 32 |
+| `shade_dbdx` | `0x2100` | `0x2900` | 32 |
+| `shade_dadx` | `0x2104` | `0x2904` | 32 |
+| `shade_dbdy` | `0x2108` | `0x2908` | 32 |
+| `shade_dady` | `0x210c` | `0x290c` | 32 |
+| `tex_mode` | `0x2110` | `0x2910` | 32 |
+| `tex_format` | `0x2118` | `0x2918` | 64 |
+| `tex_sqs` | `0x2120` | `0x2920` | 64 |
+| `tex_tqs` | `0x2128` | `0x2928` | 64 |
+| `tex_qs` | `0x2130` | `0x2930` | 32 |
+| `tex_stflags` | `0x2134` | `0x2934` | 32 |
+| `tex_dsqdx` | `0x2138` | `0x2938` | 64 |
+| `tex_dsqdy` | `0x2140` | `0x2940` | 64 |
+| `tex_dtqdx` | `0x2148` | `0x2948` | 64 |
+| `tex_dtqdy` | `0x2150` | `0x2950` | 64 |
+| `tex_dqdx` | `0x2158` | `0x2958` | 32 |
+| `tex_dqdy` | `0x215c` | `0x295c` | 32 |
+| `tex_border` | `0x2160` | `0x2960` | 32 |
+| `tex_envcolor` | `0x2168` | `0x2968` | 32 |
+| `fog_color` | `0x2170` | `0x2970` | 32 |
+| `fog_fs` | `0x2178` | `0x2978` | 32 |
+| `fog_dfdx` | `0x2180` | `0x2980` | 32 |
+| `fog_dfdy` | `0x2188` | `0x2988` | 32 |
+| `aa_line` | `0x2190` | `0x2990` | 32 |
+| `aa_cov` | `0x2194` | `0x2994` | 32 |
+| `alphatest` | `0x2198` | `0x2998` | 32 |
+| `blend_color` | `0x21a0` | `0x29a0` | 32 |
+| `blend_func` | `0x21a8` | `0x29a8` | 32 |
+| `logicop` | `0x21b0` | `0x29b0` | 32 |
+| `colormask` | `0x21b8` | `0x29b8` | 32 |
+| `depth_func` | `0x21c0` | `0x29c0` | 32 |
+| `depth_zs` | `0x21c8` | `0x29c8` | 64 |
+| `depth_dzdx` | `0x21d0` | `0x29d0` | 64 |
+| `depth_dzdy` | `0x21d8` | `0x29d8` | 64 |
+| `stencil_mode` | `0x21e0` | `0x29e0` | 32 |
+| `stencil_mask` | `0x21e8` | `0x29e8` | 32 |
+| `pixpipe_null` | `0x21f0` | `0x29f0` | 32 |
+| `pixpipe_flush` | `0x21f8` | `0x29f8` | 32 |
+
 ## The register at +0x4008
 
 - `[binary]` Every store to `+0x4008` in the held kernel is a 32-bit store of zero: 18 sites, listed with what precedes each. `crimeInitHW` (`crime_init.o`): four times, after each batch of eight frame-buffer TLB indices (preceded by `crmFifoWait` for room), after the linear TLB clear and after the texture TLB clear. `crmLoadTlbABC` (`crime_tiles.o`): twice, after loading the frame-buffer tables. `crmValidateDrawable`: twice, once after its table loads and once after `crmLoadTexTlb`. `crmLoadCidTlb`: once, after the clip-ID table ([clip-id.md](clip-id.md)). `crime_load_linear_tlb`: twice, after the linear table. `crimePixelDma` (`crime_dma.o`): once, after it rewrites ClipMode. `crimeValidateClip` (`crime.o`): once, after storing ClipMode, the screen masks and the window offsets and before replaying the client's saved writes. `crimePcxSwap`: twice, once before `crmIdleWait` and once after loading the incoming client's global and non-global registers from its shadow. `crmSavePP`: once, after it has copied the queued entries out. `crimeRestore`: once, after the linear tables are restored and before saved writes are replayed. `crimePrivate`: once, after `crmLoadTexTlb`. Established, each site read.
