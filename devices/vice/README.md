@@ -46,7 +46,7 @@ Source keys as in [VICE](vice.md): **[vice]** is the VICE design specification, 
 | revision differences | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) and [microcode](vice.md#microcode-shipped-with-the-irix-installation-media) |
 | software expectations | [Reported behaviour](vice.md#reported-behaviour-from-software-users) and [identity probe](vice.md#irix-identity-probe) |
 | pixel formats and arithmetic | [Block summary](vice.md#block-summary) and [DMA channels](vice.md#dma-channels) |
-| algorithms | Unknown: the scalar, vector and bitstream instruction sets and the microcode's algorithms; would be settled by the instruction-set appendix of the design specification (pages 250 to 391, absent from the copy held) or by disassembling the shipped microcode |
+| algorithms | [Bitstream processor instruction set](vice.md#bitstream-processor-instruction-set), [Scalar unit](vice.md#scalar-unit) and [Block summary](vice.md#block-summary); Unknown: the vector instruction set and the microcode's algorithms; would be settled by Appendix A of the design specification (printed pages 250 to 391, absent from the copy held) or by disassembling the shipped microcode |
 | errata and driver workarounds | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
 | board wiring | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
 
