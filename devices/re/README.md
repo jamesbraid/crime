@@ -175,6 +175,8 @@ or description of the chip, whichever is available.
   program the empty threshold to N, queue entries until the level equals N and then N - 1, and see at which level
   input 25 asserts.
 
+Rating: established.
+
 ## Reset, ordering, errors and wiring
 
 Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft specification (revision 0.3, 6 February 1997, a design document; shipped parts may differ).

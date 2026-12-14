@@ -79,6 +79,8 @@ The 16-bit and 8-bit CI visuals the X server offers in its 16-bit configuration 
 - **Approximation** (what a model may do): use the table above with the span's thresholds, scale 8-bit channels by truncation to the top bits first, and ignore the bit for CI and for 32-bit output. It is a choice. It must not be called the hardware's matrix.
 - The Origami O2 renderer's dither (`color.rs`, the version read at QEMU commit `465fdd6388b`) uses the same sixteen numbers but compares the fraction against `(2t + 1) / 32` and rounds up when it is larger, which is the mirror image of both IRIX software forms (t = 0 rounds up almost always instead of almost never). It also converts 8-bit channels with `31 * v / 255`, not the truncation the driver packs. Neither choice is contradicted by hardware evidence, since none exists, but both differ from the only software expectation. Dither is applied to 5:5:5 output only, which matches the chip's formats. The ignore-for-CI choice matches the argument above.
 
+What would settle the dither matrix and rounding: read back a flat mid-grey fill in a 16-bit RGBA window with dither enabled and compare the four-by-four pattern to the OpenGL library's software matrix (rows 0 8 2 10 / 12 4 14 6 / 3 11 1 9 / 15 7 13 5, index ((y & 3) << 2) + (x & 3), round-up when round(16 f) + t >= 16 in the software path). Rating: unknown (proposed measurement; the matrix is a software expectation for IRIX's software path only).
+
 ## Clip-ID, ClipMode bits 11 and 10, on native OpenGL draws (item A4, R8, R9)
 
 The plane, its table and the software that fills it are in [clip-id.md](clip-id.md). The additions here are who sets the bits for OpenGL and what a model can rely on.
@@ -127,6 +129,8 @@ Each entry: the state, what the specification and the shipped software establish
 - **Established** (the stores): the X module writes `0x40000104` to the destination buffer-mode register (six routines, listed under dither) and `0x40000504` to the source one (`+0x2000`, for example in `crmInvalidate`), so upper bits 31:29 carry software tags (bit 30 here, and `0x20000000`/`0x80000000` in the comparison constants) that the chip must ignore: bits 31:13 are reserved in [spec]. `crmInitHW..HB` (`0x58a2b0`), which runs at every X server start, stores `0x40000104` as the destination mode of its first colour clear in the 16-bit configuration (the branch on its depth argument equal to 16) and `0x228` in the 32-bit one, with draw word `0x278` and primitive `0x03020000`. A renderer that refuses a mode word for reserved upper bits therefore stops a 16-bit X session at start-up. **Inferred**: the tags have no hardware meaning.
 - **Unknown**: bit layout of RGB (type 1) at 32 bits and ABGR; [registers.md](registers.md) records the figure's gap.
 
+- Software expectation (held IRIX 6.5.30 X graphics module `crm.so`, 1,861,396 bytes, SHA-256 `4d5bf5d105b6afbb94300385daebf2b72b84f4454190fc081652131c92615b7a`): a complete solid-rectangle fill route exists for a destination of 8-bit colour-index pixels in 32-bit storage words (BufMode `0x200` with the tile-table bits, pixel type 0, pixel depth 0), using foreground low eight bits, the legacy logic op (DrawMode bit 9, numeric codes 0 to 15 in the order of [registers.md](registers.md) `logicop`) and the screen-mask helper that writes up to five masks and the ClipMode words `0x0`, `0x21`, `0x63`, `0xe7`, `0x1ef`, `0x3ff`. Rating: software expectation. See Conflicts for how this sits against the list above.
+
 ### R8 Screen masks and ClipMode bit 11
 
 - **Established** ([de-2d-drawing.md](de-2d-drawing.md#clipping-order)): every ClipMode word shipped software writes for screen masks sets inside-select for each enabled mask and enables masks in order from `+0x2020`, so mixed polarity and gaps are never issued. Union for inside-select is **inferred**. Bits 11 and 10: see the clip-ID section. Whether an ordinary draw can carry an empty screen mask or an empty scissor was not traced (the library's clears skip an empty scissor box); that is **unknown**, and an empty scissor is a legal OpenGL state.
@@ -141,6 +145,14 @@ Each entry: the state, what the specification and the shipped software establish
 - **Established**: every texture level the library creates is subtiled (`Texture.mode` bit 24) unless the environment variable `GLCRMTEXUSEONCE` is set. The subtile address permutation is **established** in two independent routines in [memory.md](memory.md#where-a-texel-sits-inside-a-tile) (the byte offset inside a 64 KiB tile for bit 24; the inventory behind the request had not read this page). Bit 24 clear has no shipped writer (**unknown**).
 - **Established**: wrap codes the driver sends are 0, 1 and 2 only, never the specification's 3 ([CRIME_RE.h](CRIME_RE.h)). Function code 1 (decal) is written for a decal environment only when the texture passes the library's consistency test, which rejects decal on every base format but RGB and RGBA. The library also forces function 1 in place of replace while it draws antialiased points, lines and triangles, whatever the texel kind. An earlier version of this page said decal is sent for any texel type through the environment; that was wrong (second pass).
 - **Unknown**: bits of word `+0x2134` beyond the two-bit shift select; minification and magnification arithmetic, look-up and application ([spec] sections 7.3.7.6 to 7.3.7.8 "TBD" or one paragraph; [pixel-arithmetic.md](pixel-arithmetic.md#texel-filtering)).
+
+The manual's register tables for the texture block do not say how the unused high bits of the 32-bit and 64-bit registers read back, whether writes are masked, or what the reset values are, apart from the mode reserved bits 31:25 and format reserved bits 63:48 being named reserved with unspecified behaviour. The 36.12 and 18.12 stepper registers are described as two's complement fixed point only.
+Source: [spec] PDF 165 to 168, Tables 7-3, 7-13 and 7-14.
+Rating: Unknown: unused-bit readback, write masking and reset values of the texture registers; would be settled by a read of each register after writing all-ones and after reset on a CRIME 1.1 or 1.5 part.
+
+Texture memory visibility is not defined by the manual. The manual states that committed primitives run in order, atomically, and that later register writes do not alter an already committed primitive. It does not say whether the engine caches texels across commands, nor whether a CPU write to texture memory after one primitive is seen by the next, nor how a texture TLB entry change is ordered against primitives already in the pipeline.
+Source: [spec] PDF 185 to 186: printed 7-30).
+Rating: Unknown: texel cache behaviour and visibility of CPU texture writes; would be settled by a hardware run that rewrites texture memory between two primitives with the same state and compares the two outputs.
 
 ### R11 Texture sample failures
 
@@ -212,6 +224,8 @@ Each row: the value the model refuses, what shipped software can write, and the 
 | Texture kinds 0, 3, 9 to 15 | never | `crmComputeTexLevelSize` format table above | established |
 
 Not audited here, and still open: the per-primitive masks of DrawMode bits the model admits (a bit libGLcore or the X server sets that a mask leaves out would stop a stock session), the fog stepper values for points and textured triangles (R1), and the structural transfer limits (R15). Next route for the masks: enumerate the draw-word compositions in `__glCrmPickAllProcs` and each primitive wrapper against the model's per-primitive masks.
+
+What would settle stencil saturation: increment a stencil byte holding 255 and read it back; the OpenGL rule is to saturate, the hardware rule is not stated by the specification or by any shipped software. Rating: unknown (proposed measurement).
 
 ## Third pass: Blend.func reserved bits and the textured point (2026-12-10)
 

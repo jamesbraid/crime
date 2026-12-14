@@ -34,6 +34,8 @@ unknown, as in [AGENTS.md](../../AGENTS.md).
   of each X vertex word and Y into bits 15:0 (NetBSD `sys/arch/sgimips/dev/crmfb.c`
   lines 1493 and 1509). The specification does not state this packing.
 
+The specification's Table 7-9 (PDF pages 175-176) gives each window-offset register as 32 bits, X in bits 31:16 and Y in bits 15:0; the description cell of the Y row repeats the X text, so the field name and bit positions are what identify the split. Neither coordinate's signedness is stated. Registers `+0x2050` and `+0x2058` are eight bytes apart, so an eight-byte store at `+0x2050` covers `+0x2050` to `+0x2057` and is not a pair of the two registers; no renderer register is assigned at `+0x2054` or `+0x205c`, and the specification does not describe their read or write behaviour. Rating: established for the layout (PDF 175-176) and for the gap in the map; inferred for the X/Y split, which rests on field names; unknown for padding behaviour. Verify against the RE page before pasting: it may already state the layout, in which case keep only the padding and Y-row remarks.
+
 ## Primitives
 
 - Established ([spec] PDF 175): the primitive opcode is 0 for a point, 1 for a
@@ -51,6 +53,10 @@ unknown, as in [AGENTS.md](../../AGENTS.md).
   (headings on PDF 195, and a line-traversal figure on PDF 196) have no body text. The text gives no rule for
   sample positions, endpoints or width. The unit of the line width field is
   also unknown; see [devices/re/registers.toml](registers.toml) under `primitive`.
+
+The manual gives Primitive bit 18 meaning only for lines (it skips the last endpoint of an X-mode line). It assigns the bit no effect for a rectangle. Whether the engine ignores the bit on a rectangle, or reads it for some other purpose, is not stated.
+Source: [spec] PDF 175, Table 7-8.
+Rating: established that the manual is silent for rectangles; Unknown: what bit 18 does on a rectangle; would be settled by a hardware run of one rectangle with the bit set and clear and a comparison of the written pixels (shipped rectangle writers all write it clear, `0x03000000 | edge << 16`).
 
 ## Triangles and edge functions
 
@@ -104,6 +110,23 @@ unknown, as in [AGENTS.md](../../AGENTS.md).
   8-bit row at bits 31:24 and a 16-bit row at bits 31:16 of the pattern
   (`crmfb.c` lines 1491 and 1507), so the row sits at the high end of the word.
   Which bit is drawn first is inferred, not stated by the specification: the PROM's bitmap routine (start index 16, a 16-bit row in bits 15:0) and NetBSD (start index 0, the row at the top of the word) both work only if the start index counts down from bit 31, so the first pixel drawn uses bit `31 - start index` (see "Pushing host pixels to the screen" below).
+
+- Software expectation (same module, tiled and repeated one-bit pattern fills): software fills a span or rectangle row with a repeating one-bit pattern by setting DrawMode bit 19 (line stipple), staging both end vertices, writing Stipple.mode with the starting index K set to the horizontal pattern phase (the pattern x offset modulo the pattern width, 0 to 31) and the maximum index M set to the pattern width minus 1, choosing foreground and background through DrawMode bit 17 (opaque), and writing the 32-bit pattern word through its start alias (`+0x28c4`), which commits the line. The pattern row for each scan line is chosen by software and written per line ("streamed" rows).
+
+- Inferred: after index M the sequence wraps to index 0, not back to the starting index K. Reasoning: the software in item 2 starts at K equal to the phase and sets M to the width minus 1; a span longer than the remaining pattern suffix (M - K + 1 samples) draws the pattern correctly only if the sequence continues with indices 0 to M, because wrapping back to K would repeat only the suffix and lose the prefix of the pattern. No capture or published description of the counter exists. This resolves the "Unknown: what the sequence does after the maximum index" as inferred, not established.
+- Approximation (not a measurement): one pattern bit is consumed per sample along the line's major axis (per rectangle pixel in traversal order for polygon stipple, continuing across row ends), each bit used `max_repeat + 1` times (the repeat count steps from the starting repeat to the maximum, then the index advances), the sample bit is `pattern[31 - index]`, and the counters restart from the programmed K and repeat at every command with no write-back. Limitation: the specification gives no counter, repeat or carry-over rule; whether the position carries between commands is unknown (see "Unknown: whether the sequence position carries over"). Adjacent dashed segments that rely on carry-over are not covered.
+
+Unknown: whether the stipple sequence position (index and repeat counters) is written back to the Stipple.mode register at the end of a primitive, and whether it carries from one primitive to the next. What software does: the shipped o32 line routines (`__glCrmDepthLine` `0xd936dc0`, `__glCrmFlatColorLine` `0xd94aaf0`, `__glCrmSmoothRGBLine` `0xd9368a4`) send Stipple.pattern and Stipple.mode once when a context flag byte (+0x7498) is clear and then set that flag, and an x-major stippled line whose major-axis difference is 127 or more takes a different routine; the flat colour line is drawn in pieces of at most 127 pixels. No routine in 6.5.30 reads the mode register back. Rating: software expectation for the sends and the 127-pixel limit (already in `software/opengl/libglcore-o32.md`); unknown for chip behaviour; would be settled by a hardware run issuing two stippled lines with no mode rewrite in between and comparing the second line's phase.
+
+Unknown: the endpoint relationship in NetBSD's streamed glyph path. The public NetBSD driver (`sys/arch/sgimips/dev/crmfb.c` at revision `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`, lines 1442-1516, as cited) draws each glyph row as a one-pixel-tall rectangle with polygon stipple (DrawMode bit 18) and writes the end X as `x + width`. Other writers of the X rectangle use inclusive ends (see "Rectangle ends are inclusive in both engines" under the command sequences), which would draw `width + 1` pixels. Whether the engine stops the stipple run at the pattern, and whether NetBSD's glyphs are one pixel wider than their font, is unknown. Rating: unknown; would be settled by a read-back of the pixels NetBSD's `crmfb_putchar` draws on an O2, or by the PROM and X-module end arithmetic for the same primitive.
+
+Public software places no pattern-phase writeback: NetBSD's glyph path rewrites Stipple.pattern for every row and Stipple.mode is written once with `0x001f0000` (start index 0, maximum index 31, repeat 0), so a stipple run is always started from the programmed index. Rating: software expectation (NetBSD, cited above). Unknown: chip behaviour for a run longer than 32 pattern bits, for a non-zero repeat count and for a start index above zero with a smaller maximum. The specification's table 7-12 field ranges (start index 28:24, maximum index 20:16, repeat 15:8, maximum repeat 7:0, each 0 to 31 or 0 to 255) match `devices/re/registers.toml`.
+
+Unknown: whether the chip ignores a Primitive word's bits 23:18 and 15:0 on a rectangle (opcode 3). The shipped stipple uploader leaves them as stack contents; the specification marks 23:19 reserved and gives bit 18 as the X-line skip-last control and bits 15:0 as the line width. Rating: unknown; software depends on the chip ignoring them (inferred), would be settled by a hardware run that writes nonzero line-only bits with a rectangle.
+
+The shipped one-row stipple writer (the o32 `libGLcore.so` `__glCrmDumpStippledFlatSpan`, and NetBSD's per-row glyph write) programs Stipple.mode as `0x001f0000` (start index 0, maximum index 31, repeat 0) and issues a new 32-bit pattern word before every rectangle of at most 32 pixels. A piece of exactly 32 pixels uses each of the 32 pattern bits once, so it behaves the same whether the chip restarts from the start index at every primitive or wraps from index 31 to 0 and continues from where the previous primitive stopped. The software therefore does not discriminate between the two readings, and it never reads the sequence position back.
+Source: o32 `libGLcore.so` `__glCrmDumpStippledFlatSpan` at `0xd96e850` (already described in `software/opengl/libglcore-o32.md`); NetBSD `sys/arch/sgimips/dev/crmfb.c` line 1481 and already in `de-2d-drawing.md`).
+Rating: software expectation for the programmed values; Unknown for the chip (carry-over and wrap-around rule); would be settled by a hardware run issuing two stippled rectangles of 5 and 5 pixels with the same pattern and mode and comparing the second run's bits.
 
 ## Logic operation and plane masks
 
@@ -164,6 +187,8 @@ unknown, as in [AGENTS.md](../../AGENTS.md).
   outside-select (mode bit 0) masks combine, with each other and with inside
   ones; no shipped software sets one.
 
+- Software expectation (public NetBSD `crmfbreg.h` lines 339 to 352): the public driver's header names ClipMode bit 11 `DE_CLIPMODE_ENABLE`, bits 9 down to 5 `DE_CLIPMODE_MASK0_EN` to `MASK4_EN` and bits 4 down to 0 `DE_CLIPMODE_MASK0_IN` to `MASK4_IN`, and names the registers at `+0x2020` to `+0x2040` `SCRMASK0` to `SCRMASK4`. That pairs the register at `+0x2020` with enable bit 9 and inside-select bit 4, which is the specification's numbering and the reverse of the pairing both IRIX writers use (register `+0x2020` with enable bit 5 and inside-select bit 0). The driver's only write of the word is zero (`crmfb.c` line 1109); it never enables a mask, so it does not test either pairing. This is a naming difference in the driver's header, not evidence for the engine.
+
 ## Command sequences for a 2D driver (2026-11-27)
 
 The sequences a driver writes for a solid fill, a screen-to-screen copy, a thin line and a host-to-screen push, with the writes in order, what commits them, and what it waits for. Sources, in rank order: the IRIX 6.5.7 stand-alone graphics library (`stand/arcs/lib/libsk/graphics/CRIME/crm_tp.c` and `crm_init.c`, the PROM's console), its diagnostics (`stand/arcs/ide/IP32/graphics/crmRECommands.c`), the 6.5.7 kernel's transfer-engine routines (`irix/kern/ml/MOOSEHEAD/mte_copy.c`, `mte_zero.c`), the X module and kernel readings in [xmodule.md](../../software/xsgi/xmodule.md), [mte.md](../mte/mte.md) and [pixel-transfer.md](../../software/opengl/pixel-transfer.md), and NetBSD `sys/arch/sgimips/dev/crmfb.c` (revision `07004b2a9dac`). Register names are those of [registers.md](registers.md). Labels as above. Established means the sequence is what shipped IRIX code writes, so it is a software expectation of the hardware and not a measurement of it.
@@ -182,6 +207,14 @@ The sequences a driver writes for a solid fill, a screen-to-screen copy, a thin 
 - Established as the shipped finish: after the last primitive of a batch, store `0` to `PixPipeFlush` (`+0x21f8`) and, after a transfer-engine batch, to `MTE.flush` (`+0x3078`), then poll status bit 28 for idle (and `level` 0 where the kernel does, `crmIdleWait`). libGLcore, the X module, the diagnostics and the kernel's copy and clear routines end this way; the PROM's console flushes after every primitive and waits only for room before the next. What the flush adds to the ordering the interface buffer already provides is unknown (the specification calls it "pipeline flush command"); what the idle poll gives is established: all queued primitives have been written to memory, so a CPU read after it (with the cache invalidation [memory.md](memory.md#who-keeps-the-cpu-caches-coherent-with-rendering-and-display-writes) describes) or a GBE scan sees the result. The PROM's own idle macro tests bit 27 or bit 25, not bit 28, and so returns on either; do not copy it.
 - Established as NetBSD's practice only: it waits for full idle before it writes `BufMode` after the buffer mode changed (`crmfb_src_mode`, `crmfb_make_room`: "writes to `DE_MODE_*` only take effect when the engine is idle"). The specification's global-register rule above makes that wait unnecessary; the IRIX writers never idle for it. Inferred: the NetBSD wait is a conservative choice.
 
+The manual's register table lists AlphaTest (`+0x2198`, 32-bit, read/write) as a global register, so a write to it is applied only after the pixels already in the pipeline have been written, and the interface buffer keeps it ordered with primitives. Blend.color and Blend.func are classified the same way.
+Source: [spec] PDF 169 (register table), PDF 164 to 170 and 186 (global versus non-global rule already stated in `de-2d-drawing.md` line 173).
+Rating: established (PDF 169 marks AlphaTest, Blend.constColor and Blend.func as 32-bit read/write global registers).
+
+Blend.constColor (`+0x21a0`) and Blend.func (`+0x21a8`) are 32-bit read/write global registers in the manual's table, like AlphaTest: a write takes effect only after the pixels already in the pipeline have been written.
+Source: [spec] PDF 169.
+Rating: established (as cited).
+
 ### Solid fill
 
 | Step | Pixel pipeline (rectangle) | Transfer engine (rectangle) |
@@ -193,6 +226,8 @@ The sequences a driver writes for a solid fill, a screen-to-screen copy, a thin 
 | Grade | software expectation | software expectation; the 256-byte column alignment the X module keeps is its choice, NetBSD fills any rectangle ([mte.md](../mte/mte.md)) |
 
 Rectangle ends are inclusive in both engines. The PROM picks the edge order from the vertices (left to right, bottom to top when its first vertex has the larger `y` after its flip, else top to bottom). A fill writes every pixel once, so the order should not change the result and `0x03020000` is enough (inferred). Clip with the five screen masks and the clip-ID plane exactly as the X module does ([Clipping order](#clipping-order) above, [clip-id.md](clip-id.md)); a driver without clip regions writes `ClipMode = 0` and `ScrMask` is not read.
+
+- Established (CRIME 1.5 specification, revision 0.3, PDF 200, section 7.3.7.1): for colour-index flat shading the foreground colour register takes the colour index least-significant-bit aligned, so a CI8 index occupies bits 7:0 and a CI12 index bits 11:0 of the word. The pixel-depth field of the destination BufMode (not the storage-word depth) picks which: 8-bit pixel depth takes a CI8 value, 16-bit or 32-bit pixel depth takes a CI12 value. An 8-bit index stored in a 32-bit word therefore uses the CI8 form, and the index is the foreground's low eight bits.
 
 ### Screen-to-screen copy
 
@@ -229,6 +264,8 @@ The engine has no host-addressable pixel port; a host push is either a transfer 
 3. **The CPU stores straight into the tiles.** Software expectation (Linux `gbefb` draws into the mapped tiles with the generic frame-buffer routines; the PROM's `clearTile` zeroes a test tile): the tiles are ordinary memory, so any pixel can be written by the processor. The cache must be written back before the display sees it ([memory.md](memory.md#who-keeps-the-cpu-caches-coherent-with-rendering-and-display-writes)), and the processor must not read tile memory that the engine wrote without the invalidation and the idle poll. A little-endian processor stores doublewords as in [gbe.md](../gbe/gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27).
 
 Unknown: the specification reserves primitive opcodes 4 to 255 ([spec] PDF 175), and the IRIX 6.5.7 stand-alone header names opcode 4 `flush` without any software in that tree or the 6.5.30 binaries issuing it; whether the chip accepts it is unknown (no shipped software or published source depends on it). Routes tried: the stand-alone library, the kernel source, `crm.so` and `crime.a` stores to `+0x2060`, the specification, NetBSD.
+
+- Software expectation (held IRIX 6.5.30 X graphics module `crm.so`, 1,861,396 bytes, SHA-256 `4d5bf5d105b6afbb94300385daebf2b72b84f4454190fc081652131c92615b7a`): the span routines draw a span as a horizontal line (Primitive bit 18 set so the final end-point pixel is skipped, line width field `0x20`) whose programmed right end vertex x is one past the last pixel to draw. For a span reaching the right edge of the 2048-pixel framebuffer the programmed right x is 2048 while the last pixel drawn is x = 2047, so a vertex x of 2048 occurs in shipped use; the 16-bit unsigned X-mode range ([spec] PDF 197) allows it. Points and polylines in the same module keep the drawable's destination BufMode and program the destination window offset (`+0x2058`) with the drawable origin, then clip with the screen masks. Rating: software expectation.
 
 ## What is not here
 
