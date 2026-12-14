@@ -391,6 +391,7 @@ access = "w"
 width = 32
 grade = "inferred"
 space = "vice"
+doc = "Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The register map gives the MSP selector as CFC1 $23 and the register's own section as CTC1 $31, so which form addresses it is unknown, and the register is graded inferred for that reason."
 
 [registers.dma_ctl_ch2]
 name_source = "public"

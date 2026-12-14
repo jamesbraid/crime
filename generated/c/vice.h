@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4314b2af5e70f279973701107952c79464dfbfb553d77131ff97cd70c9b6a9e4 */
+/* input sha256 3e7ac2f99d78bdef2f30175515f641e69974331613e16658e0adcea3f7ea9b6e */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -267,6 +267,13 @@
  * specification */
 #define VICE_DMA_COUNT_CH1_OFFSET                    0x1a8u /* established */
 
+/*
+ * Write-only; any write sets the MSP software interrupt cause bit even when it
+ * is masked (established, [vice] PDF 47). The register map gives the MSP
+ * selector as CFC1 $23 and the register's own section as CTC1 $31, so which
+ * form addresses it is unknown, and the register is graded inferred for that
+ * reason.
+ */
 /* msp_sw_int: w32, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_MSP_SW_INT_OFFSET                       0x1b8u /* inferred */
