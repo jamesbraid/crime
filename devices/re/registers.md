@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 27c31d0bed228add9e9f8832232ab5cdb895e8dcec47f51aacfe166c473c3861 -->
+<!-- input sha256 78a7821ad99c9461638de7a30e19eb630b7c9f6454a97ded31564a25578f0407 -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -45,7 +45,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `vertex_x` | 0x2070 | w | 32 | 3 | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `vertex_gl` | 0x2080 | w | 32 | 6 | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `xfer_src_addr` | 0x20a0 | w | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
-| `xfer_src_stride` | 0x20a4 | w | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
+| `xfer_src_stride` | 0x20a4 | w | 32 |  | re | unknown | software expectation | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `xfer_src_xstep` | 0x20a8 | w | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `xfer_src_ystep` | 0x20ac | w | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `xfer_dst_addr` | 0x20b0 | w | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
@@ -196,8 +196,8 @@ and the read/write column are the specification's register table. The
 specification lists the vertex and stepper registers as 32 or 64 bits and
 shipped software writes adjacent 32-bit registers with one 64-bit store
 (the GL vertex pair, for one). The transfer source stride is absent from
-the specification's table; the public NetBSD driver and shipped software
-both write it, so it is established from them. Registers marked w are
+the specification's table; the public NetBSD driver writes it and no shipped
+IRIX routine was found that does, so it is a software expectation. Registers marked w are
 written only; the others read back. Global registers apply once the pipe
 has drained, non-global ones per primitive ([spec] PDF 164).
 Writing any pixel pipeline register with the start-alias bit set commits
@@ -239,8 +239,13 @@ below give the bit ranges only.
 Point and rectangle primitives are always flat shaded, whatever the shade bit (16) says. Their colour is the foreground colour register alone (established, [spec] PDF 200, section 7.3.7.1). Triangles and lines are smooth shaded only when bit 16 is set.
 
 The specification's table gives bit 8 as logic-op enable and bit 9 as dither
-(established, [spec] PDF 174, Table 7-7). The fields below follow the drivers,
-which use the reverse. That conflict is not settled; see devices/re/pixel-arithmetic.md.
+(established as what the table says, [spec] PDF 174, Table 7-7). The fields
+below follow the IRIX headers, the shipped X module and library, and NetBSD,
+which all put dither at bit 8 and logic op at bit 9. The two fields are inferred
+for the chip: the X module sets bit 9 on every draw and never bit 8, and still
+performs XOR through the LogicOp register, so bit 9 must be the logic-op enable
+and the specification's table is a draft error. Evidence and routes are in
+devices/re/refused-states.md#which-bit.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -258,8 +263,8 @@ which use the reverse. That conflict is not settled; see devices/re/pixel-arithm
 | 12 | `aa_line` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 11 | `alpha_test` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 10 | `alpha_blend` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
-| 9 | `logic_op` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
-| 8 | `dither` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
+| 9 | `logic_op` | inferred |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
+| 8 | `dither` | inferred |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 7 | `bit_mask` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 6:3 | `byte_mask` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 2 | `depth_test` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
@@ -390,6 +395,8 @@ equation that combines this packed start with SrcWinOffset is unknown. See
 software/opengl/pixel-transfer.md. The shipped IRIX kernel names this word the pixel-transfer screen position, x in bits 26:16 and y in bits 10:0.
 
 ### Register `xfer_src_stride`
+
+The specification's register table (Table 7-3, [spec] PDF 166) has no row at this offset. The public NetBSD framebuffer driver names it the transfer source stride and writes 1 to it for a linear 8-bit colour-index upload (software expectation, public NetBSD `crmfb` driver, `crmfb_putchar_aa`; see software/opengl/pixel-transfer.md). No shipped IRIX routine was found that writes it. Its meaning in the engine is inferred from that one driver.
 
 ### Register `xfer_src_xstep`
 

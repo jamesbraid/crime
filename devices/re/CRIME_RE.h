@@ -202,7 +202,7 @@
  * the pixel size as log2 bytes. DrawMode byte-mask bit 3+i enables byte i of
  * a 32-bit pixel (stencil is byte 3, depth bytes 2:0). */
 #define PP_XFER_SRC_ADDR    0x20a0
-#define PP_XFER_SRC_STRIDE  0x20a4  /* [E, netbsd]; absent from spec table */
+#define PP_XFER_SRC_STRIDE  0x20a4  /* [software expectation, netbsd]; absent from spec table */
 #define PP_XFER_SRC_XSTEP   0x20a8
 #define PP_XFER_SRC_YSTEP   0x20ac
 #define PP_XFER_DST_ADDR    0x20b0

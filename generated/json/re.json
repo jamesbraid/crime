@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "27c31d0bed228add9e9f8832232ab5cdb895e8dcec47f51aacfe166c473c3861",
+ "input_sha256": "78a7821ad99c9461638de7a30e19eb630b7c9f6454a97ded31564a25578f0407",
  "schema": "defs-flat/1",
  "source": "devices/re/registers.toml",
  "profile": "public",
@@ -420,7 +420,7 @@
    "name": "drawmode.logic_op",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
+   "grade": "inferred",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -429,7 +429,7 @@
    "name": "drawmode.dither",
    "hi": 8,
    "lo": 8,
-   "grade": "established",
+   "grade": "inferred",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -808,7 +808,7 @@
    "stride": 4,
    "space": "re",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {

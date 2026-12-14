@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 27c31d0bed228add9e9f8832232ab5cdb895e8dcec47f51aacfe166c473c3861 */
+/* input sha256 78a7821ad99c9461638de7a30e19eb630b7c9f6454a97ded31564a25578f0407 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -190,8 +190,9 @@
  * specification lists the vertex and stepper registers as 32 or 64 bits and
  * shipped software writes adjacent 32-bit registers with one 64-bit store
  * (the GL vertex pair, for one). The transfer source stride is absent from
- * the specification's table; the public NetBSD driver and shipped software
- * both write it, so it is established from them. Registers marked w are
+ * the specification's table; the public NetBSD driver writes it and no shipped
+ * IRIX routine was found that does, so it is a software expectation. Registers
+ * marked w are
  * written only; the others read back. Global registers apply once the pipe
  * has drained, non-global ones per primitive ([spec] PDF 164).
  * Writing any pixel pipeline register with the start-alias bit set commits
@@ -255,10 +256,16 @@
  * when bit 16 is set.
  *
  * The specification's table gives bit 8 as logic-op enable and bit 9 as dither
- * (established, [spec] PDF 174, Table 7-7). The fields below follow the
- * drivers,
- * which use the reverse. That conflict is not settled; see
- * devices/re/pixel-arithmetic.md.
+ * (established as what the table says, [spec] PDF 174, Table 7-7). The fields
+ * below follow the IRIX headers, the shipped X module and library, and NetBSD,
+ * which all put dither at bit 8 and logic op at bit 9. The two fields are
+ * inferred
+ * for the chip: the X module sets bit 9 on every draw and never bit 8, and
+ * still
+ * performs XOR through the LogicOp register, so bit 9 must be the logic-op
+ * enable
+ * and the specification's table is a draft error. Evidence and routes are in
+ * devices/re/refused-states.md#which-bit.
  */
 /* drawmode: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -306,10 +313,10 @@
 #define RE_DRAWMODE_ALPHA_BLEND_SHIFT                10 /* established */
 #define RE_DRAWMODE_ALPHA_BLEND_MASK                 0x1u
 #define RE_DRAWMODE_ALPHA_BLEND_INPLACE (RE_DRAWMODE_ALPHA_BLEND_MASK << RE_DRAWMODE_ALPHA_BLEND_SHIFT)
-#define RE_DRAWMODE_LOGIC_OP_SHIFT                   9 /* established */
+#define RE_DRAWMODE_LOGIC_OP_SHIFT                   9 /* inferred */
 #define RE_DRAWMODE_LOGIC_OP_MASK                    0x1u
 #define RE_DRAWMODE_LOGIC_OP_INPLACE (RE_DRAWMODE_LOGIC_OP_MASK << RE_DRAWMODE_LOGIC_OP_SHIFT)
-#define RE_DRAWMODE_DITHER_SHIFT                     8 /* established */
+#define RE_DRAWMODE_DITHER_SHIFT                     8 /* inferred */
 #define RE_DRAWMODE_DITHER_MASK                      0x1u
 #define RE_DRAWMODE_DITHER_INPLACE (RE_DRAWMODE_DITHER_MASK << RE_DRAWMODE_DITHER_SHIFT)
 #define RE_DRAWMODE_BIT_MASK_SHIFT                   7 /* established */
@@ -544,10 +551,19 @@
  * readings */
 #define RE_XFER_SRC_ADDR_OFFSET                      0x20a0u /* established */
 
+/*
+ * The specification's register table (Table 7-3, [spec] PDF 166) has no row at
+ * this offset. The public NetBSD framebuffer driver names it the transfer
+ * source stride and writes 1 to it for a linear 8-bit colour-index upload
+ * (software expectation, public NetBSD `crmfb` driver, `crmfb_putchar_aa`; see
+ * software/opengl/pixel-transfer.md). No shipped IRIX routine was found that
+ * writes it. Its meaning in the engine is inferred from that one driver.
+ */
 /* xfer_src_stride: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
  * readings */
-#define RE_XFER_SRC_STRIDE_OFFSET                    0x20a4u /* established */
+/* software expectation */
+#define RE_XFER_SRC_STRIDE_OFFSET                    0x20a4u
 
 /* xfer_src_xstep: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
