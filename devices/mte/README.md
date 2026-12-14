@@ -37,8 +37,8 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [the address word](mte.md#address-word) |
-| reset values | Unknown: the CRIME 1.5 specification's MTE register table (Table 7-15) has no reset column, and no shipped software or published source depends on a reset value, since every writer loads what it uses; would be settled by reading each register after a power-on reset on hardware, routes tried are in [the kernel reset page](../../software/kernel/reset.md#settled-in-pass-7) |
-| bring-up sequence | [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [copy sequence in the X server](mte.md#copy-sequence-in-the-x-server) |
+| reset values | Unknown: the CRIME 1.5 specification's MTE register table (Table 7-15, printed pages 7-27 and 7-28) has no reset column, and no shipped software or published source depends on a reset value, since every writer loads what it uses; would be settled by reading each register after a power-on reset on hardware, routes tried are in [the kernel reset page](../../software/kernel/reset.md#settled-in-pass-7) |
+| bring-up sequence | Software expectation (IRIX kernel code and the X server's use, not a hardware source): [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [copy sequence in the X server](mte.md#copy-sequence-in-the-x-server) |
 | interrupts | [Answers for the MTE rows](../../software/kernel/reset.md#answers-for-the-mte-rows): no MTE-specific interrupt is used; the idle and FIFO inputs are in [the CRIME page](../crime/README.md#where-to-find) |
 | DMA and descriptor formats | [Address word](mte.md#address-word) and [kernel bulk zero and copy](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte); the engine has no descriptor chain |
 | byte order | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
