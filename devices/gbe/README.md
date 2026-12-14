@@ -2,6 +2,8 @@
 
 GBE display back end register words, tables and offsets.
 
+Also called: the O2 display chip, "Graphics Back End", `crm` and CRM in the IRIX kernel and X module (`crm.so`), `gbefb` (Linux) and `crmfb` (NetBSD); the second revision is named Arsenic in IRIX source. Board: IP32 (O2) at physical `0x16000000`.
+
 Source: published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
@@ -40,3 +42,32 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 - [Functions by role](../../software/kernel/functions.md)
 - [Graphics ioctl interface (IRIX 6.5.30, O2)](../../software/kernel/ioctls.md)
 - [X module functions by role](../../software/xsgi/xmodule.md)
+
+## Board strap and errors
+
+**Board wiring (strap pins).** The kernel and the diagnostics read `CTRLSTAT` bits 12, 14, 16 and 18, the data bits of auxiliary pins `IO_3` to `IO_6`, as a 4-bit board number (bit 12 as bit 0), after making those pins inputs; `gfxinfo` prints it as the board revision. Observed: 56 of 56 `gfxinfo` captures from real O2s, across R5000, R10000 and R12000 and many IRIX releases, show board number 2 and GBE revision B, so `IO_4` reads 1 and `IO_3`, `IO_5` and `IO_6` read 0 (the captures are held in the project's evidence store; that the pins are fixed board wiring is inferred from the absence of any exception). What `IO_0` to `IO_2` and `IO_7` to `IO_9` are wired to, and whether the O2+ module differs, are unknown (routes in [the strap section](gbe.md#board-strap-and-the-dual-channel-option)). The kernel's only use of the number is the gamma-table workaround, which loads an alternate table when the number is 0 ([gamma section](gbe.md#what-the-kernel-loads-into-the-gamma-map-and-the-x-servers-default-gamma)). The flat-panel and dual-channel option wiring is in [flat-panel-1600sw.md](flat-panel-1600sw.md#the-bus-i2cfp-gbe-offset-0x10).
+
+**Error behaviour.** The registers define no error or underrun status for display DMA; the only status bits are the dot-clock out-of-range and out-of-lock bits (reset contents unspecified, no IRIX code tests them, [clock status](gbe.md#clock-status)), the colour-map FIFO count ([chip revision](gbe.md#chip-revision-and-the-colour-map-fifo)) and, on revision 2, the self-test status (`bist`, whose layout is unknown). The bus response for a display DMA fetch outside the populated window is unknown ([tile lists and DMA](gbe.md#tile-lists-and-dma-gbe-spec-pp-4-7-14-17)); would be settled by a revision 1.1 specification page on read errors or a hardware test. The dual-channel option probe reads the port with no answer as zero, which means the option is absent ([board strap section](gbe.md#board-strap-and-the-dual-channel-option)); the panel probe is in [flat-panel-1600sw.md](flat-panel-1600sw.md#the-probe-crime_i2cfpprobe). Writing the display FIFO reset bits (`FRM_0` bit 15, `OVR_0` bit 13) while DMA is active has an unknown effect; Linux and NetBSD stop DMA and the clock first, then pulse the frame bit high and low, and continue after a timeout ([FIFO reset bits](gbe.md#frame-and-overlay-fifo-reset-bits-frm_0-15-ovr_0-13)). Source for the driver sequence: Linux `gbefb.c` and NetBSD `crmfb.c` (software expectation).
+
+**Errata and workarounds.** The only known workaround is the gamma one: IRIX loads a bit-reversed gamma table and reverses every channel byte when its `gbe_gammawar` flag is set, which starts set and clears when a board strap bit is set; the reading that the gamma RAM's data bits reach the DAC reversed on the configuration needing it is inferred ([gamma section](gbe.md#what-the-kernel-loads-into-the-gamma-map-and-the-x-servers-default-gamma)). No erratum sheet for the part is held; whether other drivers work around a silicon bug is unknown, would be settled by SGI's GBE revision notes, none held. Linux's separate 20 MHz reference below revision 2 and 27 MHz from it is a revision difference, not an erratum ([revision differences](gbe.md#revision-2-additions-and-differences)).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [specification registers by IRIX use](gbe.md#specification-registers-by-irix-use) |
+| reset values | [Reset state (revision 1.1)](gbe.md#reset-state-rev-11-gbe-spec-pp-36-47); revision 2 is [unknown](gbe.md#reset-values-on-revision-2) |
+| bring-up sequence | [Register values and start-up order](gbe.md#register-values) |
+| interrupts | [Interrupts](gbe.md#interrupts-gbe-spec-pp-20-7) and [line-compare interrupts](gbe.md#line-compare-interrupts-what-software-arms-and-when) |
+| DMA and descriptor formats | [Tile lists and DMA](gbe.md#tile-lists-and-dma-gbe-spec-pp-4-7-14-17) |
+| byte order | [Tile and pixel layout by depth, and what a little-endian processor stores](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27) |
+| error behaviour | [Board strap and errors](#board-strap-and-errors) |
+| timing and ordering | [Shadow-register copy edge](gbe.md#shadow-register-copy-edge-rev-11-irix-6530-crime_retraceo-and-crime_inito) and [video timing period](gbe.md#video-timing-period) |
+| revision differences | [Revision 2 additions and differences](gbe.md#revision-2-additions-and-differences) |
+| software expectations | [What OpenBSD programs](gbe.md#what-openbsd-programs-against-the-entries-above), [IRIX use](gbe.md#specification-registers-by-irix-use) and [kernel globals](gbe.md#kernel-globals-behind-the-timing-code-crime_inito-symbols-and-relocations) |
+| pixel formats and arithmetic | [Tile and pixel layout](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27) and [window ID type and colour-map codes](gbe.md#window-id-type-and-colour-map-codes) |
+| algorithms | [Dot-clock coefficients](gbe.md#dot-clock-coefficients-of-the-shipped-formats) and [window-ID matching key](gbe.md#the-window-id-matching-key) |
+| errata and driver workarounds | [Board strap and errors](#board-strap-and-errors) |
+| board wiring | [Board strap and errors](#board-strap-and-errors) and [the flat-panel adapter](flat-panel-1600sw.md) |
+
+Checklist: complete
