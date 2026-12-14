@@ -662,8 +662,10 @@ invert, hsync forced low, composite sync forced high (4) or low (5), and left/ri
 signal forced high (6). An output sits at its invert level when idle and when forced low,
 and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
 shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
-board's panel set-up byte 132. The IRIX source names the value 2 "power save on", so bit 1
-is the specification's vsync-forced-low DPMS control (established). The value is undefined
+board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
+never uses that constant (its only caller writes the off value 0), so that bit 1 is the
+vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
+vsync forced low, is the specification's (established). The value is undefined
 when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync output polarity"."""
 
 [registers.vt_flags.fields]
@@ -811,7 +813,7 @@ MODE_ENTRY_STRIDE = { value = 0x4, grade = "established", doc = "entries are con
 TILE_LIST_BYTES_UNIT = { value = 0x20, grade = "established", doc = "a changed tile pointer is seen by adding this" }
 VC_TILE_REGS = { value = 0x5, grade = "established", doc = "VC_4 to VC_8 hold the ten tiles of one captured field, two per register" }
 VT_XY_FREEZE = { value = 0x80000000, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Value the shipped IRIX kernel writes to the vertical timing position word to freeze it; the word's bit 31 is read first as the freeze state." }
-DOTCLK_SETTLE_MS = { value = 0xb, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Milliseconds the shipped IRIX kernel waits after it writes the dot-clock word with the run bit set." }
+DOTCLK_SETTLE_MS = { value = 0xb, grade = "established", from = "shipped IRIX public source: the stand-alone graphics library waits 11 ms after the dot-clock write; the shipped kernel binary waits the same", doc = "Milliseconds the shipped IRIX kernel waits after it writes the dot-clock word with the run bit set." }
 REF_CLOCK_KHZ = { value = 0x4e20, grade = "inferred", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "PLL reference clock behind the dot-clock table. The kernel states none; the source reading takes 20 MHz from a public Linux driver, not re-checked." }
 CMFIFO_BATCH = { value = 0x21, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Colour-map writes the shipped IRIX X module issues between FIFO checks." }
 TILE_NUMBER_MASK = { value = 0x1fff, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Mask the shipped IRIX kernel applies to a physical tile address before it is written into a tile list." }

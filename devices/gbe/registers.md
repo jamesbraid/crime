@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989 -->
+<!-- input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3 -->
 
 # O2 GBE display back end register words
 
@@ -237,8 +237,10 @@ invert, hsync forced low, composite sync forced high (4) or low (5), and left/ri
 signal forced high (6). An output sits at its invert level when idle and when forced low,
 and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
 shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
-board's panel set-up byte 132. The IRIX source names the value 2 "power save on", so bit 1
-is the specification's vsync-forced-low DPMS control (established). The value is undefined
+board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
+never uses that constant (its only caller writes the off value 0), so that bit 1 is the
+vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
+vsync forced low, is the specification's (established). The value is undefined
 when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync output polarity".
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -621,7 +623,7 @@ The shipped IRIX X module packs a line-table entry as index << 11 | xend, one pe
 | `DID_LAST_XEND` | 0x7ff | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Right-hand column of the last band's line entry, which covers every line below the screen. |
 | `DID_LINE_TABLE_OFFSET` | 0x2000 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Byte offset of the first line table in a display-ID table. |
 | `DID_TABLE_BYTES` | 0x10000 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Size of one display-ID table as the shipped IRIX X module fills it. The frame table starts at byte 0 and the line tables start at DID_LINE_TABLE_OFFSET. |
-| `DOTCLK_SETTLE_MS` | 0xb | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Milliseconds the shipped IRIX kernel waits after it writes the dot-clock word with the run bit set. |
+| `DOTCLK_SETTLE_MS` | 0xb | established | shipped IRIX public source: the stand-alone graphics library waits 11 ms after the dot-clock write; the shipped kernel binary waits the same | Milliseconds the shipped IRIX kernel waits after it writes the dot-clock word with the run bit set. |
 | `GBE_LINE_IRQ_BASE` | 0x10 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | CRIME interrupt bit of GBE line 0; GBE line n raises bit 16 + n. Lines 2 and 3 are the CRIME inputs 18 and 19. |
 | `GMAP_ENTRIES` | 0x100 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 | `MODE_ENTRIES` | 0x20 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |

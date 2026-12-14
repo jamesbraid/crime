@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989 -->
+<!-- input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3 -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -175,8 +175,10 @@ invert, hsync forced low, composite sync forced high (4) or low (5), and left/ri
 signal forced high (6). An output sits at its invert level when idle and when forced low,
 and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
 shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
-board's panel set-up byte 132. The IRIX source names the value 2 "power save on", so bit 1
-is the specification's vsync-forced-low DPMS control (established). The value is undefined
+board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
+never uses that constant (its only caller writes the off value 0), so that bit 1 is the
+vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
+vsync forced low, is the specification's (established). The value is undefined
 when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync output polarity".</doc>
     <field name="stereo_forced_high" start="6" size="1" type="uint" grade="established"/>
     <field name="sync_low" start="5" size="1" type="uint" grade="established"/>
@@ -425,7 +427,7 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
   <constant name="DID_LAST_XEND" value="0x7ff" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
   <constant name="DID_LINE_TABLE_OFFSET" value="0x2000" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
   <constant name="DID_TABLE_BYTES" value="0x10000" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
-  <constant name="DOTCLK_SETTLE_MS" value="0xb" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
+  <constant name="DOTCLK_SETTLE_MS" value="0xb" grade="established" from="shipped IRIX public source: the stand-alone graphics library waits 11 ms after the dot-clock write; the shipped kernel binary waits the same"/>
   <constant name="GBE_LINE_IRQ_BASE" value="0x10" grade="established" from="shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"/>
   <constant name="GMAP_ENTRIES" value="0x100" grade="established"/>
   <constant name="MODE_ENTRIES" value="0x20" grade="established"/>

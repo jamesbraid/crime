@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989 */
+/* input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3 */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -345,10 +345,14 @@
  * vsync). The
  * shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2
  * for the
- * board's panel set-up byte 132. The IRIX source names the value 2 "power save
- * on", so bit 1
- * is the specification's vsync-forced-low DPMS control (established). The value
- * is undefined
+ * board's panel set-up byte 132. The IRIX source defines the value 2 as "power
+ * save on" but
+ * never uses that constant (its only caller writes the off value 0), so that
+ * bit 1 is the
+ * vsync-forced-low control used for DPMS power saving is inferred; the bit's
+ * own meaning,
+ * vsync forced low, is the specification's (established). The value is
+ * undefined
  * when the option lookup that feeds it fails. See devices/gbe/gbe.md, "Sync
  * output polarity".
  */

@@ -1,7 +1,7 @@
 """generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989
+input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3
 O2 GBE display back end register words"""
 
 UNIT = 'gbe'

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "8f0f7c1811d8970e87695206beb9037676802d09e84e39ddeacfa05083ca7989",
+ "input_sha256": "e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3",
  "schema": "defs-flat/1",
  "source": "devices/gbe/registers.toml",
  "profile": "public",
@@ -2245,7 +2245,7 @@
    "value": 11,
    "count": 1,
    "grade": "established",
-   "from": "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md"
+   "from": "shipped IRIX public source: the stand-alone graphics library waits 11 ms after the dot-clock write; the shipped kernel binary waits the same"
   },
   {
    "unit": "gbe",
