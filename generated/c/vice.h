@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dc3529b75276cae9947f965296ac1996df17e2e854f273cafec77d5121a8501e */
+/* input sha256 4314b2af5e70f279973701107952c79464dfbfb553d77131ff97cd70c9b6a9e4 */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -15,8 +15,9 @@
  * "TRE" (Vice-C, 099-0123-003), spec PDF 44, table 8 (established). The IRIX
  * identity probe reads the 32-bit word at offset 0xc, the low half of this
  * doubleword,
- * (established, the unnamed VICE probe routine (called from add_cpuboard)).
- * Whether the hinv utility compares the whole word is unverified.
+ * (established, the unnamed VICE probe routine (called from add_cpuboard)). A
+ * disassembly of `sbin/hinv` compares the whole word (software expectation; see
+ * devices/vice/vice.md).
  * The upper word is not read by the probe, and its value is unknown.
  */
 /* id: r8, space vice, reset 0xe1; published VICE design specification */
