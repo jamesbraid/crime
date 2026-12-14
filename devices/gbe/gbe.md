@@ -277,10 +277,10 @@ Software expectation, rev 1.1: reset values of the registers a driver sees.
 | `CTRLSTAT` (`+0x00`) | chip id 1 in 3:0; all ten `io_n` pin pairs `11` (data 1, output-enable-bar 1, so every pin is an input); `half_phase` 0; `csync_polarity` 0; pixel-clock select (29:28) `00`, the external TTL clock input | established |
 | `DOTCLK` (`+0x04`) | all fields 0 | established |
 | `I2C` (`+0x08`), `I2CFP` (`+0x10`) | data and clock both 1 (open-drain released) | established |
-| `SYSCLK` (`+0x0c`) | `tm(0)` 1, every other defined bit 0 | established |
+| `SYSCLK` (`+0x0c`) | `tm(0)` (bit 3) 1, every other defined bit 0, so the register reads `0x00000008` | established |
 | `DEVICE_ID` (`+0x14`) | `0x666` | established |
-| `VT_XY` (`+0x10000`) | 12-bit X counter (11:0) and 12-bit Y counter (23:12), both 0; `vt_freeze` 1 (counters stopped); every other timing register 0 | established |
-| `OVR_*`, `FRM_*`, `DID*` | 0 (every DMA-enable bit clear); `WID`, `CMAP`, `GMAP`, the cursor colour registers and glyph RAM have no stated reset | established |
+| `VT_XY` (`+0x10000`) | 12-bit X counter (11:0) and 12-bit Y counter (23:12), both 0; `vt_freeze` 1 (counters stopped); `VT_1` to `VT_19` (`+0x10004` to `+0x1004c`) every field 0, as the specification's field tables give them on pages 38 to 41 (revision 1.1 only; no read of a part straight out of reset exists) | established as the specification's reset column |
+| `OVR_0` to `OVR_2`, `FRM_0` to `FRM_3`, `DID`, `DID_SHADOW` | 0 in every field, including the DMA-enable bits, the tile and DID table pointers, the widths, `frm_depth` (8 bit) and `fb_height_pix` (pages 42 to 44, revision 1.1 only); `WID`, `CMAP`, `GMAP`, the cursor colour registers and glyph RAM have no stated reset | established |
 | `CRS_0` (`+0x70000`) | 0 (`crs_posx` and `crs_posy` both zero) | established, [gbe-spec] page 46 |
 | `CMFIFO` (`+0x58000`) | 0 | established |
 | `CRS_1` (`+0x70004`) | 0 (cursor off) | established |
@@ -750,9 +750,9 @@ Rating: established that the pages disagree; unknown which description the silic
 | `CMAP[n]`, `GMAP[n]`, cursor colours 1 to 3 | `0xffffff00` |
 | Cursor glyph words | `0xffffffff` (sixteen two-bit pixels per word) |
 
-The `VT_6` and `VT_7` to `VT_19` rows reflect the field layout on the specification pages read (VT_6 from the driver bit definitions, whose reset table is on page 39). Every indexed table word (`WID`, `CMAP`, `GMAP`, cursor colours, glyph words) is independently addressable read/write storage with no reset contents given.
+The `VT_6` and `VT_7` to `VT_19` rows reflect the field layout on the specification pages (VT_6 on page 39, with its seven bit names and a zero reset for each; `VT_7` to `VT_19` on pages 39 to 41). Every indexed table word (`WID`, `CMAP`, `GMAP`, cursor colours, glyph words) is independently addressable read/write storage with no reset contents given.
 Cite: GBE 1.1 specification PDF pp. 34-38, 40-46.
-Rating: established for the masks derived from the field tables (arithmetic on the cited bit positions); the `VT_6` row is software expectation (Linux and NetBSD `gbe.h` and `crmfbreg.h` encoding).
+Rating: established for the masks derived from the field tables (arithmetic on the cited bit positions); the `VT_6` field names and reset are established from page 39, and the Linux and NetBSD `gbe.h` and `crmfbreg.h` encoding of the same seven bits is a software expectation that agrees with them.
 
 # GBE registers by access site (6.5.30)
 
@@ -771,7 +771,7 @@ One entry per register that the shipped 6.5.30 code reaches, or that the revisio
 - `I2CFP` at `+0x10`: the flat-panel bus with the same two open-drain lines at bits 0 and 1 (page 37). Established.
   `i2_start` in `crime_i2c.o` selects it when its first argument is 1, with the same write sequence of 0, 1 and 3 as for `+0x8`.
   `i2cfp_DualChannelProbe` probes the 8-bit port of the dual-channel option at bus address 0x7e through it.
-- `SYSCLK` at `+0xc`: the system PLL test controls, with `tm(0)` the only bit set at reset and gain and divider fields in bits 14:8 (page 37). Established.
+- `SYSCLK` at `+0xc`: the system PLL test controls, with `tm(0)` (bit 3; `tm(1)` is bit 2) the only bit set at reset, so the register resets to `0x00000008`, and gain and divider fields in bits 14:8 (page 37, checked against the page text). Established.
   The inventory scan resolves no access at this offset in any of the 82 in-scope binaries.
   Inferred: the PLL keeps its reset test configuration for the whole run, because no in-scope code writes the register.
 - `VT_0` at `+0x10000`: the video timing counter pair, `vt_x` in bits 11:0, `vt_y` in bits 23:12 and the freeze flag in bit 31, set at reset (page 38). Established.
@@ -883,7 +883,7 @@ Release IRIX 6.5.30m. Ratings: **software expectation** (code and data read from
 - Established ([gbe-spec] p. 22): the I2C output and input pins are separate. A write changes the outputs. A read returns the synchronized bus state, which can differ from the output latch. The output path uses an external open-collector driver, which the I2C text names as an F06.
 - Established ([gbe-spec] p. 4): external pullups sit on the flat-panel clock and data outputs.
 - Established ([gbe-spec] p. 36): each pin pair is a data bit and an active-low output enable (`CTRLSTAT`, bits 6+2n and 7+2n for pairs 0 to 9). Reset `11` makes every pin an input.
-- Inferred (NetBSD `crmfb` driver): the driver XORs both written and read I2C bits with 3 and calls the fields low active. The register table alone does not establish that writing 1 releases a line. This conflicts with the reset row above, which says "open-drain released". Settled for the software side: IRIX writes 1 to pull a line low and reads 1 for a low line, with the external inverting driver ([flat-panel-1600sw.md](flat-panel-1600sw.md), the bus).
+- Software expectation (public NetBSD `crmfb.c`, `crmfb_i2cbb_set_bits` and `crmfb_i2cbb_read`, with `crmfbreg.h` 1.16): the driver XORs both written and read I2C bits with 3, so the register holds the inverse of the wire level, and the header calls the two fields low active. The register table alone does not establish that writing 1 releases a line. This conflicts with the reset row above, which says "open-drain released". Settled for the software side: IRIX writes 1 to pull a line low and reads 1 for a low line, with the external inverting driver ([flat-panel-1600sw.md](flat-panel-1600sw.md), the bus).
 - Unknown: what the monitor sense pin (`CTRLSTAT` bit 4) reports. It is an external read-only input. Its polarity and wiring are not established.
 
 ## Clock status

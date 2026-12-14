@@ -143,6 +143,8 @@ offset = 0x40004
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 44: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX stop routine tests the enable bit at entry, clears it and leaves the word otherwise unwritten; the kernel never writes the table address field."
 
 [registers.did_control.fields]
@@ -170,6 +172,8 @@ offset = 0x40000
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 44: every field resets zero (rev 1.1 only; no read of a part at reset)"
 
 [registers.did_inhwctrl.fields]
 dma_enable = { bits = [16, 16], grade = "established" }
@@ -190,6 +194,8 @@ offset = 0x10044
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 41: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX kernel writes a vertical part of minus (vertical blank start minus vertical blank end minus 1) when that difference is positive, else the difference, masked to 12 bits, and a horizontal part of the horizontal blank end minus 20 (total pixels added when the blank end is below 20). The bit placement of the two parts is not stated by the kernel and follows the fields here."
 
 [registers.did_start_xy.fields]
@@ -292,6 +298,8 @@ offset = 0x3000c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 43: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX stop routine saves it, clears its enable bit, and later writes it back with its pointer field bumped by one unit."
 
 [registers.frm_control.fields]
@@ -303,6 +311,8 @@ offset = 0x30008
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 43: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word."
 
 [registers.frm_inhwctrl.fields]
@@ -313,6 +323,8 @@ offset = 0x30004
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 43: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "Frame height in pixels, shared by the normal and overlay planes. Reset zero."
 
 [registers.frm_size_pixel.fields]
@@ -323,6 +335,8 @@ offset = 0x30000
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 43: every field resets zero (rev 1.1 only; no read of a part at reset)"
 
 [registers.frm_size_tile.fields]
 fifo_reset = { bits = [15, 15], grade = "established" }
@@ -353,7 +367,12 @@ latch. IRIX treats both bits as active low: it writes 1 to pull a line low and r
 1 for a low line (established from its bus routines as IRIX behaviour; for the
 hardware this is a software expectation). An inverting open-collector driver would
 explain it, and the reset value 1 would then hold both lines low until the first
-write of 0 (inferred, not observed)."""
+write of 0 (inferred, not observed). The public NetBSD framebuffer driver agrees
+and is explicit about it (software expectation, NetBSD sys/arch/sgimips/dev crmfb.c,
+routines crmfb_i2cbb_set_bits and crmfb_i2cbb_read, crmfbreg.h 1.16): it
+XORs the bits it writes to this register with 3 and the bits it reads back with 3,
+and the header calls both bits low active. The same convention covers I2CFP. The
+register table alone does not say that writing 1 releases a line."""
 
 [registers.i2c.fields]
 sda = { bits = [0, 0], grade = "established" }
@@ -423,6 +442,8 @@ offset = 0x20008
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX stop routine clears its enable bit and leaves the word otherwise unwritten; reading the enable as a DMA enable is inferred."
 
 [registers.ovr_control.fields]
@@ -434,6 +455,8 @@ offset = 0x20004
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word."
 
 [registers.ovr_inhwctrl.fields]
@@ -444,6 +467,8 @@ offset = 0x20000
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "Overlay width must be a multiple of 32 pixels, so the 32-byte remainder is whole pixels at 8 bits (GBE 1.1 pp. 13-14)."
 
 [registers.ovr_width_tile.fields]
@@ -458,8 +483,9 @@ width = 32
 grade = "established"
 doc = """
 System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are tdwni and
-tupi and bits 3:2 tm(1) and tm(0), described as normal operation states; the field
-below spans all four. Reset has bit 3 set and every other defined bit zero."""
+tupi and bits 3:2 tm(1) (bit 2) and tm(0) (bit 3), described as normal operation states;
+the field below spans all four. Reset has bit 3 (tm(0)) set and every other defined
+bit zero, so the reset value is 0x8."""
 
 [registers.sysclk.fields]
 tm = { bits = [3, 0], grade = "established" }
@@ -781,7 +807,7 @@ width = 32
 count = 256
 stride = 0x4
 grade = "established"
-doc = "256 gamma map entries (gbe-spec register table, page 34). The entry layout is not recorded here."
+doc = "256 gamma map entries (gbe-spec register table, page 34). Each entry is one word with red in bits 31:24, green in 23:16 and blue in 15:8, and bits 7:0 unused; the specification gives no reset (established, [gbe-spec] page 45). The shipped IRIX kernel stores the same order (see gbe.md)."
 
 [registers.crs_cm]
 name_source = "public"

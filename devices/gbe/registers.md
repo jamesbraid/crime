@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d -->
+<!-- input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c -->
 
 # O2 GBE display back end register words
 
@@ -39,18 +39,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `vt_vpixen` | 0x10038 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vt_hcmap` | 0x1003c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vt_vcmap` | 0x10040 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `did_start_xy` | 0x10044 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `did_start_xy` | 0x10044 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_start_xy` | 0x10048 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_start_xy` | 0x1004c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `ovr_width_tile` | 0x20000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `ovr_inhwctrl` | 0x20004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `ovr_control` | 0x20008 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `frm_size_tile` | 0x30000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `frm_size_pixel` | 0x30004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `frm_inhwctrl` | 0x30008 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `frm_control` | 0x3000c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `did_inhwctrl` | 0x40000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `did_control` | 0x40004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `ovr_width_tile` | 0x20000 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `ovr_inhwctrl` | 0x20004 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `ovr_control` | 0x20008 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `frm_size_tile` | 0x30000 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `frm_size_pixel` | 0x30004 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `frm_inhwctrl` | 0x30008 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `frm_control` | 0x3000c | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `did_inhwctrl` | 0x40000 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `did_control` | 0x40004 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `wid` | 0x48000 | rw | 32 | 32 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `cmap` | 0x50000 | rw | 32 | 4608 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `cmap_fifo` | 0x58000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
@@ -136,7 +136,12 @@ latch. IRIX treats both bits as active low: it writes 1 to pull a line low and r
 1 for a low line (established from its bus routines as IRIX behaviour; for the
 hardware this is a software expectation). An inverting open-collector driver would
 explain it, and the reset value 1 would then hold both lines low until the first
-write of 0 (inferred, not observed).
+write of 0 (inferred, not observed). The public NetBSD framebuffer driver agrees
+and is explicit about it (software expectation, NetBSD sys/arch/sgimips/dev crmfb.c,
+routines crmfb_i2cbb_set_bits and crmfb_i2cbb_read, crmfbreg.h 1.16): it
+XORs the bits it writes to this register with 3 and the bits it reads back with 3,
+and the header calls both bits low active. The same convention covers I2CFP. The
+register table alone does not say that writing 1 releases a line.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -146,8 +151,9 @@ write of 0 (inferred, not observed).
 ### Register `sysclk`
 
 System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are tdwni and
-tupi and bits 3:2 tm(1) and tm(0), described as normal operation states; the field
-below spans all four. Reset has bit 3 set and every other defined bit zero.
+tupi and bits 3:2 tm(1) (bit 2) and tm(0) (bit 3), described as normal operation states;
+the field below spans all four. Reset has bit 3 (tm(0)) set and every other defined
+bit zero, so the reset value is 0x8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -491,7 +497,7 @@ Array of 4608 registers, stride 4.
 
 ### Register `gmap`
 
-256 gamma map entries (gbe-spec register table, page 34). The entry layout is not recorded here.
+256 gamma map entries (gbe-spec register table, page 34). Each entry is one word with red in bits 31:24, green in 23:16 and blue in 15:8, and bits 7:0 unused; the specification gives no reset (established, [gbe-spec] page 45). The shipped IRIX kernel stores the same order (see gbe.md).
 
 Array of 256 registers, stride 4.
 

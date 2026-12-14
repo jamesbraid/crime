@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d */
+/* input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H
@@ -169,6 +169,7 @@ FIELD(GBE_VT_VCMAP, ON, 12, 12) /* established */
 FIELD(GBE_VT_VCMAP, OFF, 0, 12) /* established */
 
 REG32(GBE_DID_START_XY, 0x10044) /* established */
+#define GBE_DID_START_XY_RESET 0x0u /* established */
 FIELD(GBE_DID_START_XY, STARTY, 12, 12) /* established */
 FIELD(GBE_DID_START_XY, STARTX, 0, 12) /* established */
 
@@ -181,18 +182,22 @@ FIELD(GBE_VC_START_XY, STARTY, 12, 12) /* established */
 FIELD(GBE_VC_START_XY, STARTX, 0, 12) /* established */
 
 REG32(GBE_OVR_WIDTH_TILE, 0x20000) /* established */
+#define GBE_OVR_WIDTH_TILE_RESET 0x0u /* established */
 FIELD(GBE_OVR_WIDTH_TILE, FIFO_RESET, 13, 1) /* established */
 FIELD(GBE_OVR_WIDTH_TILE, WIDTH_TILES, 5, 8) /* established */
 FIELD(GBE_OVR_WIDTH_TILE, REMAINDER, 0, 5) /* established */
 
 REG32(GBE_OVR_INHWCTRL, 0x20004) /* established */
+#define GBE_OVR_INHWCTRL_RESET 0x0u /* established */
 FIELD(GBE_OVR_INHWCTRL, DMA_ENABLE, 0, 1) /* established */
 
 REG32(GBE_OVR_CONTROL, 0x20008) /* established */
+#define GBE_OVR_CONTROL_RESET 0x0u /* established */
 FIELD(GBE_OVR_CONTROL, TILE_LIST_PTR, 5, 27) /* established */
 FIELD(GBE_OVR_CONTROL, DMA_ENABLE, 0, 1) /* established */
 
 REG32(GBE_FRM_SIZE_TILE, 0x30000) /* established */
+#define GBE_FRM_SIZE_TILE_RESET 0x0u /* established */
 FIELD(GBE_FRM_SIZE_TILE, FIFO_RESET, 15, 1) /* established */
 FIELD(GBE_FRM_SIZE_TILE, DEPTH, 13, 2) /* established */
 #define GBE_FRM_SIZE_TILE_DEPTH_BITS8 0 /* established */
@@ -202,22 +207,27 @@ FIELD(GBE_FRM_SIZE_TILE, WIDTH_TILES, 5, 8) /* established */
 FIELD(GBE_FRM_SIZE_TILE, REMAINDER, 0, 5) /* established */
 
 REG32(GBE_FRM_SIZE_PIXEL, 0x30004) /* established */
+#define GBE_FRM_SIZE_PIXEL_RESET 0x0u /* established */
 FIELD(GBE_FRM_SIZE_PIXEL, HEIGHT, 16, 16) /* established */
 
 REG32(GBE_FRM_INHWCTRL, 0x30008) /* established */
+#define GBE_FRM_INHWCTRL_RESET 0x0u /* established */
 FIELD(GBE_FRM_INHWCTRL, DMA_ENABLE, 0, 1) /* established */
 
 REG32(GBE_FRM_CONTROL, 0x3000c) /* established */
+#define GBE_FRM_CONTROL_RESET 0x0u /* established */
 FIELD(GBE_FRM_CONTROL, TILE_LIST_PTR, 5, 27) /* established */
 FIELD(GBE_FRM_CONTROL, DMA_ENABLE, 0, 1) /* established */
 
 REG32(GBE_DID_INHWCTRL, 0x40000) /* established */
+#define GBE_DID_INHWCTRL_RESET 0x0u /* established */
 FIELD(GBE_DID_INHWCTRL, DMA_ENABLE, 16, 1) /* established */
 FIELD(GBE_DID_INHWCTRL, DID_BASE, 0, 16) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_DID_CONTROL, 0x40004)
+#define GBE_DID_CONTROL_RESET 0x0u /* established */
 FIELD(GBE_DID_CONTROL, DMA_ENABLE, 16, 1) /* established */
 FIELD(GBE_DID_CONTROL, DID_BASE, 0, 16) /* established */
 

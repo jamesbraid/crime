@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d
+// input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -390,7 +390,7 @@ pub mod i2c {
         }
     }
 }
-/// System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are tdwni and tupi and bits 3:2 tm(1) and tm(0), described as normal operatio (established)
+/// System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are tdwni and tupi and bits 3:2 tm(1) (bit 2) and tm(0) (bit 3), described as (established)
 pub mod sysclk {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xc;
@@ -1463,7 +1463,7 @@ pub mod cmap_fifo {
         }
     }
 }
-/// 256 gamma map entries (gbe-spec register table, page 34). The entry layout is not recorded here. (established)
+/// 256 gamma map entries (gbe-spec register table, page 34). Each entry is one word with red in bits 31:24, green in 23:16 and blue in 15:8, and bits 7:0 (established)
 pub mod gmap {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x60000;

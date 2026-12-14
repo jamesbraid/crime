@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90fcdd1cf115721a319b8a7fbb4d0899382a29e6efe30d761c582f0b7b460a8d */
+/* input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -171,7 +171,16 @@
  * would
  * explain it, and the reset value 1 would then hold both lines low until the
  * first
- * write of 0 (inferred, not observed).
+ * write of 0 (inferred, not observed). The public NetBSD framebuffer driver
+ * agrees
+ * and is explicit about it (software expectation, NetBSD sys/arch/sgimips/dev
+ * crmfb.c,
+ * routines crmfb_i2cbb_set_bits and crmfb_i2cbb_read, crmfbreg.h 1.16): it
+ * XORs the bits it writes to this register with 3 and the bits it reads back
+ * with 3,
+ * and the header calls both bits low active. The same convention covers I2CFP.
+ * The
+ * register table alone does not say that writing 1 releases a line.
  */
 /* i2c: rw32, reset unknown; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -186,9 +195,11 @@
 /*
  * System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are
  * tdwni and
- * tupi and bits 3:2 tm(1) and tm(0), described as normal operation states; the
- * field
- * below spans all four. Reset has bit 3 set and every other defined bit zero.
+ * tupi and bits 3:2 tm(1) (bit 2) and tm(0) (bit 3), described as normal
+ * operation states;
+ * the field below spans all four. Reset has bit 3 (tm(0)) set and every other
+ * defined
+ * bit zero, so the reset value is 0x8.
  */
 /* sysclk: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -557,9 +568,8 @@
  * placement of the two parts is not stated by the kernel and follows the fields
  * here.
  */
-/* did_start_xy: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* did_start_xy: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_DID_START_XY_OFFSET                      0x10044u /* established */
 #define GBE_DID_START_XY_STARTY_SHIFT                12 /* established */
 #define GBE_DID_START_XY_STARTY_MASK                 0xfffu
@@ -605,7 +615,7 @@
  * Overlay width must be a multiple of 32 pixels, so the 32-byte remainder is
  * whole pixels at 8 bits (GBE 1.1 pp. 13-14).
  */
-/* ovr_width_tile: rw32, reset unknown; published GBE 1.1 specification, public
+/* ovr_width_tile: rw32, reset 0x0; published GBE 1.1 specification, public
  * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
  */
 #define GBE_OVR_WIDTH_TILE_OFFSET                    0x20000u /* established */
@@ -623,9 +633,8 @@
  * The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the
  * value it has just written to the overlay control word.
  */
-/* ovr_inhwctrl: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* ovr_inhwctrl: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_OVR_INHWCTRL_OFFSET                      0x20004u /* established */
 #define GBE_OVR_INHWCTRL_DMA_ENABLE_SHIFT            0 /* established */
 #define GBE_OVR_INHWCTRL_DMA_ENABLE_MASK             0x1u
@@ -635,9 +644,8 @@
  * The shipped IRIX stop routine clears its enable bit and leaves the word
  * otherwise unwritten; reading the enable as a DMA enable is inferred.
  */
-/* ovr_control: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* ovr_control: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_OVR_CONTROL_OFFSET                       0x20008u /* established */
 #define GBE_OVR_CONTROL_TILE_LIST_PTR_SHIFT          5 /* established */
 #define GBE_OVR_CONTROL_TILE_LIST_PTR_MASK           0x7ffffffu
@@ -646,9 +654,8 @@
 #define GBE_OVR_CONTROL_DMA_ENABLE_MASK              0x1u
 #define GBE_OVR_CONTROL_DMA_ENABLE_INPLACE (GBE_OVR_CONTROL_DMA_ENABLE_MASK << GBE_OVR_CONTROL_DMA_ENABLE_SHIFT)
 
-/* frm_size_tile: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* frm_size_tile: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_FRM_SIZE_TILE_OFFSET                     0x30000u /* established */
 #define GBE_FRM_SIZE_TILE_FIFO_RESET_SHIFT           15 /* established */
 #define GBE_FRM_SIZE_TILE_FIFO_RESET_MASK            0x1u
@@ -669,7 +676,7 @@
 /*
  * Frame height in pixels, shared by the normal and overlay planes. Reset zero.
  */
-/* frm_size_pixel: rw32, reset unknown; published GBE 1.1 specification, public
+/* frm_size_pixel: rw32, reset 0x0; published GBE 1.1 specification, public
  * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
  */
 #define GBE_FRM_SIZE_PIXEL_OFFSET                    0x30004u /* established */
@@ -681,9 +688,8 @@
  * The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the
  * value it has just written to the frame control word.
  */
-/* frm_inhwctrl: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* frm_inhwctrl: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_FRM_INHWCTRL_OFFSET                      0x30008u /* established */
 #define GBE_FRM_INHWCTRL_DMA_ENABLE_SHIFT            0 /* established */
 #define GBE_FRM_INHWCTRL_DMA_ENABLE_MASK             0x1u
@@ -693,9 +699,8 @@
  * The shipped IRIX stop routine saves it, clears its enable bit, and later
  * writes it back with its pointer field bumped by one unit.
  */
-/* frm_control: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* frm_control: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_FRM_CONTROL_OFFSET                       0x3000cu /* established */
 #define GBE_FRM_CONTROL_TILE_LIST_PTR_SHIFT          5 /* established */
 #define GBE_FRM_CONTROL_TILE_LIST_PTR_MASK           0x7ffffffu
@@ -704,9 +709,8 @@
 #define GBE_FRM_CONTROL_DMA_ENABLE_MASK              0x1u
 #define GBE_FRM_CONTROL_DMA_ENABLE_INPLACE (GBE_FRM_CONTROL_DMA_ENABLE_MASK << GBE_FRM_CONTROL_DMA_ENABLE_SHIFT)
 
-/* did_inhwctrl: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* did_inhwctrl: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_DID_INHWCTRL_OFFSET                      0x40000u /* established */
 #define GBE_DID_INHWCTRL_DMA_ENABLE_SHIFT            16 /* established */
 #define GBE_DID_INHWCTRL_DMA_ENABLE_MASK             0x1u
@@ -720,9 +724,8 @@
  * leaves the word otherwise unwritten; the kernel never writes the table
  * address field.
  */
-/* did_control: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* did_control: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_DID_CONTROL_OFFSET                       0x40004u /* established */
 #define GBE_DID_CONTROL_DMA_ENABLE_SHIFT             16 /* established */
 #define GBE_DID_CONTROL_DMA_ENABLE_MASK              0x1u
@@ -795,8 +798,10 @@
 #define GBE_CMAP_FIFO_FREE_INPLACE (GBE_CMAP_FIFO_FREE_MASK << GBE_CMAP_FIFO_FREE_SHIFT)
 
 /*
- * 256 gamma map entries (gbe-spec register table, page 34). The entry layout is
- * not recorded here.
+ * 256 gamma map entries (gbe-spec register table, page 34). Each entry is one
+ * word with red in bits 31:24, green in 23:16 and blue in 15:8, and bits 7:0
+ * unused; the specification gives no reset (established, [gbe-spec] page 45).
+ * The shipped IRIX kernel stores the same order (see gbe.md).
  */
 /* gmap: rw32, reset unknown; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
