@@ -2,6 +2,8 @@
 
 CRIME memory transfer engine registers, address word and tile geometry.
 
+Also called: MTE, the CRIME memory transfer engine, the "MTE" of the CRIME specification, the DMA clear/copy engine, `mte_zero` and `mte_copy` in the IRIX kernel. It is one of the four units of CRIME's rendering side; there is no separate chip or board.
+
 Source: published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
@@ -19,3 +21,34 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 - [libGLcore to CRIME command stream](../../software/opengl/opengl.md)
 - [Pixel transfer: DrawPixels, ReadPixels and the kernel pixel DMA](../../software/opengl/pixel-transfer.md)
 - [X module functions by role](../../software/xsgi/xmodule.md)
+
+## Byte order, errors and workarounds
+
+**Byte order.** The MTE moves bytes: each address word is a byte column and a row, whatever the pixel size, and the depth field only changes how a clear value or stipple is expanded ([address word](mte.md#address-word)). Host-memory transfers use the linear tables with plain physical addresses and no reordering ([kernel use](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte)). Byte order within a tile for a linear source and a tiled destination: unknown, no shipped software issues such a copy ([unknown list](mte.md#unknown)); would be settled by the specification text on that combination or a hardware test.
+
+**Error behaviour.** The kernel recovers from an engine that stops draining by writing zero to `+0x408`, waiting, and rebuilding the interface-buffer control word ([error recovery](../../software/kernel/reset.md#error-recovery-kcrimecrimeerror)). The specification gives no MTE-specific error capture or interrupt, and what the engine does for a copy with source and destination columns that differ inside a 32-byte word, or for overlapping linear copies, is unknown ([unknown list](mte.md#unknown)). ECC enable bits in the mode word apply to the source and destination of a linear transfer ([kernel use](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte)); ECC error reporting is in [the memory page](../re/memory.md).
+
+**Revision differences.** Unknown: whether the engine differs between CRIME 1.1 and 1.5; no shipped software tests a difference and the CRIME 1.1 specification is not held. Would be settled by that specification. The two revisions' differences that are known are listed in [the CRIME page](../crime/README.md#where-to-find).
+
+**Errata and workarounds.** None documented for the engine. Software works around cache coherence by writing the source back and invalidating the destination around each kernel call ([coherence](../re/memory.md#who-keeps-the-cpu-caches-coherent-with-rendering-and-display-writes)), and the kernel's completion spin on the MTE idle bit is built so that it never waits ([kernel use](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte)). Whether the engine has a silicon erratum is unknown; would be settled by SGI's CRIME revision notes, none held.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [the address word](mte.md#address-word) |
+| reset values | Unknown: the CRIME 1.5 specification's MTE register table (Table 7-15) has no reset column, and no shipped software or published source depends on a reset value, since every writer loads what it uses; would be settled by reading each register after a power-on reset on hardware, routes tried are in [the kernel reset page](../../software/kernel/reset.md#settled-in-pass-7) |
+| bring-up sequence | [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [copy sequence in the X server](mte.md#copy-sequence-in-the-x-server) |
+| interrupts | [Answers for the MTE rows](../../software/kernel/reset.md#answers-for-the-mte-rows): no MTE-specific interrupt is used; the idle and FIFO inputs are in [the CRIME page](../crime/README.md#where-to-find) |
+| DMA and descriptor formats | [Address word](mte.md#address-word) and [kernel bulk zero and copy](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte); the engine has no descriptor chain |
+| byte order | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
+| error behaviour | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
+| timing and ordering | [Engine rules from the specification](mte.md#engine-rules-from-the-specification) and [ordering](../../software/kernel/reset.md#settled-in-pass-7) |
+| revision differences | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
+| software expectations | [Copy sequence in the X server](mte.md#copy-sequence-in-the-x-server), [fills](mte.md#fills) and [kernel clear](mte.md#kernel-clear-for-comparison) |
+| pixel formats and arithmetic | [Address word](mte.md#address-word) and [tile geometry](registers.md#registers) |
+| algorithms | [Stipple and byte-mask words](mte.md#stipple-and-byte-mask-words-as-the-x-server-computes-them) |
+| errata and driver workarounds | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
+| board wiring | Not applicable: the engine is inside CRIME and has no pins of its own |
+
+Checklist: complete
