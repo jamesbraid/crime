@@ -2,7 +2,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a3c384b65e6ee331f968015fe6c57af0005ce448060ee0b88952642c5c44c18b -->
+<!-- input sha256 e88bea7c5922366f6d5388d75b4fea0dcba3428b7ff10dcc8052ca29bbba1057 -->
 <genxml unit="crime" prefix="CRIME" title="O2 CRIME memory controller and CPU interface registers" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings">
   <doc>CRIME memory controller and CPU-interface registers, and the interrupt input bit positions.</doc>
   <struct name="ID" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x0" access="r" reset="0xa1">
@@ -29,7 +29,7 @@
       <expect field="watchdog_enable" value="1"/>
     </test>
   </struct>
-  <struct name="INTSTAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x10" access="r" reset="unknown">
+  <struct name="INTSTAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x10" access="r" reset="0x0">
     <doc>Read-only (established, [spec] Table 5-10, PDF 116). Each bit is the OR of the matching bit of the hardware interrupt register and of the software interrupt register (established, [spec] PDF 106). The shipped IRIX dispatcher reads its low 32 bits ANDed with the saved mask.</doc>
   </struct>
   <struct name="INTMASK" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x18" access="rw" reset="0x0">
@@ -39,7 +39,7 @@
   <struct name="SOFTINT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x20" access="rw" reset="0x0">
     <doc>The shipped IRIX kernel's two software interrupts are inputs 28 and 29; that this word raises them is inferred from the kernel's software-interrupt use and the public NetBSD names.</doc>
   </struct>
-  <struct name="HARDINT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x28" access="rw" reset="unknown">
+  <struct name="HARDINT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x28" access="rw" reset="0x0">
     <doc>Table 5-13 (PDF 117 to 118) marks these bits edge-sensitive: 30 (CPU SysCorErr), 24 to 22 (rendering idle, full and empty) and 19 to 16 (GBE). It marks 27 to 25 (rendering idle, full and empty levels) level-sensitive. The table leaves the other status bits unlabelled (established). The shipped IRIX retrace and pre-blank handlers acknowledge by clearing bit 16 or 17 of this word with a read-modify-write.</doc>
   </struct>
   <struct name="WATCHDOG" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x30" access="rw" reset="0x0">
@@ -51,7 +51,7 @@
     <doc>Free-running counter. The specification defines bits 31:0 as read/write with reset zero and gives no field above bit 31 (established, [spec] PDF 113 places it at offset 0x38 and Table 5-15 on PDF 119 defines the low 32 bits). The same page gives a nominal rate of about 66.7 MHz (established as spec prose; not an oscillator measurement). NetBSD's crime header masks 48 bits, so the width above bit 31 is open (see questions/README.md). The low word would sit at offset 0x3c under big-endian addressing, and IRIX's query_cyclecntr returns 0xb400003c as the address of the counter's low word (software expectation, so inferred; software/kernel/functions.md). Whether a four-byte read there returns the same count is unknown. The CPU-interface rule allows doubleword accesses only (established, [spec] PDF 113), and Table 5-1 (printed page 5-5, PDF 93) lists single and partial-word processor requests without saying whether they reach these registers (see questions/README.md). The shipped IRIX kernel reads its low word. It states the resolution as 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see TIME_RESOLUTION.</doc>
     <field name="count" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="CPU_ERROR_ADDR" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x40" access="r" reset="unknown">
+  <struct name="CPU_ERROR_ADDR" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x40" access="r" reset="0x0">
     <doc>Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 bits (established, [spec] Table 5-16, PDF 120). The spec records it for a SysAD parity error or an invalid address. Whether clearing the status also clears this register or the interrupt cause is unknown. The spec says software would like bits 39:34 captured as well (established, [spec] PDF 233); see the status register.</doc>
     <field name="addr_33_2" start="0" size="32" type="uint" grade="established"/>
   </struct>
@@ -85,7 +85,7 @@
     <doc>Refresh counter. Table 6-15 gives the reset as "count value", not a number, so the reset is unknown (established, [spec] PDF 152).</doc>
     <field name="refresh_count" start="0" size="11" type="uint" grade="established"/>
   </struct>
-  <struct name="MEM_ERROR_STAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x250" access="rw" reset="unknown">
+  <struct name="MEM_ERROR_STAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x250" access="rw" reset="0x0">
     <doc>Reset values differ per bank, so the REG line's reset=unknown stands for none of them: bank n resets to n for n = 0 to 7
 (established, [spec] table 6-14; no shipped software writes banks 2 to 7). With 32 MiB parts that puts bank n at n * 32 MiB.
 #define CRIME_MEM_BANK_CONTROL_RESET_BASE 0 /* established: reset of bank 0
@@ -108,17 +108,17 @@ The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwar
     <field name="mace_access" start="7" size="1" type="uint" grade="established"/>
     <field name="mace_id" start="0" size="7" type="uint" grade="established"/>
   </struct>
-  <struct name="MEM_ERROR_ADDR" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x258" access="r" reset="unknown">
+  <struct name="MEM_ERROR_ADDR" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x258" access="r" reset="0x0">
     <field name="address" start="0" size="30" type="uint" grade="established"/>
   </struct>
-  <struct name="MEM_ERROR_ECC_SYN" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x260" access="r" reset="unknown">
+  <struct name="MEM_ERROR_ECC_SYN" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x260" access="r" reset="0x0">
     <doc>ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154).</doc>
     <field name="syn_255_192" start="24" size="8" type="uint" grade="established"/>
     <field name="syn_191_128" start="16" size="8" type="uint" grade="established"/>
     <field name="syn_127_64" start="8" size="8" type="uint" grade="established"/>
     <field name="syn_63_0" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="MEM_ERROR_ECC_CHK" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x268" access="r" reset="unknown">
+  <struct name="MEM_ERROR_ECC_CHK" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x268" access="r" reset="0x0">
     <doc>ECC check bits generated by the hardware for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-19, PDF 154).</doc>
     <field name="chk_255_192" start="24" size="8" type="uint" grade="established"/>
     <field name="chk_191_128" start="16" size="8" type="uint" grade="established"/>

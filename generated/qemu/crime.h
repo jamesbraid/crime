@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a3c384b65e6ee331f968015fe6c57af0005ce448060ee0b88952642c5c44c18b */
+/* input sha256 e88bea7c5922366f6d5388d75b4fea0dcba3428b7ff10dcc8052ca29bbba1057 */
 /* O2 CRIME memory controller and CPU interface registers */
 /* Names are CRIME_*; name source: ours. */
 #ifndef HW_CRIME_REGS_H
@@ -30,6 +30,7 @@ FIELD(CRIME_CONTROL, JUICE_MODE, 5, 3) /* established */
 /* established; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
 REG64(CRIME_INTSTAT, 0x10)
+#define CRIME_INTSTAT_RESET 0x0ull /* established */
 
 /* established; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
@@ -45,6 +46,7 @@ REG64(CRIME_SOFTINT, 0x20)
 /* established; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
 REG64(CRIME_HARDINT, 0x28)
+#define CRIME_HARDINT_RESET 0x0ull /* established */
 
 /* established; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
@@ -60,6 +62,7 @@ REG64(CRIME_TIMER, 0x38)
 FIELD(CRIME_TIMER, COUNT, 0, 32) /* established */
 
 REG64(CRIME_CPU_ERROR_ADDR, 0x40) /* established */
+#define CRIME_CPU_ERROR_ADDR_RESET 0x0ull /* established */
 FIELD(CRIME_CPU_ERROR_ADDR, ADDR_33_2, 0, 32) /* established */
 
 REG64(CRIME_CPU_ERROR_STAT, 0x48) /* established */
@@ -92,6 +95,7 @@ REG64(CRIME_MEM_REFRESH, 0x248) /* established */
 FIELD(CRIME_MEM_REFRESH, REFRESH_COUNT, 0, 11) /* established */
 
 REG64(CRIME_MEM_ERROR_STAT, 0x250) /* established */
+#define CRIME_MEM_ERROR_STAT_RESET 0x0ull /* established */
 FIELD(CRIME_MEM_ERROR_STAT, INVALID_ADDR_RMW, 27, 1) /* established */
 FIELD(CRIME_MEM_ERROR_STAT, INVALID_ADDR_WRITE, 26, 1) /* established */
 FIELD(CRIME_MEM_ERROR_STAT, INVALID_ADDR_READ, 25, 1) /* established */
@@ -111,11 +115,13 @@ FIELD(CRIME_MEM_ERROR_STAT, MACE_ID, 0, 7) /* established */
 /* established; name source: ours (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
 REG64(CRIME_MEM_ERROR_ADDR, 0x258)
+#define CRIME_MEM_ERROR_ADDR_RESET 0x0ull /* established */
 FIELD(CRIME_MEM_ERROR_ADDR, ADDRESS, 0, 30) /* established */
 
 /* established; name source: ours (CRIME 1.5 specification, Table 6-18 (ECC
  * Syndrome Bits)) */
 REG64(CRIME_MEM_ERROR_ECC_SYN, 0x260)
+#define CRIME_MEM_ERROR_ECC_SYN_RESET 0x0ull /* established */
 FIELD(CRIME_MEM_ERROR_ECC_SYN, SYN_255_192, 24, 8) /* established */
 FIELD(CRIME_MEM_ERROR_ECC_SYN, SYN_191_128, 16, 8) /* established */
 FIELD(CRIME_MEM_ERROR_ECC_SYN, SYN_127_64, 8, 8) /* established */
@@ -124,6 +130,7 @@ FIELD(CRIME_MEM_ERROR_ECC_SYN, SYN_63_0, 0, 8) /* established */
 /* established; name source: ours (CRIME 1.5 specification, Table 6-19 (ECC
  * Generated Check Bits)) */
 REG64(CRIME_MEM_ERROR_ECC_CHK, 0x268)
+#define CRIME_MEM_ERROR_ECC_CHK_RESET 0x0ull /* established */
 FIELD(CRIME_MEM_ERROR_ECC_CHK, CHK_255_192, 24, 8) /* established */
 FIELD(CRIME_MEM_ERROR_ECC_CHK, CHK_191_128, 16, 8) /* established */
 FIELD(CRIME_MEM_ERROR_ECC_CHK, CHK_127_64, 8, 8) /* established */

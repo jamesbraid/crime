@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a3c384b65e6ee331f968015fe6c57af0005ce448060ee0b88952642c5c44c18b
+// input sha256 e88bea7c5922366f6d5388d75b4fea0dcba3428b7ff10dcc8052ca29bbba1057
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
