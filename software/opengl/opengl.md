@@ -278,6 +278,8 @@ Differences from the NT driver's init (ClipMode 0, WinOffset src and dst 0, BufM
 
 Not traced: what `__glSoftResetContext`'s callees do to gc+32088; the methods gc+28, +36, +40, +44, +52, +56 (libGL's window layer, not libGLcore); the 496-byte board record; the logic and jump-table bodies of `__glCrmPassBlendFunc`; the o32 build; whether libGL (the window-system layer) stores anything to the engine for a GLX window; the engine's own reset values.
 
+Software expectation (IRIX 6.5.30 N32 `libGLcore.so`, textured-triangle set-up routine `__glCrmFillTriangle`; object SHA-256 `e8e077fcf07f2fb4e3d61ac77202a60b3570cc4c110c3025674fef1a886f46f3`, a second retained copy listed in [libglcore.md](libglcore.md)): the routine writes the six texture derivative words first, then the two 64-bit initial numerators, and the 32-bit initial denominator last through the start alias. It makes no calls and writes no transfer address, stride, texture format or texture mode.
+
 ## Global state
 
 State setters (`crm_attrib`, `crm_depth`, `crm_stencil`, `crm_texture`) build the register word in the context, compare it with the last value sent, and write it to both the hardware mapping and a shadow page (established). DrawMode is held at context offset `0x7d58`. The enable setters write it at once unless a state word (at `0x1018` in m2c's output) already reads 2, the value every setter stores when it defers work (established, `__glCrmEnableDither` and siblings); value 1 makes the API entry points raise `GL_INVALID_OPERATION`, so it marks `glBegin`/`glEnd` (inferred). Deferred words are sent later by the validation path (inferred). Inferred: the shadow lets the kernel restore global registers after another process used the engine.
@@ -532,6 +534,8 @@ Constant stores the inventory found without a documented meaning, decoded with t
 
 `__glCrmUpdatePolyStipple` (N32 `0x0d96d450`, o32 `0xd96fa5c`, IRIX 6.5.30; decompilation `software/opengl/decomp/CRIME/crm_stencil.c`) builds the stencil state it leaves for the stipple-consuming triangles before it uploads. It writes Stencil.mode = `0xffff2000` (reference 0xff, comparison mask 0xff, comparison EQUAL (2), stencil-fail, depth-fail and pass operations all KEEP) and Stencil.mask = `0xff` to both register windows. The decompilation shows no store that restores the previous stencil words afterwards (it restores draw mode and the read and draw buffers only), so the upload leaves these words in place. A later triangle sets DrawMode bit 0 for the call, so only pixels whose stored stencil byte equals 0xff pass. It declines to run when the context's stencil-test enable (bit 15 of the enable word at gc+0x700) is set.
 Rating: software expectation (decompilation of the shipped library; the chip's reading of the words is the same as for any stencil word).
+
+Software expectation (the same routines): neither the mask-upload routine nor the triangle wrapper that consumes it guarantees that tag bit 24 of the depth-control word is cleared when the optional lazy-tag initialisation path is active; only the ordinary depth-control emission path clears it.
 
 ## Constant words by register
 

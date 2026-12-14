@@ -58,6 +58,8 @@ The manual gives Primitive bit 18 meaning only for lines (it skips the last endp
 Source: [spec] PDF 175, Table 7-8.
 Rating: established that the manual is silent for rectangles; Unknown: what bit 18 does on a rectangle; would be settled by a hardware run of one rectangle with the bit set and clear and a comparison of the written pixels (shipped rectangle writers all write it clear, `0x03000000 | edge << 16`).
 
+Software expectation (public NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`, `crmfbreg.h:274-388`, and public OpenBSD SGI `2df91d80c104636deeef8124252ddd5951b55fbf`, `sys/arch/sgi/dev/gbereg.h:148-159`): both headers name the triangle opcode (2), the GL enable, the coordinate-register offsets and the start offset `0x800`; OpenBSD names the three X vertex registers. NetBSD's framebuffer driver only writes packed integer X-mode coordinates, so neither source shows raw GL coordinate transport.
+
 ## Triangles and edge functions
 
 - Established ([spec] PDF 190, equations 2 and 3): the rasterizer evaluates a
@@ -145,6 +147,10 @@ Rating: software expectation for the programmed values; Unknown for the chip (ca
   leaves it as it was. The chip has no per-bit write, so the masking is a
   read-modify-write of the pixel.
 
+- Software expectation (public NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`, `sys/arch/sgimips/dev/crmfb.c:1256-1357,1418-1438,1554-1581` and `crmfbreg.h:227-429`): the driver uses logic-op value 3 for a copy and value 12 for an inverting copy, the latter on its self-copying cursor. Its rectangle copy walks in reverse X when the source is left of a right-shifted destination and in reverse Y when the source is above a down-shifted destination, and its tiled scroll picks a row step of +1 or -1 to match the vertical overlap.
+- Software expectation (the same driver): its alpha-channel write programs DrawMode byte enable `0x08` (one lane) with a 32-bit destination buffer word that selects 8-bit colour-index pixels and a linear 8-bit colour-index source, a mixed-depth transfer. This describes what the software does, not how the chip buffers or places the lanes.
+- Unknown: the specification prints no numeric logic-op values, no complete byte-enable lane map and no access order for fragments discarded by X-mode clipping; the values above are the public driver's.
+
 ## Clipping order
 
 - Established ([spec] PDF 173): each screen mask has an enable bit and a mode
@@ -195,7 +201,7 @@ The sequences a driver writes for a solid fill, a screen-to-screen copy, a thin 
 
 ### Rules that apply to every sequence
 
-- Established ([spec] PDF 164-170, table 7-3, and PDF 183-184, table 7-15; PDF 186): a register is global or non-global. A write to a global register (`BufMode.src/dst`, `ClipMode`, `DrawMode`, `ScrMask`, `Scissor`, `WinOffset`, `Shade.bgColor`, `LogicOp`, `ColorMask`, `PixPipeFlush`, and the transfer engine's `mode`, `byteMask`, `fgValue`, `src0/1`, the Y steps, `flush`) is applied only after the pixels already in the pipeline have been written. A write to a non-global register (`Primitive`, the vertices, `PixelXfer`, `Stipple`, `Shade.fgColor`, `MTE.dst0/dst1/stippleMask`) is applied as soon as the front of the pipeline is idle. So a driver does not wait for idle between primitives to change the mode, the colour or the clip; the interface buffer keeps the writes in order.
+- Established ([spec] PDF 164-170, table 7-3, and PDF 183-184, table 7-15; PDF 186): a register is global or non-global. A write to a global register (`BufMode.src/dst`, `ClipMode`, `DrawMode`, `ScrMask`, `Scissor`, `WinOffset`, `Shade.bgColor`, `LogicOp`, `ColorMask`, `AlphaTest` (the specification's Table 7-3 lists it as a 32-bit global register, PDF 169), `PixPipeFlush`, and the transfer engine's `mode`, `byteMask`, `fgValue`, `src0/1`, the Y steps, `flush`) is applied only after the pixels already in the pipeline have been written. A write to a non-global register (`Primitive`, the vertices, `PixelXfer`, `Stipple`, `Shade.fgColor`, `MTE.dst0/dst1/stippleMask`) is applied as soon as the front of the pipeline is idle. So a driver does not wait for idle between primitives to change the mode, the colour or the clip; the interface buffer keeps the writes in order.
 - Established ([spec] PDF 186; the shipped writers below): a write to any register at its offset plus `0x800` (the start alias) is the commit. The primitive runs with the registers as written, later writes do not change it, and committed primitives run in commit order. Shipped code commits with the last vertex (NetBSD, the diagnostics), with a write to `PixPipeNull` (`+0x21f0 | 0x800`, the PROM), with the source address of a transfer (`+0x20a0 | 0x800`, the PROM and libGLcore), or with the transfer engine's last address or mode (`MTE.dst1`, `MTE.mode`). Which register is the commit is the driver's choice; the primitive must be fully specified before it.
 - Software expectation (the shipped writers): the X-mode vertex word is `(x << 16) | y`, both 16-bit, origin at the top left, end vertices inclusive. A rectangle's two vertices are two opposite corners, and the primitive's edge field (bits 17:16: 0 left-right bottom-top, 1 right-left bottom-top, 2 left-right top-bottom, 3 right-left top-bottom) names the order the engine walks them (`0x03020000` is a rectangle, left to right, top to bottom). The PROM flips every `y` (`ypmax - y`) because its console works in a bottom-left origin; a driver with a top-left origin does not.
 - Software expectation (the PROM, the diagnostics, the X module, the kernel): the usual `DrawMode` words are `0x2f8` (colour mask, logic op, byte mask `0xf`), `0xf8` (colour mask and byte mask, no logic op: the PROM's first clear in `initFramebuffer` and the X module's `crmValidateVisual`), `0x2002f8` (the same plus transfer, for a copy), `0x200278` (transfer and logic op without the colour mask: the kernel's swap copy and the X module's MTE-assisted copy sequence). `LogicOp` is written to `3` (copy) when bit 9 is set, and `ColorMask` to `0xffffffff`. The transfer bit is bit 21, the logic-op enable bit 9 and the colour-mask enable bit 7, as shipped code writes them, against the specification's table which swaps 8 and 9 ([devices/re/CRIME_RE.h](CRIME_RE.h)).
@@ -240,6 +246,8 @@ Rectangle ends are inclusive in both engines. The PROM picks the edge order from
 | Sources | PROM `CrmTpBmove` (all four walks), NetBSD `crmfb_bitblt`, X module `crmCopyRect`, libGLcore `crmCopyPixelsXfer` | NetBSD `crmfb_scroll`, X module copy sequence and kernel `crmSwapBufd` ([mte.md](../mte/mte.md)) |
 | Grade | software expectation as shipped practice; that the walk follows the edge order and not the step sign is inferred ([pixel-transfer.md](../../software/opengl/pixel-transfer.md), "Overlapping copies") | software expectation; overlapping copies in one buffer are NetBSD's `-1` step only, unknown for the X module |
 
+Software expectation (held IRIX 6.5.30 X graphics module `crm.so`, 1,861,396 bytes, SHA-256 `4d5bf5d105b6afbb94300385daebf2b72b84f4454190fc081652131c92615b7a`): its tiled-copy routines choose one of four traversal directions from the relative position of source and destination, so the order in which an overlapping copy visits pixels matters to the result.
+
 The PROM's four cases: `ydst > ysrc` with `xdst > xsrc` uses right-to-left, bottom-to-top, first vertex the destination's lower right corner and source the pixel `(xe - xoff, ye - yoff)` that lies under it; `ydst > ysrc` with `xdst <= xsrc` uses left-to-right, bottom-to-top; the two `ydst <= ysrc` cases use top-to-bottom. A copy between a tile table and itself needs the walk rule; a copy between two different tables (A to B) does not.
 
 ### Thin line
@@ -269,11 +277,7 @@ Unknown: the specification reserves primitive opcodes 4 to 255 ([spec] PDF 175),
 
 ## What is not here
 
-Behaviour that the 6.5.30 graphics software is said to show, such as span
-endpoints and the choice of copy direction, is left out. It has no image
-address or registry entry, so it cannot be cited yet. Stipple wrap-around and
-copy ordering rules that appear in no published source are left out for the
-same reason.
+Stipple wrap-around beyond the inferred rule above and the copy ordering rules for the X module's overlapping copies appear in no published source and no capture. They stay unknown here.
 
 ## Review (2026-11-24): screen-mask and ClipMode order
 
