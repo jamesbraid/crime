@@ -406,7 +406,7 @@ Rating: software expectation. Normal-plane zero-entry result: unknown; would be 
 
 ## Tile and pixel layout by depth, and what a little-endian processor stores (2026-11-27)
 
-Sources: [gbe-spec] PDF 13-17, 34; the IRIX 6.5.7 stand-alone graphics library (`stand/arcs/lib/libsk/graphics/CRIME/crm_init.c`, `crm_tp.c`) and the diagnostics' engine code (`stand/arcs/ide/IP32/graphics/crmRECommands.c`); NetBSD `sys/arch/sgimips/dev/crmfb.c`; Linux `drivers/video/fbdev/gbefb.c` (commit `db2ddb87143`); the 6.5.30 kernel and X module readings above. Labels as above. Byte offsets below are offsets in memory as a big-endian processor sees them, which is the order the display chip and the rendering engine use.
+Sources: [gbe-spec] PDF 13-17, 34; the IRIX 6.5.7 stand-alone graphics library (its O2 graphics start-up code and textport code) and the diagnostics' engine code (the ide O2 render-engine command routines); NetBSD `sys/arch/sgimips/dev/crmfb.c`; Linux `drivers/video/fbdev/gbefb.c` (commit `db2ddb87143`); the 6.5.30 kernel and X module readings above. Labels as above. Byte offsets below are offsets in memory as a big-endian processor sees them, which is the order the display chip and the rendering engine use.
 
 | | 8 bits per pixel | 16 bits | 32 bits |
 |---|---|---|---|
