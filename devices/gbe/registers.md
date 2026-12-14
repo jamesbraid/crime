@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17 -->
+<!-- input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9 -->
 
 # O2 GBE display back end register words
 
@@ -22,7 +22,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `sysclk` | 0xc | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `i2cfp` | 0x10 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `device_id` | 0x14 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_xy` | 0x10000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_xy` | 0x10000 | rw | 32 |  |  | 0x80000000 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vt_xymax` | 0x10004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vt_vsync` | 0x10008 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vt_hsync` | 0x1000c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
@@ -55,7 +55,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cmap` | 0x50000 | rw | 32 | 4608 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `cmap_fifo` | 0x58000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `gmap` | 0x60000 | rw | 32 | 256 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `crs_pos` | 0x70000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `crs_pos` | 0x70000 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_ctl` | 0x70004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_cm` | 0x70008 | rw | 32 | 3 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_gly` | 0x78000 | rw | 32 | 64 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
@@ -174,7 +174,7 @@ Device identity and chip revision (gbe-spec register table, page 34). The shippe
 
 ### Register `vt_xy`
 
-The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it.
+VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits 23:12), both reset zero, and a freeze bit that resets set: vt_x increments only while vt_freeze is 0 (established, [gbe-spec] p. 38). The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -266,12 +266,16 @@ line vt_y is preset to on a frame-lock edge, in bits 23:12, and gives both a res
 
 ### Register `vt_intr01`
 
+Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 23:12 | `line0` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 | 11:0 | `line1` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 
 ### Register `vt_intr23`
+
+Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -493,7 +497,7 @@ Array of 256 registers, stride 4.
 ### Register `crs_pos`
 
 Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits 31:16,
-reset zero. The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
+reset zero (established, [gbe-spec] p. 46). The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
 treats the fields as signed. Width and signedness are unresolved. The shipped IRIX text port writes 0 at set-up.
 
 | Bits | Field | Grade | Values | Source | Description |

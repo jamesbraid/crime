@@ -57,9 +57,11 @@ offset = 0x70000
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification CRS_0 table, p. 46: crs_posx and crs_posy reset zero"
 doc = """
 Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits 31:16,
-reset zero. The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
+reset zero (established, [gbe-spec] p. 46). The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
 treats the fields as signed. Width and signedness are unresolved. The shipped IRIX text port writes 0 at set-up."""
 
 [registers.crs_pos.fields]
@@ -697,6 +699,7 @@ offset = 0x10020
 access = "rw"
 width = 32
 grade = "established"
+doc = "Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686)."
 
 [registers.vt_intr01.fields]
 line0 = { bits = [23, 12], grade = "established" }
@@ -707,6 +710,7 @@ offset = 0x10024
 access = "rw"
 width = 32
 grade = "established"
+doc = "Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686)."
 
 [registers.vt_intr23.fields]
 line2 = { bits = [23, 12], grade = "established" }
@@ -730,7 +734,9 @@ offset = 0x10000
 access = "rw"
 width = 32
 grade = "established"
-doc = "The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it."
+reset = 0x80000000
+reset_from = "GBE 1.1 specification VT_0 table, p. 38: vt_x and vt_y 12-bit, both reset zero; vt_freeze reset 1"
+doc = "VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits 23:12), both reset zero, and a freeze bit that resets set: vt_x increments only while vt_freeze is 0 (established, [gbe-spec] p. 38). The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it."
 
 [registers.vt_xy.fields]
 x = { bits = [11, 0], grade = "established" }

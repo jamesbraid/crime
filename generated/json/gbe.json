@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17",
+ "input_sha256": "1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9",
  "schema": "defs-flat/1",
  "source": "devices/gbe/registers.toml",
  "profile": "public",
@@ -484,7 +484,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 2147483648,
    "grade": "established",
    "from": "published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings"
   },
@@ -1715,7 +1715,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings"
   },

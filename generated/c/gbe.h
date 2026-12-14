@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17 */
+/* input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9 */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -235,14 +235,17 @@
 #define GBE_DEVICE_ID_OFFSET                         0x14u /* established */
 
 /*
- * The shipped IRIX start-up sequence compares its whole unmasked value with the
- * vertical blank start line; the stop sequence reads bit 31 as the freeze state
- * and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this
- * offset from the numbering of the other timing words and graded it inferred;
- * the specification's table gives it.
+ * VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits
+ * 23:12), both reset zero, and a freeze bit that resets set: vt_x increments
+ * only while vt_freeze is 0 (established, [gbe-spec] p. 38). The shipped IRIX
+ * start-up sequence compares its whole unmasked value with the vertical blank
+ * start line; the stop sequence reads bit 31 as the freeze state and freezes
+ * the word by writing VT_XY_FREEZE. The kernel reading derived this offset from
+ * the numbering of the other timing words and graded it inferred; the
+ * specification's table gives it.
  */
-/* vt_xy: rw32, reset unknown; published GBE 1.1 specification, public Linux and
- * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_xy: rw32, reset 0x80000000; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_XY_OFFSET                             0x10000u /* established */
 #define GBE_VT_XY_FREEZE_SHIFT                       31 /* established */
 #define GBE_VT_XY_FREEZE_MASK                        0x1u
@@ -402,6 +405,12 @@
 #define GBE_VT_F2RF_LOCK_STEREO_TOGGLE_Y_MASK        0xfffu
 #define GBE_VT_F2RF_LOCK_STEREO_TOGGLE_Y_INPLACE (GBE_VT_F2RF_LOCK_STEREO_TOGGLE_Y_MASK << GBE_VT_F2RF_LOCK_STEREO_TOGGLE_Y_SHIFT)
 
+/*
+ * Linux gbefb sets this register to 0xffffffff when it sets up a mode, which
+ * leaves both match lines above any visible line (software expectation, Linux
+ * db2ddb87143519e20a95aa36c60b36107b736a58
+ * drivers/video/fbdev/gbefb.c:685-686).
+ */
 /* vt_intr01: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_INTR01_OFFSET                         0x10020u /* established */
@@ -412,6 +421,12 @@
 #define GBE_VT_INTR01_LINE1_MASK                     0xfffu
 #define GBE_VT_INTR01_LINE1_INPLACE (GBE_VT_INTR01_LINE1_MASK << GBE_VT_INTR01_LINE1_SHIFT)
 
+/*
+ * Linux gbefb sets this register to 0xffffffff when it sets up a mode, which
+ * leaves both match lines above any visible line (software expectation, Linux
+ * db2ddb87143519e20a95aa36c60b36107b736a58
+ * drivers/video/fbdev/gbefb.c:685-686).
+ */
 /* vt_intr23: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_INTR23_OFFSET                         0x10024u /* established */
@@ -793,13 +808,13 @@
 /*
  * Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits
  * 31:16,
- * reset zero. The spec's functional text (pp. 20-22) calls positions 12-bit,
- * and NetBSD
+ * reset zero (established, [gbe-spec] p. 46). The spec's functional text (pp.
+ * 20-22) calls positions 12-bit, and NetBSD
  * treats the fields as signed. Width and signedness are unresolved. The shipped
  * IRIX text port writes 0 at set-up.
  */
-/* crs_pos: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* crs_pos: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_CRS_POS_OFFSET                           0x70000u /* established */
 #define GBE_CRS_POS_Y_SHIFT                          16 /* established */
 #define GBE_CRS_POS_Y_MASK                           0xffffu

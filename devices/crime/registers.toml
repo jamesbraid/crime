@@ -15,7 +15,7 @@ access = "r"
 width = 64
 grade = "established"
 doc = """
-The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses only (established, [spec] PDF 113). The same page asks, with a question mark, whether the memory control and rendering addresses follow that rule too. PDF 149 settles the memory-control block (see mem_bank_control); the rendering addresses stay unknown. Table 5-8 gives the 1.5 reset value as 0xb1, and its note gives the CRIME 1.1 ID as 0xa1 (established, [spec] PDF 114). The graphics probe in the shipped IRIX kernel reads the low byte and accepts the part only when bits 7:4 are the family 0xa and the byte is not 0xa0."""
+The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses only (established, [spec] PDF 113). The same page asks, with a question mark, whether the memory control and rendering addresses follow that rule too. PDF 149 settles the memory-control block (see mem_bank_control); the rendering addresses stay unknown. Table 5-8 gives the 1.5 reset value as 0xb1, and its note gives the CRIME 1.1 ID as 0xa1 (established, [spec] PDF 114). The graphics probe in the shipped IRIX kernel reads the low byte and accepts the part only when bits 7:4 are the family 0xa and the byte is not 0xa0. The reset column below is 0xa1, the byte shipped parts read (observed: public OpenBSD and NetBSD dmesg captures and the gfxinfo captures); the 1.5 draft's own table reset is 0xb1 (established, [spec] Table 5-8, PDF 114), a value no shipped part has been seen to read. Unknown: whether any fitted part reads 0xb1; would be settled by an ID read from an O2 whose graphics probe is refused."""
 
 reset = 0xa1
 reset_from = "low byte: the only value the shipped graphics probe accepts (see ID_LOW_BYTE_SHIPPED), and the CRIME 1.5 specification note giving 0xa1 for CRIME 1.1; the kernel get_crimerev reads revision 1.1 as a nonzero low nibble with a zero upper word, and classes an upper word of 1 as 1.3 and any other nonzero upper word as 1.4, so 1.3 and 1.4 differ in the upper bits. Table 5-8 gives 0xb1 for revision 1.5, which the graphics probe refuses"
@@ -44,7 +44,7 @@ sysadc_check_enable = { bits = [12, 12], grade = "established" }
 cold_reset = { bits = [11, 11], grade = "established", doc = "The 1.5 draft (Table 5-9, printed page 5-26) says a write of 1 resets the system with power-on reset. Whether the shipped O2 does that on this write is unknown; see questions/README.md." }
 soft_reset = { bits = [10, 10], grade = "unknown", doc = "Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. The effect of a write on the shipped part is unknown; see questions/README.md." }
 watchdog_enable = { bits = [9, 9], grade = "established" }
-endian = { bits = [8, 8], grade = "established" }
+endian = { bits = [8, 8], grade = "established", doc = "Read-only, reset not applicable: 0 little endian, 1 big endian, set by the processor mode word (established, [spec] Table 5-9, PDF 115). No shipped code or public driver tests it." }
 juice_mode = { bits = [7, 5], grade = "established", doc = "Load-ignore threshold for coherent loads. Resets to 001 (established, [spec] PDF 114 to 115, Table 5-9)." }
 
 [[registers.control.tests]]
@@ -309,7 +309,7 @@ grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification, Table 6-20"
 doc = """
-The published table defines only bits 7:0 and gives reset zero (established, [spec] Table 6-20, PDF 155). When bit 1 of mem_control is set, the controller writes this low byte repeated across the four check bytes of a 256-bit memory word (established, [spec] PDF 155). The full-width mask 0xffffffff in Linux's public crime header does not establish 32 independent replacement bits; it conflicts with that table (software expectation, inferred). Readback of bits 63:8 is unspecified (unknown)."""
+The published table defines only bits 7:0 and gives reset zero (established, [spec] Table 6-20, PDF 155). When bit 1 of mem_control is set, the controller writes this low byte repeated across the four check bytes of a 256-bit memory word (established, [spec] PDF 155). The full-width mask 0xffffffff in Linux's public crime header does not establish 32 independent replacement bits; it conflicts with that table (software expectation, inferred). Readback of bits 63:8, the effect of writing them and the response to a PIO size other than a doubleword are unspecified by the published table (unknown; would be settled by a read and write test on a fitted part)."""
 
 [registers.mem_error_ecc_repl.fields]
 check = { bits = [7, 0], grade = "established" }

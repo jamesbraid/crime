@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17 -->
+<!-- input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9 -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -131,8 +131,8 @@ detected through it (devices/gbe/flat-panel-1600sw.md).</doc>
   <struct name="DEVICE_ID" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x14" access="rw" reset="unknown">
     <doc>Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the field split is not recorded.</doc>
   </struct>
-  <struct name="VT_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10000" access="rw" reset="unknown">
-    <doc>The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it.</doc>
+  <struct name="VT_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10000" access="rw" reset="0x80000000">
+    <doc>VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits 23:12), both reset zero, and a freeze bit that resets set: vt_x increments only while vt_freeze is 0 (established, [gbe-spec] p. 38). The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it.</doc>
     <field name="freeze" start="31" size="1" type="uint" grade="established"/>
     <field name="y" start="12" size="12" type="uint" grade="established"/>
     <field name="x" start="0" size="12" type="uint" grade="established"/>
@@ -196,10 +196,12 @@ line vt_y is preset to on a frame-lock edge, in bits 23:12, and gives both a res
     <field name="stereo_toggle_y" start="0" size="12" type="uint" grade="established"/>
   </struct>
   <struct name="VT_INTR01" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10020" access="rw" reset="unknown">
+    <doc>Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).</doc>
     <field name="line0" start="12" size="12" type="uint" grade="established"/>
     <field name="line1" start="0" size="12" type="uint" grade="established"/>
   </struct>
   <struct name="VT_INTR23" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10024" access="rw" reset="unknown">
+    <doc>Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).</doc>
     <field name="line2" start="12" size="12" type="uint" grade="established"/>
     <field name="line3" start="0" size="12" type="uint" grade="established"/>
   </struct>
@@ -350,9 +352,9 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
   <struct name="GMAP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x60000" access="rw" count="256" stride="4" reset="unknown">
     <doc>256 gamma map entries (gbe-spec register table, page 34). The entry layout is not recorded here.</doc>
   </struct>
-  <struct name="CRS_POS" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x70000" access="rw" reset="unknown">
+  <struct name="CRS_POS" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x70000" access="rw" reset="0x0">
     <doc>Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits 31:16,
-reset zero. The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
+reset zero (established, [gbe-spec] p. 46). The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
 treats the fields as signed. Width and signedness are unresolved. The shipped IRIX text port writes 0 at set-up.</doc>
     <field name="y" start="16" size="16" type="uint" grade="established"/>
     <field name="x" start="0" size="16" type="uint" grade="established"/>

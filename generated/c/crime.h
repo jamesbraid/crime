@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e88bea7c5922366f6d5388d75b4fea0dcba3428b7ff10dcc8052ca29bbba1057 */
+/* input sha256 ab72765fbe37f93e58409bb260a4fbe644fef1587b16cb7956d9199e74ff7e1b */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -19,7 +19,12 @@
  * 0xb1, and its note gives the CRIME 1.1 ID as 0xa1 (established, [spec] PDF
  * 114). The graphics probe in the shipped IRIX kernel reads the low byte and
  * accepts the part only when bits 7:4 are the family 0xa and the byte is not
- * 0xa0.
+ * 0xa0. The reset column below is 0xa1, the byte shipped parts read (observed:
+ * public OpenBSD and NetBSD dmesg captures and the gfxinfo captures); the 1.5
+ * draft's own table reset is 0xb1 (established, [spec] Table 5-8, PDF 114), a
+ * value no shipped part has been seen to read. Unknown: whether any fitted part
+ * reads 0xb1; would be settled by an ID read from an O2 whose graphics probe is
+ * refused.
  */
 /* id: r64, reset 0xa1; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -387,7 +392,9 @@
  * word (established, [spec] PDF 155). The full-width mask 0xffffffff in Linux's
  * public crime header does not establish 32 independent replacement bits; it
  * conflicts with that table (software expectation, inferred). Readback of bits
- * 63:8 is unspecified (unknown).
+ * 63:8, the effect of writing them and the response to a PIO size other than a
+ * doubleword are unspecified by the published table (unknown; would be settled
+ * by a read and write test on a fitted part).
  */
 /* mem_error_ecc_repl: rw64, reset 0x0; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software

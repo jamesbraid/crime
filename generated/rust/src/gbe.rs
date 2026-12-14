@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17
+// input sha256 1af90caacb4ab6388e219955435afbf6f7d93d8d7d7c5b1e839b1ddb6439caa9
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -465,7 +465,7 @@ pub mod device_id {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14;
 }
-/// The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze  (established)
+/// VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits 23:12), both reset zero, and a freeze bit that resets set: vt_x increments only (established)
 pub mod vt_xy {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10000;
@@ -725,7 +725,7 @@ pub mod vt_f2rf_lock {
         }
     }
 }
-/// (established)
+/// Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux (established)
 pub mod vt_intr01 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10020;
@@ -750,7 +750,7 @@ pub mod vt_intr01 {
         }
     }
 }
-/// (established)
+/// Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux (established)
 pub mod vt_intr23 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10024;
@@ -1470,7 +1470,7 @@ pub mod gmap {
     pub const COUNT: u32 = 256;
     pub const STRIDE: u64 = 4;
 }
-/// Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits 31:16, reset zero. The spec's functional text (pp. 20-22) calls positions  (established)
+/// Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits 31:16, reset zero (established, [gbe-spec] p. 46). The spec's functional t (established)
 pub mod crs_pos {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x70000;

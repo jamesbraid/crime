@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 24f78975fbed450c80cd7d08d66ccdcbc9f99f8f6f97ff76b677f1918862fe02 */
+/* input sha256 4754ab602b22274040515b4f133d06ae33f83b8eb79b63997d4e68c9a3d3bbef */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -134,7 +134,11 @@
 
 /*
  * Texture translation entries name 64 KiB tiles (established, [spec] PDF 164,
- * Table 7-2).
+ * Table 7-2). NetBSD (07004b2a9dac23a1cdd33b76dc45b65be56c6f1f,
+ * sys/arch/sgimips/dev/crmfbreg.h:228-262) names this table CRIME_RE_TEX and
+ * selects it as a memory-transfer source or destination with buffer selector 3
+ * (MTE_TLB_TEX); the header gives no sampler tile index or mip placement
+ * (software expectation).
  */
 /* tlb_tex: rw64, space re, reset unknown; published CRIME 1.5 draft
  * specification, PDF 164, Table 7-2 */
@@ -983,7 +987,12 @@
  * published text does not place them within the word. The split below is a
  * software reading (inferred, software/opengl/opengl.md): the driver writes
  * values from 1 to 64, which fit in 7 bits, with the start value in bits 15:8
- * and the end value in bits 7:0.
+ * and the end value in bits 7:0. Because each value is only 7 bits, the same
+ * layout also reads as start in bits 14:8 and end in bits 6:0, leaving bits 15
+ * and 7 and everything above bit 16 unspecified; the two readings agree for
+ * every value the driver writes. Unknown: whether the hardware ignores or acts
+ * on bits 15 and 7; would be settled by a write with those bits set and a line
+ * draw.
  */
 /* aa_cov: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software

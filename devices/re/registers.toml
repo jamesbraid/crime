@@ -125,7 +125,7 @@ count = 28
 space = "re"
 from = "published CRIME 1.5 draft specification, PDF 164, Table 7-2"
 doc = """
-Texture translation entries name 64 KiB tiles (established, [spec] PDF 164, Table 7-2)."""
+Texture translation entries name 64 KiB tiles (established, [spec] PDF 164, Table 7-2). NetBSD (07004b2a9dac23a1cdd33b76dc45b65be56c6f1f, sys/arch/sgimips/dev/crmfbreg.h:228-262) names this table CRIME_RE_TEX and selects it as a memory-transfer source or destination with buffer selector 3 (MTE_TLB_TEX); the header gives no sampler tile index or mip placement (software expectation)."""
 
 [registers.tlb_cid]
 name_source = "public"
@@ -949,7 +949,7 @@ width = 32
 grade = "established"
 space = "re"
 doc = """
-The register map gives this word as the start and end endpoint coverage values, each a 7-bit value (established, [spec] register map, PDF 169). The published text does not place them within the word. The split below is a software reading (inferred, software/opengl/opengl.md): the driver writes values from 1 to 64, which fit in 7 bits, with the start value in bits 15:8 and the end value in bits 7:0."""
+The register map gives this word as the start and end endpoint coverage values, each a 7-bit value (established, [spec] register map, PDF 169). The published text does not place them within the word. The split below is a software reading (inferred, software/opengl/opengl.md): the driver writes values from 1 to 64, which fit in 7 bits, with the start value in bits 15:8 and the end value in bits 7:0. Because each value is only 7 bits, the same layout also reads as start in bits 14:8 and end in bits 6:0, leaving bits 15 and 7 and everything above bit 16 unspecified; the two readings agree for every value the driver writes. Unknown: whether the hardware ignores or acts on bits 15 and 7; would be settled by a write with those bits set and a line draw."""
 
 [registers.aa_cov.fields]
 start = { bits = [15, 8], grade = "inferred" }
