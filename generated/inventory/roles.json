@@ -578,7 +578,7 @@
 "VC_0":["the capture region s horizontal bounds the left edge in bits # # and the right edge in bits # # page #"],
 "VC_1":["the capture region s vertical bounds top line in bits # # and bottom line in bits # # page #"],
 "VC_2":["the capture mode word dma enable in bit # flicker filter in bit # automatic field advance in bit # full screen output in bit # and colour space bypass in bit # page #", "the specification s text calls it video capture dma enable while the register data marks enabling dma as inferred from the shipped irix start routine id doc"],
-"VC_3":["the capture sequencing word field select in bit # and the descriptor list dma enable in bit # which the specification marks as not working on revision # # page #", "vc bits # # end of field and field corrupt status bits and vc whether software can clear the status bits by writing and with what polarity is not stated in the page the stub cites"],
+"VC_3":["the capture sequencing word field select in bit # and the descriptor list dma enable in bit # which the specification marks as not working on revision # # page #", "vc bits # # end of field and field corrupt status bits and vc whether software can clear the status bits by writing and with what polarity is not stated in the specification pages cited here"],
 "VC_4":["the first pair of capture tile addresses tile # in bits # # and tile # in bits # # page #", "tile addresses # and #"],
 "VC_5":["the second pair of capture tile addresses tiles # and # the earlier one in the upper half page #", "tile addresses # and #"],
 "VC_6":["the third pair of capture tile addresses tiles # and # page #", "tile addresses # and #"],
