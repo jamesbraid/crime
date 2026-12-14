@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3
+// input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1534,7 +1534,7 @@ pub mod crs_gly {
     pub const COUNT: u32 = 64;
     pub const STRIDE: u64 = 4;
 }
-/// (established)
+/// Both edges are inclusive. Reset state is zero for both fields, and bits 31:24 are unused (established, [gbe-spec] PDF 47). (established)
 pub mod vc_0 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80000;
@@ -1559,7 +1559,7 @@ pub mod vc_0 {
         }
     }
 }
-/// (established)
+/// Both edges are inclusive. Reset state is zero for both fields, and bits 31:24 are unused (established, [gbe-spec] PDF 47). (established)
 pub mod vc_1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80004;

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3 */
+/* input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17 */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -848,6 +848,10 @@
 #define GBE_CRS_GLY_COUNT                            64
 #define GBE_CRS_GLY_STRIDE                           4
 
+/*
+ * Both edges are inclusive. Reset state is zero for both fields, and bits 31:24
+ * are unused (established, [gbe-spec] PDF 47).
+ */
 /* vc_0: rw32, reset unknown; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_0_OFFSET                              0x80000u /* established */
@@ -858,6 +862,10 @@
 #define GBE_VC_0_LEFT_MASK                           0xfffu
 #define GBE_VC_0_LEFT_INPLACE (GBE_VC_0_LEFT_MASK << GBE_VC_0_LEFT_SHIFT)
 
+/*
+ * Both edges are inclusive. Reset state is zero for both fields, and bits 31:24
+ * are unused (established, [gbe-spec] PDF 47).
+ */
 /* vc_1: rw32, reset unknown; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_1_OFFSET                              0x80004u /* established */

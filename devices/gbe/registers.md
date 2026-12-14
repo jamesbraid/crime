@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e7e57c967c6f16c7c6fb73778b1a8a8b462584f9344a7052efa01d21655ee5c3 -->
+<!-- input sha256 cb365bf020914240571050be28e166114c1374b24bdfd4c70d4e130c2d212b17 -->
 
 # O2 GBE display back end register words
 
@@ -524,12 +524,16 @@ Array of 64 registers, stride 4.
 
 ### Register `vc_0`
 
+Both edges are inclusive. Reset state is zero for both fields, and bits 31:24 are unused (established, [gbe-spec] PDF 47).
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 23:12 | `right` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 | 11:0 | `left` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 
 ### Register `vc_1`
+
+Both edges are inclusive. Reset state is zero for both fields, and bits 31:24 are unused (established, [gbe-spec] PDF 47).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
