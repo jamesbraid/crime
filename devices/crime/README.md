@@ -10,6 +10,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 
 ## Pages
 
+- [CPU interface and memory controller: specification text and public-driver use](cpu-interface.md)
 - [CRIME.h, the annotated header](CRIME.h)
 
 ## Where to find
@@ -64,13 +65,13 @@ Source for this section: the CRIME 1.5 specification, revision 0.3 of 2 June 199
 
 | Section | Answer |
 |---|---|
-| register map | [Registers](registers.md#registers) and [the annotated header](CRIME.h) |
+| register map | [Registers](registers.md#registers), [the annotated header](CRIME.h) and, for what the specification leaves open about access widths and the error, ID and timer registers, [CPU interface notes](cpu-interface.md) |
 | reset values | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) |
 | bring-up sequence | Software expectation (IRIX kernel code, not a hardware source): [Initialisation as IRIX writes it](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [what IRIX does](../re/memory.md#what-irix-does-established-kernel-listings) |
 | interrupts | Software expectation for which inputs IRIX uses, [Interrupt controller as IRIX drives it](../re/memory.md#interrupt-controller-as-irix-6530-drives-it) |
 | DMA and descriptor formats | [Rendering TLB formats](../re/memory.md#details) (the tile and linear translation entries that name memory for the rendering engine), [CPU address windows and aliases](../re/memory.md#cpu-address-windows-and-aliases-pass-6), the [memory transfer engine](../mte/mte.md) and, for the MACE and VICE masters, [PCI on the O2](../mace/README.md#pci-on-the-o2-answers-to-the-questions-that-land-here) and [VICE address translation](../vice/vice.md#address-map-and-translation) |
 | byte order | [Where the CPU module's mode bits and byte order come from](#where-the-cpu-modules-mode-bits-and-byte-order-come-from) and [CPU access widths and a little-endian processor](../re/memory.md#cpu-access-widths-and-a-little-endian-processor-2026-11-27) |
-| error behaviour | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) |
+| error behaviour | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) and [CPU error registers and the error interrupt group](cpu-interface.md#cpu-error-registers) |
 | timing and ordering | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) and [SDRAM timing](../re/memory.md#sdram-timing-assumptions-in-the-specification) |
 | revision differences | [Where to find](#where-to-find) (CRIME 1.1 against 1.5) |
 | software expectations | [Inputs IRIX registers](../re/memory.md#inputs-irix-registers) and [Registers by access site](../re/memory.md#crime-registers-by-access-site-6530) |
