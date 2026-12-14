@@ -4,6 +4,8 @@ CRIME rendering engine interface buffer, translation tables, pixel pipeline regi
 
 Source: published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings.
 
+Also called: the rendering engine, RE, the O2 drawing engine, the 2D and 3D engine inside CRIME, the interface buffer or FIFO (the command ring in front of it) and the pixel pipeline.
+
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
 ## Pages
@@ -172,3 +174,34 @@ or description of the chip, whichever is available.
 - CRIME renderer timing and the input-25 compare sense: unknown. Settler: the interrupt chapter's threshold text; test:
   program the empty threshold to N, queue entries until the level equals N and then N - 1, and see at which level
   input 25 asserts.
+
+## Reset, ordering, errors and wiring
+
+Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft specification (revision 0.3, 6 February 1997, a design document; shipped parts may differ).
+
+- Reset values: the specification's rendering register tables have no reset column, and the kernel never reads a rendering register before writing it, so no register's power-on value is known except by the writes initialisation makes afterwards ([initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw)). The write to `+0x408` is inferred to return the interface-buffer control word to its unprogrammed value and empty the queue ([the reset at +0x408](interface-buffer.md#the-reset-at-0x408)).
+- Error behaviour, established ([spec] PDF 137, [memory.md](memory.md#validity-and-misses-pass-7)): a request through an invalid translation entry is flagged to the memory controller, which drops the access. Kernel recovery from a stalled or overflowed buffer is in [error recovery](../../software/kernel/reset.md#error-recovery-kcrimecrimeerror), and a full buffer is described in [what a CPU sees](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills). Hardware behaviour when the ring overruns is unknown there, with the routes tried.
+- Ordering, established: one 32-bit store to a register's offset plus `0x800` commits a command, registers keep their values across commits, and no command list lives in RAM; the software's view of the ring is 64 entries ([commit model](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list)); the idle word needs bit 28 set and the level field zero ([status word](interface-buffer.md#the-status-idle-word-and-the-level-field)).
+- Board wiring, established ([spec], [memory.md](memory.md#inputs-irix-registers)): the engine is inside CRIME, so there is no separate bus attachment; its interrupt outputs are CRIME inputs 25 and 26 (buffer empty and full levels) and the kernel reaches it through the CRIME window ([address spaces](registers.md#address-spaces)).
+- Errata and driver workarounds: CRIME's limit on speculative R10000 loads is the workaround recorded in [the speculative-load section](memory.md#speculative-load-workaround-the-juice-limit); no rendering erratum list is held. Unknown: whether CRIME revisions differ in the engine; would be settled by a later specification revision or a comparison of captures from two CRIME revisions.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [Address spaces](registers.md#address-spaces) |
+| reset values | Unknown: the power-on value of the rendering registers and the effect of the `+0x408` reset on the translation tables; would be settled by a CRIME hardware description or a register dump taken straight after reset ([reset section](#reset-ordering-errors-and-wiring)) |
+| bring-up sequence | [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [Command sequences for a 2D driver](de-2d-drawing.md#command-sequences-for-a-2d-driver-2026-11-27) |
+| interrupts | [Interface buffer, full-buffer view](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills) and [inputs IRIX registers](memory.md#inputs-irix-registers) |
+| DMA and descriptor formats | [Rendering TLB formats](memory.md#details) and [the interface-buffer ring](interface-buffer.md#the-ring-and-the-status-word) |
+| byte order | [CPU access widths and a little-endian processor](memory.md#cpu-access-widths-and-a-little-endian-processor-2026-11-27) |
+| error behaviour | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring), [validity and misses](memory.md#validity-and-misses-pass-7) and [states an emulator may refuse](refused-states.md#answers-in-brief) |
+| timing and ordering | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring) and [clipping order](de-2d-drawing.md#clipping-order) |
+| revision differences | [Control, watchdog, time, ECC enable and revision code](memory.md#control-watchdog-time-ecc-enable-and-revision-code-pass-4) |
+| software expectations | [Open engine questions](#open-engine-questions-what-the-software-settles-and-what-it-leaves) and [Pixel transfer](../../software/opengl/pixel-transfer.md) |
+| pixel formats and arithmetic | [Pixel arithmetic](pixel-arithmetic.md#depth) and [16-bit texel types](memory.md#16-bit-texel-types-4-to-8) |
+| algorithms | [Triangles and edge functions](de-2d-drawing.md#triangles-and-edge-functions), [stipple](de-2d-drawing.md#stipple) and [texel filtering](pixel-arithmetic.md#texel-filtering) |
+| errata and driver workarounds | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring) |
+| board wiring | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring) |
+
+Checklist: complete
