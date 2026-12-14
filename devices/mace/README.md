@@ -45,19 +45,19 @@ a reader who starts at the CRIME side.
 
 | Section | Answer |
 |---|---|
-| register map | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| reset values | [PCI reset](#pci-on-the-o2-answers-to-the-questions-that-land-here) is the only reset question that lands here; the block resets are on the chips repository's pages |
-| bring-up sequence | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| interrupts | [Device numbers and interrupts](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
-| DMA and descriptor formats | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| byte order | [PCI address bit 30](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
-| error behaviour | [Device numbers and interrupts](#pci-on-the-o2-answers-to-the-questions-that-land-here) gives the PCI error line; other blocks are on the chips repository's pages |
-| timing and ordering | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| revision differences | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| software expectations | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
-| pixel formats and arithmetic | Not applicable: the video in and out blocks are on the chips repository's `mace_*` pages; no pixel question lands on this unit |
-| algorithms | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| errata and driver workarounds | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
-| board wiring | [Slots](#pci-on-the-o2-answers-to-the-questions-that-land-here) and [device numbers and interrupts](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+| register map | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) gives the role of the six MACE PCI registers; every block's register map is on the chips repository's `mace_*` unit pages, the PCI bridge's at [mace_pci](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#behaviour-checklist) |
+| reset values | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (PCI reset: no register drives it; other resets unknown); the per-register values are in the [mace_pci reset values](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#reset-values) |
+| bring-up sequence | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (device numbers and the single slot); the bridge's sequence is in the [mace_pci bring-up](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#bring-up-sequence), the other blocks' on their own `mace_*` pages |
+| interrupts | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (INTA to INTD routing onto CRIME bits 8 to 15, errors on bit 7); full bridge detail in [mace_pci interrupts](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#interrupts) |
+| DMA and descriptor formats | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (the byte-swap bit 30 views); bus-master windows in [mace_pci](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#dma-and-bus-master-windows); the audio, Ethernet, serial and video blocks' descriptors are on their own `mace_*` pages ([the block list on this page](#mace)) |
+| byte order | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (PCI address bit 30 swap and native views) and [mace_pci byte order](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#byte-order) |
+| error behaviour | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (a PCI error reaches CRIME bit 7) and [mace_pci error behaviour](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#error-behaviour) |
+| timing and ordering | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (PCIRst_N timing is unknown there) and [mace_pci timing and ordering](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#timing-and-ordering) |
+| revision differences | [mace_pci revision differences](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#revision-differences) (MACE 1.0 and 2.0, bridge revisions 0 and 1); the CRIME-side wiring answers on this page are [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+| software expectations | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (the IRIX table and public driver numbering) and [mace_pci software expectations](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#software-expectations) |
+| pixel formats and arithmetic | The MACE video in and out blocks carry pixel data; their formats are on the chips repository's `mace_video_in` and `mace_video_out` pages, not here ([the block list on this page](#mace)) |
+| algorithms | The MACE blocks' algorithms (Ethernet and serial DMA, audio rate and video capture) are on their own `mace_*` pages in the chips repository; the PCI bridge has none ([the block list on this page](#mace)) |
+| errata and driver workarounds | [mace_pci errata and driver workarounds](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#errata-and-driver-workarounds); the page-side PCI notes are in [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+| board wiring | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (slots, device numbers, interrupt wiring) and [mace_pci board wiring](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#board-wiring) |
 
 Checklist: complete
