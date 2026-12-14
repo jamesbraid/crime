@@ -55,7 +55,7 @@ or description of the chip, whichever is available.
   patterns (**software expectation**, [opengl.md](../../software/opengl/opengl.md#vertexgl-bits-above-18)).
   Unknown: whether it masks or merely tolerates, and any other pattern. Test: write a vertex whose bit 31 is set and
   one whose bit 19 is set beside the same x and y; if the drawn pixel moves the bits are decoded, if not they are masked.
-- Store widths (**established**, shipped library): Depth.func, Primitive, DrawMode, StencilMode and the colour
+- Store widths (**software expectation**, shipped library): Depth.func, Primitive, DrawMode, StencilMode and the colour
   registers take 32-bit stores; `ScrMask`, `Scissor`, Texture.format, the texture s and t start and slope registers
   and Depth.Zs, dzdx and dzdy take 64-bit stores
   ([table](../../software/opengl/opengl.md#store-widths-shipped-code-uses), N32 library of 6.5.30).
@@ -76,7 +76,7 @@ or description of the chip, whichever is available.
   vertices by 4096, so the offset applies to GL vertices (**software expectation**, inferred for the silicon); the
   same adder serves rectangles as they are a vertex pair. Whether it wraps at 13 or 16 bits is unknown. Test: a
   window origin that makes the sum exceed 8191 and one that exceeds 65535, each with one visible pixel.
-- Per-context set-up order for GL drawing (**established** as software order, [opengl.md](../../software/opengl/opengl.md),
+- Per-context set-up order for GL drawing (**software expectation** as software order, [opengl.md](../../software/opengl/opengl.md),
   [context.md](../../software/kernel/context.md)): when the kernel first switches a client in it loads the tile
   tables, then the global registers in this order (BufMode and the draw buffers, ClipMode, DrawMode, the five screen
   masks, WinOffset source and destination, logic op, colour mask, then the scissor and, per flag, fog colour, blend,
@@ -109,24 +109,24 @@ or description of the chip, whichever is available.
 
 **Pixel arithmetic**
 
-- Dither: bit 8 enables dither and bit 9 the logic operation (**established**, IRIX header). IRIX expects a channel
+- Dither: bit 8 enables dither and bit 9 the logic operation (**software expectation**, IRIX header). IRIX expects a channel
   that is already a multiple of the destination step to pass unchanged (**software expectation**, the clear routine).
   The engine's matrix, index origin, rounding and the 16-bit-in-32 split buffers (formats 0x226 to 0x228) are
   **unknown**: the only matrix in IRIX is the library's software table, a candidate and not the chip's. Settler:
   section 7.3.7.13 of a later specification, or this test: with dither on and the destination 3:3:2, fill a 4 by 4
   block with 8-bit red `0x10`, `0x20` and `0x30` in turn and read back the sixteen pixels; the pattern of which pixels
   round up is the matrix, and repeating at a window origin of 1 shows whether the index is window or screen relative.
-- Blend: the equation and factor codes are established from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
+- Blend: the equation and factor codes are software expectation from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
   unchanged with alpha and rewritten to ZERO without destination alpha, so a conformant engine computes
   `min(As, 1 - Ad)` (**software expectation**: OpenGL's formula carried over, no CRIME source shows it). Unknown:
   product width and rounding, whether a factor of 255 is exactly one, and whether ADD and SUBTRACT saturate. The
   environment colour scale (255 or 256) is likewise unknown. Settler: the sentence cut off at PDF page 206; test:
   blend source `0x80` with factor `0xff` (the result is `0x80` if 255 is exactly one, `0x7f` otherwise) and with factor
   `0x80` (`0x40` or `0x41` by the rounding), and ADD of `0xc0` and `0xc0` (`0xff` if it saturates, `0x80` if it wraps).
-- Fog: factor, stepper, 1.8 factor with the increment above 128, and the blend `Fc + f * (Cr - Fc)` are **established**
+- Fog: factor, stepper, 1.8 factor with the increment above 128, and the blend `Fc + f * (Cr - Fc)` are **software expectation**
   ([spec] and the library); the rounding of the product is at most one in a channel from any other choice and is
   unknown. Fog on spans and rectangles carrying coverage is unknown.
-- Alpha test: function in bits 11:8, reference in 7:0, codes 0 to 7 (**established**); it runs after texture and
+- Alpha test: function in bits 11:8, reference in 7:0, codes 0 to 7 (**software expectation**); it runs after texture and
   coverage and before blend (inferred); a failed fragment leaves colour, depth and stencil alone (**software
   expectation**: OpenGL requires it and the library never compensates). Unknown: function codes 8 to 15, coverage
   with the alpha test (bit 13, which no shipped code sets), fog on spans and rectangles that carry coverage, and how the
@@ -136,7 +136,7 @@ or description of the chip, whichever is available.
 - Stencil: operation and comparison codes, field order, comparison operand order and INCR and DECR saturation are
   **software expectation** (library software test and driver mapping). Unknown: operation codes 6 to 15, the chip's
   own order when stencil and depth outcomes combine.
-- Texture: the tile layout, stepper scales and the half-unit adjustment are established. Texel widening: the library
+- Texture: the tile layout, stepper scales and the half-unit adjustment are software expectation. Texel widening: the library
   reads a narrow channel back by dividing by the channel maximum and narrows by truncation, so it treats the top code
   as full scale (**software expectation**, library read-back only); the chip's widening rule is unknown. Test: sample a
   5-bit red texel of `0x10` with nearest filtering and replace; replicating the high bits gives `0x84`, scaling by 255
@@ -181,7 +181,7 @@ Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft spec
 
 - Reset values: the specification's rendering register tables have no reset column, and the kernel never reads a rendering register before writing it, so no register's power-on value is known except by the writes initialisation makes afterwards ([initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw)). The write to `+0x408` is inferred to return the interface-buffer control word to its unprogrammed value and empty the queue ([the reset at +0x408](interface-buffer.md#the-reset-at-0x408)).
 - Error behaviour, established ([spec] PDF 137, [memory.md](memory.md#validity-and-misses-pass-7)): a request through an invalid translation entry is flagged to the memory controller, which drops the access. Kernel recovery from a stalled or overflowed buffer is in [error recovery](../../software/kernel/reset.md#error-recovery-kcrimecrimeerror), and a full buffer is described in [what a CPU sees](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills). Hardware behaviour when the ring overruns is unknown there, with the routes tried.
-- Ordering, established: one 32-bit store to a register's offset plus `0x800` commits a command, registers keep their values across commits, and no command list lives in RAM; the software's view of the ring is 64 entries ([commit model](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list)); the idle word needs bit 28 set and the level field zero ([status word](interface-buffer.md#the-status-idle-word-and-the-level-field)).
+- Ordering, software expectation: one 32-bit store to a register's offset plus `0x800` commits a command, registers keep their values across commits, and no command list lives in RAM; the software's view of the ring is 64 entries ([commit model](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list)); the idle word needs bit 28 set and the level field zero ([status word](interface-buffer.md#the-status-idle-word-and-the-level-field)).
 - Board wiring, established ([spec], [memory.md](memory.md#inputs-irix-registers)): the engine is inside CRIME, so there is no separate bus attachment; its interrupt outputs are CRIME inputs 25 and 26 (buffer empty and full levels) and the kernel reaches it through the CRIME window ([address spaces](registers.md#address-spaces)).
 - Errata and driver workarounds: CRIME's limit on speculative R10000 loads is the workaround recorded in [the speculative-load section](memory.md#speculative-load-workaround-the-juice-limit); no rendering erratum list is held. Unknown: whether CRIME revisions differ in the engine; would be settled by a later specification revision or a comparison of captures from two CRIME revisions.
 

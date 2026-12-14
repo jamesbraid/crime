@@ -1,7 +1,7 @@
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":0,"section":"Register entries whose sites need more than three names","state":"Done"}
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":1,"section":"Register entries whose sites need more than three names","state":"Done"}
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":2,"section":"Register entries whose sites need more than three names","state":"Done"}
-{"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":3,"section":"Register entries whose sites need more than three names","state":"Done"}
+{"doc":"devices/re/memory.md#details","grade":"named-only","row":3,"section":"Details","state":"To do"}
 {"doc":"devices/re/memory.md#register-roles-for-the-remaining-crime-registers","grade":"understood","row":4,"section":"Register roles for the remaining CRIME registers","state":"Done"}
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":5,"section":"Register entries whose sites need more than three names","state":"Done"}
 {"doc":"devices/re/memory.md#crime-registers-by-access-site-6530","grade":"understood","row":6,"section":"CRIME registers by access site (6.5.30)","state":"Done"}
@@ -9,7 +9,7 @@
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":8,"section":"Register entries whose sites need more than three names","state":"Done"}
 {"doc":"devices/re/memory.md#register-roles-for-the-remaining-crime-registers","grade":"understood","row":9,"section":"Register roles for the remaining CRIME registers","state":"Done"}
 {"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":10,"section":"Register entries whose sites need more than three names","state":"Done"}
-{"doc":"devices/re/memory.md#register-entries-whose-sites-need-more-than-three-names","grade":"understood","row":11,"section":"Register entries whose sites need more than three names","state":"Done"}
+{"doc":"devices/re/memory.md#settled-in-pass-7-see-devicescrimecrimeh","grade":"named-only","row":11,"section":"Settled in pass 7 (see `devices/crime/CRIME.h`)","state":"To do"}
 {"doc":"devices/re/memory.md#crime-registers-by-access-site-6530","grade":"understood","row":12,"section":"CRIME registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/re/memory.md#crime-registers-by-access-site-6530","grade":"understood","row":13,"section":"CRIME registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/re/memory.md#crime-registers-by-access-site-6530","grade":"understood","row":14,"section":"CRIME registers by access site (6.5.30)","state":"Done"}

@@ -36,7 +36,7 @@ a reader who starts at the CRIME side.
 - **PCI address bit 30.** A PCI address below `0x40000000` is byte-swapped on its way to memory (the "swap" view);
   `0x40000000` to `0x7fffffff` is the native view; `0x80000000` and up is PCI-to-PCI. The IRIX driver chooses between
   the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set. A 64-bit
-  write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**established**, the O2
+  write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**software expectation**, the O2
   driver guide). The per-byte rule for the native view and for partial byte enables is **unknown**; no shipped software or published source depends on
   it. The MACE specification's byte-lane table for the swap and native views, if a later revision has one, would
   settle it.

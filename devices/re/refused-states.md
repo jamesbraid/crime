@@ -24,16 +24,16 @@ The request behind the page is an inventory of states the Origami O2 renderer st
 | Dither formats | RG3_B2 and A1_RGB5 only; not CI, not RGBA8 | established (specification text); inferred (consequences) | OpenGL sets the bit on every visual, CI included |
 | Dither and BufMode `0x104`, `0x100`, `0x103` | CI pixels. The chip does not dither them | inferred (strong) | bit 8 is set by default on these visuals in OpenGL |
 | A4, R8 ClipMode bit 10 | Selects one of two 256-byte-column halves of a one-bit-per-pixel plane, and only matters with bit 11 | inferred | bit 11 is set by the kernel for a window with an empty clip list and, on a CRIME whose revision byte is not 1, for a clip list of six or more rectangles; the X server sets it only with `CRM_USECID` ([second pass](#second-pass-the-four-open-states)) |
-| R1 fog | Equation, 1.8 factor and register layouts known; product rounding unknown | established / unknown | OpenGL with GL_FOG, bit 14 set on points, lines, rectangles and textured triangles |
+| R1 fog | Equation, 1.8 factor and register layouts known; product rounding unknown | software expectation / unknown | OpenGL with GL_FOG, bit 14 set on points, lines, rectangles and textured triangles |
 | R2, R3 stencil and depth | Operation codes 0 to 5 verified in the driver; 6 to 15 never written | established (driver); inferred (chip) | OpenGL only; 2D never |
-| R4 blend | Source factor 12 is sent on alpha visuals | established | OpenGL only; 2D never |
+| R4 blend | Source factor 12 is sent on alpha visuals | software expectation | OpenGL only; 2D never |
 | R4 Blend.func bits 31:12 | The library leaves them as stale stack contents on every write (both ABIs), so the word `0x208ed045` is a plain add, SRC_ALPHA, ONE_MINUS_SRC_ALPHA. The specification calls the bits reserved | established (library); inferred (chip ignores them) | OpenGL only; the upper half varies by caller |
 | Textured point | The library sends a width-1 point as primitive 0 with DrawMode bit 15 set, S/T/Q starts and no slopes; wider points become a textured rectangle with zero slopes; antialiased points become many hardware points. No source says the chip textures a point | software expectation; unknown (chip) | OpenGL with GL_TEXTURE_2D and glPointSize 1 or smoothing |
 | R5 2D blend or dither | Never issued | established (absence) | no |
 | R7 formats | Pixel type 3 (ABGR) is written by the X module for one 24-bit visual | inferred | only on that visual |
-| R9 clip-ID clear | Issued at every X server start, with parameters inside the Origami admission limits | established | yes |
-| R10 texture | Every (type, depth) pair the driver can send is listed; all textures are subtiled. Decal on texel kinds 5 to 8 is reached only through the library's antialiased-primitive path with a replace environment | established / unknown | OpenGL only |
-| R12, R13 | The driver sends only codes 0 to 7 and 0 to 15 | established | OpenGL |
+| R9 clip-ID clear | Issued at every X server start, with parameters inside the Origami admission limits | software expectation | yes |
+| R10 texture | Every (type, depth) pair the driver can send is listed; all textures are subtiled. Decal on texel kinds 5 to 8 is reached only through the library's antialiased-primitive path with a replace environment | software expectation / unknown | OpenGL only |
+| R12, R13 | The driver sends only codes 0 to 7 and 0 to 15 | software expectation | OpenGL |
 
 ## Dither (item A1, R5, R6, R7)
 
