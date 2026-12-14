@@ -66,15 +66,15 @@ Source for this section: the CRIME 1.5 specification, revision 0.3 of 2 June 199
 |---|---|
 | register map | [Registers](registers.md#registers) and [the annotated header](CRIME.h) |
 | reset values | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) |
-| bring-up sequence | [Initialisation as IRIX writes it](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [what IRIX does](../re/memory.md#what-irix-does-established-kernel-listings) |
-| interrupts | [Interrupt controller as IRIX drives it](../re/memory.md#interrupt-controller-as-irix-6530-drives-it) |
-| DMA and descriptor formats | Not applicable: CRIME is the memory controller that its clients (MACE, GBE, VICE, the rendering engine) master through; it has no descriptor-driven DMA of its own, and the clients' formats are on their pages |
+| bring-up sequence | Software expectation (IRIX kernel code, not a hardware source): [Initialisation as IRIX writes it](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [what IRIX does](../re/memory.md#what-irix-does-established-kernel-listings) |
+| interrupts | Software expectation for which inputs IRIX uses, [Interrupt controller as IRIX drives it](../re/memory.md#interrupt-controller-as-irix-6530-drives-it) |
+| DMA and descriptor formats | [Rendering TLB formats](../re/memory.md#details) (the tile and linear translation entries that name memory for the rendering engine), [CPU address windows and aliases](../re/memory.md#cpu-address-windows-and-aliases-pass-6), the [memory transfer engine](../mte/mte.md) and, for the MACE and VICE masters, [PCI on the O2](../mace/README.md#pci-on-the-o2-answers-to-the-questions-that-land-here) and [VICE address translation](../vice/vice.md#address-map-and-translation) |
 | byte order | [Where the CPU module's mode bits and byte order come from](#where-the-cpu-modules-mode-bits-and-byte-order-come-from) and [CPU access widths and a little-endian processor](../re/memory.md#cpu-access-widths-and-a-little-endian-processor-2026-11-27) |
 | error behaviour | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) |
 | timing and ordering | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) and [SDRAM timing](../re/memory.md#sdram-timing-assumptions-in-the-specification) |
 | revision differences | [Where to find](#where-to-find) (CRIME 1.1 against 1.5) |
 | software expectations | [Inputs IRIX registers](../re/memory.md#inputs-irix-registers) and [Registers by access site](../re/memory.md#crime-registers-by-access-site-6530) |
-| pixel formats and arithmetic | Not applicable: the memory controller has no pixel formats; the rendering side's are in [pixel arithmetic](../re/pixel-arithmetic.md) and the tile layouts in [mte](../mte/mte.md) |
+| pixel formats and arithmetic | CRIME 1.5 chapter 7 is the rendering engine, so the pixel pipeline is part of this chip: [Pixel arithmetic](../re/pixel-arithmetic.md#depth), [16-bit texel types](../re/memory.md#16-bit-texel-types-4-to-8), [Rendering TLB formats](../re/memory.md#details) and the tile layouts in [mte](../mte/mte.md) |
 | algorithms | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) (watchdog arithmetic, ECC, bank decode) |
 | errata and driver workarounds | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) |
 | board wiring | [Reset, errors, timing and wiring](#reset-errors-timing-and-wiring) |
