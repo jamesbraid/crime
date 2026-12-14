@@ -5,6 +5,8 @@ The MACE I/O ASIC register maps are in the chips repository, one unit per block 
 `mace_ps2`, `mace_i2c`, `mace_timer`, `mace_uart` and `mace_isa_ext`), and so is the AD1843 codec unit
 (`devices/ad1843`). This repository no longer holds MACE or AD1843 registers.
 
+Also called: MACE, the multimedia, audio and communications engine, the O2 I/O ASIC, and the O2's PCI bridge and ISA bridge chip.
+
 The notes that went with the units (audio, Ethernet, PS/2, serial DMA, video and the board-level MACE base page) moved
 with them. CRIME, MTE, RE, GBE and VICE stay here; VICE is under [devices/vice](../vice/README.md).
 
@@ -38,3 +40,24 @@ a reader who starts at the CRIME side.
   driver guide). The per-byte rule for the native view and for partial byte enables is **unknown**; no shipped software or published source depends on
   it. The MACE specification's byte-lane table for the swap and native views, if a later revision has one, would
   settle it.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| reset values | [PCI reset](#pci-on-the-o2-answers-to-the-questions-that-land-here) is the only reset question that lands here; the block resets are on the chips repository's pages |
+| bring-up sequence | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| interrupts | [Device numbers and interrupts](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+| DMA and descriptor formats | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| byte order | [PCI address bit 30](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+| error behaviour | [Device numbers and interrupts](#pci-on-the-o2-answers-to-the-questions-that-land-here) gives the PCI error line; other blocks are on the chips repository's pages |
+| timing and ordering | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| revision differences | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| software expectations | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+| pixel formats and arithmetic | Not applicable: the video in and out blocks are on the chips repository's `mace_*` pages; no pixel question lands on this unit |
+| algorithms | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| errata and driver workarounds | Not applicable: this unit holds no registers or sequences; the MACE blocks moved to the chips repository, so the answer is on its `mace_*` pages |
+| board wiring | [Slots](#pci-on-the-o2-answers-to-the-questions-that-land-here) and [device numbers and interrupts](#pci-on-the-o2-answers-to-the-questions-that-land-here) |
+
+Checklist: complete
