@@ -384,7 +384,7 @@ PHYS_NOECC_MEM_BASE = { value = 0x80000000, grade = "established", doc = "skips 
 PHYS_NOECC_MEM_BYTES = { value = 0x40000000, grade = "established" }
 WATCHDOG_COUNT_BITS = { value = 0x14, grade = "established" }
 BLOCK_ADDR = { value = 0x14000000, grade = "established", from = "shipped IRIX O2 graphics objects, per kudzu docs/crime.md", doc = "Physical address of the CRIME block, as the graphics probe reads it." }
-GBE_WINDOW_ADDR = { value = 0x16000000, grade = "inferred", from = "published CRIME 1.5 draft specification (rev 0.3), PDF pages 47-52", doc = "CPU window the specification gives for the GBE block. Not confirmed by the binaries; the GBE page keeps the GBE block base as unknown." }
+GBE_WINDOW_ADDR = { value = 0x16000000, grade = "established", from = "published GBE 1.1 specification page 34, and the Linux and NetBSD O2 framebuffer drivers; the CRIME 1.5 draft (rev 0.3), PDF pages 47-52, gives the same window", doc = "CPU window of the GBE block, 0x16000000 to 0x17000000." }
 FRAME_APERTURE_ADDR = { value = 0x10000000, grade = "inferred", from = "published CRIME 1.5 draft specification (rev 0.3), PDF pages 47-52", doc = "Frame-buffer aperture, 32 MiB." }
 DEPTH_APERTURE_ADDR = { value = 0x12000000, grade = "inferred", from = "published CRIME 1.5 draft specification (rev 0.3), PDF pages 47-52", doc = "Depth-buffer aperture, 32 MiB." }
 MACE_WINDOW_ADDR = { value = 0x18000000, grade = "inferred", from = "published CRIME 1.5 draft specification (rev 0.3), PDF pages 47-52", doc = "Start of the MACE window, which runs to 0x1fffffff." }

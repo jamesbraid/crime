@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9235de307b9e371aa60cfa4c1aeccc80585ddef71d00f77dc5de66cfad473c46",
+ "input_sha256": "cddf954ecc6b15803b19fd1c9cbee1a0a4899d2140f9fc468e363b27faac3e55",
  "schema": "defs-flat/1",
  "source": "devices/crime/registers.toml",
  "profile": "public",
@@ -962,8 +962,7 @@
    "name": "GBE_WINDOW_ADDR",
    "value": 369098752,
    "count": 1,
-   "grade": "inferred",
-   "from": "published CRIME 1.5 draft specification (rev 0.3), PDF pages 47-52"
+   "grade": "established"
   },
   {
    "unit": "crime",

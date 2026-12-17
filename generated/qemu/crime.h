@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9235de307b9e371aa60cfa4c1aeccc80585ddef71d00f77dc5de66cfad473c46 */
+/* input sha256 cddf954ecc6b15803b19fd1c9cbee1a0a4899d2140f9fc468e363b27faac3e55 */
 /* O2 CRIME memory controller and CPU interface registers */
 /* Names are CRIME_*; name source: ours. */
 #ifndef HW_CRIME_REGS_H
@@ -171,7 +171,7 @@ FIELD(CRIME_INTBIT, MACE, 0, 16) /* established */
 #define CRIME_BLOCK_ADDR 0x14000000u /* established */
 #define CRIME_DEPTH_APERTURE_ADDR 0x12000000u /* inferred */
 #define CRIME_FRAME_APERTURE_ADDR 0x10000000u /* inferred */
-#define CRIME_GBE_WINDOW_ADDR 0x16000000u /* inferred */
+#define CRIME_GBE_WINDOW_ADDR 0x16000000u /* established */
 #define CRIME_ID_FAMILY_ACCEPTED 0xau /* established */
 #define CRIME_ID_FAMILY_SHIPPED 0xa0u /* established */
 #define CRIME_ID_LOW_BYTE_DRAFT 0xb1u /* established */
