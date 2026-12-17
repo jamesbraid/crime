@@ -148,7 +148,7 @@
 {"doc":"devices/gbe/gbe.md#specification-registers-by-irix-use","grade":"understood","row":147,"section":"Specification registers by IRIX use","state":"Done"}
 {"doc":"devices/gbe/gbe.md#specification-registers-by-irix-use","grade":"understood","row":148,"section":"Specification registers by IRIX use","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":149,"section":"GBE registers by access site (6.5.30)","state":"Done"}
-{"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":150,"section":"GBE registers by access site (6.5.30)","state":"Done"}
+{"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"located","row":150,"section":"GBE registers by access site (6.5.30)","state":"Partial"}
 {"doc":"devices/gbe/gbe.md#specification-registers-by-irix-use","grade":"understood","row":151,"section":"Specification registers by IRIX use","state":"Done"}
 {"doc":"devices/gbe/gbe.md#specification-registers-by-irix-use","grade":"understood","row":152,"section":"Specification registers by IRIX use","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":153,"section":"GBE registers by access site (6.5.30)","state":"Done"}
@@ -165,7 +165,7 @@
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":164,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#reset-state-rev-11-gbe-spec-pp-36-47","grade":"understood","row":165,"section":"Reset state (rev 1.1, [gbe-spec] pp. 36-47)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":166,"section":"GBE registers by access site (6.5.30)","state":"Done"}
-{"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":167,"section":"GBE registers by access site (6.5.30)","state":"Done"}
+{"doc":"devices/gbe/gbe.md#reset-state-rev-11-gbe-spec-pp-36-47","grade":"understood","row":167,"section":"Reset state (rev 1.1, [gbe-spec] pp. 36-47)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":168,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":169,"section":"GBE registers by access site (6.5.30)","state":"Done"}
 {"doc":"devices/gbe/gbe.md#gbe-registers-by-access-site-6530","grade":"understood","row":170,"section":"GBE registers by access site (6.5.30)","state":"Done"}

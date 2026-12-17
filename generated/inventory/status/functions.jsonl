@@ -1393,7 +1393,7 @@
 {"doc":"software/kernel/functions.md#kernel-routines-one-entry-each-kernelo-graphics-and-timing-support","grade":"understood","row":1405,"section":"Kernel routines, one entry each (`kernel.o`, graphics and timing support)","state":"Done"}
 {"doc":"software/kernel/readings/kernel.o.md#readings-usrcpusysgenip32bootkernelo","grade":"understood","row":1406,"section":"Readings: `usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/functions.md#memory-error-exception-vector-and-start-up-routines-without-a-symbol-kernelo","grade":"understood","row":1407,"section":"Memory-error, exception-vector and start-up routines without a symbol (`kernel.o`)","state":"Done"}
-{"doc":"devices/gbe/gbe.md#registers-the-base-kernel-touches-at-shutdown-early_gbe_stop","grade":"understood","row":1408,"section":"Registers the base kernel touches at shutdown (`early_gbe_stop`)","state":"Done"}
+{"doc":"software/kernel/functions.md#interrupts-and-timers","grade":"understood","row":1408,"section":"Interrupts and timers","state":"Done"}
 {"doc":"software/kernel/functions.md#start-up-and-revision","grade":"understood","row":1409,"section":"Start-up and revision","state":"Done"}
 {"doc":"software/kernel/readings/kernel.o.md#readings-usrcpusysgenip32bootkernelo","grade":"located","row":1410,"section":"Readings: `usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/functions.md#kernel-routines-one-entry-each-kernelo-graphics-and-timing-support","grade":"understood","row":1411,"section":"Kernel routines, one entry each (`kernel.o`, graphics and timing support)","state":"Done"}
