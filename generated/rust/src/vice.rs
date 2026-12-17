@@ -1,7 +1,7 @@
 // @generated from devices/vice/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88
+// input sha256 1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29
 // O2 VICE imaging and compression engine registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -328,12 +328,12 @@ pub mod msp_d_ram {
         }
     }
 }
-/// (established)
+/// Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic (established)
 pub mod msp_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x108;
 }
-/// (established)
+/// Bit layout from the specification's figure 47 (PDF 178-179). The reset value is in conflict: Table 6 says 0x00, while the text under the figure gives  (established)
 pub mod bsp_ctl_stat {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x110;
@@ -363,12 +363,12 @@ pub mod bsp_watchpoint {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x118;
 }
-/// (established)
+/// 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_S (established)
 pub mod bsp_in_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x120;
 }
-/// (established)
+/// 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_S (established)
 pub mod bsp_out_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x128;
@@ -378,7 +378,7 @@ pub mod bsp_pc {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x140;
 }
-/// (established)
+/// Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which. (established)
 pub mod bsp_epc {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x148;
@@ -398,7 +398,7 @@ pub mod int {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x160;
 }
-/// (established)
+/// Reset conflict: Table 6 (PDF 41) gives 0x05, bits 0 and 2 set, but table 34 (PDF 62) gives bit 0 (input FIFO empty) reset 1, bit 2 (hold input FIFO in (established)
 pub mod bsp_fifo_ctl_stat {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x168;

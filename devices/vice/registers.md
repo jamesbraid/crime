@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88 -->
+<!-- input sha256 1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29 -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -23,8 +23,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `id` | 0x8 | r | 8 |  | vice | 0xe1 | established | published VICE design specification |
-| `hst_bsp_in_box` | 0x28 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `hst_bsp_out_box` | 0x30 | r | 16 |  | vice | unknown | established | published VICE design specification |
+| `hst_bsp_in_box` | 0x28 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `hst_bsp_out_box` | 0x30 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `msp_ctl_stat` | 0x40 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
 | `msp_excp_flag` | 0x48 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
 | `msp_pc` | 0x50 | rw | 32 |  | vice | unknown | established | published VICE design specification |
@@ -37,32 +37,32 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `msp_d_ram` | 0x100 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
 | `msp_count` | 0x108 | rw | 32 |  | vice | unknown | established | published VICE design specification |
 | `bsp_ctl_stat` | 0x110 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_watchpoint` | 0x118 | rw | 16 |  | vice | unknown | established | published VICE design specification |
+| `bsp_watchpoint` | 0x118 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `bsp_in_count` | 0x120 | r | 32 |  | vice | unknown | established | published VICE design specification |
 | `bsp_out_count` | 0x128 | r | 32 |  | vice | unknown | established | published VICE design specification |
-| `bsp_pc` | 0x140 | rw | 16 |  | vice | unknown | established | published VICE design specification |
+| `bsp_pc` | 0x140 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `bsp_epc` | 0x148 | r | 16 |  | vice | unknown | established | published VICE design specification |
 | `bsp_halt_reset` | 0x150 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_cause` | 0x158 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `int` | 0x160 | r | 16 |  | vice | unknown | established | published VICE design specification |
+| `bsp_cause` | 0x158 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `int` | 0x160 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `bsp_fifo_ctl_stat` | 0x168 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_avalid_bits` | 0x170 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_fvalid_bits` | 0x178 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_ctl_ch1` | 0x180 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_stat_ch1` | 0x188 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_data_ch1` | 0x190 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_mem_pt_ch1` | 0x198 | r | 32 |  | vice | unknown | established | published VICE design specification |
-| `dma_vice_pt_ch1` | 0x1a0 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_count_ch1` | 0x1a8 | r | 16 |  | vice | unknown | established | published VICE design specification |
+| `bsp_avalid_bits` | 0x170 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_fvalid_bits` | 0x178 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_ctl_ch1` | 0x180 | rw | 16 |  | vice | 0x10 | established | published VICE design specification |
+| `dma_stat_ch1` | 0x188 | r | 16 |  | vice | 0x10 | established | published VICE design specification |
+| `dma_data_ch1` | 0x190 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_mem_pt_ch1` | 0x198 | r | 32 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_vice_pt_ch1` | 0x1a0 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_count_ch1` | 0x1a8 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `msp_sw_int` | 0x1b8 | w | 32 |  | vice | unknown | inferred | published VICE design specification |
-| `dma_ctl_ch2` | 0x1c0 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_stat_ch2` | 0x1c8 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_data_ch2` | 0x1d0 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_mem_pt_ch2` | 0x1d8 | r | 32 |  | vice | unknown | established | published VICE design specification |
-| `dma_vice_pt_ch2` | 0x1e0 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `dma_count_ch2` | 0x1e8 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_in_box` | 0x1f0 | r | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_out_box` | 0x1f8 | rw | 16 |  | vice | unknown | established | published VICE design specification |
+| `dma_ctl_ch2` | 0x1c0 | rw | 16 |  | vice | 0x10 | established | published VICE design specification |
+| `dma_stat_ch2` | 0x1c8 | r | 16 |  | vice | 0x10 | established | published VICE design specification |
+| `dma_data_ch2` | 0x1d0 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_mem_pt_ch2` | 0x1d8 | r | 32 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_vice_pt_ch2` | 0x1e0 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_count_ch2` | 0x1e8 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_in_box` | 0x1f0 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_out_box` | 0x1f8 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `dma_ctl_ch1_d1` | 0x1000 | rw | 16 |  | vice | unknown | established | published VICE design specification |
 | `dma_smem_hi_ch1_d1` | 0x1008 | rw | 16 |  | vice | unknown | established | published VICE design specification |
 | `dma_smem_lo_ch1_d1` | 0x1010 | rw | 16 |  | vice | unknown | established | published VICE design specification |
@@ -135,9 +135,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `data_ram_a` | 0x8000 | rw | 32 | 512 | vice | unknown | inferred | published VICE design specification |
 | `data_ram_b` | 0x8800 | rw | 32 | 512 | vice | unknown | inferred | published VICE design specification |
 | `data_ram_c` | 0x9000 | rw | 32 | 512 | vice | unknown | inferred | published VICE design specification |
-| `cfg` | 0xe000 | rw | 16 |  | vice | unknown | established | published VICE design specification |
+| `cfg` | 0xe000 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `int_reset` | 0xe008 | w | 16 |  | vice | unknown | established | published VICE design specification |
-| `int_en` | 0xe010 | rw | 16 |  | vice | unknown | established | published VICE design specification |
+| `int_en` | 0xe010 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
 | `tlb` | 0xf000 | rw | 32 |  | vice | unknown | established | published VICE design specification |
 
 ### Register `id`
@@ -222,7 +222,11 @@ width is a placeholder and the grade says so.
 
 ### Register `msp_count`
 
+Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz MSP clock.
+
 ### Register `bsp_ctl_stat`
+
+Bit layout from the specification's figure 47 (PDF 178-179). The reset value is in conflict: Table 6 says 0x00, while the text under the figure gives reset 1 for FIMASK (bit 7), SIMASK (bit 6), WBEMT (bit 8) and BRESET (bit 2) and 0 for the flag, EXT and scan bits, which makes 0x1c4 with the encode-pipeline-empty bit (bit 0) unstated. Unknown which; would be settled by reading the register after a reset on a fitted part.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -233,17 +237,29 @@ width is a placeholder and the grade says so.
 
 ### Register `bsp_in_count`
 
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here; the reset is unknown.
+
 ### Register `bsp_out_count`
+
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here; the reset is unknown.
 
 ### Register `bsp_pc`
 
 ### Register `bsp_epc`
+
+Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which.
 
 ### Register `bsp_halt_reset`
 
 bsp_halt_reset: the specification's field table puts the reset bit at 0 and
 the go and halt bit at 1, while its prose says bit 1 releases reset and
 does not number the go bit. No field is declared until that is settled.
+The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1 asserts it, write 0 releases it) and
+bit 1 as the run control (write 0 runs), which is the opposite polarity of both table 32 (bit 0: 0 = held in reset)
+and the prose. Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
+the register read-only; the sequence writes it, so read/write is kept. All of these are unknown; they would be
+settled by the BSP bring-up the IRIX VICE driver performs (the driver object is not held) or by a write and read
+test on a fitted part.
 
 ### Register `bsp_cause`
 
@@ -256,6 +272,8 @@ the mask says. The cause bits are set by hardware and by any write to the
 two software-interrupt registers.
 
 ### Register `bsp_fifo_ctl_stat`
+
+Reset conflict: Table 6 (PDF 41) gives 0x05, bits 0 and 2 set, but table 34 (PDF 62) gives bit 0 (input FIFO empty) reset 1, bit 2 (hold input FIFO in reset) reset 0 and the two signal bits reset "?". Unknown which; would be settled by reading the register after a reset on a fitted part. The restart sequence in section 2.6.1 sets and clears bit 2 by writing, so it is writable.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

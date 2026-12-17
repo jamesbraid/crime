@@ -2,7 +2,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88 -->
+<!-- input sha256 1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29 -->
 <genxml unit="vice" prefix="VICE" title="O2 VICE imaging and compression engine registers" from="published VICE design specification">
   <doc>VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.</doc>
   <space name="vice" unit="byte"/>
@@ -57,9 +57,9 @@ identity probe reads the 32-bit word at offset 0xc, the low half of this doublew
 The upper word is not read by the probe, and its value is unknown.</doc>
     <field name="revision" start="0" size="4" type="id_revision" grade="established"/>
   </struct>
-  <struct name="HST_BSP_IN_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x28" access="r" space="vice" reset="unknown">
+  <struct name="HST_BSP_IN_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x28" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="HST_BSP_OUT_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x30" access="r" space="vice" reset="unknown">
+  <struct name="HST_BSP_OUT_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x30" access="r" space="vice" reset="0x0">
   </struct>
   <struct name="MSP_CTL_STAT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x40" access="rw" space="vice" reset="0x0">
     <field name="reset_release" start="1" size="1" type="uint" grade="established"/>
@@ -106,29 +106,40 @@ width is a placeholder and the grade says so.</doc>
     <field name="bank_a" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="MSP_COUNT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x108" access="rw" space="vice" reset="unknown">
+    <doc>Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz MSP clock.</doc>
   </struct>
   <struct name="BSP_CTL_STAT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x110" access="rw" space="vice" reset="unknown">
+    <doc>Bit layout from the specification's figure 47 (PDF 178-179). The reset value is in conflict: Table 6 says 0x00, while the text under the figure gives reset 1 for FIMASK (bit 7), SIMASK (bit 6), WBEMT (bit 8) and BRESET (bit 2) and 0 for the flag, EXT and scan bits, which makes 0x1c4 with the encode-pipeline-empty bit (bit 0) unstated. Unknown which; would be settled by reading the register after a reset on a fitted part.</doc>
     <field name="flags" start="12" size="4" type="uint" grade="established"/>
     <field name="ext" start="9" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="BSP_WATCHPOINT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x118" access="rw" space="vice" reset="unknown">
+  <struct name="BSP_WATCHPOINT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x118" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="BSP_IN_COUNT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x120" access="r" space="vice" reset="unknown">
+    <doc>24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here; the reset is unknown.</doc>
   </struct>
   <struct name="BSP_OUT_COUNT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x128" access="r" space="vice" reset="unknown">
+    <doc>24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here; the reset is unknown.</doc>
   </struct>
-  <struct name="BSP_PC" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x140" access="rw" space="vice" reset="unknown">
+  <struct name="BSP_PC" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x140" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="BSP_EPC" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x148" access="r" space="vice" reset="unknown">
+    <doc>Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which.</doc>
   </struct>
   <struct name="BSP_HALT_RESET" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x150" access="rw" space="vice" reset="unknown">
     <doc>bsp_halt_reset: the specification's field table puts the reset bit at 0 and
 the go and halt bit at 1, while its prose says bit 1 releases reset and
-does not number the go bit. No field is declared until that is settled.</doc>
+does not number the go bit. No field is declared until that is settled.
+The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1 asserts it, write 0 releases it) and
+bit 1 as the run control (write 0 runs), which is the opposite polarity of both table 32 (bit 0: 0 = held in reset)
+and the prose. Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
+the register read-only; the sequence writes it, so read/write is kept. All of these are unknown; they would be
+settled by the BSP bring-up the IRIX VICE driver performs (the driver object is not held) or by a write and read
+test on a fitted part.</doc>
   </struct>
-  <struct name="BSP_CAUSE" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x158" access="r" space="vice" reset="unknown">
+  <struct name="BSP_CAUSE" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x158" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="INT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x160" access="r" space="vice" reset="unknown">
+  <struct name="INT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x160" access="r" space="vice" reset="0x0">
     <doc>The three interrupt registers share one nine-bit cause layout (CAUSE).
 VICE.int reads the causes, VICE.int_reset clears the bits written as one and
 VICE.int_en masks the interrupt pin only; the cause bits are set whatever
@@ -136,50 +147,51 @@ the mask says. The cause bits are set by hardware and by any write to the
 two software-interrupt registers.</doc>
   </struct>
   <struct name="BSP_FIFO_CTL_STAT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x168" access="rw" space="vice" reset="unknown">
+    <doc>Reset conflict: Table 6 (PDF 41) gives 0x05, bits 0 and 2 set, but table 34 (PDF 62) gives bit 0 (input FIFO empty) reset 1, bit 2 (hold input FIFO in reset) reset 0 and the two signal bits reset "?". Unknown which; would be settled by reading the register after a reset on a fitted part. The restart sequence in section 2.6.1 sets and clears bit 2 by writing, so it is writable.</doc>
     <field name="bsp_signal" start="4" size="1" type="uint" grade="established"/>
     <field name="msp_signal" start="3" size="1" type="uint" grade="established"/>
     <field name="in_reset" start="2" size="1" type="uint" grade="established"/>
     <field name="in_full" start="1" size="1" type="uint" grade="established"/>
     <field name="in_empty" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="BSP_AVALID_BITS" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x170" access="rw" space="vice" reset="unknown">
+  <struct name="BSP_AVALID_BITS" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x170" access="rw" space="vice" reset="0x0">
     <field name="pointer" start="0" size="6" type="uint" grade="established"/>
   </struct>
-  <struct name="BSP_FVALID_BITS" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x178" access="rw" space="vice" reset="unknown">
+  <struct name="BSP_FVALID_BITS" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x178" access="rw" space="vice" reset="0x0">
     <field name="pointer" start="0" size="6" type="uint" grade="established"/>
   </struct>
-  <struct name="DMA_CTL_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x180" access="rw" space="vice" reset="unknown">
+  <struct name="DMA_CTL_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x180" access="rw" space="vice" reset="0x10">
     <doc>Channel 2 repeats channel 1's registers at a fixed distance and shares the
 control (DMACTL) and status layouts. The four descriptor sets of each channel
 are separate registers below; every set uses the DMA_DESC_CTL layout for its
 control word.</doc>
   </struct>
-  <struct name="DMA_STAT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x188" access="r" space="vice" reset="unknown">
+  <struct name="DMA_STAT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x188" access="r" space="vice" reset="0x10">
   </struct>
-  <struct name="DMA_DATA_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x190" access="rw" space="vice" reset="unknown">
+  <struct name="DMA_DATA_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x190" access="rw" space="vice" reset="0x0">
   </struct>
-  <struct name="DMA_MEM_PT_CH1" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x198" access="r" space="vice" reset="unknown">
+  <struct name="DMA_MEM_PT_CH1" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x198" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="DMA_VICE_PT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1a0" access="r" space="vice" reset="unknown">
+  <struct name="DMA_VICE_PT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1a0" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="DMA_COUNT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1a8" access="r" space="vice" reset="unknown">
+  <struct name="DMA_COUNT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1a8" access="r" space="vice" reset="0x0">
   </struct>
   <struct name="MSP_SW_INT" size="4" grade="inferred" from="published VICE design specification" register="yes" offset="0x1b8" access="w" space="vice" reset="unknown">
     <doc>Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The register map gives the MSP selector as CFC1 $23 and the register's own section as CTC1 $31, so which form addresses it is unknown, and the register is graded inferred for that reason.</doc>
   </struct>
-  <struct name="DMA_CTL_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c0" access="rw" space="vice" reset="unknown">
+  <struct name="DMA_CTL_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c0" access="rw" space="vice" reset="0x10">
   </struct>
-  <struct name="DMA_STAT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c8" access="r" space="vice" reset="unknown">
+  <struct name="DMA_STAT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c8" access="r" space="vice" reset="0x10">
   </struct>
-  <struct name="DMA_DATA_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1d0" access="rw" space="vice" reset="unknown">
+  <struct name="DMA_DATA_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1d0" access="rw" space="vice" reset="0x0">
   </struct>
-  <struct name="DMA_MEM_PT_CH2" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x1d8" access="r" space="vice" reset="unknown">
+  <struct name="DMA_MEM_PT_CH2" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x1d8" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="DMA_VICE_PT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1e0" access="r" space="vice" reset="unknown">
+  <struct name="DMA_VICE_PT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1e0" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="DMA_COUNT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1e8" access="r" space="vice" reset="unknown">
+  <struct name="DMA_COUNT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1e8" access="r" space="vice" reset="0x0">
   </struct>
-  <struct name="BSP_IN_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1f0" access="r" space="vice" reset="unknown">
+  <struct name="BSP_IN_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1f0" access="r" space="vice" reset="0x0">
     <doc>The two mailboxes share a layout (MBOX): a 15-bit message and a signal bit
 that any write sets and any read clears. The host shadow registers read
 the same words without clearing the signal. The specification's register map
@@ -187,7 +199,7 @@ lists the input mailbox read-only and the output mailbox read-write, while
 its register text lets the signal processor write the input one and the
 bitstream processor the output one; the directions here are the map's.</doc>
   </struct>
-  <struct name="BSP_OUT_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1f8" access="rw" space="vice" reset="unknown">
+  <struct name="BSP_OUT_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1f8" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="DMA_CTL_CH1_D1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1000" access="rw" space="vice" reset="unknown">
   </struct>
@@ -352,13 +364,13 @@ specification gives no entry stride, so only its first entry is listed.</doc>
   </struct>
   <struct name="DATA_RAM_C" size="4" grade="inferred" from="published VICE design specification" register="yes" offset="0x9000" access="rw" count="512" stride="4" space="vice" reset="unknown">
   </struct>
-  <struct name="CFG" size="2" grade="established" from="published VICE design specification" register="yes" offset="0xe000" access="rw" space="vice" reset="unknown">
+  <struct name="CFG" size="2" grade="established" from="published VICE design specification" register="yes" offset="0xe000" access="rw" space="vice" reset="0x0">
     <field name="msp_tlb_bypass" start="1" size="1" type="uint" grade="established"/>
     <field name="check_data" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INT_RESET" size="2" grade="established" from="published VICE design specification" register="yes" offset="0xe008" access="w" space="vice" reset="unknown">
   </struct>
-  <struct name="INT_EN" size="2" grade="established" from="published VICE design specification" register="yes" offset="0xe010" access="rw" space="vice" reset="unknown">
+  <struct name="INT_EN" size="2" grade="established" from="published VICE design specification" register="yes" offset="0xe010" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="TLB" size="4" grade="established" from="published VICE design specification" register="yes" offset="0xf000" access="rw" space="vice" reset="unknown">
   </struct>

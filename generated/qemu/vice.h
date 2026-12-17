@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88 */
+/* input sha256 1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29 */
 /* O2 VICE imaging and compression engine registers */
 /* Names are VICE_*; name source: ours. */
 #ifndef HW_VICE_REGS_H
@@ -24,11 +24,13 @@ FIELD(VICE_ID, REVISION, 0, 4) /* established */
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_HST_BSP_IN_BOX, 0x28)
+#define VICE_HST_BSP_IN_BOX_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_HST_BSP_OUT_BOX, 0x30)
+#define VICE_HST_BSP_OUT_BOX_RESET 0x0u /* established */
 
 REG32(VICE_MSP_CTL_STAT, 0x40) /* established */
 #define VICE_MSP_CTL_STAT_RESET 0x0u /* established */
@@ -119,6 +121,7 @@ FIELD(VICE_BSP_CTL_STAT, EXT, 9, 3) /* established */
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_WATCHPOINT, 0x118)
+#define VICE_BSP_WATCHPOINT_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
@@ -134,6 +137,7 @@ REG32(VICE_BSP_OUT_COUNT, 0x128)
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_PC, 0x140)
+#define VICE_BSP_PC_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
@@ -149,11 +153,13 @@ REG16(VICE_BSP_HALT_RESET, 0x150)
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_CAUSE, 0x158)
+#define VICE_BSP_CAUSE_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_INT, 0x160)
+#define VICE_INT_RESET 0x0u /* established */
 
 REG16(VICE_BSP_FIFO_CTL_STAT, 0x168) /* established */
 FIELD(VICE_BSP_FIFO_CTL_STAT, BSP_SIGNAL, 4, 1) /* established */
@@ -166,43 +172,51 @@ FIELD(VICE_BSP_FIFO_CTL_STAT, IN_EMPTY, 0, 1) /* established */
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_AVALID_BITS, 0x170)
+#define VICE_BSP_AVALID_BITS_RESET 0x0u /* established */
 FIELD(VICE_BSP_AVALID_BITS, POINTER, 0, 6) /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_FVALID_BITS, 0x178)
+#define VICE_BSP_FVALID_BITS_RESET 0x0u /* established */
 FIELD(VICE_BSP_FVALID_BITS, POINTER, 0, 6) /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_CTL_CH1, 0x180)
+#define VICE_DMA_CTL_CH1_RESET 0x10u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_STAT_CH1, 0x188)
+#define VICE_DMA_STAT_CH1_RESET 0x10u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_DATA_CH1, 0x190)
+#define VICE_DMA_DATA_CH1_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG32(VICE_DMA_MEM_PT_CH1, 0x198)
+#define VICE_DMA_MEM_PT_CH1_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_VICE_PT_CH1, 0x1a0)
+#define VICE_DMA_VICE_PT_CH1_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_COUNT_CH1, 0x1a8)
+#define VICE_DMA_COUNT_CH1_RESET 0x0u /* established */
 
 REG32(VICE_MSP_SW_INT, 0x1b8) /* inferred */
 
@@ -210,41 +224,49 @@ REG32(VICE_MSP_SW_INT, 0x1b8) /* inferred */
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_CTL_CH2, 0x1c0)
+#define VICE_DMA_CTL_CH2_RESET 0x10u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_STAT_CH2, 0x1c8)
+#define VICE_DMA_STAT_CH2_RESET 0x10u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_DATA_CH2, 0x1d0)
+#define VICE_DMA_DATA_CH2_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG32(VICE_DMA_MEM_PT_CH2, 0x1d8)
+#define VICE_DMA_MEM_PT_CH2_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_VICE_PT_CH2, 0x1e0)
+#define VICE_DMA_VICE_PT_CH2_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_COUNT_CH2, 0x1e8)
+#define VICE_DMA_COUNT_CH2_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_IN_BOX, 0x1f0)
+#define VICE_BSP_IN_BOX_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_OUT_BOX, 0x1f8)
+#define VICE_BSP_OUT_BOX_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
@@ -606,6 +628,7 @@ REG32(VICE_DATA_RAM_C, 0x9000) /* inferred */
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_CFG, 0xe000)
+#define VICE_CFG_RESET 0x0u /* established */
 FIELD(VICE_CFG, MSP_TLB_BYPASS, 1, 1) /* established */
 FIELD(VICE_CFG, CHECK_DATA, 0, 1) /* established */
 
@@ -618,6 +641,7 @@ REG16(VICE_INT_RESET, 0xe008)
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_INT_EN, 0xe010)
+#define VICE_INT_EN_RESET 0x0u /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table

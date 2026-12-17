@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88",
+ "input_sha256": "1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29",
  "schema": "defs-flat/1",
  "source": "devices/vice/registers.toml",
  "profile": "public",
@@ -63,7 +63,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -77,7 +77,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -494,7 +494,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -536,7 +536,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -578,7 +578,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -592,7 +592,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -665,7 +665,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -688,7 +688,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -711,7 +711,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 16,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -725,7 +725,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 16,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -739,7 +739,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -753,7 +753,7 @@
    "count": 1,
    "stride": 4,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -767,7 +767,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -781,7 +781,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -809,7 +809,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 16,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -823,7 +823,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 16,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -837,7 +837,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -851,7 +851,7 @@
    "count": 1,
    "stride": 4,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -865,7 +865,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -879,7 +879,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -893,7 +893,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -907,7 +907,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -1938,7 +1938,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },
@@ -1984,7 +1984,7 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "published VICE design specification"
   },

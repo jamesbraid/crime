@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88 */
+/* input sha256 1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29 */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -29,11 +29,11 @@
 #define VICE_ID_REVISION_VICE_B                      2 /* established */
 #define VICE_ID_REVISION_VICE_C                      3 /* established */
 
-/* hst_bsp_in_box: r16, space vice, reset unknown; published VICE design
+/* hst_bsp_in_box: r16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_HST_BSP_IN_BOX_OFFSET                   0x28u /* established */
 
-/* hst_bsp_out_box: r16, space vice, reset unknown; published VICE design
+/* hst_bsp_out_box: r16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_HST_BSP_OUT_BOX_OFFSET                  0x30u /* established */
 
@@ -147,10 +147,25 @@
 #define VICE_MSP_D_RAM_BANK_A_MASK                   0x1u
 #define VICE_MSP_D_RAM_BANK_A_INPLACE (VICE_MSP_D_RAM_BANK_A_MASK << VICE_MSP_D_RAM_BANK_A_SHIFT)
 
+/*
+ * Read/write per Table 22 (PDF 53), which says the counter is writable for
+ * diagnostics and would become read-only if the physical design adds scan
+ * logic; the register map (Table 6) says read-only. Reset: Table 22 says 0,
+ * Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz
+ * MSP clock.
+ */
 /* msp_count: rw32, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_MSP_COUNT_OFFSET                        0x108u /* established */
 
+/*
+ * Bit layout from the specification's figure 47 (PDF 178-179). The reset value
+ * is in conflict: Table 6 says 0x00, while the text under the figure gives
+ * reset 1 for FIMASK (bit 7), SIMASK (bit 6), WBEMT (bit 8) and BRESET (bit 2)
+ * and 0 for the flag, EXT and scan bits, which makes 0x1c4 with the
+ * encode-pipeline-empty bit (bit 0) unstated. Unknown which; would be settled
+ * by reading the register after a reset on a fitted part.
+ */
 /* bsp_ctl_stat: rw16, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_CTL_STAT_OFFSET                     0x110u /* established */
@@ -161,22 +176,37 @@
 #define VICE_BSP_CTL_STAT_EXT_MASK                   0x7u
 #define VICE_BSP_CTL_STAT_EXT_INPLACE (VICE_BSP_CTL_STAT_EXT_MASK << VICE_BSP_CTL_STAT_EXT_SHIFT)
 
-/* bsp_watchpoint: rw16, space vice, reset unknown; published VICE design
+/* bsp_watchpoint: rw16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_BSP_WATCHPOINT_OFFSET                   0x118u /* established */
 
+/*
+ * 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset
+ * (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT
+ * bit 4 is the documented way to clear it, so read-only is kept here; the reset
+ * is unknown.
+ */
 /* bsp_in_count: r32, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_IN_COUNT_OFFSET                     0x120u /* established */
 
+/*
+ * 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset
+ * (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT
+ * bit 5 is the documented way to clear it, so read-only is kept here; the reset
+ * is unknown.
+ */
 /* bsp_out_count: r32, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_OUT_COUNT_OFFSET                    0x128u /* established */
 
-/* bsp_pc: rw16, space vice, reset unknown; published VICE design specification
- */
+/* bsp_pc: rw16, space vice, reset 0x0; published VICE design specification */
 #define VICE_BSP_PC_OFFSET                           0x140u /* established */
 
+/*
+ * Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says
+ * unknown; unknown which.
+ */
 /* bsp_epc: r16, space vice, reset unknown; published VICE design specification
  */
 #define VICE_BSP_EPC_OFFSET                          0x148u /* established */
@@ -185,13 +215,23 @@
  * bsp_halt_reset: the specification's field table puts the reset bit at 0 and
  * the go and halt bit at 1, while its prose says bit 1 releases reset and
  * does not number the go bit. No field is declared until that is settled.
+ * The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1
+ * asserts it, write 0 releases it) and
+ * bit 1 as the run control (write 0 runs), which is the opposite polarity of
+ * both table 32 (bit 0: 0 = held in reset)
+ * and the prose. Reset value: Table 6 and the prose give 0x00, table 32 gives
+ * bit 1 reset 1 (halted). Table 6 lists
+ * the register read-only; the sequence writes it, so read/write is kept. All of
+ * these are unknown; they would be
+ * settled by the BSP bring-up the IRIX VICE driver performs (the driver object
+ * is not held) or by a write and read
+ * test on a fitted part.
  */
 /* bsp_halt_reset: rw16, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_HALT_RESET_OFFSET                   0x150u /* established */
 
-/* bsp_cause: r16, space vice, reset unknown; published VICE design
- * specification */
+/* bsp_cause: r16, space vice, reset 0x0; published VICE design specification */
 #define VICE_BSP_CAUSE_OFFSET                        0x158u /* established */
 
 /*
@@ -201,9 +241,17 @@
  * the mask says. The cause bits are set by hardware and by any write to the
  * two software-interrupt registers.
  */
-/* int: r16, space vice, reset unknown; published VICE design specification */
+/* int: r16, space vice, reset 0x0; published VICE design specification */
 #define VICE_INT_OFFSET                              0x160u /* established */
 
+/*
+ * Reset conflict: Table 6 (PDF 41) gives 0x05, bits 0 and 2 set, but table 34
+ * (PDF 62) gives bit 0 (input FIFO empty) reset 1, bit 2 (hold input FIFO in
+ * reset) reset 0 and the two signal bits reset "?". Unknown which; would be
+ * settled by reading the register after a reset on a fitted part. The restart
+ * sequence in section 2.6.1 sets and clears bit 2 by writing, so it is
+ * writable.
+ */
 /* bsp_fifo_ctl_stat: rw16, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_FIFO_CTL_STAT_OFFSET                0x168u /* established */
@@ -223,14 +271,14 @@
 #define VICE_BSP_FIFO_CTL_STAT_IN_EMPTY_MASK         0x1u
 #define VICE_BSP_FIFO_CTL_STAT_IN_EMPTY_INPLACE (VICE_BSP_FIFO_CTL_STAT_IN_EMPTY_MASK << VICE_BSP_FIFO_CTL_STAT_IN_EMPTY_SHIFT)
 
-/* bsp_avalid_bits: rw16, space vice, reset unknown; published VICE design
+/* bsp_avalid_bits: rw16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_BSP_AVALID_BITS_OFFSET                  0x170u /* established */
 #define VICE_BSP_AVALID_BITS_POINTER_SHIFT           0 /* established */
 #define VICE_BSP_AVALID_BITS_POINTER_MASK            0x3fu
 #define VICE_BSP_AVALID_BITS_POINTER_INPLACE (VICE_BSP_AVALID_BITS_POINTER_MASK << VICE_BSP_AVALID_BITS_POINTER_SHIFT)
 
-/* bsp_fvalid_bits: rw16, space vice, reset unknown; published VICE design
+/* bsp_fvalid_bits: rw16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_BSP_FVALID_BITS_OFFSET                  0x178u /* established */
 #define VICE_BSP_FVALID_BITS_POINTER_SHIFT           0 /* established */
@@ -243,27 +291,27 @@
  * are separate registers below; every set uses the DMA_DESC_CTL layout for its
  * control word.
  */
-/* dma_ctl_ch1: rw16, space vice, reset unknown; published VICE design
+/* dma_ctl_ch1: rw16, space vice, reset 0x10; published VICE design
  * specification */
 #define VICE_DMA_CTL_CH1_OFFSET                      0x180u /* established */
 
-/* dma_stat_ch1: r16, space vice, reset unknown; published VICE design
+/* dma_stat_ch1: r16, space vice, reset 0x10; published VICE design
  * specification */
 #define VICE_DMA_STAT_CH1_OFFSET                     0x188u /* established */
 
-/* dma_data_ch1: rw16, space vice, reset unknown; published VICE design
+/* dma_data_ch1: rw16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_DATA_CH1_OFFSET                     0x190u /* established */
 
-/* dma_mem_pt_ch1: r32, space vice, reset unknown; published VICE design
+/* dma_mem_pt_ch1: r32, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_MEM_PT_CH1_OFFSET                   0x198u /* established */
 
-/* dma_vice_pt_ch1: r16, space vice, reset unknown; published VICE design
+/* dma_vice_pt_ch1: r16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_VICE_PT_CH1_OFFSET                  0x1a0u /* established */
 
-/* dma_count_ch1: r16, space vice, reset unknown; published VICE design
+/* dma_count_ch1: r16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_COUNT_CH1_OFFSET                    0x1a8u /* established */
 
@@ -278,27 +326,27 @@
  * specification */
 #define VICE_MSP_SW_INT_OFFSET                       0x1b8u /* inferred */
 
-/* dma_ctl_ch2: rw16, space vice, reset unknown; published VICE design
+/* dma_ctl_ch2: rw16, space vice, reset 0x10; published VICE design
  * specification */
 #define VICE_DMA_CTL_CH2_OFFSET                      0x1c0u /* established */
 
-/* dma_stat_ch2: r16, space vice, reset unknown; published VICE design
+/* dma_stat_ch2: r16, space vice, reset 0x10; published VICE design
  * specification */
 #define VICE_DMA_STAT_CH2_OFFSET                     0x1c8u /* established */
 
-/* dma_data_ch2: rw16, space vice, reset unknown; published VICE design
+/* dma_data_ch2: rw16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_DATA_CH2_OFFSET                     0x1d0u /* established */
 
-/* dma_mem_pt_ch2: r32, space vice, reset unknown; published VICE design
+/* dma_mem_pt_ch2: r32, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_MEM_PT_CH2_OFFSET                   0x1d8u /* established */
 
-/* dma_vice_pt_ch2: r16, space vice, reset unknown; published VICE design
+/* dma_vice_pt_ch2: r16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_VICE_PT_CH2_OFFSET                  0x1e0u /* established */
 
-/* dma_count_ch2: r16, space vice, reset unknown; published VICE design
+/* dma_count_ch2: r16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_DMA_COUNT_CH2_OFFSET                    0x1e8u /* established */
 
@@ -310,12 +358,12 @@
  * its register text lets the signal processor write the input one and the
  * bitstream processor the output one; the directions here are the map's.
  */
-/* bsp_in_box: r16, space vice, reset unknown; published VICE design
- * specification */
+/* bsp_in_box: r16, space vice, reset 0x0; published VICE design specification
+ */
 #define VICE_BSP_IN_BOX_OFFSET                       0x1f0u /* established */
 
-/* bsp_out_box: rw16, space vice, reset unknown; published VICE design
- * specification */
+/* bsp_out_box: rw16, space vice, reset 0x0; published VICE design specification
+ */
 #define VICE_BSP_OUT_BOX_OFFSET                      0x1f8u /* established */
 
 /* dma_ctl_ch1_d1: rw16, space vice, reset unknown; published VICE design
@@ -653,7 +701,7 @@
 #define VICE_DATA_RAM_C_COUNT                        512
 #define VICE_DATA_RAM_C_STRIDE                       4
 
-/* cfg: rw16, space vice, reset unknown; published VICE design specification */
+/* cfg: rw16, space vice, reset 0x0; published VICE design specification */
 #define VICE_CFG_OFFSET                              0xe000u /* established */
 #define VICE_CFG_MSP_TLB_BYPASS_SHIFT                1 /* established */
 #define VICE_CFG_MSP_TLB_BYPASS_MASK                 0x1u
@@ -666,8 +714,7 @@
  * specification */
 #define VICE_INT_RESET_OFFSET                        0xe008u /* established */
 
-/* int_en: rw16, space vice, reset unknown; published VICE design specification
- */
+/* int_en: rw16, space vice, reset 0x0; published VICE design specification */
 #define VICE_INT_EN_OFFSET                           0xe010u /* established */
 
 /* tlb: rw32, space vice, reset unknown; published VICE design specification */

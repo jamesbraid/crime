@@ -41,6 +41,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x28
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -50,6 +52,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x30
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -192,6 +196,8 @@ access = "rw"
 width = 32
 grade = "established"
 space = "vice"
+doc = """
+Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz MSP clock."""
 
 [registers.bsp_ctl_stat]
 name_source = "public"
@@ -201,6 +207,8 @@ access = "rw"
 width = 16
 grade = "established"
 space = "vice"
+doc = """
+Bit layout from the specification's figure 47 (PDF 178-179). The reset value is in conflict: Table 6 says 0x00, while the text under the figure gives reset 1 for FIMASK (bit 7), SIMASK (bit 6), WBEMT (bit 8) and BRESET (bit 2) and 0 for the flag, EXT and scan bits, which makes 0x1c4 with the encode-pipeline-empty bit (bit 0) unstated. Unknown which; would be settled by reading the register after a reset on a fitted part."""
 
 [registers.bsp_ctl_stat.fields]
 flags = { bits = [15, 12], grade = "established" }
@@ -212,6 +220,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x118
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -223,6 +233,8 @@ access = "r"
 width = 32
 grade = "established"
 space = "vice"
+doc = """
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here; the reset is unknown."""
 
 [registers.bsp_out_count]
 name_source = "public"
@@ -232,6 +244,8 @@ access = "r"
 width = 32
 grade = "established"
 space = "vice"
+doc = """
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here; the reset is unknown."""
 
 [registers.bsp_pc]
 name_source = "public"
@@ -239,6 +253,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x140
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -250,6 +266,8 @@ access = "r"
 width = 16
 grade = "established"
 space = "vice"
+doc = """
+Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which."""
 
 [registers.bsp_halt_reset]
 name_source = "public"
@@ -262,7 +280,13 @@ space = "vice"
 doc = """
 bsp_halt_reset: the specification's field table puts the reset bit at 0 and
 the go and halt bit at 1, while its prose says bit 1 releases reset and
-does not number the go bit. No field is declared until that is settled."""
+does not number the go bit. No field is declared until that is settled.
+The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1 asserts it, write 0 releases it) and
+bit 1 as the run control (write 0 runs), which is the opposite polarity of both table 32 (bit 0: 0 = held in reset)
+and the prose. Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
+the register read-only; the sequence writes it, so read/write is kept. All of these are unknown; they would be
+settled by the BSP bring-up the IRIX VICE driver performs (the driver object is not held) or by a write and read
+test on a fitted part."""
 
 [registers.bsp_cause]
 name_source = "public"
@@ -270,6 +294,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x158
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -279,6 +305,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x160
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 doc = """
@@ -294,6 +322,8 @@ access = "rw"
 width = 16
 grade = "established"
 space = "vice"
+doc = """
+Reset conflict: Table 6 (PDF 41) gives 0x05, bits 0 and 2 set, but table 34 (PDF 62) gives bit 0 (input FIFO empty) reset 1, bit 2 (hold input FIFO in reset) reset 0 and the two signal bits reset "?". Unknown which; would be settled by reading the register after a reset on a fitted part. The restart sequence in section 2.6.1 sets and clears bit 2 by writing, so it is writable."""
 
 [registers.bsp_fifo_ctl_stat.fields]
 bsp_signal = { bits = [4, 4], grade = "established" }
@@ -308,6 +338,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x170
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -320,6 +352,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x178
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -332,6 +366,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x180
 access = "rw"
 width = 16
+reset = 0x10
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 doc = """
@@ -346,6 +382,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x188
 access = "r"
 width = 16
+reset = 0x10
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -355,6 +393,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x190
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -364,6 +404,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x198
 access = "r"
 width = 32
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -373,6 +415,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1a0
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -382,6 +426,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1a8
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -399,6 +445,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1c0
 access = "rw"
 width = 16
+reset = 0x10
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -408,6 +456,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1c8
 access = "r"
 width = 16
+reset = 0x10
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -417,6 +467,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1d0
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -426,6 +478,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1d8
 access = "r"
 width = 32
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -435,6 +489,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1e0
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -444,6 +500,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1e8
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -453,6 +511,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1f0
 access = "r"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 doc = """
@@ -469,6 +529,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1f8
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -672,6 +734,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0xe000
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
@@ -694,6 +758,8 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0xe010
 access = "rw"
 width = 16
+reset = 0x0
+reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
 
