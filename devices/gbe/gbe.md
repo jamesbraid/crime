@@ -308,7 +308,7 @@ Established, rev 1.1 ([gbe-spec] pp. 42-43): both bits reset to 0 and the specif
 
 Established, rev 1.1 ([gbe-spec] pp. 44-45): the DID and CMFIFO tables name no display-DMA FIFO reset control.
 
-Unknown: the specification gives no assertion duration, no self-clear or readback rule, no FIFO depth or contents, no behaviour when a bit is written while DMA is active, and no completion indication.
+Unknown: the specification gives no assertion duration, no self-clear or readback rule, no FIFO depth or contents, no behaviour when a bit is written while DMA is active, and no completion indication. Also unknown: whether setting a bit discards a descriptor list and prefetched pixels already loaded, what the plane outputs while the bit is held, how in-flight CRIME DMA behaves when the bit is written, and the reset latency. A hardware write of each bit during active scanout with a known pattern, observing the output and the CRIME read stream, would settle all of them.
 
 Inferred, from public driver source: Linux `drivers/video/fbdev/gbefb.c` (the pinned `references/code/linux` commit `c339f4010dea`, lines 211-306) and NetBSD `sys/arch/sgimips/dev/crmfb.c` (the pinned `references/code/netbsd` commit `0747dc050541`, lines 932-970) request overlay, normal and DID DMA off and wait with finite timeouts for the controls and the clocks to stop. Both then pulse `FRM_0` bit 15 high and then low. OpenBSD `sys/arch/sgi/dev/gbe.c:611-629` (revision `2df91d80c104636deeef8124252ddd5951b55fbf`) and Linux `gbefb.c:211-245` poll the active DMA control words after writing the shadow words; neither poll tells a horizontal copy edge from a vertical one. Linux also initialises the window-ID table and the gamma map during mode set-up (`gbefb.c:677-683,803-812`; software expectation). Linux's timeout paths still reach the pulse, and NetBSD continues after its DMA wait fails. Neither driver pulses the overlay bit. Neither shows that DMA has stopped at the pulse. The IRIX start-up order above pulses both bits without a DMA stop before the pulse. Linux `include/video/gbe.h` (lines 194-220) names both bits.
 
@@ -317,9 +317,6 @@ Rating: established (GBE rev 1.1 specification pp. 14, 17, 34, 42-45).
 
 Header and driver references for the two FIFO reset bits: Linux `db2ddb87143519e20a95aa36c60b36107b736a58` `include/video/gbe.h:194-220` names both FIFO reset bits; NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f` `crmfbreg.h:158-185` names the frame reset position. Neither driver exercises an overlay FIFO reset, and neither proves DMA has physically stopped at the pulse or shows what happens when a bit is written during active DMA.
 Rating: software expectation.
-
-In addition to assertion duration, self-clear or readback rule, FIFO depth or contents, behaviour with DMA active and completion indication: whether setting a bit discards a descriptor list and prefetched pixels already loaded, what the plane outputs while held, in-flight CRIME DMA behaviour when the bit is written, and reset latency. Unknown; would be settled by a hardware write of each bit during active scanout with a known pattern and observation of the output and the CRIME read stream.
-Rating: unknown.
 
 ## Pixel-clock source select (`CTRLSTAT` 29:28)
 
