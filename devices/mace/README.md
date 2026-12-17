@@ -15,7 +15,8 @@ with them. CRIME, MTE, RE, GBE and VICE stay here; VICE is under [devices/vice](
 Detail and ratings are in the chips repository's
 [MACE base page](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/mace-base.md) and
 [mace_pci unit](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md). This is the short form for
-a reader who starts at the CRIME side.
+a reader who starts at the CRIME side. "MACE 2.0 specification" below means the *MACE I/O ASIC Specification*, chip
+revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page numbers equal the printed ones.
 
 - **PCI reset.** None of the six MACE PCI registers drives the bus reset. The chip has a `PCIRst_N` output pin and no
   register or bit that asserts it on demand, and the IRIX 6.5.7 PCI driver's reset hook for this chip simply reports
@@ -27,15 +28,20 @@ a reader who starts at the CRIME side.
   interrupt-status bits 8 to 12 in that order; the IRIX 6.5.7 kernel's table agrees. Devices 3, 4 and 5 also route INTB
   to INTD onto bits 13 to 15 in a rotated order (device 3: INTB 13, INTC 14, INTD 15; device 4: INTB 15, INTC 13,
   INTD 14; device 5: INTB 14, INTC 15, INTD 13). Devices 1 and 2 (the two SCSI controllers) use INTA only. A PCI error
-  condition reaches CRIME bit 7. Chip wiring is **established** ([mace spec] printed page 179); the device numbering is
-  **software expectation** (the IRIX table plus the public Linux and OpenBSD drivers).
+  condition reaches CRIME bit 7. Chip wiring is **established** (MACE 2.0 specification, printed pages 166 and 179); the
+  device numbering is **software expectation** (the IRIX table plus the public Linux and OpenBSD drivers). Whether the
+  option-board connector (device 3) carries INTB to INTD to the chip's inputs 5 to 7 is **inferred**: the chip and both
+  software tables route them, but no held document shows the connector pins. An O2 motherboard schematic would settle
+  it.
 - **Slots.** The stock O2 board has one expansion slot, device 3, the option-board connector. Devices 4 and 5 are the
   chip's other two slot positions; no slot is fitted there (**inferred** from the guides and driver comments). The IRIX
   table carries entries for devices 4 and 5 with a comment limiting them to a different machine, so it gives no sign of
   a fitted O2 slot.
 - **PCI address bit 30.** A PCI address below `0x40000000` is byte-swapped on its way to memory (the "swap" view);
-  `0x40000000` to `0x7fffffff` is the native view; `0x80000000` and up is PCI-to-PCI. The IRIX driver chooses between
-  the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set. A 64-bit
+  `0x40000000` to `0x7fffffff` is the native view; `0x80000000` and up is PCI-to-PCI (**established**, MACE 2.0
+  specification pp. 157 and 159). The IRIX driver chooses between
+  the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set (**software
+  expectation**). A 64-bit
   write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**software expectation**, the O2
   driver guide). The per-byte rule for the native view and for partial byte enables is **unknown**; no shipped software or published source depends on
   it. The MACE specification's byte-lane table for the swap and native views, if a later revision has one, would
