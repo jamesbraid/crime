@@ -126,7 +126,10 @@ or description of the chip, whichever is available.
   `0x80` (`0x40` or `0x41` by the rounding), and ADD of `0xc0` and `0xc0` (`0xff` if it saturates, `0x80` if it wraps).
 - Fog: factor, stepper, 1.8 factor with the increment above 128, and the blend `Fc + f * (Cr - Fc)` are **software expectation**
   ([spec] and the library); the rounding of the product is at most one in a channel from any other choice and is
-  unknown. Fog on spans and rectangles carrying coverage is unknown.
+  unknown. Fog on spans and rectangles carrying coverage is unknown. Settler: the fog section of a later specification
+  revision; test: fog a flat fragment of `0xff` toward a fog colour of `0x00` at factor `0x80` (`0x7f` or `0x80` shows
+  the rounding), then fog a half-covered antialiased point and a rectangle with coverage and compare each with the same
+  primitive without fog.
 - Alpha test: function in bits 11:8, reference in 7:0, codes 0 to 7 (**software expectation**); it runs after texture and
   coverage and before blend (inferred); a failed fragment leaves colour, depth and stencil alone (**software
   expectation**: OpenGL requires it and the library never compensates). Unknown: function codes 8 to 15, coverage
@@ -136,7 +139,10 @@ or description of the chip, whichever is available.
   half, read back, compared with a plain point; code 8 to 15: draw with each and see whether the fragment passes.
 - Stencil: operation and comparison codes, field order, comparison operand order and INCR and DECR saturation are
   **software expectation** (library software test and driver mapping). Unknown: operation codes 6 to 15, the chip's
-  own order when stencil and depth outcomes combine.
+  own order when stencil and depth outcomes combine. Settler: the stencil section of a later specification revision (the
+  held copy marks it TBD, PDF 214); test: run each code 6 to 15 as the pass operation on a stencil byte of `0x55` and
+  read the byte back, then draw one fragment that passes stencil and fails depth and one that fails stencil, with a
+  different operation in each of the three fields, and see which operation changed the byte.
 - Texture: the tile layout, stepper scales and the half-unit adjustment are software expectation. Texel widening: the library
   reads a narrow channel back by dividing by the channel maximum and narrows by truncation, so it treats the top code
   as full scale (**software expectation**, library read-back only); the chip's widening rule is unknown. Test: sample a
@@ -180,10 +186,10 @@ Each bullet above carries its own rating; this list has no single rating.
 
 ## Reset, ordering, errors and wiring
 
-Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft specification (revision 0.3, 6 February 1997, a design document; shipped parts may differ).
+Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft specification (revision 0.3, 2 June 1997, a design document; shipped parts may differ).
 
 - Reset values: the specification's rendering register tables have no reset column, and the kernel never reads a rendering register before writing it, so no register's power-on value is known except by the writes initialisation makes afterwards ([initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw)). The write to `+0x408` is inferred to return the interface-buffer control word to its unprogrammed value and empty the queue ([the reset at +0x408](interface-buffer.md#the-reset-at-0x408)).
-- Error behaviour, established ([spec] PDF 137, [memory.md](memory.md#validity-and-misses-pass-7)): a request through an invalid translation entry is flagged to the memory controller, which drops the access. Kernel recovery from a stalled or overflowed buffer is in [error recovery](../../software/kernel/reset.md#error-recovery-kcrimecrimeerror), and a full buffer is described in [what a CPU sees](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills). Hardware behaviour when the ring overruns is unknown there, with the routes tried.
+- Error behaviour, established ([spec] PDF 137, [memory.md](memory.md#validity-and-misses-pass-7)): a request through an invalid translation entry is flagged to the memory controller, which drops the access. Kernel recovery from a stalled or overflowed buffer is in [error recovery](../../software/kernel/reset.md#error-recovery-kcrimecrimeerror), and a full buffer is described in [what a CPU sees](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills). Hardware behaviour when the ring overruns is unknown there, with the routes tried ([the ring](interface-buffer.md#the-ring-and-the-status-word)). A CRIME hardware description's interface-buffer chapter would settle it; so would this test: stall the engine with a large primitive, queue 70 fills of distinct colours behind it, then read which colours reach the frame buffer and whether the level field passes 64.
 - Ordering, software expectation: one 32-bit store to a register's offset plus `0x800` commits a command, registers keep their values across commits, and no command list lives in RAM; the software's view of the ring is 64 entries ([commit model](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list)); the idle word needs bit 28 set and the level field zero ([status word](interface-buffer.md#the-status-idle-word-and-the-level-field)).
 - Board wiring, established ([spec], [memory.md](memory.md#inputs-irix-registers)): the engine is inside CRIME, so there is no separate bus attachment; its interrupt outputs are CRIME inputs 25 and 26 (buffer empty and full levels) and the kernel reaches it through the CRIME window ([address spaces](registers.md#address-spaces)).
 - Errata and driver workarounds: CRIME's limit on speculative R10000 loads is the workaround recorded in [the speculative-load section](memory.md#speculative-load-workaround-the-juice-limit); no rendering erratum list is held. Unknown: whether CRIME revisions differ in the engine; would be settled by a later specification revision or a comparison of captures from two CRIME revisions.
