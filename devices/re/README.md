@@ -66,6 +66,7 @@ or description of the chip, whichever is available.
 - Blend.func bits 31:12 and AlphaTest bits 31:12: shipped code leaves stale stack contents in them and works, so the
   engine tolerates nonzero reserved bits there (**software expectation**,
   [refused-states.md](refused-states.md#blendfunc-bits-3112)).
+- Offsets `+0x4000`, `+0x4004`, `+0x4008` and `+0x408` here and below are from the rendering register base, physical `0x15000000` (established, CRIME 1.5 specification PDF 162-163, Figure 7-3; see [the interface buffer page](interface-buffer.md)), so the status word is at `0x15004000`.
 - Engine `+0x4004`: IRIX's register header lays the status word at `+0x4000` (the set-start-pointer register at
   `+0x4008`) and puts an explicit padding word in the other half of every 32-bit register's doubleword, so `+0x4004`
   is padding as far as software goes (**software expectation**; every shipped read is a 32-bit load at `+0x4000`).
@@ -175,7 +176,7 @@ or description of the chip, whichever is available.
   program the empty threshold to N, queue entries until the level equals N and then N - 1, and see at which level
   input 25 asserts.
 
-Rating: established.
+Each bullet above carries its own rating; this list has no single rating.
 
 ## Reset, ordering, errors and wiring
 

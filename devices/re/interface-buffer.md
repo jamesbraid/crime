@@ -132,7 +132,7 @@ The public NetBSD O2 framebuffer driver (revision 07004b2a9dac23a1cdd33b76dc45b6
 
 What would settle the role of `+0x408`: queue several primitives with a high stall level, write 0 to `+0x408`, then read the engine status word at `+0x4000` (fill level bits 24:18) and compare the drawn frame; repeat after a tile-table write to see whether the tables survive, and read `+0x400` back before and after to see whether the control word returns to its unprogrammed value. Rating: unknown (a proposed discriminating test; no result exists).
 
-Besides the kernel writers, the two IRIX diagnostics `gfxinit` and `ide.IP32` also write only zero to `+0x408` (or never touch it), and no shipped IRIX object reads `+0x408` or writes a non-zero value to it. Rating: software expectation (disassembly of the held IRIX 6.5.30 objects; the datasheet names the diagnostics, the RE page names them only as "the diagnostics").
+Besides the kernel writers, the IRIX diagnostic `ide.IP32` also writes zero to `+0x408`, and no shipped IRIX object reads `+0x408` or writes a non-zero value to it. `gfxinit` holds no constant `0x408` store; whether it builds the address another way, as `ide.IP32` does, was not checked and is unknown. Rating: software expectation (disassembly of the held IRIX 6.5.30 objects).
 
 Public sources with no use of the interface-buffer control or `+0x408`: the NetBSD O2 framebuffer driver (revision 07004b2a9dac23a1cdd33b76dc45b65be56c6f1f; verified, it defines only the status word at `+0x4000`); Linux `drivers/video/fbdev/gbefb.c` and `arch/mips/include/asm/ip32/crime.h` (revision db2ddb87143519e20a95aa36c60b36107b736a58; GBE and system registers only, not this block). Rating: software expectation (absence).
 
