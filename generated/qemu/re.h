@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 851f152c8fe9c8924864be357ae3f6aa153d32d3433aed3118e3a26a9c57a2ef */
+/* input sha256 2628160acc19e373077b648f5fec34b89b5af0fb1daf773c82df73ab31c99e3a */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 /* Names are CRIME_RE_*; name source: ours. */
 #ifndef HW_CRIME_RE_REGS_H

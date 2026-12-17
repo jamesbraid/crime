@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 851f152c8fe9c8924864be357ae3f6aa153d32d3433aed3118e3a26a9c57a2ef -->
+<!-- input sha256 2628160acc19e373077b648f5fec34b89b5af0fb1daf773c82df73ab31c99e3a -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -831,7 +831,7 @@ inferred to be a valid bit. LINENT describes one such entry.
 
 ### Word `PIXEL_A1_RGB5`
 
-16-bit RGB(A) colour pixel, named A1_RGB5 in the specification: alpha in bit 15, red in bits 14:10, green in bits 9:5 and blue in bits 4:0 (established, [spec] PDF 188, figure 5 in section 7.3.4.3). The NetBSD crmfb driver describes 16-bit raster operations as 5:5:5 with red at bit 11, green at 6 and blue at 1 (software expectation, public driver). That places the fields differently. The IRIX 6.5.30 library's 16-bit clear packs alpha into bit 15, red into 14:10, green into 9:5 and blue into 4:0 (software expectation: `ClearRGBA`, `0x0d967e7c`, in `software/opengl/asm/CRIME/crm_rgb.s`, where the stack slots read as red, green, blue and alpha at the 32-bit packing above), which is the specification's layout. The NetBSD description is the outlier; whether the chip follows the library or NetBSD's header is inferred to be the library, since the specification agrees with it. Its pixel type and depth codes are rgba and bits16 in BUFMODE (inferred, on the same basis as RG3_B2).
+16-bit RGB(A) colour pixel, named A1_RGB5 in the specification: alpha in bit 15, red in bits 14:10, green in bits 9:5 and blue in bits 4:0 (established, [spec] PDF 188, figure 5 in section 7.3.4.3). The NetBSD crmfb driver describes 16-bit raster operations as 5:5:5 with red at bit 11, green at 6 and blue at 1 (software expectation, public driver). That places the fields differently. The shipped library's 16-bit clear packs alpha into bit 15, red into 14:10, green into 9:5 and blue into 4:0 (software expectation: its four channel slots read as red, green, blue and alpha at the 32-bit packing above; devices/re/refused-states.md), which is the specification's layout. The NetBSD description is the outlier; whether the chip follows the library or NetBSD's header is inferred to be the library, since the specification agrees with it. Its pixel type and depth codes are rgba and bits16 in BUFMODE (inferred, on the same basis as RG3_B2).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
