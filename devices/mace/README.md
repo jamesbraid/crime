@@ -45,7 +45,8 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
   write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**software expectation**, the O2
   driver guide). The per-byte rule for the native view and for partial byte enables is **unknown**; no shipped software or published source depends on
   it. The MACE specification's byte-lane table for the swap and native views, if a later revision has one, would
-  settle it.
+  settle it, as would a bus-master write of a known byte pattern at byte, halfword and word sizes through each view
+  on a real O2, read back from memory.
 
 ## Behaviour checklist
 
