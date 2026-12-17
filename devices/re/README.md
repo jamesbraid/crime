@@ -112,7 +112,7 @@ or description of the chip, whichever is available.
 
 - Dither: bit 8 enables dither and bit 9 the logic operation (**software expectation**, IRIX header). IRIX expects a channel
   that is already a multiple of the destination step to pass unchanged (**software expectation**, the clear routine).
-  The engine's matrix, index origin, rounding and the 16-bit-in-32 split buffers (formats 0x226 to 0x228) are
+  The engine's matrix, index origin, rounding and the 16-bit-in-32 split buffers (BufMode `0x226` and `0x227`) are
   **unknown**: the only matrix in IRIX is the library's software table, a candidate and not the chip's. Settler:
   section 7.3.7.13 of a later specification, or this test: with dither on and the destination 3:3:2, fill a 4 by 4
   block with 8-bit red `0x10`, `0x20` and `0x30` in turn and read back the sixteen pixels; the pattern of which pixels
@@ -156,8 +156,8 @@ or description of the chip, whichever is available.
   decal; the texture-application section 7.3.7.8 is the one that gives only "modulated or blended"), decal on
   single-channel kinds 5 to 8 (the library's consistency test lets decal reach only RGB and RGBA textures except in the
   antialiased path), and the Q stepper width and overflow. Tests: a mip chain of flat distinct colours drawn at ratios
-  1.0, 1.25 and 1.5 gives the level and the weight; a Q start of 2^17 and of 2^18 with zero slope shows where the
-  signed 18.12 stepper wraps; a luminance-alpha texel under decal at alpha `0x80` gives the formula.
+  1.0, 1.25 and 1.5 gives the level and the weight; a Q start of 2^17 and of 2^18 in the register map's 18.12 units (raw words 2^29 and 2^30; the driver writes
+  2^29 for q = 1) with zero slope shows where the stepper wraps; a luminance-alpha texel under decal at alpha `0x80` gives the formula.
 - Transfer engine: the IRIX kernel's hardware-copy layer uses the engine for a copy only when source and destination
   agree in their low five address bits, so a copy whose columns differ inside a 32-byte word is a case software avoids
   (**software expectation**, see [mte.md](../mte/mte.md)). Every other corner case is **unknown**, each with a test:
