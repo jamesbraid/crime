@@ -465,9 +465,9 @@
 
 /* ---- Depth.func (+0x21c0) [E, gl:crm_depth:__glCrmPassDepthFunc] --------- */
 #define DF_FUNC_SHIFT       25  /* 3 bits: GL func - GL_NEVER */
-#define DF_BIT24            (1u << 24)  /* set when the driver uses the depth
-                                           unit for stencil-only drawing [E]; named
-                                           enTagClear in [hdr]; effect [U] */
+#define DF_BIT24            (1u << 24)  /* set on the driver's tag path (byte
+                                           gc+31324 clear, depth test on) [E];
+                                           named enTagClear in [hdr]; effect [U] */
 #define DF_VALUE_MASK       0x00ffffffu /* (0x3fffffff * clear depth) >> 6: the
                                            24-bit clear value [E arithmetic, I use] */
 

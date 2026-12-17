@@ -1156,7 +1156,7 @@ always = { value = 7, grade = "inferred" }
 bits = [24, 24]
 grade = "unknown"
 doc = "The driver sets this bit on its tagged-clear path (devices/re/pixel-arithmetic.md). What the engine does with it is unknown: no shipped software or published source depends on more than that use."
-notes = "The kernel reading takes this bit as a stencil-only flag; the driver reading above sets it on its tagged-clear path. The two readings name different roles for the same bit and neither is confirmed, so it stays unknown."
+notes = "An earlier reading took this bit as a stencil-only flag. The library sets it only on its tag path (byte gc+31324 clear, depth test on), together with Stencil.mode 0x00ff5002 (devices/re/pixel-arithmetic.md). The chip's use of the bit is not shown by any source, so it stays unknown."
 
 [registers.depth_func.fields.clear]
 bits = [23, 0]
