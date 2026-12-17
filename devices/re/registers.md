@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6dd5a1a22162b4049b1f6639c31c797b2b70b331f0f324fb1c5cae422ab183b5 -->
+<!-- input sha256 6324a86594e8751968eded3ffdf1bd0b39e5da0f3c47381842d4fd7085ed37cc -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -124,7 +124,7 @@ Above the stall level, host writes stall for the stall count, given in 66 MHz
 cycles. Above the interrupt level, the host receives an interrupt; it then
 either polls the status register until the level falls or enables the
 buffer-empty interrupt (established, [spec] PDF 185). The specification gives
-no bit layout for these thresholds, so the field bits below stay inferred. The shipped IRIX kernel writes the first value 0x0fefff0a (full 127, empty 63, stall 126, count 10), keeps count at 10 in every later control word, and chooses the thresholds by processor module: R10000-family and RM7000 modules get full 20, empty 0 and stall 19; the other R5000-class modules get full 48, empty 24 and stall 47. Shipped software also reads the word: the kernel's overflow handler loads it into its message, and the PROM loads it at two sites and tests bit 0 only (clear names the graphics record revision B, set revision C, and it picks between two timing-table entries); nothing in the PROM writes it. The specification's write-only classification is therefore not what the software assumes. The reset value is unknown (established that these reads exist, from the shipped PROM image and kernel).
+no bit layout for these thresholds, so the field bits below stay inferred. The shipped IRIX kernel writes the first value 0x0fefff0a (full 127, empty 63, stall 126, count 10), keeps count at 10 in every later control word, and chooses the thresholds by processor module: R10000-family and RM7000 modules get full 20, empty 0 and stall 19; the other R5000-class modules get full 48, empty 24 and stall 47. Shipped software also reads the word: the kernel's overflow handler loads it into its message, and the PROM loads it at two sites and tests bit 0 only (clear names the graphics record revision B, set revision C, and it picks between two timing-table entries); nothing in the PROM writes it. The specification's write-only classification is therefore not what the software assumes. The reset value is unknown, except that bit 0 reads 1 at probe time on every captured board: `gfxinfo` prints revision C on 56 of 56 real O2s, and the kernel derives the letter from this bit (observed; see devices/crime/cpu-interface.md). That these reads exist is established from the shipped PROM image and kernel.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

@@ -45,7 +45,8 @@ The specification's Table 7-9 (PDF pages 175-176) gives each window-offset regis
 - Established ([spec] PDF 175): for a rectangle, bits 17:16 give the traversal
   order: left to right or right to left, and bottom to top or top to bottom.
   The specification does not say whether this order sets the result of a copy
-  whose source and destination overlap. That is unknown.
+  whose source and destination overlap. That is unknown; an overlapping copy
+  on a real O2 in each traversal order, read back, would settle it.
 - Established ([spec] PDF 200): points and rectangles are always flat shaded.
   Their colour comes from the foreground register alone.
 - Unknown: how a point or a line is rasterized. The geometric primitives
@@ -96,7 +97,8 @@ Software expectation (public NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`, 
   range is 23:20, which overlaps bit 20. The layout above keeps bit 20 as part of
   the maximum index.
 - Unknown: what the sequence does after the maximum index. The specification
-  does not give that rule.
+  does not give that rule; a stipple run longer than the table on a real O2
+  would show whether it wraps or holds.
 - Unknown: whether the sequence position carries over from one command to the
   next. The kernel saves the pattern register at a context switch
   ([software/kernel/context.md](../../software/kernel/context.md)), but nothing read so far shows that the

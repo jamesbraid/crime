@@ -156,7 +156,7 @@ Rating: Unknown: texel cache behaviour and visibility of CPU texture writes; wou
 
 ### R11 Texture sample failures
 
-- Host budgets, not hardware states. The only hardware-relevant part is the valid bit of a texture table entry, a tile number with bit 15 set, which [memory.md](memory.md#validity-and-misses-pass-7) infers to be the valid bit.
+- Host budgets, not hardware states. The only hardware-relevant part is the valid bit of a texture table entry, a tile number with bit 15 set, which [memory.md](memory.md#validity-and-misses) infers to be the valid bit.
 
 ### R12 Alpha test
 

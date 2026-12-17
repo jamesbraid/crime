@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6dd5a1a22162b4049b1f6639c31c797b2b70b331f0f324fb1c5cae422ab183b5 */
+/* input sha256 6324a86594e8751968eded3ffdf1bd0b39e5da0f3c47381842d4fd7085ed37cc */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -55,8 +55,11 @@
  * sites and tests bit 0 only (clear names the graphics record revision B, set
  * revision C, and it picks between two timing-table entries); nothing in the
  * PROM writes it. The specification's write-only classification is therefore
- * not what the software assumes. The reset value is unknown (established that
- * these reads exist, from the shipped PROM image and kernel).
+ * not what the software assumes. The reset value is unknown, except that bit 0
+ * reads 1 at probe time on every captured board: `gfxinfo` prints revision C on
+ * 56 of 56 real O2s, and the kernel derives the letter from this bit (observed;
+ * see devices/crime/cpu-interface.md). That these reads exist is established
+ * from the shipped PROM image and kernel.
  */
 /* ib_ctl: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
