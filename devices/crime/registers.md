@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cddf954ecc6b15803b19fd1c9cbee1a0a4899d2140f9fc468e363b27faac3e55 -->
+<!-- input sha256 28056c0714e43dec356e4503692d81d686f329d84fa67d61ee3f75d502dc052f -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -49,7 +49,7 @@ The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses
 
 ### Register `control`
 
-The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software reads the reset state.
+The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (software expectation).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

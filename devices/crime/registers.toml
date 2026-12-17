@@ -36,7 +36,7 @@ grade = "established"
 reset = 0x20
 reset_grade = "inferred"
 reset_from = "CRIME 1.5 specification, Table 5-9 (PDF 114 to 115): bits 13:9 and 4:0 reset to 0 and bits 7:5 to 001; bit 8 is the endianness strap, reset not applicable"
-doc = "The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software reads the reset state."
+doc = "The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (software expectation)."
 
 [registers.control.fields]
 sysadc_gen_enable = { bits = [13, 13], grade = "established" }

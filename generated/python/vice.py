@@ -1,7 +1,7 @@
 """generated from devices/vice/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 3e7ac2f99d78bdef2f30175515f641e69974331613e16658e0adcea3f7ea9b6e
+input sha256 6632dff5293eb22109b08fa9d7abd0827c5aeb24361bc4d37c24ac64ca325d88
 O2 VICE imaging and compression engine registers"""
 
 UNIT = 'vice'
