@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 28056c0714e43dec356e4503692d81d686f329d84fa67d61ee3f75d502dc052f */
+/* input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -216,10 +216,19 @@
  * readings */
 #define CRIME_CPU_ERROR_ENA_OFFSET                   0x50u /* inferred */
 
+/*
+ * The CRIME 1.5 CPU interface register map has no row for this offset
+ * (established, [spec] Table 5-7, PDF 113). The name and offset come from
+ * NetBSD's public crime header, which lists it after the CPU error enable; the
+ * shipped IRIX kernel's error capture routine reads it with the other error
+ * registers (software expectation). Reset value, field layout and what it
+ * latches are unknown; a read of the register on a fitted part after a
+ * VICE-originated error would settle it.
+ */
 /* vice_error_addr: r64, reset unknown; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software
  * readings */
-#define CRIME_VICE_ERROR_ADDR_OFFSET                 0x58u /* established */
+#define CRIME_VICE_ERROR_ADDR_OFFSET                 0x58u /* inferred */
 
 /*
  * Memory control. Both defined bits reset clear (established, [spec] PDF 150).
@@ -240,11 +249,13 @@
 #define CRIME_MEM_CONTROL_ECC_ENABLE_INPLACE (CRIME_MEM_CONTROL_ECC_ENABLE_MASK << CRIME_MEM_CONTROL_ECC_ENABLE_SHIFT)
 
 /*
- * Bits 7:5 are reserved and read as zero (established, [spec] PDF 152, table
- * 6-14, CRIME 1.5 specification rev 0.3). Bit 8 resets clear (established,
- * [spec] PDF 152, table 6-14). The memory-controller registers, from 0x14000200
- * up, take double-word operations only (established, [spec] PDF 149, section
- * 6.2.7).
+ * Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8
+ * (the SDRAM size) resets clear, so with 32 MiB parts bank n starts at n * 32
+ * MiB (established for the specification revision, [spec] PDF 152, table 6-14;
+ * no shipped software writes banks 2 to 7). Bits 7:5 are reserved and read as
+ * zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev
+ * 0.3). The memory-controller registers, from 0x14000200 up, take double-word
+ * operations only (established, [spec] PDF 149, section 6.2.7).
  */
 /* mem_bank_control: rw64, reset unknown; published CRIME 1.5 draft
  * specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX
@@ -272,14 +283,6 @@
 #define CRIME_MEM_REFRESH_REFRESH_COUNT_INPLACE (CRIME_MEM_REFRESH_REFRESH_COUNT_MASK << CRIME_MEM_REFRESH_REFRESH_COUNT_SHIFT)
 
 /*
- * Reset values differ per bank, so the REG line's reset=unknown stands for none
- * of them: bank n resets to n for n = 0 to 7
- * (established, [spec] table 6-14; no shipped software writes banks 2 to 7).
- * With 32 MiB parts that puts bank n at n * 32 MiB.
- * #define CRIME_MEM_BANK_CONTROL_RESET_BASE 0 / * established: reset of bank 0
- * #define CRIME_MEM_BANK_CONTROL_RESET_STEP 1 / * established: reset of bank n
- * is BASE + n * STEP
- *
  * The shipped IRIX kernel's `badaddr` stores zero here before a probe and
  * afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080,
  * with MACE line 7) for an error (software expectation, inferred; see

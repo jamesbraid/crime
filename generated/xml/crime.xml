@@ -2,7 +2,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 28056c0714e43dec356e4503692d81d686f329d84fa67d61ee3f75d502dc052f -->
+<!-- input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9 -->
 <genxml unit="crime" prefix="CRIME" title="O2 CRIME memory controller and CPU interface registers" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings">
   <doc>CRIME memory controller and CPU-interface registers, and the interrupt input bit positions.</doc>
   <struct name="ID" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x0" access="r" reset="0xa1">
@@ -69,7 +69,8 @@
   <struct name="CPU_ERROR_ENA" size="8" grade="inferred" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x50" access="rw" reset="unknown">
     <doc>The CRIME 1.5 CPU interface register map has no row for this offset. It lists the CPU error address and the CPU error status (cpu_error_stat_15) and nothing in between (established, [spec] Table 5-7, PDF 113). The name CRIME_CPU_ERROR_ENA and this offset come from NetBSD's public crime header, which places it after the CPU error status. The driver in that tree does not program the name (software expectation, inferred). Linux's public O2 crime header leaves the same slot as padding after the status (software expectation, inferred). Reset value, field layout and readback are unknown from any published source; the revision-0 enable word that IRIX writes is described in devices/re/memory.md.</doc>
   </struct>
-  <struct name="VICE_ERROR_ADDR" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x58" access="r" reset="unknown">
+  <struct name="VICE_ERROR_ADDR" size="8" grade="inferred" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x58" access="r" reset="unknown">
+    <doc>The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The name and offset come from NetBSD's public crime header, which lists it after the CPU error enable; the shipped IRIX kernel's error capture routine reads it with the other error registers (software expectation). Reset value, field layout and what it latches are unknown; a read of the register on a fitted part after a VICE-originated error would settle it.</doc>
   </struct>
   <struct name="MEM_CONTROL" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x200" access="rw" reset="0x0">
     <doc>Memory control. Both defined bits reset clear (established, [spec] PDF 150). The specification pages examined do not define the read value or write effect of bits above bit 1 (unknown, [spec] PDF 149 to 150). The shipped IRIX kernel writes 1 to enable and 0 to disable, and never writes the bank or refresh registers.</doc>
@@ -77,7 +78,7 @@
     <field name="ecc_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="MEM_BANK_CONTROL" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x208" access="rw" count="8" stride="8" reset="unknown">
-    <doc>Bits 7:5 are reserved and read as zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev 0.3). Bit 8 resets clear (established, [spec] PDF 152, table 6-14). The memory-controller registers, from 0x14000200 up, take double-word operations only (established, [spec] PDF 149, section 6.2.7).</doc>
+    <doc>Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8 (the SDRAM size) resets clear, so with 32 MiB parts bank n starts at n * 32 MiB (established for the specification revision, [spec] PDF 152, table 6-14; no shipped software writes banks 2 to 7). Bits 7:5 are reserved and read as zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev 0.3). The memory-controller registers, from 0x14000200 up, take double-word operations only (established, [spec] PDF 149, section 6.2.7).</doc>
     <field name="sdram_geometry" start="8" size="1" type="uint" grade="established"/>
     <field name="base_match" start="0" size="5" type="uint" grade="established"/>
   </struct>
@@ -86,12 +87,7 @@
     <field name="refresh_count" start="0" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="MEM_ERROR_STAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x250" access="rw" reset="0x0">
-    <doc>Reset values differ per bank, so the REG line's reset=unknown stands for none of them: bank n resets to n for n = 0 to 7
-(established, [spec] table 6-14; no shipped software writes banks 2 to 7). With 32 MiB parts that puts bank n at n * 32 MiB.
-#define CRIME_MEM_BANK_CONTROL_RESET_BASE 0 /* established: reset of bank 0
-#define CRIME_MEM_BANK_CONTROL_RESET_STEP 1 /* established: reset of bank n is BASE + n * STEP
-
-The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (software expectation, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero.</doc>
+    <doc>The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (software expectation, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero.</doc>
     <field name="invalid_addr_rmw" start="27" size="1" type="uint" grade="established"/>
     <field name="invalid_addr_write" start="26" size="1" type="uint" grade="established"/>
     <field name="invalid_addr_read" start="25" size="1" type="uint" grade="established"/>

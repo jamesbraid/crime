@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 28056c0714e43dec356e4503692d81d686f329d84fa67d61ee3f75d502dc052f
+// input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -242,7 +242,7 @@ pub mod cpu_error_ena {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
 }
-/// (established)
+/// The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The name and offset come from NetBSD's p (inferred)
 pub mod vice_error_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x58;
@@ -272,7 +272,7 @@ pub mod mem_control {
         }
     }
 }
-/// Bits 7:5 are reserved and read as zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev 0.3). Bit 8 resets clear (established, [s (established)
+/// Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8 (the SDRAM size) resets clear, so with 32 MiB parts bank n starts at n * 32  (established)
 pub mod mem_bank_control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x208;
@@ -314,7 +314,7 @@ pub mod mem_refresh {
         }
     }
 }
-/// Reset values differ per bank, so the REG line's reset=unknown stands for none of them: bank n resets to n for n = 0 to 7 (established, [spec] table 6- (established)
+/// The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with (established)
 pub mod mem_error_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x250;

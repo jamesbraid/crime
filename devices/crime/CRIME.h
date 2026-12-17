@@ -204,8 +204,9 @@
  * enables CRIME's check of SysADC on incoming data cycles; both reset 0
  * and are unused on CRIME 1.5. So IRIX turns SysAD parity on for R5000-
  * class modules and leaves it off for R10000-family ones. Bit 11 cold
- * reset and bit 10 soft reset (set by software or the watchdog, cleared by
- * hardware), bit 9 watchdog enable (reset 0), bit 8 endianness (read only).
+ * reset and bit 10 soft reset (not used in CRIME 1.5; what a write does on a
+ * shipped part is unknown, see README), bit 9 watchdog enable (reset 0), bit 8
+ * endianness (read only).
  * Bits 7:0 differ by revision: the 1.5 draft has a coherent-load filter in
  * 7:5 (reset 001), while netbsd and linux name 7:4 and 3:0 as
  * write-buffer and command-queue high-water marks (netbsd, linux names).

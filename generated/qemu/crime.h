@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 28056c0714e43dec356e4503692d81d686f329d84fa67d61ee3f75d502dc052f */
+/* input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9 */
 /* O2 CRIME memory controller and CPU interface registers */
 /* Names are CRIME_*; name source: ours. */
 #ifndef HW_CRIME_REGS_H
@@ -13,7 +13,7 @@
 /* established; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
 REG64(CRIME_ID, 0x0)
-#define CRIME_ID_RESET 0xa1ull /* established */
+#define CRIME_ID_RESET 0xa1ull /* observed */
 FIELD(CRIME_ID, FAMILY, 4, 4) /* established */
 FIELD(CRIME_ID, REV, 0, 4) /* established */
 
@@ -76,7 +76,7 @@ FIELD(CRIME_CPU_ERROR_STAT, CPU_WRITE_PARITY, 0, 1) /* established */
  * ip32/crime.h register macro names) */
 REG64(CRIME_CPU_ERROR_ENA, 0x50)
 
-/* established; name source: public (public NetBSD sgimips crimereg.h and Linux
+/* inferred; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
 REG64(CRIME_VICE_ERROR_ADDR, 0x58)
 
