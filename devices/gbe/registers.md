@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c -->
+<!-- input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a -->
 
 # O2 GBE display back end register words
 
@@ -61,8 +61,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `crs_gly` | 0x78000 | rw | 32 | 64 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_0` | 0x80000 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_1` | 0x80004 | rw | 32 |  |  | 0x0 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vc_2` | 0x80008 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vc_3` | 0x8000c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vc_2` | 0x80008 | rw | 32 |  |  | 0x6 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vc_3` | 0x8000c | rw | 32 |  |  | 0x10 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_tiles` | 0x80010 | rw | 32 | 5 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 
 ### Register `ctrlstat`
@@ -219,7 +219,7 @@ Horizontal sync turns off and on at these pixel counts (VT_3).
 
 ### Register `vt_vblank`
 
-Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel option is fitted, packing the active height in the high field and 0xfff in the low field.
+Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it, packing the active height in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -228,7 +228,7 @@ Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timin
 
 ### Register `vt_hblank`
 
-Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel option is fitted, packing the active width in the high field and 0xfff in the low field.
+Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it, packing the active width in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -243,9 +243,10 @@ invert, hsync forced low, composite sync forced high (4) or low (5), and left/ri
 signal forced high (6). An output sits at its invert level when idle and when forced low,
 and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
 shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
-board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
-never uses that constant (its only caller writes the off value 0), so that bit 1 is the
-vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
+board's panel set-up byte 132. The IRIX stand-alone graphics library source defines the value 2 as "power save on" but
+never uses that constant (its only caller writes the off value 0), whereas the shipped kernel
+does write 2 for panel byte 132 unless crt_option starts with 1. That bit 1 is used for DPMS
+power saving is inferred from the constant's name; the bit's own meaning,
 vsync forced low, is the specification's (established). The shipped kernel's
 option table always returns a string for that lookup, so the value is 0 or 2
 (see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity".
@@ -408,7 +409,7 @@ The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the valu
 
 ### Register `ovr_control`
 
-The shipped IRIX stop routine clears its enable bit and leaves the word otherwise unwritten; reading the enable as a DMA enable is inferred.
+The mode-change stop routine clears its enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) after the wait. Reading the enable as a DMA enable is inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -442,7 +443,7 @@ The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the valu
 
 ### Register `frm_control`
 
-The shipped IRIX stop routine saves it, clears its enable bit, and later writes it back with its pointer field bumped by one unit.
+Both IRIX stop routines (the mode-change one and the shutdown one) save it, clear its enable bit, and later write it back with its pointer field bumped by one unit (0x20).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -458,7 +459,7 @@ The shipped IRIX stop routine saves it, clears its enable bit, and later writes 
 
 ### Register `did_control`
 
-The shipped IRIX stop routine tests the enable bit at entry, clears it and leaves the word otherwise unwritten; the kernel never writes the table address field.
+The mode-change stop routine clears the enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) after the wait. The kernel never writes the table address field except through that bump.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -467,7 +468,7 @@ The shipped IRIX stop routine tests the enable bit at entry, clears it and leave
 
 ### Register `wid`
 
-The shipped IRIX kernel rejects window indices of 32 or more and writes entry 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary field out, and it clears the gamma disable bit before a write when the alternative gamma table is in use. Buffer code: 3 buffers both, 0 marks the window to be skipped by the buffer flip, 1 and 2 exchange on a swap. Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 4 RGB5, 5 RGB8. The colour-map group's first entry is the group value times 256.
+The shipped IRIX kernel rejects window indices of 32 or more and writes entry 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary field out, and it clears the gamma disable bit before a write when the alternative gamma table is in use. Buffer code: 3 buffers both, 1 and 2 exchange on a swap (specification); 0 is not defined by the specification, and the kernel notes such a window so the flip skips it (inferred from IRIX use). Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 3 RGB4, 4 RGB5 (IRIX and the drivers call it ARGB5: bit 15 is unused or alpha), 5 RGB8; 6 and 7 are driver-named only. The colour-map group's first entry is the group value times 256.
 
 Array of 32 registers, stride 4.
 
@@ -553,7 +554,7 @@ Both edges are inclusive. Reset state is zero for both fields, and bits 31:24 ar
 
 ### Register `vc_2`
 
-The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops); bit 0 of VC_2 enabling DMA is inferred from its start routine.
+The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -623,15 +624,15 @@ The shipped IRIX X module packs a line-table entry as index << 11 | xend, one pe
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `CMAP_ENTRIES_REV1` | 0x1200 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | revision 1.1 |
-| `CMAP_ENTRIES_REV2` | 0x1800 | inferred | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | revision 2 |
+| `CMAP_ENTRIES_REV2` | 0x1800 | inferred |  | revision 2 colour-map entries |
 | `CMAP_FIFO_DEPTH_REV1` | 0x40 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 | `CMAP_FIFO_DEPTH_REV2` | 0x3f | established |  | most entries the revision 2 colour-map FIFO holds; the source says the count is limited to 63 when full |
 | `CMAP_FIFO_EMPTY_REV2` | 0x3f | established |  | CMFIFO reads 63 when the revision 2 FIFO is empty |
 | `CMAP_FIFO_FULL_REV2` | 0x0 | established |  | CMFIFO reads 0 when the revision 2 FIFO is full (free entries) |
-| `CMAP_FIFO_LOW_WATER` | 0x30 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | free-slot threshold software waits for The shipped IRIX X module waits for this many free entries after each batch of 33 colour-map writes (CMFIFO_BATCH). |
-| `CMAP_FIFO_ROOM_ABOVE` | 0x10 | established |  | the stand-alone wait for room returns when the revision 2 count is above this |
+| `CMAP_FIFO_LOW_WATER` | 0x30 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | free-slot threshold of the X module only: it waits for this many free entries before each batch of 33 colour-map writes (CMFIFO_BATCH); on revision 1 it also proceeds at 0. The stand-alone readers use CMAP_FIFO_ROOM_ABOVE. |
+| `CMAP_FIFO_ROOM_ABOVE` | 0x10 | established |  | the stand-alone library and diagnostics proceed when the count is above this (17 or more); revision 1 also proceeds at 0 |
 | `CMFIFO_BATCH` | 0x21 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Colour-map writes the shipped IRIX X module issues between FIFO checks. |
-| `DEVICE_ID_VALUE` | 0x666 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | the probe requires this The shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value. |
+| `DEVICE_ID_VALUE` | 0x666 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | value the probe requires: the shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value. |
 | `DID_BLOCK_BYTES` | 0x200 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Size of one block of a display-ID table; line tables are packed in 16-bit units inside a block. |
 | `DID_BLOCK_ENTRIES` | 0x100 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Entries after which packing restarts in the next block. |
 | `DID_END_BLOCK` | 0x80 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Block number that ends a display-ID table; the X module stops filling it there. |
@@ -652,13 +653,13 @@ The shipped IRIX X module packs a line-table entry as index << 11 | xend, one pe
 | `OPT_INSTALLED_LIMIT` | 0x9 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Installed values below this use the small horizontal delay. The reason for the split is inferred. |
 | `OPT_PORT_ADDR` | 0x7e | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Write address of the option port on the flat-panel bus. A read uses the same address with bit 0 set. |
 | `OVERLAY_TRANSPARENT_INDEX` | 0x0 | inferred | published GBE 1.1 specification | Overlay pixel value that is transparent, so the normal planes show through. |
-| `REF_CLOCK_KHZ` | 0x4e20 | inferred | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | PLL reference clock behind the dot-clock table. The kernel states none; the source reading takes 20 MHz from a public Linux driver, not re-checked. |
+| `REF_CLOCK_KHZ` | 0x4e20 | inferred | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | PLL reference clock behind the dot-clock table. The kernel states none. 20 MHz is the revision 1.1 specification crystal and the value that makes every shipped format land within 1.3 percent; which crystal a revision 2 board fits is unknown (public Linux uses 27 MHz for it). |
 | `REV2_BIST_OFFSET` | 0x1c | inferred |  | built-in self-test status word; layout and effect unknown |
 | `REV2_CONFIG_OFFSET` | 0x18 | inferred |  | power-on configuration word; layout and effect unknown |
 | `REV2_FRM_LINEAR_BIT` | 0x1 | inferred |  | FRM_CONTROL bit 1, named linear mode by both drivers, which write it 0; effect unknown |
 | `REV2_GMAP10_ENTRIES` | 0x400 | inferred |  | entries of the 10-bit gamma map |
 | `REV2_GMAP10_OFFSET` | 0x68000 | inferred |  | 10-bit gamma map; the member is named and sized, never used by the Linux driver, entry layout unknown |
-| `TILE_LIST_ALIGN_BYTES` | 0x200 | inferred | published GBE 1.1 specification | Tile-list requests start on this boundary. |
+| `TILE_LIST_ALIGN_BYTES` | 0x20 | established | published GBE 1.1 specification pp. 6 and 14 (list base and request address are 32-byte aligned) | Tile-list base alignment. The specification summary on p. 7 says all DMA is 512-byte aligned, which conflicts; see devices/gbe/gbe.md, Tile lists and DMA. |
 | `TILE_LIST_BYTES_UNIT` | 0x20 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | a changed tile pointer is seen by adding this |
 | `TILE_LIST_OUTSTANDING` | 0x8 | inferred | published GBE 1.1 specification | Tile-list requests that may be outstanding at once. |
 | `TILE_LIST_PAGE_BYTES` | 0x2000 | inferred | published GBE 1.1 specification | A tile-list request does not cross a page of this size. |

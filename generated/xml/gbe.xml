@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c -->
+<!-- input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -22,8 +22,8 @@
     <value name="rgb4" value="3" grade="established"/>
     <value name="rgb5" value="4" grade="established"/>
     <value name="rgb8" value="5" grade="established"/>
-    <value name="rgba5" value="6" grade="established"/>
-    <value name="rgb10" value="7" grade="established"/>
+    <value name="rgba5" value="6" grade="inferred"/>
+    <value name="rgb10" value="7" grade="inferred"/>
   </enum>
   <enum name="wid_buf">
     <value name="lower" value="1" grade="established"/>
@@ -165,12 +165,12 @@ is not.</doc>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
   <struct name="VT_VBLANK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10010" access="rw" reset="unknown">
-    <doc>Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel option is fitted, packing the active height in the high field and 0xfff in the low field.</doc>
+    <doc>Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it, packing the active height in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9).</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
   <struct name="VT_HBLANK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10014" access="rw" reset="unknown">
-    <doc>Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel option is fitted, packing the active width in the high field and 0xfff in the low field.</doc>
+    <doc>Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it, packing the active width in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9).</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
@@ -181,9 +181,10 @@ invert, hsync forced low, composite sync forced high (4) or low (5), and left/ri
 signal forced high (6). An output sits at its invert level when idle and when forced low,
 and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
 shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
-board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
-never uses that constant (its only caller writes the off value 0), so that bit 1 is the
-vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
+board's panel set-up byte 132. The IRIX stand-alone graphics library source defines the value 2 as "power save on" but
+never uses that constant (its only caller writes the off value 0), whereas the shipped kernel
+does write 2 for panel byte 132 unless crt_option starts with 1. That bit 1 is used for DPMS
+power saving is inferred from the constant's name; the bit's own meaning,
 vsync forced low, is the specification's (established). The shipped kernel's
 option table always returns a string for that lookup, so the value is 0 or 2
 (see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity".</doc>
@@ -294,7 +295,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="OVR_CONTROL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x20008" access="rw" reset="0x0">
-    <doc>The shipped IRIX stop routine clears its enable bit and leaves the word otherwise unwritten; reading the enable as a DMA enable is inferred.</doc>
+    <doc>The mode-change stop routine clears its enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) after the wait. Reading the enable as a DMA enable is inferred.</doc>
     <field name="tile_list_ptr" start="5" size="27" type="uint" grade="established"/>
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
@@ -313,7 +314,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="FRM_CONTROL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x3000c" access="rw" reset="0x0">
-    <doc>The shipped IRIX stop routine saves it, clears its enable bit, and later writes it back with its pointer field bumped by one unit.</doc>
+    <doc>Both IRIX stop routines (the mode-change one and the shutdown one) save it, clear its enable bit, and later write it back with its pointer field bumped by one unit (0x20).</doc>
     <field name="tile_list_ptr" start="5" size="27" type="uint" grade="established"/>
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
@@ -322,7 +323,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="did_base" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="DID_CONTROL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x40004" access="rw" reset="0x0">
-    <doc>The shipped IRIX stop routine tests the enable bit at entry, clears it and leaves the word otherwise unwritten; the kernel never writes the table address field.</doc>
+    <doc>The mode-change stop routine clears the enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) after the wait. The kernel never writes the table address field except through that bump.</doc>
     <field name="dma_enable" start="16" size="1" type="uint" grade="established"/>
     <field name="did_base" start="0" size="16" type="uint" grade="established"/>
     <test value="0x10005" kind="vector">
@@ -331,7 +332,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     </test>
   </struct>
   <struct name="WID" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x48000" access="rw" count="32" stride="4" reset="unknown">
-    <doc>The shipped IRIX kernel rejects window indices of 32 or more and writes entry 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary field out, and it clears the gamma disable bit before a write when the alternative gamma table is in use. Buffer code: 3 buffers both, 0 marks the window to be skipped by the buffer flip, 1 and 2 exchange on a swap. Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 4 RGB5, 5 RGB8. The colour-map group's first entry is the group value times 256.</doc>
+    <doc>The shipped IRIX kernel rejects window indices of 32 or more and writes entry 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary field out, and it clears the gamma disable bit before a write when the alternative gamma table is in use. Buffer code: 3 buffers both, 1 and 2 exchange on a swap (specification); 0 is not defined by the specification, and the kernel notes such a window so the flip skips it (inferred from IRIX use). Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 3 RGB4, 4 RGB5 (IRIX and the drivers call it ARGB5: bit 15 is unused or alpha), 5 RGB8; 6 and 7 are driver-named only. The colour-map group's first entry is the group value times 256.</doc>
     <field name="aux" start="11" size="2" type="uint" grade="established"/>
     <field name="gm" start="10" size="1" type="uint" grade="established"/>
     <field name="cm" start="5" size="5" type="uint" grade="established"/>
@@ -387,15 +388,15 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
     <field name="bottom" start="12" size="12" type="uint" grade="established"/>
     <field name="top" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VC_2" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x80008" access="rw" reset="unknown">
-    <doc>The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops); bit 0 of VC_2 enabling DMA is inferred from its start routine.</doc>
+  <struct name="VC_2" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x80008" access="rw" reset="0x6">
+    <doc>The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees).</doc>
     <field name="cs_bypass" start="4" size="1" type="uint" grade="established"/>
     <field name="full_screen" start="3" size="1" type="uint" grade="established"/>
     <field name="auto_field" start="2" size="1" type="uint" grade="established"/>
     <field name="flicker_filter" start="1" size="1" type="uint" grade="established"/>
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="VC_3" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x8000c" access="rw" reset="unknown">
+  <struct name="VC_3" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x8000c" access="rw" reset="0x10">
     <doc>The shipped IRIX video driver clears it when a capture path stops and holds a path byte in it; that reading is inferred from the start routine.</doc>
     <field name="descr_ptr" start="5" size="27" type="uint" grade="established"/>
     <field name="current_field" start="4" size="1" type="uint" grade="established"/>
@@ -458,7 +459,7 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
   <constant name="REV2_FRM_LINEAR_BIT" value="0x1" grade="inferred"/>
   <constant name="REV2_GMAP10_ENTRIES" value="0x400" grade="inferred"/>
   <constant name="REV2_GMAP10_OFFSET" value="0x68000" grade="inferred"/>
-  <constant name="TILE_LIST_ALIGN_BYTES" value="0x200" grade="inferred" from="published GBE 1.1 specification"/>
+  <constant name="TILE_LIST_ALIGN_BYTES" value="0x20" grade="established" from="published GBE 1.1 specification pp. 6 and 14 (list base and request address are 32-byte aligned)"/>
   <constant name="TILE_LIST_BYTES_UNIT" value="0x20" grade="established"/>
   <constant name="TILE_LIST_OUTSTANDING" value="0x8" grade="inferred" from="published GBE 1.1 specification"/>
   <constant name="TILE_LIST_PAGE_BYTES" value="0x2000" grade="inferred" from="published GBE 1.1 specification"/>

@@ -23,6 +23,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | What each register holds after reset (revision 1.1) | [Reset state](gbe.md#reset-state-rev-11-gbe-spec-pp-36-47); revision 2 reset values are [unknown](gbe.md#reset-values-on-revision-2) |
 | What differs on revision 2 (colour-map FIFO encoding, 6144-entry map, config and self-test registers, 10-bit gamma map, linear bit) | [Revision 2 additions and differences](gbe.md#revision-2-additions-and-differences) |
 | Colour-map FIFO: free entries, empty and full values per revision, what to wait for | [Chip revision and the colour-map FIFO](gbe.md#chip-revision-and-the-colour-map-fifo), [Colour-map FIFO](gbe.md#colour-map-fifo-settles-the-conflict-in-devicesgbegbeh) |
+| What the two stop routines write back (mode change against shutdown) | [The two stop routines compared](gbe.md#the-two-stop-routines-compared) |
 | Dot-clock PLL, run bit 20, out-of-range and out-of-lock status | [Clock status](gbe.md#clock-status), [Dot clock bit 20](gbe.md#dot-clock-bit-20), [Dot-clock coefficients](gbe.md#dot-clock-coefficients-of-the-shipped-formats) |
 | Sync polarity, invert and forced-low bits, composite sync, `CTRLSTAT` bit 27 | [Sync output polarity](gbe.md#sync-output-polarity-vt_flags-and-ctrlstat-bit-27) |
 | Timing register values and start-up order | [Register values](gbe.md#register-values) |

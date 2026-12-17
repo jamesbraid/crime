@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c
+// input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -575,7 +575,7 @@ pub mod vt_hsync {
         }
     }
 }
-/// Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel opt (established)
+/// Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it, packing the active height in the high field and 0 (established)
 pub mod vt_vblank {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10010;
@@ -600,7 +600,7 @@ pub mod vt_vblank {
         }
     }
 }
-/// Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it in the interlace case and when no dual-ch (established)
+/// Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it, packing the active width in the high fie (established)
 pub mod vt_hblank {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10014;
@@ -1075,7 +1075,7 @@ pub mod ovr_inhwctrl {
         }
     }
 }
-/// The shipped IRIX stop routine clears its enable bit and leaves the word otherwise unwritten; reading the enable as a DMA enable is inferred. (established)
+/// The mode-change stop routine clears its enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) aft (established)
 pub mod ovr_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20008;
@@ -1203,7 +1203,7 @@ pub mod frm_inhwctrl {
         }
     }
 }
-/// The shipped IRIX stop routine saves it, clears its enable bit, and later writes it back with its pointer field bumped by one unit. (established)
+/// Both IRIX stop routines (the mode-change one and the shutdown one) save it, clear its enable bit, and later write it back with its pointer field bumpe (established)
 pub mod frm_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3000c;
@@ -1253,7 +1253,7 @@ pub mod did_inhwctrl {
         }
     }
 }
-/// The shipped IRIX stop routine tests the enable bit at entry, clears it and leaves the word otherwise unwritten; the kernel never writes the table addr (established)
+/// The mode-change stop routine clears the enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) aft (established)
 pub mod did_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x40004;
@@ -1329,8 +1329,8 @@ pub mod wid {
         pub const RGB4: u32 = 3; // established
         pub const RGB5: u32 = 4; // established
         pub const RGB8: u32 = 5; // established
-        pub const RGBA5: u32 = 6; // established
-        pub const RGB10: u32 = 7; // established
+        pub const RGBA5: u32 = 6; // inferred
+        pub const RGB10: u32 = 7; // inferred
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             I8,
@@ -1584,7 +1584,7 @@ pub mod vc_1 {
         }
     }
 }
-/// The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops); bit 0 of VC_2 enabling DMA is inferred from its start r (established)
+/// The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specifica (established)
 pub mod vc_2 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80008;
@@ -1839,7 +1839,7 @@ pub const REV2_CONFIG_OFFSET: u32 = 0x18; // inferred
 pub const REV2_FRM_LINEAR_BIT: u32 = 0x1; // inferred
 pub const REV2_GMAP10_ENTRIES: u32 = 0x400; // inferred
 pub const REV2_GMAP10_OFFSET: u32 = 0x68000; // inferred
-pub const TILE_LIST_ALIGN_BYTES: u32 = 0x200; // inferred
+pub const TILE_LIST_ALIGN_BYTES: u32 = 0x20; // established
 pub const TILE_LIST_BYTES_UNIT: u32 = 0x20; // established
 pub const TILE_LIST_OUTSTANDING: u32 = 0x8; // inferred
 pub const TILE_LIST_PAGE_BYTES: u32 = 0x2000; // inferred

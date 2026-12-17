@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c */
+/* input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -316,9 +316,11 @@
 
 /*
  * Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX
- * timing routine stores it in the interlace case and when no dual-channel
- * option is fitted, packing the active height in the high field and 0xfff in
- * the low field.
+ * timing routine stores it, packing the active height in the high field and
+ * 0xfff in the low field, when a board-description byte (read as an interlace
+ * flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent
+ * or has a board id below 8 (the routine tests the installed value, id plus
+ * one, below 9).
  */
 /* vt_vblank: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -332,9 +334,11 @@
 
 /*
  * Horizontal blanking turns off and on at these pixel counts (VT_5). The
- * shipped IRIX timing routine stores it in the interlace case and when no
- * dual-channel option is fitted, packing the active width in the high field and
- * 0xfff in the low field.
+ * shipped IRIX timing routine stores it, packing the active width in the high
+ * field and 0xfff in the low field, when a board-description byte (read as an
+ * interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option
+ * is absent or has a board id below 8 (the routine tests the installed value,
+ * id plus one, below 9).
  */
 /* vt_hblank: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -359,12 +363,13 @@
  * vsync). The
  * shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2
  * for the
- * board's panel set-up byte 132. The IRIX source defines the value 2 as "power
- * save on" but
- * never uses that constant (its only caller writes the off value 0), so that
- * bit 1 is the
- * vsync-forced-low control used for DPMS power saving is inferred; the bit's
- * own meaning,
+ * board's panel set-up byte 132. The IRIX stand-alone graphics library source
+ * defines the value 2 as "power save on" but
+ * never uses that constant (its only caller writes the off value 0), whereas
+ * the shipped kernel
+ * does write 2 for panel byte 132 unless crt_option starts with 1. That bit 1
+ * is used for DPMS
+ * power saving is inferred from the constant's name; the bit's own meaning,
  * vsync forced low, is the specification's (established). The shipped kernel's
  * option table always returns a string for that lookup, so the value is 0 or 2
  * (see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity".
@@ -641,8 +646,9 @@
 #define GBE_OVR_INHWCTRL_DMA_ENABLE_INPLACE (GBE_OVR_INHWCTRL_DMA_ENABLE_MASK << GBE_OVR_INHWCTRL_DMA_ENABLE_SHIFT)
 
 /*
- * The shipped IRIX stop routine clears its enable bit and leaves the word
- * otherwise unwritten; reading the enable as a DMA enable is inferred.
+ * The mode-change stop routine clears its enable bit and leaves the word
+ * otherwise unwritten; the shutdown routine also adds one pointer unit (0x20)
+ * after the wait. Reading the enable as a DMA enable is inferred.
  */
 /* ovr_control: rw32, reset 0x0; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -696,8 +702,9 @@
 #define GBE_FRM_INHWCTRL_DMA_ENABLE_INPLACE (GBE_FRM_INHWCTRL_DMA_ENABLE_MASK << GBE_FRM_INHWCTRL_DMA_ENABLE_SHIFT)
 
 /*
- * The shipped IRIX stop routine saves it, clears its enable bit, and later
- * writes it back with its pointer field bumped by one unit.
+ * Both IRIX stop routines (the mode-change one and the shutdown one) save it,
+ * clear its enable bit, and later write it back with its pointer field bumped
+ * by one unit (0x20).
  */
 /* frm_control: rw32, reset 0x0; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -720,9 +727,10 @@
 #define GBE_DID_INHWCTRL_DID_BASE_INPLACE (GBE_DID_INHWCTRL_DID_BASE_MASK << GBE_DID_INHWCTRL_DID_BASE_SHIFT)
 
 /*
- * The shipped IRIX stop routine tests the enable bit at entry, clears it and
- * leaves the word otherwise unwritten; the kernel never writes the table
- * address field.
+ * The mode-change stop routine clears the enable bit and leaves the word
+ * otherwise unwritten; the shutdown routine also adds one pointer unit (0x20)
+ * after the wait. The kernel never writes the table address field except
+ * through that bump.
  */
 /* did_control: rw32, reset 0x0; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -738,10 +746,13 @@
  * The shipped IRIX kernel rejects window indices of 32 or more and writes entry
  * 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary
  * field out, and it clears the gamma disable bit before a write when the
- * alternative gamma table is in use. Buffer code: 3 buffers both, 0 marks the
- * window to be skipped by the buffer flip, 1 and 2 exchange on a swap. Pixel
- * type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 4 RGB5, 5 RGB8. The
- * colour-map group's first entry is the group value times 256.
+ * alternative gamma table is in use. Buffer code: 3 buffers both, 1 and 2
+ * exchange on a swap (specification); 0 is not defined by the specification,
+ * and the kernel notes such a window so the flip skips it (inferred from IRIX
+ * use). Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 3 RGB4, 4 RGB5
+ * (IRIX and the drivers call it ARGB5: bit 15 is unused or alpha), 5 RGB8; 6
+ * and 7 are driver-named only. The colour-map group's first entry is the group
+ * value times 256.
  */
 /* wid: rw32, reset unknown; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -766,8 +777,8 @@
 #define GBE_WID_TYP_RGB4                             3 /* established */
 #define GBE_WID_TYP_RGB5                             4 /* established */
 #define GBE_WID_TYP_RGB8                             5 /* established */
-#define GBE_WID_TYP_RGBA5                            6 /* established */
-#define GBE_WID_TYP_RGB10                            7 /* established */
+#define GBE_WID_TYP_RGBA5                            6 /* inferred */
+#define GBE_WID_TYP_RGB10                            7 /* inferred */
 #define GBE_WID_BUF_SHIFT                            0 /* established */
 #define GBE_WID_BUF_MASK                             0x3u
 #define GBE_WID_BUF_INPLACE (GBE_WID_BUF_MASK << GBE_WID_BUF_SHIFT)
@@ -897,10 +908,10 @@
 
 /*
  * The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a
- * capture path stops); bit 0 of VC_2 enabling DMA is inferred from its start
- * routine.
+ * capture path stops). Bit 0 enables capture DMA (established by the
+ * specification text; the start routine agrees).
  */
-/* vc_2: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* vc_2: rw32, reset 0x6; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_2_OFFSET                              0x80008u /* established */
 #define GBE_VC_2_CS_BYPASS_SHIFT                     4 /* established */
@@ -923,7 +934,7 @@
  * The shipped IRIX video driver clears it when a capture path stops and holds a
  * path byte in it; that reading is inferred from the start routine.
  */
-/* vc_3: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* vc_3: rw32, reset 0x10; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_3_OFFSET                              0x8000cu /* established */
 #define GBE_VC_3_DESCR_PTR_SHIFT                     5 /* established */
@@ -1032,7 +1043,7 @@
 #define GBE_REV2_FRM_LINEAR_BIT                      0x1u /* inferred */
 #define GBE_REV2_GMAP10_ENTRIES                      0x400u /* inferred */
 #define GBE_REV2_GMAP10_OFFSET                       0x68000u /* inferred */
-#define GBE_TILE_LIST_ALIGN_BYTES                    0x200u /* inferred */
+#define GBE_TILE_LIST_ALIGN_BYTES                    0x20u /* established */
 #define GBE_TILE_LIST_BYTES_UNIT                     0x20u /* established */
 #define GBE_TILE_LIST_OUTSTANDING                    0x8u /* inferred */
 #define GBE_TILE_LIST_PAGE_BYTES                     0x2000u /* inferred */

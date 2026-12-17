@@ -10,10 +10,11 @@
  * it describes revision 1.1 only, so "rev 1.1" marks facts from it.
  * Offsets are from 0x16000000. All registers are 32-bit [E, linux; gbe-spec p.34].
  * Reset values (rev 1.1, [gbe-spec] pp.36-47): CTRLSTAT chip id 1, every io pin
- * pair 11 (input), clock select 00; DOTCLK 0; I2C and I2CFP released (1);
+ * pair 11 (input), clock select 00; DOTCLK 0; I2C and I2CFP bits 1 (an inverting driver makes that both lines low [I]);
  * SYSCLK tm(0) 1; DEVICE_ID 0x666; VT_XY freeze 1; all other timing, plane,
- * DID and cursor registers 0; CMFIFO 0; VC_2 flicker and auto-field 1.
- * Details and what IRIX does with them: devices/gbe/gbe.md, pass 6.
+ * DID and cursor registers 0; CMFIFO 0; VC_2 0x6 (flicker and auto-field 1);
+ * VC_3 0x10 (odd/even 1).
+ * Details and what IRIX does with them: devices/gbe/gbe.md, "Reset state".
  */
 #ifndef GBE_H
 #define GBE_H
@@ -26,7 +27,7 @@
  * data bits 12, 14, 16, 18 of io_3..io_6, read as inputs, form a 4-bit
  * board strap (bit 12 = bit 0) whose only known use is the gamma
  * workaround on value 0 [E, ide.IP32 0xa00e2c54 and 0xa00e2be4; k:crime_init;
- * devices/gbe/gbe.md pass 7]. */
+ * devices/gbe/gbe.md, "Board strap and the dual-channel option"]. */
 #define   GBE_CTRLSTAT_REV_MASK     0x0000000fu /* 1 rev 1.1 part, 2 successor [E] */
 #define   GBE_CTRLSTAT_BOARDREV_BITS 0x00055000u /* [E] */
 #define GBE_DOTCLOCK        0x00004
@@ -86,7 +87,7 @@
 #define GBE_DID_CONTROL     0x40004
 /*
  * DID table, as IRIX 6.5.30 builds it [E, x crm.so gbeLoadDispIDs 0x45a350;
- * devices/gbe/gbe.md pass 9]:
+ * devices/gbe/gbe.md, "Display-ID table construction"]:
  * one 64 KiB table per DID_CONTROL base. Frame table of 32-bit entries from
  * byte 0 (blocks 0-15): yend 10:0 (last line of the band), offset 18:11
  * (16-bit units), block 25:19 (512-byte block). Line tables packed in
@@ -153,18 +154,21 @@
  * which treats the same field as an occupancy count [E, linux gbefb.c];
  * Linux's reading disagrees with the specification and with IRIX.
  * Established [shipped 6.5.30 ide.IP32 colour-map waits, revision-gated,
- * 0xa00d2674..0xa00d2788; devices/gbe/gbe.md pass 7]: software reads the field as
- * free entries on both revisions; it waits for 63 on revision 2 and for 0
- * on revision 1 to see an empty FIFO, and wants more than 16 free (or 0 on
- * revision 1) before a batch. Established [IRIX 6.5.7 source, stand-alone
- * graphics library; gbe.md pass 7]: revision 2 queues at most 63, so 0 = full
- * and 63 = empty; revision 1's count wraps, so 0 = empty or full, which is why
- * its waits accept 0 and why the spec's reset value is 0. A model:
- * free = (64 - used) mod 64 on revision 1; 63 - used on revision 2.
+ * 0xa00d2674..0xa00d2788; devices/gbe/gbe.md, "Chip revision and the
+ * colour-map FIFO"]: software reads the field as free entries on both
+ * revisions. Each reader has its own threshold: the X server proceeds at 48
+ * or more free (or 0 on revision 1); the diagnostics and the IRIX 6.5.7
+ * stand-alone library proceed above 16, i.e. at 17 or more (or 0 on
+ * revision 1). They wait for an empty FIFO at 63 on revision 2 and 0 on
+ * revision 1. Established [IRIX 6.5.7 source, stand-alone graphics library]:
+ * revision 2 queues at most 63, so 0 = full and 63 = empty; revision 1's
+ * count wraps, so 0 = empty or full, which is why its waits accept 0 and why
+ * the spec's reset value is 0. A model: free = (64 - used) mod 64 on
+ * revision 1; 63 - used on revision 2.
  * The kernel textport path writes map 17 (entries 0x1100 + i) without
  * effectively waiting [E, k:crime_tp:crime_mapcolor].
  */
-#define GBE_CMAP_FIFO_LOW_WATER 48  /* [E, X server threshold] */
+#define GBE_CMAP_FIFO_LOW_WATER 48  /* [E, X server only; the stand-alone readers use 17] */
 #define GBE_CMAP_FIFO_DEPTH     64  /* revision 1 [E, gbe-spec]; 63 on revision 2 [E, IRIX 6.5.7 source] */
 
 /* ---- Gamma ---------------------------------------------------------------- */

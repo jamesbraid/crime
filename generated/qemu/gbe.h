@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a94bd10581a22405f200efdd9e6579e9d98ea00c150d293f8271faac1ac5439c */
+/* input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H
@@ -244,8 +244,8 @@ FIELD(GBE_WID, TYP, 2, 3) /* established */
 #define GBE_WID_TYP_RGB4 3 /* established */
 #define GBE_WID_TYP_RGB5 4 /* established */
 #define GBE_WID_TYP_RGB8 5 /* established */
-#define GBE_WID_TYP_RGBA5 6 /* established */
-#define GBE_WID_TYP_RGB10 7 /* established */
+#define GBE_WID_TYP_RGBA5 6 /* inferred */
+#define GBE_WID_TYP_RGB10 7 /* inferred */
 FIELD(GBE_WID, BUF, 0, 2) /* established */
 #define GBE_WID_BUF_LOWER 1 /* established */
 #define GBE_WID_BUF_UPPER 2 /* established */
@@ -311,6 +311,7 @@ FIELD(GBE_VC_1, BOTTOM, 12, 12) /* established */
 FIELD(GBE_VC_1, TOP, 0, 12) /* established */
 
 REG32(GBE_VC_2, 0x80008) /* established */
+#define GBE_VC_2_RESET 0x6u /* established */
 FIELD(GBE_VC_2, CS_BYPASS, 4, 1) /* established */
 FIELD(GBE_VC_2, FULL_SCREEN, 3, 1) /* established */
 FIELD(GBE_VC_2, AUTO_FIELD, 2, 1) /* established */
@@ -318,6 +319,7 @@ FIELD(GBE_VC_2, FLICKER_FILTER, 1, 1) /* established */
 FIELD(GBE_VC_2, DMA_ENABLE, 0, 1) /* established */
 
 REG32(GBE_VC_3, 0x8000c) /* established */
+#define GBE_VC_3_RESET 0x10u /* established */
 FIELD(GBE_VC_3, DESCR_PTR, 5, 27) /* established */
 FIELD(GBE_VC_3, CURRENT_FIELD, 4, 1) /* established */
 FIELD(GBE_VC_3, END_OF_FIELD, 3, 1) /* established */
@@ -381,7 +383,7 @@ FIELD(GBE_TILE_LIST_ENTRY, TILE, 0, 13) /* established */
 #define GBE_REV2_FRM_LINEAR_BIT 0x1u /* inferred */
 #define GBE_REV2_GMAP10_ENTRIES 0x400u /* inferred */
 #define GBE_REV2_GMAP10_OFFSET 0x68000u /* inferred */
-#define GBE_TILE_LIST_ALIGN_BYTES 0x200u /* inferred */
+#define GBE_TILE_LIST_ALIGN_BYTES 0x20u /* established */
 #define GBE_TILE_LIST_BYTES_UNIT 0x20u /* established */
 #define GBE_TILE_LIST_OUTSTANDING 0x8u /* inferred */
 #define GBE_TILE_LIST_PAGE_BYTES 0x2000u /* inferred */

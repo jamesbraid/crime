@@ -145,7 +145,7 @@ width = 32
 grade = "established"
 reset = 0x0
 reset_from = "GBE 1.1 specification register table, p. 44: every field resets zero (rev 1.1 only; no read of a part at reset)"
-doc = "The shipped IRIX stop routine tests the enable bit at entry, clears it and leaves the word otherwise unwritten; the kernel never writes the table address field."
+doc = "The mode-change stop routine clears the enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) after the wait. The kernel never writes the table address field except through that bump."
 
 [registers.did_control.fields]
 dma_enable = { bits = [16, 16], grade = "established" }
@@ -300,7 +300,7 @@ width = 32
 grade = "established"
 reset = 0x0
 reset_from = "GBE 1.1 specification register table, p. 43: every field resets zero (rev 1.1 only; no read of a part at reset)"
-doc = "The shipped IRIX stop routine saves it, clears its enable bit, and later writes it back with its pointer field bumped by one unit."
+doc = "Both IRIX stop routines (the mode-change one and the shutdown one) save it, clear its enable bit, and later write it back with its pointer field bumped by one unit (0x20)."
 
 [registers.frm_control.fields]
 tile_list_ptr = { bits = [31, 5], grade = "established" }
@@ -402,7 +402,7 @@ count = 32
 stride = 0x4
 width = 32
 grade = "established"
-doc = "The shipped IRIX kernel rejects window indices of 32 or more and writes entry 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary field out, and it clears the gamma disable bit before a write when the alternative gamma table is in use. Buffer code: 3 buffers both, 0 marks the window to be skipped by the buffer flip, 1 and 2 exchange on a swap. Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 4 RGB5, 5 RGB8. The colour-map group's first entry is the group value times 256."
+doc = "The shipped IRIX kernel rejects window indices of 32 or more and writes entry 0 with 3 at text-port set-up. Its compare mask (0x7fc) leaves the auxiliary field out, and it clears the gamma disable bit before a write when the alternative gamma table is in use. Buffer code: 3 buffers both, 1 and 2 exchange on a swap (specification); 0 is not defined by the specification, and the kernel notes such a window so the flip skips it (inferred from IRIX use). Pixel type: 0 indexed 8-bit, 1 indexed 12-bit, 2 RG3B2, 3 RGB4, 4 RGB5 (IRIX and the drivers call it ARGB5: bit 15 is unused or alpha), 5 RGB8; 6 and 7 are driver-named only. The colour-map group's first entry is the group value times 256."
 notes = "The kernel reading called the fields aux, gamma_disable, map_group, type and buf for aux, gm, cm, typ and buf here, and graded its bit positions for aux, map_group, type and buf inferred from table values and the compare mask; the specification places all five established, so the positions here stand."
 
 [registers.wid.fields]
@@ -421,8 +421,8 @@ rg3b2 = { value = 2, grade = "established" }
 rgb4 = { value = 3, grade = "established" }
 rgb5 = { value = 4, grade = "established" }
 rgb8 = { value = 5, grade = "established" }
-rgba5 = { value = 6, grade = "established" }
-rgb10 = { value = 7, grade = "established" }
+rgba5 = { value = 6, grade = "inferred" }
+rgb10 = { value = 7, grade = "inferred" }
 
 [registers.wid.fields.buf]
 bits = [1, 0]
@@ -444,7 +444,7 @@ width = 32
 grade = "established"
 reset = 0x0
 reset_from = "GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)"
-doc = "The shipped IRIX stop routine clears its enable bit and leaves the word otherwise unwritten; reading the enable as a DMA enable is inferred."
+doc = "The mode-change stop routine clears its enable bit and leaves the word otherwise unwritten; the shutdown routine also adds one pointer unit (0x20) after the wait. Reading the enable as a DMA enable is inferred."
 
 [registers.ovr_control.fields]
 tile_list_ptr = { bits = [31, 5], grade = "established" }
@@ -539,7 +539,9 @@ offset = 0x80008
 access = "rw"
 width = 32
 grade = "established"
-doc = "The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops); bit 0 of VC_2 enabling DMA is inferred from its start routine."
+reset = 0x6
+reset_from = "GBE 1.1 specification VC_2 table, p. 47: vc_flick (bit 1) and vc_autofield (bit 2) reset 1, all other bits 0"
+doc = "The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees)."
 
 [registers.vc_2.fields]
 cs_bypass = { bits = [4, 4], grade = "established" }
@@ -553,6 +555,8 @@ offset = 0x8000c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x10
+reset_from = "GBE 1.1 specification VC_3 table, p. 47: vc_oddeven (bit 4) resets 1, every other field 0"
 doc = "The shipped IRIX video driver clears it when a capture path stops and holds a path byte in it; that reading is inferred from the start routine."
 
 [registers.vc_3.fields]
@@ -608,7 +612,7 @@ offset = 0x10014
 access = "rw"
 width = 32
 grade = "established"
-doc = "Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel option is fitted, packing the active width in the high field and 0xfff in the low field."
+doc = "Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it, packing the active width in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9)."
 
 [registers.vt_hblank.fields]
 off = { bits = [11, 0], grade = "established" }
@@ -649,7 +653,7 @@ offset = 0x10010
 access = "rw"
 width = 32
 grade = "established"
-doc = "Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it in the interlace case and when no dual-channel option is fitted, packing the active height in the high field and 0xfff in the low field."
+doc = "Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it, packing the active height in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9)."
 
 [registers.vt_vblank.fields]
 off = { bits = [11, 0], grade = "established" }
@@ -696,9 +700,10 @@ invert, hsync forced low, composite sync forced high (4) or low (5), and left/ri
 signal forced high (6). An output sits at its invert level when idle and when forced low,
 and at the opposite level during the sync pulse (p. 19 listing, written for vsync). The
 shipped IRIX timing routine reads it, clears bits 1 and 7, and ORs in 0 or 2 for the
-board's panel set-up byte 132. The IRIX source defines the value 2 as "power save on" but
-never uses that constant (its only caller writes the off value 0), so that bit 1 is the
-vsync-forced-low control used for DPMS power saving is inferred; the bit's own meaning,
+board's panel set-up byte 132. The IRIX stand-alone graphics library source defines the value 2 as "power save on" but
+never uses that constant (its only caller writes the off value 0), whereas the shipped kernel
+does write 2 for panel byte 132 unless crt_option starts with 1. That bit 1 is used for DPMS
+power saving is inferred from the constant's name; the bit's own meaning,
 vsync forced low, is the specification's (established). The shipped kernel's
 option table always returns a string for that lookup, so the value is 0 or 2
 (see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity"."""
@@ -833,19 +838,19 @@ doc = "Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x
 
 [constants]
 CMAP_ENTRIES_REV1 = { value = 0x1200, grade = "established", doc = "revision 1.1" }
-CMAP_ENTRIES_REV2 = { value = 0x1800, grade = "inferred", doc = "revision 2" }
+CMAP_ENTRIES_REV2 = { value = 0x1800, grade = "inferred", from = "IRIX 6.5.30 revision-2 window tables (groups up to 23) and public Linux include/video/gbe.h; the GBE 1.1 specification has 4608 entries and gives no revision 2 value", doc = "revision 2 colour-map entries" }
 CMAP_FIFO_DEPTH_REV1 = { value = 0x40, grade = "established" }
 CMAP_FIFO_DEPTH_REV2 = { value = 0x3f, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "most entries the revision 2 colour-map FIFO holds; the source says the count is limited to 63 when full" }
 CMAP_FIFO_FULL_REV2 = { value = 0x0, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "CMFIFO reads 0 when the revision 2 FIFO is full (free entries)" }
 CMAP_FIFO_EMPTY_REV2 = { value = 0x3f, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "CMFIFO reads 63 when the revision 2 FIFO is empty" }
-CMAP_FIFO_ROOM_ABOVE = { value = 0x10, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library", doc = "the stand-alone wait for room returns when the revision 2 count is above this" }
+CMAP_FIFO_ROOM_ABOVE = { value = 0x10, grade = "established", from = "IRIX 6.5.7 source, stand-alone graphics library; ide.IP32 tests the same thing as 17 or more", doc = "the stand-alone library and diagnostics proceed when the count is above this (17 or more); revision 1 also proceeds at 0" }
 REV2_CONFIG_OFFSET = { value = 0x18, grade = "inferred", from = "public Linux include/video/gbe.h, member marked revision 2 and later", doc = "power-on configuration word; layout and effect unknown" }
 REV2_BIST_OFFSET = { value = 0x1c, grade = "inferred", from = "public Linux include/video/gbe.h, member marked revision 2 and later", doc = "built-in self-test status word; layout and effect unknown" }
 REV2_GMAP10_OFFSET = { value = 0x68000, grade = "inferred", from = "public Linux include/video/gbe.h, offset computed from its structure padding", doc = "10-bit gamma map; the member is named and sized, never used by the Linux driver, entry layout unknown" }
 REV2_GMAP10_ENTRIES = { value = 0x400, grade = "inferred", from = "public Linux include/video/gbe.h", doc = "entries of the 10-bit gamma map" }
 REV2_FRM_LINEAR_BIT = { value = 1, grade = "inferred", from = "public Linux include/video/gbe.h and NetBSD crmfbreg.h", doc = "FRM_CONTROL bit 1, named linear mode by both drivers, which write it 0; effect unknown" }
-CMAP_FIFO_LOW_WATER = { value = 0x30, grade = "established", doc = "free-slot threshold software waits for The shipped IRIX X module waits for this many free entries after each batch of 33 colour-map writes (CMFIFO_BATCH)." }
-DEVICE_ID_VALUE = { value = 0x666, grade = "established", doc = "the probe requires this The shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value." }
+CMAP_FIFO_LOW_WATER = { value = 0x30, grade = "established", doc = "free-slot threshold of the X module only: it waits for this many free entries before each batch of 33 colour-map writes (CMFIFO_BATCH); on revision 1 it also proceeds at 0. The stand-alone readers use CMAP_FIFO_ROOM_ABOVE." }
+DEVICE_ID_VALUE = { value = 0x666, grade = "established", doc = "value the probe requires: the shipped IRIX kernel reads the identity word first and leaves the block untouched when it reads any other value." }
 GMAP_ENTRIES = { value = 0x100, grade = "established" }
 MODE_ENTRIES = { value = 0x20, grade = "established" }
 MODE_ENTRY_STRIDE = { value = 0x4, grade = "established", doc = "entries are consecutive 32-bit words, so swap slot n sits at the table base plus 4 * n" }
@@ -853,7 +858,7 @@ TILE_LIST_BYTES_UNIT = { value = 0x20, grade = "established", doc = "a changed t
 VC_TILE_REGS = { value = 0x5, grade = "established", doc = "VC_4 to VC_8 hold the ten tiles of one captured field, two per register" }
 VT_XY_FREEZE = { value = 0x80000000, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Value the shipped IRIX kernel writes to the vertical timing position word to freeze it; the word's bit 31 is read first as the freeze state." }
 DOTCLK_SETTLE_MS = { value = 0xb, grade = "established", from = "shipped IRIX public source: the stand-alone graphics library waits 11 ms after the dot-clock write; the shipped kernel binary waits the same", doc = "Milliseconds the shipped IRIX kernel waits after it writes the dot-clock word with the run bit set." }
-REF_CLOCK_KHZ = { value = 0x4e20, grade = "inferred", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "PLL reference clock behind the dot-clock table. The kernel states none; the source reading takes 20 MHz from a public Linux driver, not re-checked." }
+REF_CLOCK_KHZ = { value = 0x4e20, grade = "inferred", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "PLL reference clock behind the dot-clock table. The kernel states none. 20 MHz is the revision 1.1 specification crystal and the value that makes every shipped format land within 1.3 percent; which crystal a revision 2 board fits is unknown (public Linux uses 27 MHz for it)." }
 CMFIFO_BATCH = { value = 0x21, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Colour-map writes the shipped IRIX X module issues between FIFO checks." }
 TILE_NUMBER_MASK = { value = 0x1fff, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Mask the shipped IRIX kernel applies to a physical tile address before it is written into a tile list." }
 DID_TABLE_BYTES = { value = 0x10000, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Size of one display-ID table as the shipped IRIX X module fills it. The frame table starts at byte 0 and the line tables start at DID_LINE_TABLE_OFFSET." }
@@ -873,7 +878,7 @@ OPT_ID_RESTORE = { value = 0x70, grade = "established", from = "shipped IRIX ker
 OPT_CMD_CLOCK_KHZ = { value = 0x186a0, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Pixel clock in kHz. Above this the shipped IRIX timing routine sends 0xff to the option port; at or below it, 0x7f." }
 OPT_INSTALLED_LIMIT = { value = 9, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Installed values below this use the small horizontal delay. The reason for the split is inferred." }
 OPT_DELAY_SMALL = { value = 2, grade = "established", from = "shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md", doc = "Horizontal delay used when the installed value is below the limit. It is zero otherwise." }
-TILE_LIST_ALIGN_BYTES = { value = 0x200, grade = "inferred", from = "published GBE 1.1 specification", doc = "Tile-list requests start on this boundary." }
+TILE_LIST_ALIGN_BYTES = { value = 0x20, grade = "established", from = "published GBE 1.1 specification pp. 6 and 14 (list base and request address are 32-byte aligned)", doc = "Tile-list base alignment. The specification summary on p. 7 says all DMA is 512-byte aligned, which conflicts; see devices/gbe/gbe.md, Tile lists and DMA." }
 TILE_LIST_PAGE_BYTES = { value = 0x2000, grade = "inferred", from = "published GBE 1.1 specification", doc = "A tile-list request does not cross a page of this size." }
 TILE_LIST_OUTSTANDING = { value = 8, grade = "inferred", from = "published GBE 1.1 specification", doc = "Tile-list requests that may be outstanding at once." }
 OVERLAY_TRANSPARENT_INDEX = { value = 0, grade = "inferred", from = "published GBE 1.1 specification", doc = "Overlay pixel value that is transparent, so the normal planes show through." }
