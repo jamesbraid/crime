@@ -163,9 +163,9 @@ Public sources with no use of the interface-buffer control or `+0x408`: the NetB
 - Model-safe behaviour for a model with no queue timing: never stall, never raise input 26, report level 0, and leave the interrupt inputs 25 to 27 deasserted. With an instantaneous model the kernel never waits. A model that does keep a queue must give a reader of the status word a level at or below 64 and may delay stores. If it raises input 26, `crimeFifoFullHandler` checks the interrupt bit and the level and counts the interrupt as spurious when the bit is clear.
 - Unknown: the hardware's behaviour when the ring overruns (entries lost, stored over, or stores stalled indefinitely). Routes tried: the kernel's overflow message (names the condition, does not describe the data), libGLcore and X module (never reach it), the specification (silent). No shipped software depends on it.
 
-## Review (2026-11-24)
+## Checks against the shipped code
 
-An independent re-read of this page against the 6.5.30 kernel objects and `ip32prom.image`.
+Read against the 6.5.30 kernel objects and `ip32prom.image`.
 
 - Confirmed: 18 stores of 32-bit zero to `+0x4008` in `crime.a` (`crime.o` 6, `crime_init.o` 4, `crime_tiles.o` 5, `crime_dma.o` 3) and none in `kernel.o`; `crimeValidateClip` stores it after ClipMode, the five screen masks and the two window words (`0x23e4`, in the delay slot of the branch that follows); `crmLoadCidTlb` stores it last. Stores of zero to `+0x408`: `crime.o` at `0x5204` and `0x5800`, `crime_init.o` at `0xbe4`, none in `kernel.o`.
 - Confirmed: `crmIdleWait` (`crime.o` `0x2dbc`) polls until status bit 28 is set and bits 24:18 are 0, with `us_delay(1)` between polls; `crmSavePP` (`0x2ff8`) takes `wr_ptr` from bits 11:6 and `start` from bits 5:0; `crimeFifoFullHandler` loads `+0x400` at `0x344`.

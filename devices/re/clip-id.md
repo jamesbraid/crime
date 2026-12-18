@@ -70,13 +70,13 @@ Labels: **established** (read in full from the cited code or table), **inferred*
 
 - Software expectation (`crmDrawCID` edge words, `crmInitHW..HB`): every value software stores in the foreground register for a plane write is already a byte replicated into all four bytes (`0x00000000`, `0xffffffff`, or an edge byte times `0x01010101`), always with the byte mask all ones and destination step 1. Unknown: what the engine writes into an 8-bit-depth clear destination when the foreground word is not four equal bytes, and whether the engine ever preserves bits within a plane byte (the software relies on the whole byte being replaced); no shipped software or published source depends on it; would be settled by a manufacturer description of the clear path.
 
-## Review (2026-11-24)
+## Checks against the shipped code
 
-An independent re-read of this page against the 6.5.30 `crime.a` members, `crm.so` and the CRIME 1.5 specification.
+Read against the 6.5.30 `crime.a` members, `crm.so` and the CRIME 1.5 specification.
 
 - Confirmed: `crmLoadCidTlb` (`crime_tiles.o` `0x2464`) packs entry `j` into slot `j & 3` of a doubleword (slot 0 in the top 16 bits), always runs `j` from 0 to 15 with entries past the count left zero, stores doublewords at `0x16e0 + 8 * (j / 4)` and then stores 0 to `+0x4008`; the loop reads the count from `+4` and the list from `+8` of the plane record.
 - Confirmed: `crimeValidateClip` (`crime.o` `0x21b0`) ClipMode words: `0x21 << i` accumulated over the rectangle count (so `0x21`, `0x63`, `0xe7`, `0x1ef`, `0x3ff`), `0x821` for count zero with the word at `+0x24` non-zero, `0xc21` when the word at `+0x20` is also 1, and plain `0x21` for counts above five or negative.
 - Confirmed: `crmSetSmask` takes `use_cid` from `gp - 0x6868`: zero takes the screen-mask path, 1 stores `0xc00`, anything else `0x800`. `crmInit` reads `CRM_USECID` with `getenv`, converts it with `atoi` and stores 2 when the value is 2 and 1 otherwise, absent leaves zero. `crmInitHW..HB` clears map 1 only when its third argument is 2 (start `0x01000000`, end `0x01ff0000 | (height - 1)`, mode `0x18`, byte mask all ones). The two edge tables are present once in `crm.so` with the printed values.
 - Confirmed: `crmAllocCid` branches on the width argument equal to `0x500`.
-- Wrong, fixed: the tile list `crmAllocCid` copies at width 1280 is the overlay buffer's, not the frame buffer's, so the plane aliases the overlay (one byte per pixel at every depth), not the frame buffer, and the 16- and 32-bit collision concern did not exist. The conclusion that the aliased half is map 1 stands for the overlay.
+- Overlay aliasing: the tile list `crmAllocCid` copies at width 1280 is the overlay buffer's, not the frame buffer's, so the plane aliases the overlay (one byte per pixel at every depth), not the frame buffer, and the 16- and 32-bit collision concern did not exist. The conclusion that the aliased half is map 1 stands for the overlay.
 - Not re-checked: that `crmDrawCID` is called with 2 for `0x800` and 1 for `0xc00` (the argument is set in a code path not followed), the `crmValidateClip` and `nfbStereoDrawCID..II` per-window writers, and the entry layout facts that rest on `crmAllocTiles`.

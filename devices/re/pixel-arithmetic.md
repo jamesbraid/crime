@@ -307,9 +307,9 @@ The guest therefore asks for a depth test and no depth write with an always-true
 Source: run of a rendering program on IRIX 6.5.30 under emulation (driver output, not chip behaviour); the program is not named. DrawMode and Depth.func are decoded from this repository's field tables.
 Rating: software expectation. It shows what the driver writes, not what the chip does with it.
 
-## Review (2026-11-24): stencil, dither, fog and antialiased lines
+## Stencil, dither, fog and antialiased lines in the shipped library
 
-An independent re-read against the N32 `libGLcore.so` (sha256 `3806c89f...`) and the o32 build (sha256 `a1c6d7e2...`), both from the 6.5.30 disk.
+Read against the N32 `libGLcore.so` (sha256 `3806c89f...`) and the o32 build (sha256 `a1c6d7e2...`), both from the 6.5.30 disk.
 
 - Confirmed (stencil word): `__glCrmPassStencilMode` (`0x0d96d250`, 500 bytes) builds reference `lh` of context `+0x686` in 31:24, the low byte of `+0x688` in 23:16, `(word at +0x680) & 7` in 14:12 (bit 15 cleared), operations from `+0x68c`, `+0x690`, `+0x694` in 11:8, 7:4, 3:0, and stores to `+0x21e0` of both register windows. Operation map: 0 gives 1, `0x1e00` gives 0, `0x1e01` gives 2, `0x1e02` gives 3, `0x1e03` gives 4, `0x150a` gives 5, anything else 0. Codes 6 to 15 are never written.
 - Confirmed (comparison order): the software stencil test built by `__glValidateStencil` (`0x0da06640`, jump table at `0x0da4517c`) computes LESS as `ref < stored`, LEQUAL as `not (stored < ref)`, GREATER as `stored < ref` read as `ref > stored`, GEQUAL as `not (ref < stored)`, with both operands masked and EQUAL and NOTEQUAL on the masked pair. The driver passes the enum's low three bits straight through. The page's orientation (API operand order) is right as a software expectation and graded inferred for the engine.

@@ -307,9 +307,9 @@ Unknown: the specification reserves primitive opcodes 4 to 255 ([spec] PDF 175),
 
 Stipple wrap-around beyond the inferred rule above and the copy ordering rules for the X module's overlapping copies appear in no published source and no capture. They stay unknown here.
 
-## Review (2026-11-24): screen-mask and ClipMode order
+## Screen-mask and ClipMode order in the shipped writers
 
-An independent re-read against `crm.so` and `crime.o` (6.5.30).
+Read against `crm.so` and `crime.o` (6.5.30).
 
 - Confirmed: the six-entry table at `crm.so` `0x5a2400` holds `0x0`, `0x21`, `0x63`, `0xe7`, `0x1ef`, `0x3ff`, and the pointer `crmSetSmask` loads (`gp - 0x724c`) reaches it at table base plus `0x140`, indexed by the mask count.
 - Confirmed: `crmSetSmask` (`crm.so` `0x58a930`) stores one to five 64-bit masks, highest first, at `+0x2040`, `+0x2038`, `+0x2030`, `+0x2028` and `+0x2020`, falling through by count (count 1 writes `+0x2020` only), then the ClipMode word at `+0x2010`; each store has a twin at the start alias.

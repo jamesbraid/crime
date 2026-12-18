@@ -23,7 +23,7 @@ The page follows the draw states the QEMU CRIME renderer stops on. Items A1, A4 
 | Dither bit | Bit 8. The specification's table puts dither at bit 9 and logic op at bit 8, the reverse of the IRIX source, NetBSD and every shipped writer | established (IRIX contract); inferred (chip) | n/a |
 | Dither formats | RG3_B2 and A1_RGB5 only; not CI, not RGBA8 | established (specification text); inferred (consequences) | OpenGL sets the bit on every visual, CI included |
 | Dither and BufMode `0x104`, `0x100`, `0x103` | CI pixels. The chip does not dither them | inferred (strong) | bit 8 is set by default on these visuals in OpenGL |
-| A4, R8 ClipMode bit 10 | Selects one of two 256-byte-column halves of a one-bit-per-pixel plane, and only matters with bit 11 | inferred | bit 11 is set by the kernel for a window with an empty clip list and, on a CRIME whose revision byte is not 1, for a clip list of six or more rectangles; the X server sets it only with `CRM_USECID` ([second pass](#second-pass-the-four-open-states)) |
+| A4, R8 ClipMode bit 10 | Selects one of two 256-byte-column halves of a one-bit-per-pixel plane, and only matters with bit 11 | inferred | bit 11 is set by the kernel for a window with an empty clip list and, on a CRIME whose revision byte is not 1, for a clip list of six or more rectangles; the X server sets it only with `CRM_USECID` ([second pass](#the-four-open-states)) |
 | R1 fog | Equation, 1.8 factor and register layouts known; product rounding unknown | software expectation / unknown | OpenGL with GL_FOG, bit 14 set on points, lines, rectangles and textured triangles |
 | R2, R3 stencil and depth | Operation codes 0 to 5 verified in the driver; 6 to 15 never written | software expectation (driver); inferred (chip) | OpenGL only; 2D never |
 | R4 blend | Source factor 12 is sent on alpha visuals | software expectation | OpenGL only; 2D never |
@@ -182,9 +182,9 @@ Rating: Unknown: texel cache behaviour and visibility of CPU texture writes; wou
 
 - Not hardware states. No source applies.
 
-## Second pass: the four open states
+## The four open states
 
-Added 2026-11-27 for the O2 model's refusals of decal on texel kinds 5 to 8, ClipMode bit 11, blend source factor 12, and the remaining out-of-range state values. Binaries are the 6.5.30 N32 `libGLcore.so` (`usr/gfx/arch/IP32CRM32`, sha256 `b33ef449...`) and o32 `libGLcore.so` (`usr/gfx/arch/IP32CRM`, `f3a2f0f8...`), `crm.so` and the `crime.a` members. Store sites were found by scanning every executable section for a store with the register's displacement (`sw`, `sd`, `sh`, `sb`), so a register written through a computed base is not counted. Ratings are the six above.
+The O2 model's refusals of decal on texel kinds 5 to 8, ClipMode bit 11, blend source factor 12, and the remaining out-of-range state values. Binaries are the 6.5.30 N32 `libGLcore.so` (`usr/gfx/arch/IP32CRM32`, sha256 `b33ef449...`) and o32 `libGLcore.so` (`usr/gfx/arch/IP32CRM`, `f3a2f0f8...`), `crm.so` and the `crime.a` members. Store sites were found by scanning every executable section for a store with the register's displacement (`sw`, `sd`, `sh`, `sb`), so a register written through a computed base is not counted. Ratings are the six above.
 
 ### Decal on texel kinds 5 to 8 (alpha, intensity, luminance, luminance-alpha)
 
@@ -228,9 +228,9 @@ Not audited here, and still open: the per-primitive masks of DrawMode bits the m
 
 What would settle stencil saturation: increment a stencil byte holding 255 and read it back; the OpenGL rule is to saturate, the hardware rule is not stated by the specification or by any shipped software. Rating: unknown (proposed measurement).
 
-## Third pass: Blend.func reserved bits and the textured point (2026-12-10)
+## Blend.func reserved bits and the textured point
 
-Added for two states the O2 model refused when TyrQuake's GL path ran on it: a Blend.func word whose bits 31:12 are nonzero, and a GL point (Primitive 0) with DrawMode bit 15 set. The model's state dumps are model behaviour, used only to say what the library wrote. Binaries are the 6.5.30 N32 and o32 `libGLcore.so` (`usr/gfx/arch/IP32CRM32` and `IP32CRM`). Ratings are the six above.
+Two states the O2 model refused when TyrQuake's GL path ran on it: a Blend.func word whose bits 31:12 are nonzero, and a GL point (Primitive 0) with DrawMode bit 15 set. The model's state dumps are model behaviour, used only to say what the library wrote. Binaries are the 6.5.30 N32 and o32 `libGLcore.so` (`usr/gfx/arch/IP32CRM32` and `IP32CRM`). Ratings are the six above.
 
 ### Blend.func bits 31:12
 
@@ -256,5 +256,5 @@ Added for two states the O2 model refused when TyrQuake's GL path ran on it: a B
 
 - The stencil operation numbering is the driver's (KEEP 0, ZERO 1), not the specification table's order; the QEMU model follows the driver.
 - The conflict between the specification and the drivers on DrawMode bits 8 and 9 is settled for software by the IRIX source headers, and for the chip by the argument under dither above.
-- Bit 10 of ClipMode is never set without bit 11 by any shipped code. Bit 11 is set in a stock session for a window with an empty clip list, and for complex windows on some CRIME revisions (second pass).
+- Bit 10 of ClipMode is never set without bit 11 by any shipped code. Bit 11 is set in a stock session for a window with an empty clip list, and for complex windows on some CRIME revisions ([the four open states](#the-four-open-states)).
 - Of the refusals, the ones a stock IRIX program can reach are: fog on lines, points and textured triangles (R1), source blend factor 12 on alpha visuals (R4) and DECAL on non-colour textures through the antialiased-primitive path (R10), plus 3:3:2 output and the ABGR visual (R7) for a program that asks for those visuals. The clip-ID clear (R9) is reached by every X start and is accepted today.

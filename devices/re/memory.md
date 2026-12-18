@@ -493,9 +493,9 @@ One row per register offset the shipped code reaches, from the disassembly under
   A routine without a symbol that follows `ecc_handler` in `kernel.o` stores it at record offset 140, beside two 0xdeadbeef filler words.
   `dobuserre` and `unmap_physaddr` read it to report the failing bits.
 
-## Review (2026-11-24): texel placement, 16-bit texel types, environment colour, stflags
+## Texel placement, 16-bit texel types, environment colour and stflags in the shipped library
 
-An independent re-read of the sections "Where a texel sits inside a tile", "16-bit texel types 4 to 8", "Texture.envColor and the BLEND function" and "Texture.stflags" against the 6.5.30 N32 `libGLcore.so` (sha256 `3806c89f...`). Each item names the instructions that settled it.
+Checks the sections "Where a texel sits inside a tile", "16-bit texel types 4 to 8", "Texture.envColor and the BLEND function" and "Texture.stflags" against the 6.5.30 N32 `libGLcore.so` (sha256 `3806c89f...`). Each item names the instructions that settled it.
 
 - Confirmed (permutation, read side): in `crmExtractTexel` (`0x0d970460`) the byte offset is built as `bl & 7`, `(yl & 3) << 3`, `((bl & 0x78) << 2)`, `(yl & 0x30) << 5`, `(yl & ~0x33) << 9` and `(bl & ~0x7f) << 6` with `yl` the low 7 bits of the row and `bl` the low 9 bits of the byte column. `yl & ~0x33` keeps bits 2, 3 and 6, which land on offset bits 11, 12 and 15, so the page's table (2:0, 4:3, 8:5, 10:9, 12:11, 14:13, 15) is right.
 - Confirmed (permutation, write side): `crmSubtileSpan` (`0x0d973a40`) steps 2 bytes at a time, adds `0x18` when the address's low three bits wrap, and adds `0x1e00` when bits 8:5 of the result are zero (`andi 0x1e0`, `movz`), which moves the carry from bit 9 to bit 13. The two agree. `crmSubtileTexels` and `crmTexSubImageStore` were not re-read.
