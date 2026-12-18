@@ -60,7 +60,7 @@ Every set-up routine (`__glCrmFlatTriangle` `0x0d936410` and the seven smooth an
 | negative | positive | 2, left to right and top to bottom | V1 |
 | zero or positive | negative | 3, right to left and top to bottom | V1 |
 
-Edge type bit 0 is therefore "D is negative" and bit 1 is "x1 - x3 is negative exactly when D is positive". The two bottom-to-top types start at the vertex with the largest y, the two top-to-bottom types at the one with the smallest y. The names of the four types are the specification's (`devices/re/registers.toml`, `primitive`). The Primitive word is `0x02000000 | edge << 16`: flat, smooth RGB and the textured routine build it from constants (`lui` of `0x200` to `0x203`), and the colour-index smooth routines OR the edge into the word at gc+32104, which `__glCrmPickTriangleProcs` sets to `0x02000000` (`0x0d9515b0`). Primitive is the first engine write, then Vertex.GL[0], [1], [2] at `+0x2080`, `+0x2088` and `+0x2090` in sorted order V1, V2, V3 whatever the start vertex is. The earlier statement that the edge type depends on "the sign of the area term" was wrong: the area term decides only the fifth argument; the other half of the test is the sign of `x1 - x3`.
+Edge type bit 0 is therefore "D is negative" and bit 1 is "x1 - x3 is negative exactly when D is positive". The two bottom-to-top types start at the vertex with the largest y, the two top-to-bottom types at the one with the smallest y. The names of the four types are the specification's (`devices/re/registers.toml`, `primitive`). The Primitive word is `0x02000000 | edge << 16`: flat, smooth RGB and the textured routine build it from constants (`lui` of `0x200` to `0x203`), and the colour-index smooth routines OR the edge into the word at gc+32104, which `__glCrmPickTriangleProcs` sets to `0x02000000` (`0x0d9515b0`). Primitive is the first engine write, then Vertex.GL[0], [1], [2] at `+0x2080`, `+0x2088` and `+0x2090` in sorted order V1, V2, V3 whatever the start vertex is. The edge type does not depend on the sign of the area term: the area term decides only the fifth argument; the other half of the test is the sign of `x1 - x3`.
 
 The o32 build was compared only by its store lists (`0x0d934c40` to `0x0d935c20`): the registers and their order match the N32 routines. Its prologues were not read.
 
@@ -345,7 +345,7 @@ Not every 4-input 2D routine was compared term by term (`__glMipsXForm4_2DW`, `_
 ### Which triangle routine is chosen (`__glCrmPickTriangleProcs`)
 
 - Established (table at `0x0da46358` in `.data`, 16 pointers; routine `0x0d9514c0..0x0d9517a0`): the routine builds an index and stores `table[index]` in gc+12080. With `m` the state word at gc+30436 and `e` the word at gc+1792:
-  - bit 0 of the index is `m & 1` (RGB against colour index, per the earlier note);
+  - bit 0 of the index is `m & 1` (RGB against colour index);
   - bit 1 is `m & 0x20000` (smooth shading; for flat shading both values of bit 0 point to the same flat routine);
   - bit 2 is `m & 4` (depth test, the `Z` routines);
   - bit 3 is set when `e & 3` is non-zero or the word at gc+3268 is non-zero (alpha present; this picks the `RGBA` routines).

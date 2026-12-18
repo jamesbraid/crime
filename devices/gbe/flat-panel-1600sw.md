@@ -128,7 +128,7 @@ decoded `.vfo` state tables, as listed below.
 ## Unknown
 
 - The adapter's I2C parts and the meaning of port bits 4:0 beyond bit 2 (and bit 3, which `i2cfp_DMI2_EnableSequel` clears and `i2cfp_DMI2_DisableSequel` sets for a `0x84` panel; purpose not decoded). Software never reads them. Routes tried: `crime_i2c.o`, `ide.IP32`, the PROM, the 6.5.7 stand-alone source, the Library photographs (markings not legible). Settling evidence: the adapter schematic or the scanned guide 007-3921-001 read by eye (no text layer), or a higher-resolution photo of the I2C parts. A model does not need it.
-- The panel's EDID content, if the adapter has an EEPROM at `0xa0` at all. No shipped software compares it. Settling evidence: a published EDID dump from an O2 with a 1600SW (none found in the Library or Usenet in this pass).
+- The panel's EDID content, if the adapter has an EEPROM at `0xa0` at all. No shipped software compares it. Settling evidence: a published EDID dump from an O2 with a 1600SW (none found in the Library or Usenet).
 - Sync polarity and the accepted pixel-clock range of the panel. The `.vfo` state tables are undecoded; the public numbers conflict (80, 97.1, 100.0, 106.9, 108.6 MHz). Settling evidence: the 1600SW owner's guide (007-3869) specification table read by eye, or decoding the `.vfo` state tables.
 - Whether the X server's backlight call fails visibly when the X9221 does not answer. Settling evidence: the error path of `crmSetBacklight` (`crm.so` 0x5987e0) and the ioctl `0x5213` handler's return values.
 
