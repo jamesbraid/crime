@@ -224,7 +224,23 @@ Each row: the value the model refuses, what shipped software can write, and the 
 | Stencil or depth on a 2D command | never | `crm.so` has no store to `+0x21c0`, `+0x21e0` or `+0x21e8` | established (absence, by displacement) |
 | Texture kinds 0, 3, 9 to 15 | never | `crmComputeTexLevelSize` format table above | established |
 
-Not audited here, and still open: the per-primitive masks of DrawMode bits the model admits (a bit libGLcore or the X server sets that a mask leaves out would stop a stock session), the fog stepper values for points and textured triangles (R1), and the structural transfer limits (R15). Next route for the masks: enumerate the draw-word compositions in `__glCrmPickAllProcs` and each primitive wrapper against the model's per-primitive masks.
+### DrawMode bits by primitive against the model's masks
+
+The model admits a GL draw only if every DrawMode bit lies inside a per-primitive set (the `DRAW_*` constants in `gl_native.rs`, read on the QEMU `sgi-origami` branch at `c1de2e19a569`, not run). The library keeps one draw-mode word at gc+32088 and its setters (alpha test 11, blend 10, logic op 9, dither 8, colour masks 7 and 6:3, depth 2 and 1, stencil 0, shade 16, fog 14, scissor 20; [opengl.md](../../software/opengl/opengl.md), step 14 of the context set-up) edit it for every primitive. Bit 15 (texture) is set when hardware texturing is in use. Bit 12 and bit 19 are cleared and chosen again by each line pick. Triangles are audited in [opengl.md](../../software/opengl/opengl.md#drawmode-bits-for-triangles-against-the-qemu-models-mask).
+
+| Primitive (model mask) | Bits allowed | Bits the library can set that the mask refuses | Library side |
+|---|---|---|---|
+| Point (`0x511fff`) | 22, 20, 16, 12:0 | 14 (fog, except the identity case the model clears first); 15 (textured point, width 1 and antialiased; see [Textured point](#textured-point)) | established |
+| Rectangle (`0x551fff`) | 22, 20, 18, 16, 12:0 | 14 (fog with start-only or zero-slope steppers); 15 (a point wider than 1 is drawn as a textured rectangle) | established |
+| Solid line (`0x590fff`) | 22, 20, 19, 16, 11:0 | 14 other than identity fog. Bit 15 does not reach it: with texturing active the pick sends a non-smooth line to the CPU line routines, and the hardware textured line is chosen only on the antialiased branch | established, read from the pick routine's branches |
+| Antialiased line (`0x511ff8`) | 22, 20, 16, 12:3 | 2:0 (depth test, depth write, stencil); 14 (fog stepper); 15 (the textured form, `__glCrmTexturedLine`) | established |
+| Triangle (`0x5b97ff`) | see opengl.md | bits 14 and 11 outside the model's cases | established |
+
+Bits no primitive sets: 13 (coverage), and 23 and 21 outside the pixel-transfer and clear words. So the model refuses a stock program that draws a smoothed line with depth test or texture enabled, which the library issues in hardware ([the antialiased-line composition](pixel-arithmetic.md#antialiased-lines)). The same reading holds for fogged and textured points and rectangles. These refusals are the model's, not hardware findings: the chip's behaviour for these combinations is unknown (no capture exists), and a guest run that draws a smoothed, depth-tested line would show whether the model stops.
+
+Not enumerated: each of the 166 DrawMode stores in the N32 library one by one for points and rectangles. The setters above and the pick routines cover every bit the shared word can carry, but a constant word stored by a clear or a transfer routine was checked only for bit 13 ([opengl.md](../../software/opengl/opengl.md#antialiasing)). Route: list the constants those stores write and test each against the point and rectangle masks.
+
+Still open in this family: the fog stepper values for points and textured triangles (R1), and the structural transfer limits (R15).
 
 What would settle stencil saturation: increment a stencil byte holding 255 and read it back; the OpenGL rule is to saturate, the hardware rule is not stated by the specification or by any shipped software. Rating: unknown (proposed measurement).
 
