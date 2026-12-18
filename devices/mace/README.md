@@ -19,13 +19,14 @@ a reader who starts at the CRIME side. "MACE 2.0 specification" below means the 
 revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page numbers equal the printed ones.
 
 - **PCI reset.** None of the six MACE PCI registers drives the bus reset. The chip has a `PCIRst_N` output pin and no
-  register or bit that asserts it on demand, and the IRIX 6.5.7 PCI driver's reset hook for this chip simply reports
-  failure. The only reset path is the machine's cold reset, which is the **inferred** way RST# is asserted. What a PCI
-  reset clears inside the bridge (error latches, read buffers, configuration state) is **unknown**, and so are the
+  register or bit that asserts it on demand, and the IRIX PCI host provider's reset entry for this chip returns -1
+  without touching the bus (**software expectation**: the IRIX 6.5.30 IP32 object `pcimh.o`, entry `pcimh_reset` at
+  `0x1d9c`, 8 bytes, a return with -1 in the delay slot, read in full). The only reset path is the machine's cold reset,
+  which is the **inferred** way RST# is asserted. What a PCI reset clears inside the bridge (error latches, read buffers, configuration state) is **unknown**, and so are the
   `PCIRst_N` timing and whether the pin follows the chip's `SysReset` input; no shipped software or published source depends on them. A
   MACE hardware description (its reset chapter or pin timing table) would settle them.
 - **Device numbers and interrupts.** The bridge has five device positions, numbered 1 to 5. Their INTA lines reach CRIME
-  interrupt-status bits 8 to 12 in that order; the IRIX 6.5.7 kernel's table agrees. Devices 3, 4 and 5 also route INTB
+  interrupt-status bits 8 to 12 in that order; the IRIX kernel's table agrees. Devices 3, 4 and 5 also route INTB
   to INTD onto bits 13 to 15 in a rotated order (device 3: INTB 13, INTC 14, INTD 15; device 4: INTB 15, INTC 13,
   INTD 14; device 5: INTB 14, INTC 15, INTD 13). Devices 1 and 2 (the two SCSI controllers) use INTA only. A PCI error
   condition reaches CRIME bit 7. Chip wiring is **established** (MACE 2.0 specification, printed pages 166 and 179); the
