@@ -12322,7 +12322,7 @@
 {"doc":"software/diags/readings/usr-gfx-gfxinit.md#readings-usrgfxgfxinit","grade":"located","row":13633,"section":"Readings: `usr/gfx/gfxinit`","state":"Partial"}
 {"doc":"software/diags/readings/usr-gfx-gfxinit.md#readings-usrgfxgfxinit","grade":"located","row":13634,"section":"Readings: `usr/gfx/gfxinit`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":13635,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"questions/README.md#where-work-stopped","grade":"named-only","row":13636,"section":"Where work stopped","state":"To do"}
+{"doc":"","grade":"named-only","row":13636,"section":"","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":13637,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/kernel/functions.md#routines-of-setmon-one-entry-each","grade":"understood","row":13638,"section":"Routines of `setmon`, one entry each","state":"Done"}
 {"doc":"software/kernel/functions.md#kernel-routines-one-entry-each-kernelo-graphics-and-timing-support","grade":"named-only","row":13639,"section":"Kernel routines, one entry each (`kernel.o`, graphics and timing support)","state":"To do"}
