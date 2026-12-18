@@ -2302,12 +2302,12 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2401,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2402,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2403,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":2404,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":2404,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2406,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2410,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2411,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2412,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":2415,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":2415,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2417,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2419,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2420,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2418,7 +2418,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2584,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2586,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2587,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":2588,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":2588,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2589,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2590,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2593,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -2543,10 +2543,10 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2819,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":2820,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2822,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":2823,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#opengl-window-hooks","grade":"understood","row":2823,"section":"OpenGL window hooks","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2827,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2828,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":2831,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":2831,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2834,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2835,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2837,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2555,7 +2555,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2841,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2843,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2844,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":2845,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":2845,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2847,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":2850,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":2853,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -2699,7 +2699,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3103,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3104,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":3105,"section":"Byte-checked families","state":"Done"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3106,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3106,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3107,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3108,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3109,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2747,7 +2747,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3194,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3195,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3199,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3200,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3200,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3201,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3203,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3207,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2826,7 +2826,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3338,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":3340,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3342,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3343,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3343,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3344,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3345,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3348,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3050,7 +3050,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3735,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":3736,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3738,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3739,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3739,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3740,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3741,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3742,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3118,7 +3118,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3841,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3843,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3844,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3845,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3845,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3846,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3848,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3849,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3191,9 +3191,9 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3984,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3986,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3987,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3988,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3988,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3990,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":3991,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":3991,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3992,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3994,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":3995,"section":"Byte-checked families","state":"Done"}
@@ -3267,7 +3267,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4113,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4114,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4115,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4116,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4116,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4118,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4120,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4122,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3381,7 +3381,7 @@
 {"doc":"software/xsgi/xsgi.md#resource-manager-records","grade":"understood","row":4332,"section":"Resource-manager records","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4333,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4334,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":4336,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#opengl-window-hooks","grade":"understood","row":4336,"section":"OpenGL window hooks","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4338,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4339,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4341,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3391,7 +3391,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4346,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4348,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4352,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":4353,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#opengl-window-hooks","grade":"understood","row":4353,"section":"OpenGL window hooks","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4355,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4356,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4357,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
@@ -3427,7 +3427,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4414,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4415,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4418,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4420,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4420,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4421,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4423,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4424,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3445,7 +3445,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4445,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4446,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4448,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4449,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4449,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4450,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4452,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4453,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3500,7 +3500,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4527,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4529,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":4535,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4540,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4540,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4541,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4546,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4552,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3542,7 +3542,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4633,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4635,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4636,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4637,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4637,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4638,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4640,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4641,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3551,7 +3551,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4644,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4645,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4646,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4648,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4648,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4651,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4652,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4653,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3680,7 +3680,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4856,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4858,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4859,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":4861,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#opengl-window-hooks","grade":"understood","row":4861,"section":"OpenGL window hooks","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4862,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4863,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4866,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3698,13 +3698,13 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4888,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":4890,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4891,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":4892,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":4892,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4893,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4894,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4898,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4901,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4902,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#opengl-window-hooks-read-pass-4","grade":"understood","row":4903,"section":"OpenGL window hooks (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#opengl-window-hooks","grade":"understood","row":4903,"section":"OpenGL window hooks","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4904,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4905,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":4907,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3827,7 +3827,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5119,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5124,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5125,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":5127,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":5127,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5129,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5130,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5131,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -3846,7 +3846,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5155,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5156,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5158,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor-read-pass-4","grade":"understood","row":5159,"section":"Screen requests, server options and the multi-screen cursor (read pass 4)","state":"Done"}
+{"doc":"software/xsgi/xsgi.md#screen-requests-server-options-and-the-multi-screen-cursor","grade":"understood","row":5159,"section":"Screen requests, server options and the multi-screen cursor","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":5161,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5162,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP32CRM-libGL.so.md#readings-usrgfxarchip32crmlibglso","grade":"located","row":5163,"section":"Readings: `usr/gfx/arch/IP32CRM/libGL.so`","state":"Partial"}

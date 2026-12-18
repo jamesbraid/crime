@@ -148,7 +148,7 @@
  * linear TLB maps 32 pages of 4 KiB. The caller's list comes from
  * crm_curproc_vtop and is taken to be a 4 KiB page-frame number [I].
  */
-#define TLB_LIN_VALID           0x80000000u /* [E] value set by every loader; valid bit [I, strong, devices/re/memory.md pass 7] */
+#define TLB_LIN_VALID           0x80000000u /* [E] value set by every loader; valid bit [I, strong, devices/re/memory.md] */
 
 /*
  * Texture TLB [E, k:crime_tiles:crmDefineTex, crmLoadTexTlb]: 28 registers,
@@ -156,7 +156,7 @@
  * Colour-index TLB [E, k:crime_tiles:crmLoadCidTlb]: 4 registers, four
  * 16-bit entries each, entry = tile number without a flag bit. Full
  * table of all clients and the texture level layout: devices/re/memory.md.
- * Bit 15 is the valid bit [I, strong]; see devices/re/memory.md pass 7.
+ * Bit 15 is the valid bit [I, strong]; see devices/re/memory.md.
  */
 #define TLB_TEX_ENTRY(phys)     ((uint16_t)(((phys) >> 16) | 0x8000))  /* [E value, I meaning] */
 

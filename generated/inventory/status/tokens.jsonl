@@ -24,7 +24,7 @@
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":23,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#draw-mode-words","grade":"understood","row":24,"section":"Draw-mode words","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":25,"section":"Constant words by register","state":"Done"}
-{"doc":"software/opengl/opengl.md#constant-rendering-words-and-the-texture-range-register-pass-7","grade":"understood","row":26,"section":"Constant rendering words and the texture range register (pass 7)","state":"Done"}
+{"doc":"software/opengl/opengl.md#constant-rendering-words-and-the-texture-range-register","grade":"understood","row":26,"section":"Constant rendering words and the texture range register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":27,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":28,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":29,"section":"Constant words by register","state":"Done"}
@@ -46,7 +46,7 @@
 {"doc":"software/opengl/opengl.md#transfer-step-colour-and-mask-words","grade":"understood","row":45,"section":"Transfer-step, colour and mask words","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":46,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#transfer-step-colour-and-mask-words","grade":"understood","row":47,"section":"Transfer-step, colour and mask words","state":"Done"}
-{"doc":"software/opengl/opengl.md#constant-rendering-words-and-the-texture-range-register-pass-7","grade":"understood","row":48,"section":"Constant rendering words and the texture range register (pass 7)","state":"Done"}
+{"doc":"software/opengl/opengl.md#constant-rendering-words-and-the-texture-range-register","grade":"understood","row":48,"section":"Constant rendering words and the texture range register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":49,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":50,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":51,"section":"Constant words by register","state":"Done"}

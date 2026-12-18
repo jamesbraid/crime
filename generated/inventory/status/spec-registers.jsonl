@@ -36,7 +36,7 @@
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":35,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":36,"section":"Constant words by register","state":"Done"}
 {"doc":"software/opengl/opengl.md#constant-words-by-register","grade":"understood","row":37,"section":"Constant words by register","state":"Done"}
-{"doc":"software/opengl/opengl.md#constant-rendering-words-and-the-texture-range-register-pass-7","grade":"understood","row":38,"section":"Constant rendering words and the texture range register (pass 7)","state":"Done"}
+{"doc":"software/opengl/opengl.md#constant-rendering-words-and-the-texture-range-register","grade":"understood","row":38,"section":"Constant rendering words and the texture range register","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":39,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":40,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}
 {"doc":"software/kernel/context.md#rendering-engine-registers-by-access-site-6530","grade":"understood","row":41,"section":"Rendering-engine registers by access site (6.5.30)","state":"Done"}

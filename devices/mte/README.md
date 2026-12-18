@@ -37,13 +37,13 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [the address word](mte.md#address-word) |
-| reset values | Unknown: the CRIME 1.5 specification's MTE register table (Table 7-15, printed pages 7-27 and 7-28) has no reset column, and no shipped software or published source depends on a reset value, since every writer loads what it uses; would be settled by reading each register after a power-on reset on hardware, routes tried are in [the kernel reset page](../../software/kernel/reset.md#settled-in-pass-7) |
+| reset values | Unknown: the CRIME 1.5 specification's MTE register table (Table 7-15, printed pages 7-27 and 7-28) has no reset column, and no shipped software or published source depends on a reset value, since every writer loads what it uses; would be settled by reading each register after a power-on reset on hardware, routes tried are in [the kernel reset page](../../software/kernel/reset.md#settled) |
 | bring-up sequence | Software expectation (IRIX kernel code and the X server's use, not a hardware source): [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [copy sequence in the X server](mte.md#copy-sequence-in-the-x-server) |
 | interrupts | [Answers for the MTE rows](../../software/kernel/reset.md#answers-for-the-mte-rows): no MTE-specific interrupt is used; the idle and FIFO inputs are in [the CRIME page](../crime/README.md#where-to-find) |
 | DMA and descriptor formats | [Address word](mte.md#address-word) and [kernel bulk zero and copy](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte); the specification's register table lists only register writes (no descriptor chain), and the kernel's `mte_engine` descriptor is a software structure described on that page |
 | byte order | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
 | error behaviour | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
-| timing and ordering | [Engine rules from the specification](mte.md#engine-rules-from-the-specification) and [ordering](../../software/kernel/reset.md#settled-in-pass-7) |
+| timing and ordering | [Engine rules from the specification](mte.md#engine-rules-from-the-specification) and [ordering](../../software/kernel/reset.md#settled) |
 | revision differences | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
 | software expectations | [Copy sequence in the X server](mte.md#copy-sequence-in-the-x-server), [fills](mte.md#fills) and [kernel clear](mte.md#kernel-clear-for-comparison) |
 | pixel formats and arithmetic | [Address word](mte.md#address-word) and [tile geometry](registers.md#registers) |

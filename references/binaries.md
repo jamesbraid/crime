@@ -344,7 +344,7 @@ One entry per format file, in table order. Each gives the clock word at its offs
   Its CRIME sites are the ID register at +0x4, the CPU interface control at +0x8, the interrupt status at +0x10 and the timer at +0x38 (established, `mmio.jsonl`).
   They also cover the memory controller status at +0x200 and the bank controls from +0x208 to +0x244 (established, `mmio.jsonl`).
   Its RE window sites are the host interface buffer control at +0x400: two reads through a constant 0xb5000000 base, at 0xa00e2c94 and 0xa010c834 (established, disassembly; the register is described in [context.md](../software/kernel/context.md)). The six sites of that `mmio.jsonl` row are shared with the CRIME kernel object, and the base also sits in a data word stored at 0xa00e2bb8, so other sites in this image may reach it by that pointer and are not counted here.
-  It reads GBE `CTRLSTAT` once and waits on the colour-map FIFO at 0xa00d2674 to 0xa00d2788, and at 0xa00e2c54 (established, [gbe.md](../devices/gbe/gbe.md), pass 7).
+  It reads GBE `CTRLSTAT` once and waits on the colour-map FIFO at 0xa00d2674 to 0xa00d2788, and at 0xa00e2c54 (established, [gbe.md](../devices/gbe/gbe.md)).
   It sizes memory at 0xa00f0228 to 0xa00f0300 and builds the frame-buffer TLB entries at 0xa00e3450 to 0xa00e34a0 (established, [memory.md](../devices/re/memory.md)).
   Its 32-byte 640 by 480 record at file offset 0xb1824 is the same 32 bytes as the record in `ip32prom.image` at offset 0x5e814 (established, byte comparison).
 - `sbin/stand/symmon.IP32`: the stand-alone kernel debugger, with its breakpoint code, exception vectors and memory and ECC error reports (inferred from the symbol names and the exception path below).
