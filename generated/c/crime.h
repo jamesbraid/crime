@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9 */
+/* input sha256 f15422a61d09de2ace95324db3c8535f803747baecbe31d0915c2014f900c803 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -218,17 +218,22 @@
 
 /*
  * The CRIME 1.5 CPU interface register map has no row for this offset
- * (established, [spec] Table 5-7, PDF 113). The name and offset come from
- * NetBSD's public crime header, which lists it after the CPU error enable; the
- * shipped IRIX kernel's error capture routine reads it with the other error
- * registers (software expectation). Reset value, field layout and what it
- * latches are unknown; a read of the register on a fitted part after a
- * VICE-originated error would settle it.
+ * (established, [spec] Table 5-7, PDF 113). The public IRIX source tree's CRIME
+ * register header defines the offset, names it the VICE error address and gives
+ * it a 30-bit address mask (bits 29:0), so the offset, name and width of the
+ * address are established. The shipped kernel's error capture routine reads it
+ * with the other error registers and passes it to the VICE error reporter.
+ * Reset value, whether bits 63:30 read zero and exactly which failed access
+ * latches are unknown from any published source; a read of the register on a
+ * fitted part after a VICE-originated error would settle it.
  */
 /* vice_error_addr: r64, reset unknown; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software
  * readings */
-#define CRIME_VICE_ERROR_ADDR_OFFSET                 0x58u /* inferred */
+#define CRIME_VICE_ERROR_ADDR_OFFSET                 0x58u /* established */
+#define CRIME_VICE_ERROR_ADDR_ADDRESS_SHIFT          0 /* established */
+#define CRIME_VICE_ERROR_ADDR_ADDRESS_MASK           0x3fffffffull
+#define CRIME_VICE_ERROR_ADDR_ADDRESS_INPLACE (CRIME_VICE_ERROR_ADDR_ADDRESS_MASK << CRIME_VICE_ERROR_ADDR_ADDRESS_SHIFT)
 
 /*
  * Memory control. Both defined bits reset clear (established, [spec] PDF 150).

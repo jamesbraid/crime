@@ -115,7 +115,7 @@ reset_from = "CRIME 1.5 specification, Table 5-14"
 doc = "The shipped IRIX kernel writes zero at start-up and never arms it."
 
 [registers.watchdog.fields]
-warm_reset_timeout = { bits = [20, 20], grade = "established" }
+warm_reset_timeout = { bits = [20, 20], grade = "established", doc = "The specification's \"Watchdog soft (warm reset) Time Out\" flag, 1 once the watchdog has timed out (Table 5-14). CRIME 1.5 has no warm reset, so it only records the first timeout before a cold reset (established, [spec] Table 5-14). The public IRIX header places its watchdog flags at other bits; the specification's layout is used here." }
 count = { bits = [19, 0], grade = "established" }
 
 [registers.timer]
@@ -178,12 +178,15 @@ The CRIME 1.5 CPU interface register map has no row for this offset. It lists th
 
 [registers.vice_error_addr]
 name_source = "public"
-name_cite = "public NetBSD sgimips crimereg.h and Linux ip32/crime.h register macro names"
+name_cite = "public NetBSD sgimips crimereg.h and Linux ip32/crime.h register macro names; the public IRIX source tree's CRIME register header gives the same name"
 offset = 0x58
 access = "r"
 width = 64
-grade = "inferred"
-doc = "The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The name and offset come from NetBSD's public crime header, which lists it after the CPU error enable; the shipped IRIX kernel's error capture routine reads it with the other error registers (software expectation). Reset value, field layout and what it latches are unknown; a read of the register on a fitted part after a VICE-originated error would settle it."
+grade = "established"
+doc = "The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The public IRIX source tree's CRIME register header defines the offset, names it the VICE error address and gives it a 30-bit address mask (bits 29:0), so the offset, name and width of the address are established. The shipped kernel's error capture routine reads it with the other error registers and passes it to the VICE error reporter. Reset value, whether bits 63:30 read zero and exactly which failed access latches are unknown from any published source; a read of the register on a fitted part after a VICE-originated error would settle it."
+
+[registers.vice_error_addr.fields]
+address = { bits = [29, 0], grade = "established" }
 
 [registers.mem_control]
 offset = 0x200

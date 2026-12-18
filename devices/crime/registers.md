@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9 -->
+<!-- input sha256 f15422a61d09de2ace95324db3c8535f803747baecbe31d0915c2014f900c803 -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -27,7 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cpu_error_addr` | 0x40 | r | 64 |  |  | 0x0 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `cpu_error_stat` | 0x48 | rw | 64 |  |  | 0x0 (inferred) | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `cpu_error_ena` | 0x50 | rw | 64 |  |  | unknown | inferred | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
-| `vice_error_addr` | 0x58 | r | 64 |  |  | unknown | inferred | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
+| `vice_error_addr` | 0x58 | r | 64 |  |  | unknown | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `mem_control` | 0x200 | rw | 64 |  |  | 0x0 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `mem_bank_control` | 0x208 | rw | 64 | 8 |  | unknown | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `mem_refresh` | 0x248 | rw | 64 |  |  | unknown | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
@@ -87,7 +87,7 @@ The shipped IRIX kernel writes zero at start-up and never arms it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 20 | `warm_reset_timeout` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
+| 20 | `warm_reset_timeout` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | The specification's "Watchdog soft (warm reset) Time Out" flag, 1 once the watchdog has timed out (Table 5-14). CRIME 1.5 has no warm reset, so it only records the first timeout before a cold reset (established, [spec] Table 5-14). The public IRIX header places its watchdog flags at other bits; the specification's layout is used here. |
 | 19:0 | `count` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 
 ### Register `timer`
@@ -123,7 +123,11 @@ The CRIME 1.5 CPU interface register map has no row for this offset. It lists th
 
 ### Register `vice_error_addr`
 
-The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The name and offset come from NetBSD's public crime header, which lists it after the CPU error enable; the shipped IRIX kernel's error capture routine reads it with the other error registers (software expectation). Reset value, field layout and what it latches are unknown; a read of the register on a fitted part after a VICE-originated error would settle it.
+The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The public IRIX source tree's CRIME register header defines the offset, names it the VICE error address and gives it a 30-bit address mask (bits 29:0), so the offset, name and width of the address are established. The shipped kernel's error capture routine reads it with the other error registers and passes it to the VICE error reporter. Reset value, whether bits 63:30 read zero and exactly which failed access latches are unknown from any published source; a read of the register on a fitted part after a VICE-originated error would settle it.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 29:0 | `address` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 
 ### Register `mem_control`
 

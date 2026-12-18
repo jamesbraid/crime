@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3f36a20408681590b1b9c2766d1b3cf678351c068046c3b095fc9d04277216d9
+// input sha256 f15422a61d09de2ace95324db3c8535f803747baecbe31d0915c2014f900c803
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -242,10 +242,20 @@ pub mod cpu_error_ena {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
 }
-/// The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The name and offset come from NetBSD's p (inferred)
+/// The CRIME 1.5 CPU interface register map has no row for this offset (established, [spec] Table 5-7, PDF 113). The public IRIX source tree's CRIME regi (established)
 pub mod vice_error_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x58;
+    pub mod address { // bits 29:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x3fffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Memory control. Both defined bits reset clear (established, [spec] PDF 150). The specification pages examined do not define the read value or write ef (established)
 pub mod mem_control {
