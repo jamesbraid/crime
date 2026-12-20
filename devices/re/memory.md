@@ -250,7 +250,7 @@ Rating: software expectation.
 - Established ([spec] Table 5-1, PDF 93, printed page 5-5): CRIME answers processor double-, single- and partial-word reads with data and accepts double-, single- and partial-word writes. Upgrade requests are treated as normal reads, and eliminate requests are not supported. The table does not say whether these requests reach the CPU-interface registers at `0x14000000`, which the same specification limits to doubleword accesses (PDF 113); see the timer entry in `devices/crime/registers.toml`.
 - Established ([spec] Table 5-4, PDF 102, printed page 5-14): the CPU-to-client PIO interface carries an 8-bit byte mask beside a 64-bit data bus. The address bus is listed as "? bit", so its width is unknown; no software depends on it, and a later specification revision would settle it.
 
-## CPU access widths and a little-endian processor (2026-11-27)
+## CPU access widths and a little-endian processor
 
 What a CPU that runs little-endian can assume when it reads or writes CRIME, the rendering engine, the transfer engine and GBE. Short answer: no published or shipped source says what CRIME does for a little-endian CPU, so the processor side is established and the chip side is a graded inference with a run-time test that tells the candidates apart. Labels as above; `[spec]` is the CRIME 1.5 specification, `[gbe-spec]` the GBE 1.1 specification, `[r10k]` the MIPS R10000 User's Manual v2.0, `[vr5000]` the NEC VR5000 User's Manual U11761EJ6V0UM.
 

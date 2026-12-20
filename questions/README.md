@@ -3,7 +3,7 @@
 
 Facts no source read so far settles. No hardware is available, so every question is settled from software and published material. Each entry gives the owning file, the routes already tried and the next route to try. Answered questions move into the owning header or chapter and are deleted from here. A fact that every route leaves open is labelled "unknown: no shipped software or published source depends on it" in its owning file, with the routes listed, and leaves this file.
 
-## Triage (2026-11-21)
+## Triage
 
 Each item below carries a tag at its end: `software now` (a concrete software read or search exists), `missing release or binary` (the answer lies in a release, binary or document not in this clone), `hardware only` (only a real machine or a timing model can settle it; recorded, not scheduled), or `settled by existing result` (a Result line in [published-sources.md, section 14](../references/documents/published-sources.md#14-recollections-and-history-leads-unverified) or a tested line already answers it; confirm and remove the item).
 
@@ -42,9 +42,9 @@ Route key, used in the tables:
 - **P**: published output from real O2s: `hinv`, `gfxinfo`, kernel and X server messages in newsgroup and mailing-list posts, found through public search.
 - **E**: running the shipped software under an emulator to record what it writes and expects back; it shows the driver's expectation, not the hardware's behaviour.
 
-## Little-endian host and the 2D engine (2026-11-27)
+## Little-endian host and the 2D engine
 
-Asked by a driver for a little-endian processor on the O2. The answers are in [devices/re/memory.md](../devices/re/memory.md#cpu-access-widths-and-a-little-endian-processor-2026-11-27), [devices/gbe/gbe.md](../devices/gbe/gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27) and [devices/re/de-2d-drawing.md](../devices/re/de-2d-drawing.md#command-sequences-for-a-2d-driver-2026-11-27). What stays open:
+Asked by a driver for a little-endian processor on the O2. The answers are in [devices/re/memory.md](../devices/re/memory.md#cpu-access-widths-and-a-little-endian-processor), [devices/gbe/gbe.md](../devices/gbe/gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores) and [devices/re/de-2d-drawing.md](../devices/re/de-2d-drawing.md#command-sequences-for-a-2d-driver). What stays open:
 
 1. **What CRIME does for a little-endian processor.** Unknown: no shipped software or published source depends on it (no little-endian software ever ran on an O2). The sub-questions are whether a doubleword store keeps its value (lane rule) or is byte-reversed (address-invariant rule), which half a word access reaches in the engine, the transfer engine and GBE, and whether host memory is doubleword-invariant for the display and engine (pixel pairs exchanged). Routes tried: the CRIME 1.5 specification (pin list, tables 5-4 and 5-9, the open-issue list), the GBE specification, the R10000 and VR5000 manuals, the IRIX 6.5.7 source tree and the 6.5.30 kernel and PROM listings (no code tests the endian bit), Linux and NetBSD (big-endian only), a Library search for the module's serial-ROM endian strap (only the same specification came back). Next routes: a CRIME 1.1 specification or errata that keeps the little-endian protocol text; the R5000 module's own manual for the `BigEndian` pin wiring. The decision does not wait on them: the driver reads the ID register with `ld` and the GBE `DEVICE_ID` with `lw` and picks the rule (see the page).
 2. **Which pixels a hardware line covers.** The specification's point and line subsections are empty. Routes tried: the specification, NetBSD (draws no lines), the diagnostics and X module (use the hardware line, never compare it). Next route: none in software. Unknown: no shipped software or published source depends on it beyond that the X module sends wide lines to software.
@@ -68,12 +68,12 @@ Each was open here after a result had landed in the owning file. The pointer is 
 Found by comparing the OpenBSD sgi driver and the GXemul O2 models with the entries (`devices/gbe/gbe.md`, "Public driver cross-check").
 
 
-## Published sources, route tried (2026-10-29)
+## Published sources, route tried
 
 Patents, SGI technical reports, white papers and conference papers were searched for the rendering engine, memory transfer engine, display engine and ICE entries; [published-sources.md](../references/documents/published-sources.md) holds the identity and facts of each source. Route key addition: **Pub**, the published sources. Result, so no later reader repeats it:
 
 
-## O2 video and imaging documents (2026-10-30)
+## O2 video and imaging documents
 
 Sources searched: the CRIME, GBE, MACE and VICE specifications, the hardware developer's handbook, the O2 hardware reference guide (revisions 002 and 003), the O2+ reference guide, the 1997 product guide, the option data sheets, the sgidepot.co.uk pages, the Lurker's Guide notes on O2 video input, sgistuff.net pages and the Usenet archive. Three public copies of each chip specification (bukosek.si, a NetBSD mirror, erikarn.github.io) are byte-identical, so a copy with the missing VICE appendix is not among them.
 
@@ -81,7 +81,7 @@ Sources searched: the CRIME, GBE, MACE and VICE specifications, the hardware dev
 - **IRIX programming of MACE video framelock and genlock.** No binary in scope reaches the video window; see `mace-video.md` in the chips repository (`devices/mace_video_out`). Next: `mvp.o`, `mvp.so` and `libXsgivc.so`. Triage: software now. Step: read the framelock and genlock register writes in mvp.o, mvp.so and libXsgivc.so.
 - **VICE interrupt line.** [spec] says interrupt status bit 31 is a registered copy of a 100 MHz pin and [vice] gives the nine causes behind it; whether IRIX ever unmasks input 31 is not known. Routes tried: the kernel dispatcher in [memory.md](../devices/re/memory.md). Next: the VICE driver object in the kernel. Triage: missing release or binary. Step: the 6.5.30 kernel objects in this clone hold no VICE driver, only `vice_err`, `crime_tileaddr_for_vice` and the unnamed VICE probe routine at kernel.o 0x8168 (called from add_cpuboard), and the handler registrations with a constant input number name 28, 29, 21, 20, 25, 26, 16, 17, 6 and 5, never 31; three registrations pass the input in a register (`setmaceisavector`, `mvpinterrupt_init` and one in `crime_init`). Read those three sources, and look for the VICE driver in a release that ships it as a separate module.
 
-## Recollections to test (2026-10-30)
+## Recollections to test
 
 Each lead in [published-sources.md, section 14](../references/documents/published-sources.md#14-recollections-and-history-leads-unverified) is unverified. One line per lead names its testable item:
 
@@ -126,7 +126,7 @@ Each lead in [published-sources.md, section 14](../references/documents/publishe
 - An audio-only O2 has no video device in hinv or the video library: the audio-only board lead. Triage: missing release or binary. Step: needs hinv output from an audio-only board (a published capture) or a board description; neither is in the shipped set.
 - Patch 1795 changes the libGL and kernel graphics objects on the texture-load path between base 6.3 and the patch: the early patch lead. Triage: missing release or binary. Step: patch contents are not in the set; the 6.5.30 objects are the only software route and already include the result.
 
-## Hardware-only unknowns (2026-11-10)
+## Hardware-only unknowns
 
 Each item was left open because no shipped software, specification or published source depends on it. No hardware is available, so none has a next step in software; a model chooses a value and documents the choice. The owning page holds the routes tried.
 
@@ -165,7 +165,7 @@ The measured counts are in [COVERAGE.md](../COVERAGE.md); regenerate them only w
 5. **Span record loop count.** The unpack routines read the count at `+0xb4` and the reduce routines of the same build read it at `+0xb8`; the public record layout does not explain the difference. Route: read the routines that fill the span record in both builds.
 6. **Root visual choice in `crm.so`.** Which record is the root visual and how the server picks it ([xmodule.md](../software/xsgi/xmodule.md)). Route: read the selection code behind the "Requested root visual ID not available" message.
 
-## Video driver routines not yet read (2026-10-31)
+## Video driver routines not yet read
 
 Most of `mvp.o` now has entries in [functions.md](../software/kernel/functions.md) and `mace-video.md` in the chips repository (`devices/mace_video_out`). Left to read, in this order:
 
@@ -174,7 +174,7 @@ Most of `mvp.o` now has entries in [functions.md](../software/kernel/functions.m
 - **VICE and the X module in the inventory.** The `+208` pointer is named now (the MACE two-wire bus block, `mace-video.md` in the chips repository (`devices/mace_video_out`)); the bus byte-transfer routines of `mvp.o` (`mvpi2c_read_reg`, `mvpi2c_write_reg`, `mvpi2c_init_regs`) are not read in full. The user libraries reach no MACE or GBE register: `libXsgivc.so` and `mvp.so` import no `mmap` and the X module `crm.so` is covered by its screen-record chain. The libraries that map a chip are `libvice.so` and, through its `vice_mmap`, the VICE image converters: `vice_open` maps 0x14000 bytes of the VICE device and stores the address in the array `_vice_base`, indexed by the unit number held in another global, and `vice_pior` and its siblings read at that base plus an offset argument. The inventory cannot name that base, because its pointer rules take a record field, a named global, an argument or a return value but not an indexed global array, and the offsets arrive as arguments. Routes tried: `vice_pior` and `vice_updatetlb` of the N32 build, the configured rule types. Next: either add an indexed-global rule to the shared inventory script (it is shared byte for byte with the other graphics workspaces, so the change belongs there first), or read the callers of the libvice accessors and record the constant offsets they pass. Triage: software now. Step: read the callers of vice_pior and vice_updatetlb and record the constant offsets they pass; the indexed-global rule is a shared-script change to make after that.
 - **Fact-sheet tool.** `retools/tools/facts.py` once stopped with a type error on nine `mvp.o` routines (`mvptransfer_too_many_errors`, `mvptransfer_bufferdone`, `mvptransfer_interrupt`, `mvptransfer_setup`, `mvpcontrol_ioctl`, `mvpinterrupt`, `mvpclose`, `mvpioctl`, `mvppath_ioctl`); it now produces a fact sheet for all nine. In relocatable objects it still adds a section-relative addend twice, so a callee named only by a `.text+N` relocation is misplaced. Read such routines from the listing with the relocation addends until the shared script is fixed. Triage: software now. Step: check the addend handling against a callee named only by a `.text+N` relocation and fix the shared script if it still misplaces the callee.
 
-## Refused states (2026-11-27)
+## Refused states
 
 Left open by the states an emulator's renderer refuses; the answers so far are in [devices/re/refused-states.md](../devices/re/refused-states.md). Tags as in the triage above.
 
@@ -185,7 +185,7 @@ Left open by the states an emulator's renderer refuses; the answers so far are i
 - **Engine arithmetic no source states.** The dither matrix, index and conversion; the fog product rounding; the blend product rounding and saturation; the stencil saturation; the texture-filter weights. Routes tried are listed in [refused-states.md](../devices/re/refused-states.md) and in [pixel-arithmetic.md](../devices/re/pixel-arithmetic.md). A model chooses and documents each choice. Triage: hardware only.
 - **Alpha-failed fragments and the depth and stencil buffers.** Colour is not written (published paper); that depth and stencil stay untouched, and no stencil fail operation runs, is a software expectation from OpenGL and the pick routines, and the engine's mechanism is unstated ([pixel-arithmetic.md](../devices/re/pixel-arithmetic.md#alpha-test-failed-fragments)). Routes tried: the specification (sections 7.3.7.11, 7.3.7.17 to 7.3.7.19), the O2 technical report, the paper, the driver's pick and enable routines, `ide.IP32` strings. Next route: none in software. Triage: hardware only.
 
-## Blend function reserved bits and textured points (2026-12-10)
+## Blend function reserved bits and textured points
 
 Left open by two states the O2 model refused on a TyrQuake GL run. The answers so far are in [pixel-arithmetic.md](../devices/re/pixel-arithmetic.md#blending) and [refused-states.md](../devices/re/refused-states.md#blendfunc-reserved-bits-and-the-textured-point). Triage: hardware only.
 
@@ -193,7 +193,7 @@ Left open by two states the O2 model refused on a TyrQuake GL run. The answers s
 - **Textured point.** What remains unknown: whether the chip textures a point-primitive fragment like a triangle fragment, and which mipmap level it picks when the width-1 routine leaves the slope registers at the previous primitive's values. No shipped software or published source depends on it beyond the library's own use (software expectation: primitive 0, texture bit, S/T/Q starts, no slopes). The specification, the O2 report, the white papers, the two papers and the four held patents say nothing about it. Routes tried: those, both `libGLcore.so` builds in full for the point routines, `ide.IP32` strings (no texture use). Next route in software: none.
 - **Model dump against the library code.** The refused store in the model's textured-point dump is at the start alias `+0x2930`, with Primitive 0 and Vertex.GL zero, but only the triangle set-up stores there in either `libGLcore.so` (N32 `0x0d937d04`, o32 `0x0d9366d8`); the point routines store Qs at `+0x2130` and commit through `+0x28d0`. Routes tried: both builds' full text for the displacement. Next route: a guest program counter at the refused store in a rerun, and the value of the word at gc+32892 (bit 1, which suppresses the colour commit) at that moment.
 
-## Register definition conflicts (2026-11-11)
+## Register definition conflicts
 
 Found while reconciling the CRIME register definitions with their cited sources. The two MACE entries that were here moved to the chips repository with the MACE units. Crime keeps the value that the cited source states directly, and each entry names both sides.
 
@@ -201,7 +201,7 @@ Found while reconciling the CRIME register definitions with their cited sources.
 - **CRIME timer low-word read width.** The CPU-interface registers take doubleword accesses only (PDF 113). IRIX's `query_cyclecntr` returns 0xb400003c as the address of the timer's low word (`software/kernel/functions.md`), which a four-byte read would use. Table 5-1 (PDF 93) lists single and partial-word processor requests without saying whether they reach these registers. Crime keeps the doubleword rule for these registers and does not claim that a word read returns the counter. Next route: a discriminating read on a fitted part, or a CRIME revision or erratum that states word access to the CPU-interface registers.
 - **CRIME timer rate.** The specification prose gives about 66.7 MHz (PDF 119). NetBSD `crime.c` assumes 66,666,666 ticks per second, and Linux `arch/mips/include/asm/ip32/crime.h` at `db2ddb87143519e20a95aa36c60b36107b736a58` uses `CRIME_MASTER_FREQ` 66,666,500. Crime states no exact rate. Next route: the revision that a fitted part uses, which the sources do not settle.
 
-## Reset stores, unclaimed writes and the FastRect far corner (2026-12-09)
+## Reset stores, unclaimed writes and the FastRect far corner
 
 Found while answering peer questions on the reset bits, the error status and the rectangle primitive. Each is open because no route tried settles it.
 
@@ -211,7 +211,7 @@ Found while answering peer questions on the reset bits, the error status and the
 - **What a zero return from the CRIME probe disables.** `crimeInitInfo` is the only consumer read so far; the rest of the initialisation that a zero return skips is unread. Routes tried: the probe in `crime_init.o`. Next route: the callers of `crimeInitInfo` in `crime_init.o` and `kernel.o`, read in full.
 - **Provenance of the "CRIME id a rev 1" console line.** A peer reported it as observed on a real 512 MB O2. No source for it is on main, so it is not used as evidence here. Next route: a dated published capture that prints the line, cited by document.
 
-## Engine arithmetic and copy cases found open (2026-12-10)
+## Engine arithmetic and copy cases found open
 
 Each item has no shipped software or published source that depends on it. Owning pages are [pixel-arithmetic.md](../devices/re/pixel-arithmetic.md), [memory.md](../devices/re/memory.md) and [mte.md](../devices/mte/mte.md). Triage: hardware only unless a next step is given.
 

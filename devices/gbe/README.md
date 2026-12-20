@@ -27,7 +27,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | Dot-clock PLL, run bit 20, out-of-range and out-of-lock status | [Clock status](gbe.md#clock-status), [Dot clock bit 20](gbe.md#dot-clock-bit-20), [Dot-clock coefficients](gbe.md#dot-clock-coefficients-of-the-shipped-formats) |
 | Sync polarity, invert and forced-low bits, composite sync, `CTRLSTAT` bit 27 | [Sync output polarity](gbe.md#sync-output-polarity-vt_flags-and-ctrlstat-bit-27) |
 | Timing register values and start-up order | [Register values](gbe.md#register-values) |
-| Which pixel of a memory word is leftmost; tile and pixel layout by depth | [Tile and pixel layout by depth](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27) |
+| Which pixel of a memory word is leftmost; tile and pixel layout by depth | [Tile and pixel layout by depth](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores) |
 | Tile list contents and how the display engine fetches it | [Tile lists and DMA](gbe.md#tile-lists-and-dma-gbe-spec-pp-4-7-14-17), [Tile lists in IRIX](gbe.md#tile-lists-crminitgbedata-crmloadgbelists) |
 | When the shadow registers are copied to the live ones | [Shadow-register copy edge](gbe.md#shadow-register-copy-edge-rev-11-irix-6530-crime_retraceo-and-crime_inito) |
 | Line-compare interrupts: which lines software arms and when | [Line-compare interrupts](gbe.md#line-compare-interrupts-what-software-arms-and-when), [Interrupts](gbe.md#interrupts-gbe-spec-pp-20-7) |
@@ -61,12 +61,12 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | bring-up sequence | Software expectation (the order and values IRIX 6.5.30's kernel writes, read from its disassembly, not a hardware source): [Register values and start-up order](gbe.md#register-values) |
 | interrupts | [Interrupts](gbe.md#interrupts-gbe-spec-pp-20-7) and [line-compare interrupts](gbe.md#line-compare-interrupts-what-software-arms-and-when) |
 | DMA and descriptor formats | [Tile lists and DMA](gbe.md#tile-lists-and-dma-gbe-spec-pp-4-7-14-17) |
-| byte order | [Tile and pixel layout by depth, and what a little-endian processor stores](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27) |
+| byte order | [Tile and pixel layout by depth, and what a little-endian processor stores](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores) |
 | error behaviour | [Board strap and errors](#board-strap-and-errors) |
 | timing and ordering | Specification timing in the video timing period below; the retrace-edge ordering is a software expectation read from IRIX kernel code: [Shadow-register copy edge](gbe.md#shadow-register-copy-edge-rev-11-irix-6530-crime_retraceo-and-crime_inito) and [video timing period](gbe.md#video-timing-period) |
 | revision differences | [Revision 2 additions and differences](gbe.md#revision-2-additions-and-differences) |
 | software expectations | [What OpenBSD programs](gbe.md#what-openbsd-programs-against-the-entries-above), [IRIX use](gbe.md#specification-registers-by-irix-use) and [kernel globals](gbe.md#kernel-globals-behind-the-timing-code-crime_inito-symbols-and-relocations) |
-| pixel formats and arithmetic | [Tile and pixel layout](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores-2026-11-27) and [window ID type and colour-map codes](gbe.md#window-id-type-and-colour-map-codes) |
+| pixel formats and arithmetic | [Tile and pixel layout](gbe.md#tile-and-pixel-layout-by-depth-and-what-a-little-endian-processor-stores) and [window ID type and colour-map codes](gbe.md#window-id-type-and-colour-map-codes) |
 | algorithms | [Dot-clock coefficients](gbe.md#dot-clock-coefficients-of-the-shipped-formats) and [window-ID matching key](gbe.md#the-window-id-matching-key) |
 | errata and driver workarounds | [Board strap and errors](#board-strap-and-errors) |
 | board wiring | [Board strap and errors](#board-strap-and-errors) and [the flat-panel adapter](flat-panel-1600sw.md) |
