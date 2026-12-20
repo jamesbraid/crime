@@ -10,7 +10,7 @@ VICE imaging and compression engine chip, signal processor, bitstream processor,
 Unit `vice`, macro prefix `VICE`.
 Default source: published VICE design specification.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
