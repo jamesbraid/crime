@@ -355,7 +355,7 @@ Negative result, established over the same disassembly: none of the 165 `mi`, 16
 | `crmLdFmtByName..NC` | 0x595740 | Inferred (crm.so, 6.5.30): loads a video format by name, 1576 bytes. It checks the file with `stat`, builds the path with `crmMakeFileName..PB`, allocates the format record and its per-field array, reads the file with `SDBreadOpenDatabase`, applies it with `crmLoadTimingTable`, and can write the chosen format name to a startup file (fopen, fprintf, creat); each failure prints its own message. |
 | `crmSetBacklight..N` | 0x5987e0 | Inferred (crm.so, 6.5.30): drives the flat-panel backlight through ioctl 0x5213 (21011). For the off level it sends 9 with a record pointer into the solid-fill table; for the on levels it sends 1, then a mode 2 record naming a per-screen word in that table (+0x638), and for a blanked screen finishes with a zero; the per-screen blank word at 0x5a99b0 + 4 * screen + 0x5d0 selects the path. |
 
-#### Monitor status, names and channel origins (re-read 2026-11-21)
+#### Monitor status, names and channel origins
 
 The two routines above stay inferred as wholes. The statements below are graded one by one.
 

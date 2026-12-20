@@ -89,9 +89,9 @@ The X module waits for room in the GBE colour-map FIFO before batches of colour-
 - `crime_init.o` calls `dki_dcache_wb` once, on GBE tile lists the CPU wrote. The kernel has 208 `cache` instructions in `kernel.o`, none in any `crime.a` member.
 - `kernel.o` boot memory: `ecc_meminit` (0x90dc), called from `mlsetup` (`os.a(startup.o)` call at 0xa4) with the pages above the kernel image, zeroes RAM through `early_mte_zero` (call at 0x9190) when `ecc_use_mte` (initially 1, `.sdata+0x50`) is set and the CRIME revision is not 0. The pages are then used by the CPU (the next calls zero and wire the per-CPU area from them) with no wait on the transfer. **Established** as a path; the range and the PROM's own ECC initialisation (`prom_does_eccinit` with a non-zero CRIME revision caps the end page at 0x4000, 64 MiB, at 0x911c..0x913c) decide whether it runs on a given machine.
 
-## Answers to the two follow-up questions
+## What reads engine output
 
-### (a) Render output read from RAM without a prior register read
+### Render output read from RAM without a prior register read
 
 Every CPU read of engine-written memory found sits after a status read, with one exception, listed last.
 
@@ -108,7 +108,7 @@ Every CPU read of engine-written memory found sits after a status read, with one
 - Other DMA: MACE (disk, network, audio) has no graphics-path reader of rendered pixels; the only video consumer found is the VICE pixel path of libGLcore (`viceDrawPixels`, `viceReadPixels`), which flushes the engine and `cacheflush`es VICE descriptor memory. VICE's own use of the pixels was not traced.
 - X server window-to-pixmap and pixmap-to-window copies that stay in host memory: whether any CPU loop reads tile memory directly was not found (`cfb32` routines exist in `crm.so`, for host pixmaps) and the four 64 KiB chunks that ioctl `0x55fc` maps into a client are not tied to a reader. **Unknown.**
 
-### (b) Register writes between a render command and the read of its result
+### Register writes between a render command and the read of its result
 
 Orders below are program order; every engine register store lands in the interface buffer, in order, and global registers such as the translation tables are applied only after earlier work has left the pipeline ([spec] PDF 164-165, repeated in [reset.md](kernel/reset.md)).
 

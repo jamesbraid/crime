@@ -2780,7 +2780,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3257,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/xsgi.md#board-bring-up","grade":"understood","row":3260,"section":"Board bring-up","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3261,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xmodule.md#monitor-status-names-and-channel-origins-re-read-2026-11-21","grade":"named-only","row":3262,"section":"Monitor status, names and channel origins (re-read 2026-11-21)","state":"To do"}
+{"doc":"software/xsgi/xmodule.md#monitor-status-names-and-channel-origins","grade":"named-only","row":3262,"section":"Monitor status, names and channel origins","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3264,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3265,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3266,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
@@ -2844,7 +2844,7 @@
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3367,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3373,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3374,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
-{"doc":"software/xsgi/xmodule.md#monitor-status-names-and-channel-origins-re-read-2026-11-21","grade":"named-only","row":3375,"section":"Monitor status, names and channel origins (re-read 2026-11-21)","state":"To do"}
+{"doc":"software/xsgi/xmodule.md#monitor-status-names-and-channel-origins","grade":"named-only","row":3375,"section":"Monitor status, names and channel origins","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#byte-checked-families","grade":"understood","row":3376,"section":"Byte-checked families","state":"Done"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"named-only","row":3378,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-gfx-arch-GENERIC-Xsgi.md#readings-usrgfxarchgenericxsgi","grade":"located","row":3379,"section":"Readings: `usr/gfx/arch/GENERIC/Xsgi`","state":"Partial"}
