@@ -1,0 +1,3 @@
+# Old findings of lint-ratings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+COVERAGE.md	partial-list	1	existing when the check was added
+devices/re/interface-buffer.md	partial-list	1	existing when the check was added

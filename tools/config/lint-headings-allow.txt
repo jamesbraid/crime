@@ -1,0 +1,20 @@
+# Old findings of lint-headings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+devices/gbe/gbe.md	heading-check-record	2	existing when the check was added
+devices/gbe/gbe.md	heading-dated	1	existing when the check was added
+devices/gbe/gbe.md	label-line	2	existing when the check was added
+devices/mte/mte.md	heading-dated	1	existing when the check was added
+devices/re/clip-id.md	heading-check-record	1	existing when the check was added
+devices/re/de-2d-drawing.md	heading-dated	1	existing when the check was added
+devices/re/interface-buffer.md	heading-check-record	1	existing when the check was added
+devices/re/memory.md	heading-dated	1	existing when the check was added
+devices/re/pixel-arithmetic.md	heading-dated	1	existing when the check was added
+questions/README.md	heading-dated	13	existing when the check was added
+references/binaries.md	heading-check-record	1	existing when the check was added
+references/binaries.md	label-line	1	existing when the check was added
+software/kernel/functions.md	heading-check-record	1	existing when the check was added
+software/kernel/functions.md	label-line	1	existing when the check was added
+software/opengl/libglcore-o32.md	heading-review-pass	1	existing when the check was added
+software/opengl/libglcore.md	heading-review-pass	1	existing when the check was added
+software/opengl/opengl.md	heading-review-pass	1	existing when the check was added
+software/xsgi/xmodule.md	heading-check-record	1	existing when the check was added
+software/xsgi/xmodule.md	label-line	1	existing when the check was added
