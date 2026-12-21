@@ -223,7 +223,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2ad7301718ac on 2026-12-21: 29 gaps fixed, 62 hardware-only, 25 model approximations listed below.
+Last read at 2ad7301718ac on 2026-12-21: 29 gaps fixed, 62 hardware-only, 25 model approximations listed below. Partial: four answerable items stay open (the transfer-engine fill target in the clip-validation branch, the start sample of y-major textured lines, what commits a textured point in flat-colour mode, and whether the 163 computed DrawMode stores stay inside the masks).
 
 - Little-endian CPU: the model takes the address-invariant rule; the page's working reading is the lane rule, and the chip is unknown.
 - Texture on a point or rectangle is refused; the library issues textured points and relies on them, and the page infers the chip draws them.
