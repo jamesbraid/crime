@@ -2,7 +2,7 @@
 
 The arithmetic of the depth stepper and test, the blender and the texel filter of the CRIME rendering engine: bit widths, rounding and the order of operations. Register offsets and field layouts are in [devices/re/CRIME_RE.h](CRIME_RE.h).
 
-Labels: **established** (read from the cited source or code), **inferred** (reasoned, with the reasoning), **unknown**. Sources:
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources:
 
 - [spec]: the CRIME 1.5 Specification, revision 0.3 (PDF page numbers).
 - [hdr]: the register layout headers shipped with IRIX 6.5.5 as the CRIME stack header 22 and the CRIME stack header 21. They declare each pixel-pipe register as a bit-field structure; the field names are cited, the layout restated in our own words.

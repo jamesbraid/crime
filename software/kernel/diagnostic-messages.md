@@ -4,7 +4,7 @@ Text the O2 graphics kernel code prints, or passes to its error reporter, and wh
 
 Addresses are offsets from the start of the member's `.text` section, as `objdump -dr` shows them for the relocatable object. `cmn_err` is the kernel's message routine; its first argument is the level and the second the format. A message prints only on the path named.
 
-Labels: **established** means read from the instructions of that path; **inferred** means a reasoned reading that the code does not state; **unknown** means the text names something the code does not show.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Kernel driver messages
 

@@ -2,7 +2,7 @@
 
 What the rendering engine's clip-ID translation table points at, how the plane is laid out, who fills and clears it, and what ClipMode bits 11 and 10 select. Registers are in [registers.md](registers.md) (`tlb_cid`, `clipmode`); the transfer-engine side is in [../mte/mte.md](../mte/mte.md).
 
-Labels: **established** (read in full from the cited code or table), **inferred** (reasoned, reasoning given), **unknown** (routes tried listed). Provenance tags: `[binary]` a shipped IRIX 6.5.30 O2 object read here (kernel `crime.a` members, the X module `crm.so`, `libGLcore.so`, `ip32prom.image`, `gfxinit`); `[public]` the CRIME 1.5 specification (PDF page numbers as in the other pages); `[hdr]` a name shipped in a published header (names only). No `[source]` fact is used.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Provenance tags: `[binary]` a shipped IRIX 6.5.30 O2 object read here (kernel `crime.a` members, the X module `crm.so`, `libGLcore.so`, `ip32prom.image`, `gfxinit`); `[public]` the CRIME 1.5 specification (PDF page numbers as in the other pages); `[hdr]` a name shipped in a published header (names only). No `[source]` fact is used.
 
 ## Answers
 
