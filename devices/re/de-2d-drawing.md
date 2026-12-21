@@ -32,7 +32,7 @@ shipped software writes or assumes, not what the chip does) and approximation
 - Established ([spec] PDF 197): in X mode each vertex coordinate is a 16-bit
   unsigned value in the range [0, 2^16). The origin is the upper-left corner
   (PDF 198), as above.
-- Inferred (established): the NetBSD driver packs X into bits 31:16
+- Inferred (from software): the NetBSD driver packs X into bits 31:16
   of each X vertex word and Y into bits 15:0 (NetBSD `sys/arch/sgimips/dev/crmfb.c`
   lines 1493 and 1509). The specification does not state this packing.
 
@@ -135,11 +135,11 @@ Established (public NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`, `crmfbreg
 - Inferred from the bit name (DrawMode bit 17): with opaque stipple on, a zero
   bit in the pattern is drawn in the background colour. With it off, a zero bit
   draws nothing.
-- Inferred (established): the NetBSD driver writes the stipple mode as
+- Inferred (from software): the NetBSD driver writes the stipple mode as
   `0x001f0000` (NetBSD `sys/arch/sgimips/dev/crmfb.c` line 1481). That sets the
   maximum index to 31 in bits 20:16, which matches the reading above. Its header
   gives the same field shifts (`crmfbreg.h` lines 393 and 394).
-- Inferred (established): for each glyph row, the driver places an
+- Inferred (from software): for each glyph row, the driver places an
   8-bit row at bits 31:24 and a 16-bit row at bits 31:16 of the pattern
   (`crmfb.c` lines 1491 and 1507), so the row sits at the high end of the word.
   Which bit is drawn first is inferred, not stated by the specification: the PROM's bitmap routine (start index 16, a 16-bit row in bits 15:0) and NetBSD (start index 0, the row at the top of the word) both work only if the start index counts down from bit 31, so the first pixel drawn uses bit `31 - start index` (see "Pushing host pixels to the screen" below).
