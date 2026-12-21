@@ -8,10 +8,12 @@ Also called: the rendering engine, RE, the O2 drawing engine, the 2D and 3D engi
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
+Source keys on these pages: [spec] is the CRIME 1.5 draft specification (revision 0.3, 2 June 1997; Library file `o2-CRIME-spec.pdf`), cited by PDF page, and [gbe-spec] is the GBE 1.1 specification ([gbe.md](../gbe/gbe.md) lists its keys). Where a settler below names "the CRIME 1.1 specification" or "a CRIME hardware description", no such document is held.
+
 ## Pages
 
 - [Rendering engine: ordinary 2D drawing](de-2d-drawing.md)
-- [Rendering TLB formats](memory.md)
+- [Rendering TLB formats](memory.md) (the page also carries the CRIME interrupt, ECC, address-window and byte-order notes that the rendering engine depends on)
 - [Clip-ID plane and the ClipMode clip-ID test](clip-id.md)
 - [Interface buffer: +0x4008, +0x408, the status word and a full buffer](interface-buffer.md)
 - [Pixel arithmetic: depth, blending and texel filtering](pixel-arithmetic.md)
@@ -71,7 +73,8 @@ or description of the chip, whichever is available.
   `+0x4008`) and puts an explicit padding word in the other half of every 32-bit register's doubleword, so `+0x4004`
   is padding as far as software goes (**established**; every shipped read is a 32-bit load at `+0x4000`).
   What a 4-byte read there returns, and whether it has a side effect, is **unknown**: nothing reads it. A refusal by a
-  model is a model choice. Settler: the CRIME specification's status-block address decode, or the test of a 4-byte
+  model is a model choice. The held specification draws only the status word in that 4 KiB bank (PDF 162-163) and gives
+  no decode, so a settler is a CRIME hardware description or the test of a 4-byte
   read at `+0x4004` after an idle engine and again with queued work, comparing it with the doubleword read at `+0x4000`.
 - WinOffset in GL mode: the kernel loads `origin - 0x1000` into both halves for every GL window and the library biases
   vertices by 4096, so the offset applies to GL vertices (**established**, inferred for the silicon); the
@@ -87,12 +90,15 @@ or description of the chip, whichever is available.
   the library never writes WinOffset or a screen mask.
 - Little-endian processor byte rule (lane-based or address-invariant): both candidate rules and what each predicts are
   in [memory.md](memory.md#candidate-rules-and-what-each-predicts). No IRIX or PROM code runs the O2 little-endian
-  and no held source states the rule, so it stays **unknown**. Settler: the CRIME 1.1 specification's `Big_Endian`
-  pin text, or the source of an operating system that ran an O2 little-endian. Test: a little-endian `lw` at `+0x4004`
+  and no held source states the rule, so it stays **unknown**. The held 1.5 draft's `Big_Endian` pin text, status bit and
+  "Remove Support for Little Endian" line are already read and say nothing about the data path
+  ([memory.md](memory.md#cpu-access-widths-and-a-little-endian-processor)). Settler: a CRIME hardware description (VHDL or a
+  silicon note on the pin), or the source of an operating system that ran an O2 little-endian. Test: a little-endian `lw` at `+0x4004`
   against `+0x4000` with the engine idle (bit 28 set, bits 24:18 clear), as in the status-word section of the memory page.
 - Depth aperture at `0x12000000`: no shipped kernel, library or PROM code touches it (searched in the 6.5.7 source's
-  address headers and the 6.5.30 binaries), so the offset-to-tile mapping is **unknown**. Settler: the CRIME
-  specification's translation text for the aperture. Test: draw a depth gradient, then read 32-bit words at
+  address headers and the 6.5.30 binaries), so the offset-to-tile mapping is **unknown**. The held specification's only text is the address-map sentence (PDF 47) that
+  calls the region linear access to the current 2048 by 2048 by 32-bit buffer ([memory.md](memory.md#what-no-shipped-software-depends-on-apertures-and-the-high-alias)),
+  which gives no mapping. Settler: a CRIME hardware description. Test: draw a depth gradient, then read 32-bit words at
   increasing aperture offsets (4, 512, 8192 and so on) and see which pixels they hold; where the gradient steps give the
   tile width and row pitch.
 
@@ -167,8 +173,8 @@ or description of the chip, whichever is available.
 **Interface buffer, completion and coherence**
 
 - Whether a CPU read of any CRIME register drains queued engine work is **unknown**: every shipped wait reads the status
-  word, so none depends on a drain from another register. Settler: the specification's interface-buffer read path;
-  test: queue a long fill, then read the interrupt-status register and the status word back to back and see whether
+  word, so none depends on a drain from another register. The held specification's interface-buffer text (PDF 185-186) covers only the stall and interrupt levels and
+  describes no read path. Settler: a CRIME hardware description; test: queue a long fill, then read the interrupt-status register and the status word back to back and see whether
   the idle bit is already set at the first read.
 - GBE scan-out and texture reads (software only): the kernel writes back the CPU-written GBE tile lists before display
   reads them, and cleans the data and instruction caches over a tile list before the engine uses it
@@ -177,7 +183,8 @@ or description of the chip, whichever is available.
   uncached views of one line, are unknown. Settler: the CRIME 1.1 specification; test: an engine write of a known
   pattern to a line the CPU holds dirty and cached, then a CPU read before and after an invalidate, and a scan-out of
   the same line in the same frame.
-- CRIME renderer timing and the input-25 compare sense: unknown. Settler: the interrupt chapter's threshold text; test:
+- CRIME renderer timing and the input-25 compare sense: unknown. The held specification (PDF 185-186) says only that the host
+  can enable the interface-buffer empty interrupt and names no compare sense or timing. Settler: a CRIME hardware description; test:
   program the empty threshold to N, queue entries until the level equals N and then N - 1, and see at which level
   input 25 asserts.
 
@@ -213,3 +220,17 @@ Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft spec
 | board wiring | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 49451812c26b on 2026-12-21: 8 gaps fixed, 26 hardware-only, 9 model approximations listed below.
+
+- Little-endian CPU: the model takes the address-invariant rule; the page's working reading is the lane rule, and the chip is unknown.
+- Texture on a point or rectangle is refused; the library issues textured points and relies on them, and the page infers the chip draws them.
+- Dither uses a fixed 4 by 4 matrix with its own rounding; the chip's matrix and rounding are unknown and the library's software table differs in rounding.
+- Fog: only a factor of one on points, lines and rectangles; the product is floored and the stepper wraps at 21 bits; the chip's rounding and the fog-on-span cases are unknown.
+- Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged; the chip's formula and rounding are unknown.
+- Alpha test runs before depth and stencil, and coverage with the alpha test is refused; the chip's order is unknown.
+- Stencil increment and decrement saturate and codes 6 to 15 are refused; the page rates saturation established from the library's software test only.
+- Clip-ID table: the model ignores entry bit 15 and treats a zero tile as unloaded; whether the engine requires bit 15 is unknown.
+- Interface buffer: the buffer never fills, level reads 0, input 26 never asserts, and a read of `+0x400` returns 1; the power-on and after-write values are unknown.
