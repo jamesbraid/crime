@@ -1,7 +1,7 @@
 # How the IRIX 6.5.30 IP32 kernel reads the CRIME memory bank registers
 
 The kernel never programs the eight bank controls. The PROM does that before the kernel loads (see
-`platforms/ip32/prom-memory.md` in the chips workspace). The kernel reads them to size memory and to say which bank a
+`software/firmware/ip32/prom-memory.md` in the chips workspace). The kernel reads them to size memory and to say which bank a
 physical address is in. This page records those readers and what they assume about the layout the PROM leaves.
 Object: `usr/cpu/sysgen/IP32boot/kernel.o` of 6.5.30, `.text` offsets. The 6.5.22 and earlier kernels were not read.
 No hardware, no guest run. Labels: **established** (routine read in full), **inferred**, **unknown**. The routine
@@ -64,7 +64,7 @@ absence only in what was read).
 
 Facts here come from the O2 system PROM as shipped (4.8 and 4.18), the PROM authors' own notes in the IRIX 6.5.7
 sources, and the chips workspace page
-[prom-memory.md](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/prom-memory.md). Ratings: **established**
+[prom-memory.md](https://github.com/jamesbraid/chips/blob/main/software/firmware/ip32/prom-memory.md). Ratings: **established**
 for what the PROM stores and compares; **software expectation** for what the PROM assumes the hardware does.
 
 **Bank control layout.** Bit 8 clear means a 16 Mbit part (32 MiB bank), set means a 64 Mbit part (128 MiB bank).
