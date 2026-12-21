@@ -223,7 +223,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 49451812c26b on 2026-12-21: 8 gaps fixed, 26 hardware-only, 9 model approximations listed below.
+Last read at 2ad7301718ac on 2026-12-21: 29 gaps fixed, 62 hardware-only, 25 model approximations listed below.
 
 - Little-endian CPU: the model takes the address-invariant rule; the page's working reading is the lane rule, and the chip is unknown.
 - Texture on a point or rectangle is refused; the library issues textured points and relies on them, and the page infers the chip draws them.
@@ -234,3 +234,19 @@ Last read at 49451812c26b on 2026-12-21: 8 gaps fixed, 26 hardware-only, 9 model
 - Stencil increment and decrement saturate and codes 6 to 15 are refused; the page rates saturation established from the library's software test only.
 - Clip-ID table: the model ignores entry bit 15 and treats a zero tile as unloaded; whether the engine requires bit 15 is unknown.
 - Interface buffer: the buffer never fills, level reads 0, input 26 never asserts, and a read of `+0x400` returns 1; the power-on and after-write values are unknown.
+- Smooth-colour and depth steppers wrap modulo 2^21; the chip's width and overflow behaviour are unknown.
+- Texture and blend arithmetic is exact-rational with saturating ADD and SUBTRACT and round-to-nearest; 16-bit pixels truncate to 5 bits. The chip's rounding is unknown.
+- An ARGB1555 pixel's alpha bit is set when alpha is at least one half; the chip's threshold is unknown.
+- Decal on texel kinds 5 to 8 uses the OpenGL RGBA decal on expanded texels; the chip's decal arithmetic is unknown.
+- Level of detail comes from one-pixel finite differences; the chip's derivation is unknown.
+- Q is stepped exactly in 64 bits and a zero Q is refused; the chip's width and zero-Q result are unknown.
+- Double-pixel select 0 draws the last byte and select 1 the first; which half each selector picks is unknown.
+- BufMode bits 31:13 are ignored; the chip's reading of them is unknown.
+- Depth.func bits 31:28 are accepted only when all clear or all set; the chip's reading is unknown.
+- Depth-tag (bit 24) generation-clear semantics are modelled from the driver's use; what the chip does with the bit is unknown.
+- A disabled depth test takes the stencil pass operation; the chip's rule is unknown.
+- A line's depth start is anchored at the first endpoint's 1/64 position; the chip's anchor is unknown.
+- ClipMode bit 11 over an empty mask 0 draws nothing and bit 10 is ignored on GL draws; the chip's behaviour is unknown.
+- The per-primitive DrawMode masks refuse a smoothed line with depth or texture, and fog or texture on points and rectangles; the chip draws some of these, which of them is unknown.
+- A 12-bit colour index in a 16-bit pixel is stored in the low 16 bits; the chip's placement is unknown.
+- The high CPU alias is taken as the upper half of the full window; which agent answers it is unknown.
