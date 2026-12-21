@@ -1,6 +1,6 @@
 # Context save and restore (IRIX 6.5.30, O2)
 
-How the IRIX kernel driver moves the rendering engine between clients, and how libGLcore cooperates. Register names are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h) and [devices/mte/MTE.h](../../devices/mte/MTE.h). Labels: **established** (read from the cited function in the committed decompilation under `software/kernel/decomp/` and checked against the object disassembly), **inferred**, **unknown**. `k:` means the kernel `crime.o`/`crime_debug.o`/`crime_tiles.o`, `gl:` means N32 `libGLcore.so`.
+How the IRIX kernel driver moves the rendering engine between clients, and how libGLcore cooperates. Register names are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h) and [devices/mte/MTE.h](../../devices/mte/MTE.h). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. `k:` means the kernel `crime.o`/`crime_debug.o`/`crime_tiles.o`, `gl:` means N32 `libGLcore.so`.
 
 ## Summary
 

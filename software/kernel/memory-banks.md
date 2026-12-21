@@ -4,7 +4,7 @@ The kernel never programs the eight bank controls. The PROM does that before the
 `software/firmware/ip32/prom-memory.md` in the chips workspace). The kernel reads them to size memory and to say which bank a
 physical address is in. This page records those readers and what they assume about the layout the PROM leaves.
 Object: `usr/cpu/sysgen/IP32boot/kernel.o` of 6.5.30, `.text` offsets. The 6.5.22 and earlier kernels were not read.
-No hardware, no guest run. Labels: **established** (routine read in full), **inferred**, **unknown**. The routine
+No hardware, no guest run. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The routine
 descriptions are in [functions.md](functions.md) (`bank_size`, `szmem`, `last_phys_pfn`, `addr_to_ibank`).
 
 ## Register use

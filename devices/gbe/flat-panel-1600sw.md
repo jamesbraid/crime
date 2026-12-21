@@ -2,7 +2,7 @@
 
 How IRIX 6.5.30 on an O2 decides that an SGI 1600SW flat panel is fitted, which timing it drives the panel with, and what else keys on that decision. The question this page answers: what a model must present on GBE's flat-panel I2C bus so that the kernel, the PROM and the X server treat a 1600SW as attached. Registers are in [GBE.h](GBE.h); the general timing path is in [gbe.md](gbe.md).
 
-Grades: **established** (read in full from a shipped binary or the IRIX 6.5.7 source tree, cited by path or address), **software expectation** (what IRIX needs the adapter or panel to answer; the hardware behind it is not documented, so it is not a hardware measurement), **inferred** (reasoned, with the reasoning) and **unknown** (with the evidence that would settle it). Binaries are the IRIX 6.5.30 O2 set (`crime.a`, `crm.so`, `ide.IP32`, `ip32prom.image`); addresses are file offsets in the object (`crime_i2c.o`, `crime_init.o`) or virtual addresses (`crm.so`, `ide.IP32`).
+Grades: **established** (read in full from a shipped binary or the IRIX 6.5.7 source tree, cited by path or address), **software expectation** (what IRIX needs the adapter or panel to answer; the hardware behind it is not documented, so it is not a hardware measurement), **inferred** (reasoned, with the reasoning) and **unknown** (with the evidence that would settle it). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Binaries are the IRIX 6.5.30 O2 set (`crime.a`, `crm.so`, `ide.IP32`, `ip32prom.image`); addresses are file offsets in the object (`crime_i2c.o`, `crime_init.o`) or virtual addresses (`crm.so`, `ide.IP32`).
 
 ## Names
 

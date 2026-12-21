@@ -1,6 +1,6 @@
 # Graphics ioctl interface (IRIX 6.5.30, O2)
 
-The requests the kernel graphics driver accepts and the requests libGLcore and the X module send. Labels: **established** (read from the cited listing), **inferred**, **unknown**. Sources: `software/kernel/decomp/crime.c` (`crimeIoctl`, the dispatcher starting near `arg2 >= 0x5603`; matched against `software/kernel/disasm/crime/crime.text.s`), `software/kernel/disasm/rrm/rrm.text.s` (`RRM_Dispatch` and its relocated handler table), `software/opengl/asm/CRIME/crm_context.s`, the CRIME GL driver pixel assembly unit, the CRIME GL driver assembly unit 5. `k:` is the kernel, `gl:` N32 `libGLcore`. Request numbers are the ones the dispatcher compares against; the argument size is the `copyin` or `copyout` length.
+The requests the kernel graphics driver accepts and the requests libGLcore and the X module send. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources: `software/kernel/decomp/crime.c` (`crimeIoctl`, the dispatcher starting near `arg2 >= 0x5603`; matched against `software/kernel/disasm/crime/crime.text.s`), `software/kernel/disasm/rrm/rrm.text.s` (`RRM_Dispatch` and its relocated handler table), `software/opengl/asm/CRIME/crm_context.s`, the CRIME GL driver pixel assembly unit, the CRIME GL driver assembly unit 5. `k:` is the kernel, `gl:` N32 `libGLcore`. Request numbers are the ones the dispatcher compares against; the argument size is the `copyin` or `copyout` length.
 
 ## Driver requests (`crimeIoctl`)
 

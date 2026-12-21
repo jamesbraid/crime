@@ -1,6 +1,6 @@
 # GBE display timing
 
-How IRIX 6.5.30 turns a video format into GBE timing registers, and what the shipped `.vfo` format files hold. Registers are in [devices/gbe/GBE.h](GBE.h); field layouts agree with Linux `include/video/gbe.h` where cited. Labels: **established** (read from the cited code or file), **inferred**, **unknown**. Kernel sources: `software/kernel/decomp/crime_init.c` (`gbeSetTimingRegs`, `gbeStartVideoTiming`), `software/kernel/decomp/crime.c` (`crimeLoadTimingTable`) and the matching disassembly. Format files: `root/usr/gfx/ucode/CRM/vof/*.vfo` (26 files, linked as `software/diags/crm_vof`); only the numbers derived below are committed.
+How IRIX 6.5.30 turns a video format into GBE timing registers, and what the shipped `.vfo` format files hold. Registers are in [devices/gbe/GBE.h](GBE.h); field layouts agree with Linux `include/video/gbe.h` where cited. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Kernel sources: `software/kernel/decomp/crime_init.c` (`gbeSetTimingRegs`, `gbeStartVideoTiming`), `software/kernel/decomp/crime.c` (`crimeLoadTimingTable`) and the matching disassembly. Format files: `root/usr/gfx/ucode/CRM/vof/*.vfo` (26 files, linked as `software/diags/crm_vof`); only the numbers derived below are committed.
 
 ## Kernel timing record
 
@@ -885,7 +885,7 @@ Facts here come from the GBE 1.1 specification, cited as [gbe-spec] with its own
 
 ## What the kernel loads into the gamma map, and the X server's default gamma
 
-Release IRIX 6.5.30m. Ratings: **software expectation** (code and data read from shipped IRIX software), **inferred**, **unknown**.
+Release IRIX 6.5.30m. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 - **software expectation.** The 256-byte table that `gbeGmapInit` reads when the driver flag `gbe_gammawar` is set is the symbol `crmReverseBits` (`crime_init.o`, `.data` offset 0x300). All 256 bytes were checked against the 8-bit bit reversal of the index (0, 128, 64, 192, ...). With the flag clear, `gbeGmapInit` writes the linear ramp (step 0x01010100). The flag starts at 1 (`.sdata` of `crime_init.o`), so a board that never takes the clearing path boots with the reversed-bit ramp: entry i holds bitrev(i) in all three colour bytes.
 - **software expectation.** `crimeSetGammaRamp` (`crime_retrace.o`, 0x28a0, the X server's ioctl 0x55f5) sends every byte of the caller's three 256-entry channels through the same `crmReverseBits` table when the flag is set, and copies them unchanged when it is clear. `crime_i2cFpGbeRetrace` (0xfe0) is what flips it: its request 1 loads the table into the map and sets the flag, request 2 loads the linear ramp and clears it. The flag's start value is a strap-derived silicon workaround (`crimeInitInfo` clears it when any strap bit is set); the retrace routine shows it also follows the flat-panel switch.

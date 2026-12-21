@@ -1,6 +1,6 @@
 # MTE: copies, fills and the address word
 
-How IRIX 6.5.30 drives the memory transfer engine beyond the kernel buffer clear. Register names and mode fields are in [devices/mte/MTE.h](MTE.h). Labels: **established** (a specification page), **software expectation** (read from the cited code), **inferred**, **unknown**. Citations of `crm.so` give lines of `software/xsgi/asm/crm/crm/crm.s` (the module is stripped, so there are no useful function bounds; the listing's `glabel` lines do not match the code that follows them). Register offsets are decimal in that listing: the MTE group is 12288 (0x3000) to 12408 (0x3078).
+How IRIX 6.5.30 drives the memory transfer engine beyond the kernel buffer clear. Register names and mode fields are in [devices/mte/MTE.h](MTE.h). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Citations of `crm.so` give lines of `software/xsgi/asm/crm/crm/crm.s` (the module is stripped, so there are no useful function bounds; the listing's `glabel` lines do not match the code that follows them). Register offsets are decimal in that listing: the MTE group is 12288 (0x3000) to 12408 (0x3078).
 
 ## Engine rules from the specification
 

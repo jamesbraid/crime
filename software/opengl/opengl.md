@@ -1,6 +1,6 @@
 # libGLcore to CRIME command stream
 
-How the IRIX 6.5.30 N32 OpenGL driver (`usr/gfx/arch/IP32CRM32/libGLcore.so`) turns transformed vertices into CRIME rendering-engine writes. Register names and encodings are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h); context offsets are in [glcore_crime.h](include/glcore_crime.h). Labels: **established** (read from the cited function), **inferred**, **unknown**.
+How the IRIX 6.5.30 N32 OpenGL driver (`usr/gfx/arch/IP32CRM32/libGLcore.so`) turns transformed vertices into CRIME rendering-engine writes. Register names and encodings are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h); context offsets are in [glcore_crime.h](include/glcore_crime.h). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Where the work happens
 
@@ -41,7 +41,7 @@ Smooth, depth and textured variants add Shade, Depth and Texture register writes
 
 ## Driver first-slice facts
 
-What a driver has to reproduce to feed the engine the way the 6.5.30 N32 `libGLcore.so` does for triangles, depth clears and the first draw states. Grades: **established** (an instruction at a named address in the N32 build unless another object is named), **software expectation** (the shipped driver depends on it, the chip is not confirmed), **inferred**, **unknown**. Nothing here was measured on hardware. Addresses are virtual addresses in the named object.
+What a driver has to reproduce to feed the engine the way the 6.5.30 N32 `libGLcore.so` does for triangles, depth clears and the first draw states. Grades: **established** (an instruction at a named address in the N32 build unless another object is named), **software expectation** (the shipped driver depends on it, the chip is not confirmed), **inferred**, **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardware. Addresses are virtual addresses in the named object.
 
 ### Triangle set-up: vertex order, edge type, start vertex
 
@@ -188,7 +188,7 @@ Rating: software expectation (decompilation and disassembly of the shipped libra
 
 ### Window and context set-up before the first GL draw
 
-What the N32 `libGLcore.so` (IP32CRM32, 6.5.30) does to the engine between making a context current on a window and its first draw, in the order the code runs it for a context that has never been current. Grades: **established** (an instruction at an address), **software expectation** (what shipped IRIX code relies on, with no hardware evidence), **inferred**, **unknown**. "gc" is the context and "hw/shadow" means the same word stored through the register page pointer (gc+32184) and through the shadow record pointer (gc+32188, [context.md](../kernel/context.md#the-libglcore-side)). Addresses are virtual addresses in the library.
+What the N32 `libGLcore.so` (IP32CRM32, 6.5.30) does to the engine between making a context current on a window and its first draw, in the order the code runs it for a context that has never been current. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. "gc" is the context and "hw/shadow" means the same word stored through the register page pointer (gc+32184) and through the shadow record pointer (gc+32188, [context.md](../kernel/context.md#the-libglcore-side)). Addresses are virtual addresses in the library.
 
 Three things the library never does. The first two rest on scans of the whole N32 listing for stores by displacement (established as absences within the scans' reach, qualified by base register below):
 
@@ -590,7 +590,7 @@ Every constant word the inventory finds stored to a rendering or transfer-engine
 
 ## Constant words by register, continued
 
-Every constant word that the scan finds stored to a rendering-engine or transfer-engine register and that [opengl.md](opengl.md#constant-words-by-register) does not already settle. Offsets are from the rendering window `0x15000000`. Binary addresses are from the 6.5.30 builds (`crm.so` is the N32 X server module, `libGLcore.so` the o32 OpenGL driver). Field layouts come from the CRIME specification (BufMode PDF 171-172, ColorMask PDF 7-3.7.15, MTE.mode, Primitive) and from the field names of the IRIX 6.5.5 header the CRIME stack header 21, restated here in plain words. Labels: established means the store and the word were read in the cited routine and the fields decoded against those tables; inferred means the role is a reading of the surrounding code.
+Every constant word that the scan finds stored to a rendering-engine or transfer-engine register and that [opengl.md](opengl.md#constant-words-by-register) does not already settle. Offsets are from the rendering window `0x15000000`. Binary addresses are from the 6.5.30 builds (`crm.so` is the N32 X server module, `libGLcore.so` the o32 OpenGL driver). Field layouts come from the CRIME specification (BufMode PDF 171-172, ColorMask PDF 7-3.7.15, MTE.mode, Primitive) and from the field names of the IRIX 6.5.5 header the CRIME stack header 21, restated here in plain words. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ### Buffer-mode words
 

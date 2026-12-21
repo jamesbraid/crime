@@ -1,6 +1,6 @@
 # Rendering TLB formats
 
-Every client of the rendering TLB group at `0x15001000`, as the IRIX 6.5.30 kernel loads it. Offsets and register counts are in [devices/re/CRIME_RE.h](CRIME_RE.h). Labels: **established** (read from the cited function), **inferred**, **unknown**. Sources: `software/kernel/decomp/crime_tiles.c` and the CRIME kernel driver DMA source unit, same names in `software/kernel/disasm/`.
+Every client of the rendering TLB group at `0x15001000`, as the IRIX 6.5.30 kernel loads it. Offsets and register counts are in [devices/re/CRIME_RE.h](CRIME_RE.h). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources: `software/kernel/decomp/crime_tiles.c` and the CRIME kernel driver DMA source unit, same names in `software/kernel/disasm/`.
 
 All loaders write 64-bit values through KSEG1 (`0xA0000000 | address`) and, for the tile TLBs, finish with a write of 0 to `+0x4008` (established).
 

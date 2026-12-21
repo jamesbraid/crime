@@ -1,6 +1,6 @@
 # Rendering engine initialisation and error recovery, and the kernel's use of the memory transfer engine
 
-What the IRIX 6.5.30 kernel writes to bring the rendering engine to a known state, how it recovers after an engine error, and how its own bulk-memory helpers drive the memory transfer engine (MTE). Register names are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h) and [devices/mte/MTE.h](../../devices/mte/MTE.h). Labels: **established** (read from the cited function in the decompilation under `software/kernel/decomp/` and checked against the object disassembly), **inferred**, **unknown**. `k:` is the kernel (`crime_init.o`, `crime.o`, `kernel.o`).
+What the IRIX 6.5.30 kernel writes to bring the rendering engine to a known state, how it recovers after an engine error, and how its own bulk-memory helpers drive the memory transfer engine (MTE). Register names are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h) and [devices/mte/MTE.h](../../devices/mte/MTE.h). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. `k:` is the kernel (`crime_init.o`, `crime.o`, `kernel.o`).
 
 ## Initialisation (`k:crime_init:crimeInitHW`)
 

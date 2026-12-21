@@ -1,6 +1,6 @@
 # Pixel transfer: DrawPixels, ReadPixels and the kernel pixel DMA
 
-How IRIX 6.5.30 moves pixels between user memory and the frame buffer. Registers are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h). Labels: **established** (a specification page), **software expectation** (read from the cited code), **inferred**, **unknown**. Sources: N32 `libGLcore` unit `crm_pixel` (`software/opengl/decomp/CRIME/crm_pixel.c`, `software/opengl/asm/CRIME/crm_pixel.s`) and the kernel's `crime_dma` unit (`software/kernel/decomp/crime_dma.c`, `software/kernel/disasm/crime_dma/crime_dma.text.s`). No source in this repository shows a host-memory DMA engine as such: the transfer is the pixel pipeline's transfer mode reading or writing memory through a linear TLB.
+How IRIX 6.5.30 moves pixels between user memory and the frame buffer. Registers are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources: N32 `libGLcore` unit `crm_pixel` (`software/opengl/decomp/CRIME/crm_pixel.c`, `software/opengl/asm/CRIME/crm_pixel.s`) and the kernel's `crime_dma` unit (`software/kernel/decomp/crime_dma.c`, `software/kernel/disasm/crime_dma/crime_dma.text.s`). No source in this repository shows a host-memory DMA engine as such: the transfer is the pixel pipeline's transfer mode reading or writing memory through a linear TLB.
 
 ## Linear TLB loading
 
