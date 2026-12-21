@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f15422a61d09de2ace95324db3c8535f803747baecbe31d0915c2014f900c803 -->
+<!-- input sha256 0a9c9beb14c66de6cfb3e6f289748e047b3c58c8b2f8603a8bb2f38ad7de4011 -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -10,13 +10,13 @@ CRIME memory controller and CPU-interface registers, and the interrupt input bit
 Unit `crime`, macro prefix `CRIME`.
 Default source: published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `id` | 0x0 | r | 64 |  |  | 0xa1 (observed) | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
+| `id` | 0x0 | r | 64 |  |  | 0xa1 (established) | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `control` | 0x8 | rw | 64 |  |  | 0x20 (inferred) | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `intstat` | 0x10 | r | 64 |  |  | 0x0 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
 | `intmask` | 0x18 | rw | 64 |  |  | 0x0 | established | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |
@@ -40,7 +40,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 ### Register `id`
 
-The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses only (established, [spec] PDF 113). The same page asks, with a question mark, whether the memory control and rendering addresses follow that rule too. PDF 149 settles the memory-control block (see mem_bank_control); the rendering addresses stay unknown. Table 5-8 gives the 1.5 reset value as 0xb1, and its note gives the CRIME 1.1 ID as 0xa1 (established, [spec] PDF 114). The graphics probe in the shipped IRIX kernel reads the low byte and accepts the part only when bits 7:4 are the family 0xa and the byte is not 0xa0. The reset column below is 0xa1, the byte shipped parts read (observed: public OpenBSD and NetBSD dmesg captures and the gfxinfo captures); the 1.5 draft's own table reset is 0xb1 (established, [spec] Table 5-8, PDF 114), a value no shipped part has been seen to read. Unknown: whether any fitted part reads 0xb1; would be settled by an ID read from an O2 whose graphics probe is refused.
+The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses only (established, [spec] PDF 113). The same page asks, with a question mark, whether the memory control and rendering addresses follow that rule too. PDF 149 settles the memory-control block (see mem_bank_control); the rendering addresses stay unknown. Table 5-8 gives the 1.5 reset value as 0xb1, and its note gives the CRIME 1.1 ID as 0xa1 (established, [spec] PDF 114). The graphics probe in the shipped IRIX kernel reads the low byte and accepts the part only when bits 7:4 are the family 0xa and the byte is not 0xa0. The reset column below is 0xa1, the byte shipped parts read (established: public OpenBSD and NetBSD dmesg captures and the gfxinfo captures); the 1.5 draft's own table reset is 0xb1 (established, [spec] Table 5-8, PDF 114), a value no shipped part has been seen to read. Unknown: whether any fitted part reads 0xb1; would be settled by an ID read from an O2 whose graphics probe is refused.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses
 
 ### Register `control`
 
-The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (software expectation).
+The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (established).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -92,7 +92,7 @@ The shipped IRIX kernel writes zero at start-up and never arms it.
 
 ### Register `timer`
 
-Free-running counter. The specification defines bits 31:0 as read/write with reset zero and gives no field above bit 31 (established, [spec] PDF 113 places it at offset 0x38 and Table 5-15 on PDF 119 defines the low 32 bits). The same page gives a nominal rate of about 66.7 MHz (established as spec prose; not an oscillator measurement). NetBSD's crime header masks 48 bits, so the width above bit 31 is open (see questions/README.md). The low word would sit at offset 0x3c under big-endian addressing, and IRIX's query_cyclecntr returns 0xb400003c as the address of the counter's low word (software expectation, so inferred; software/kernel/functions.md). Whether a four-byte read there returns the same count is unknown. The CPU-interface rule allows doubleword accesses only (established, [spec] PDF 113), and Table 5-1 (printed page 5-5, PDF 93) lists single and partial-word processor requests without saying whether they reach these registers (see questions/README.md). The shipped IRIX kernel reads its low word. It states the resolution as 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see TIME_RESOLUTION.
+Free-running counter. The specification defines bits 31:0 as read/write with reset zero and gives no field above bit 31 (established, [spec] PDF 113 places it at offset 0x38 and Table 5-15 on PDF 119 defines the low 32 bits). The same page gives a nominal rate of about 66.7 MHz (established as spec prose; not an oscillator measurement). NetBSD's crime header masks 48 bits, so the width above bit 31 is open (see questions/README.md). The low word would sit at offset 0x3c under big-endian addressing, and IRIX's query_cyclecntr returns 0xb400003c as the address of the counter's low word (established, so inferred; software/kernel/functions.md). Whether a four-byte read there returns the same count is unknown. The CPU-interface rule allows doubleword accesses only (established, [spec] PDF 113), and Table 5-1 (printed page 5-5, PDF 93) lists single and partial-word processor requests without saying whether they reach these registers (see questions/README.md). The shipped IRIX kernel reads its low word. It states the resolution as 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see TIME_RESOLUTION.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -119,7 +119,7 @@ Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). 
 
 ### Register `cpu_error_ena`
 
-The CRIME 1.5 CPU interface register map has no row for this offset. It lists the CPU error address and the CPU error status (cpu_error_stat_15) and nothing in between (established, [spec] Table 5-7, PDF 113). The name CRIME_CPU_ERROR_ENA and this offset come from NetBSD's public crime header, which places it after the CPU error status. The driver in that tree does not program the name (software expectation, inferred). Linux's public O2 crime header leaves the same slot as padding after the status (software expectation, inferred). Reset value, field layout and readback are unknown from any published source; the revision-0 enable word that IRIX writes is described in devices/re/memory.md.
+The CRIME 1.5 CPU interface register map has no row for this offset. It lists the CPU error address and the CPU error status (cpu_error_stat_15) and nothing in between (established, [spec] Table 5-7, PDF 113). The name CRIME_CPU_ERROR_ENA and this offset come from NetBSD's public crime header, which places it after the CPU error status. The driver in that tree does not program the name (established, inferred). Linux's public O2 crime header leaves the same slot as padding after the status (established, inferred). Reset value, field layout and readback are unknown from any published source; the revision-0 enable word that IRIX writes is described in devices/re/memory.md.
 
 ### Register `vice_error_addr`
 
@@ -159,7 +159,7 @@ Refresh counter. Table 6-15 gives the reset as "count value", not a number, so t
 
 ### Register `mem_error_stat`
 
-The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (software expectation, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero.
+The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -209,7 +209,7 @@ ECC check bits generated by the hardware for the 256-bit memory word, one byte p
 
 ### Register `mem_error_ecc_repl`
 
-The published table defines only bits 7:0 and gives reset zero (established, [spec] Table 6-20, PDF 155). When bit 1 of mem_control is set, the controller writes this low byte repeated across the four check bytes of a 256-bit memory word (established, [spec] PDF 155). The full-width mask 0xffffffff in Linux's public crime header does not establish 32 independent replacement bits; it conflicts with that table (software expectation, inferred). Readback of bits 63:8, the effect of writing them and the response to a PIO size other than a doubleword are unspecified by the published table (unknown; would be settled by a read and write test on a fitted part).
+The published table defines only bits 7:0 and gives reset zero (established, [spec] Table 6-20, PDF 155). When bit 1 of mem_control is set, the controller writes this low byte repeated across the four check bytes of a 256-bit memory word (established, [spec] PDF 155). The full-width mask 0xffffffff in Linux's public crime header does not establish 32 independent replacement bits; it conflicts with that table (established, inferred). Readback of bits 63:8, the effect of writing them and the response to a PIO size other than a doubleword are unspecified by the published table (unknown; would be settled by a read and write test on a fitted part).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

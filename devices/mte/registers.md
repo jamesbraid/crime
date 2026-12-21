@@ -10,7 +10,7 @@ CRIME memory transfer engine registers, address word and tile geometry.
 Unit `mte`, macro prefix `MTE`.
 Default source: published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

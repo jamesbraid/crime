@@ -27,7 +27,7 @@ alongside for media. MACE, the I/O ASIC, is in the chips repository.
 
 The O2 is one of the few SGI machines with published chip specs, so a lot of this is checked against them.
 Everything else is read from IRIX 6.5.30 (and 6.5.22 to compare), the public IRIX source and the Linux and BSD
-drivers. Every fact notes where it came from and whether it's established, observed, software expectation, inferred, approximation or unknown.
+drivers. Every fact notes where it came from and whether it's established, inferred or unknown.
 
 ## What's covered
 

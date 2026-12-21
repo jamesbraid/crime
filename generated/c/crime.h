@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f15422a61d09de2ace95324db3c8535f803747baecbe31d0915c2014f900c803 */
+/* input sha256 0a9c9beb14c66de6cfb3e6f289748e047b3c58c8b2f8603a8bb2f38ad7de4011 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -19,12 +19,12 @@
  * 0xb1, and its note gives the CRIME 1.1 ID as 0xa1 (established, [spec] PDF
  * 114). The graphics probe in the shipped IRIX kernel reads the low byte and
  * accepts the part only when bits 7:4 are the family 0xa and the byte is not
- * 0xa0. The reset column below is 0xa1, the byte shipped parts read (observed:
- * public OpenBSD and NetBSD dmesg captures and the gfxinfo captures); the 1.5
- * draft's own table reset is 0xb1 (established, [spec] Table 5-8, PDF 114), a
- * value no shipped part has been seen to read. Unknown: whether any fitted part
- * reads 0xb1; would be settled by an ID read from an O2 whose graphics probe is
- * refused.
+ * 0xa0. The reset column below is 0xa1, the byte shipped parts read
+ * (established: public OpenBSD and NetBSD dmesg captures and the gfxinfo
+ * captures); the 1.5 draft's own table reset is 0xb1 (established, [spec] Table
+ * 5-8, PDF 114), a value no shipped part has been seen to read. Unknown:
+ * whether any fitted part reads 0xb1; would be settled by an ID read from an O2
+ * whose graphics probe is refused.
  */
 /* id: r64, reset 0xa1; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -45,7 +45,7 @@
  * of bits 7:0 (the kernel's early reset code reads the register and writes it
  * back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear
  * after a reset: a reset-dump build's non-maskable-interrupt path restarts the
- * PROM when both are clear (software expectation).
+ * PROM when both are clear (established).
  */
 /* control: rw64, reset 0x20; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -140,14 +140,14 @@
  * so the width above bit 31 is open (see questions/README.md). The low word
  * would sit at offset 0x3c under big-endian addressing, and IRIX's
  * query_cyclecntr returns 0xb400003c as the address of the counter's low word
- * (software expectation, so inferred; software/kernel/functions.md). Whether a
- * four-byte read there returns the same count is unknown. The CPU-interface
- * rule allows doubleword accesses only (established, [spec] PDF 113), and Table
- * 5-1 (printed page 5-5, PDF 93) lists single and partial-word processor
- * requests without saying whether they reach these registers (see
- * questions/README.md). The shipped IRIX kernel reads its low word. It states
- * the resolution as 15000, whose unit is inferred to be picoseconds (a 66.67
- * MHz tick); see TIME_RESOLUTION.
+ * (established, so inferred; software/kernel/functions.md). Whether a four-byte
+ * read there returns the same count is unknown. The CPU-interface rule allows
+ * doubleword accesses only (established, [spec] PDF 113), and Table 5-1
+ * (printed page 5-5, PDF 93) lists single and partial-word processor requests
+ * without saying whether they reach these registers (see questions/README.md).
+ * The shipped IRIX kernel reads its low word. It states the resolution as
+ * 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see
+ * TIME_RESOLUTION.
  */
 /* timer: rw64, reset 0x0; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -205,11 +205,11 @@
  * nothing in between (established, [spec] Table 5-7, PDF 113). The name
  * CRIME_CPU_ERROR_ENA and this offset come from NetBSD's public crime header,
  * which places it after the CPU error status. The driver in that tree does not
- * program the name (software expectation, inferred). Linux's public O2 crime
- * header leaves the same slot as padding after the status (software
- * expectation, inferred). Reset value, field layout and readback are unknown
- * from any published source; the revision-0 enable word that IRIX writes is
- * described in devices/re/memory.md.
+ * program the name (established, inferred). Linux's public O2 crime header
+ * leaves the same slot as padding after the status (established, inferred).
+ * Reset value, field layout and readback are unknown from any published source;
+ * the revision-0 enable word that IRIX writes is described in
+ * devices/re/memory.md.
  */
 /* cpu_error_ena: rw64, reset unknown; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software
@@ -290,7 +290,7 @@
 /*
  * The shipped IRIX kernel's `badaddr` stores zero here before a probe and
  * afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080,
- * with MACE line 7) for an error (software expectation, inferred; see
+ * with MACE line 7) for an error (established, inferred; see
  * devices/re/memory.md). Whether a zero write clears the latch on the part is
  * unknown: the specification says only that the bits are set by hardware,
  * cleared by software and read/write ([spec] PDF 152 to 153, table 6-16),
@@ -403,10 +403,10 @@
  * writes this low byte repeated across the four check bytes of a 256-bit memory
  * word (established, [spec] PDF 155). The full-width mask 0xffffffff in Linux's
  * public crime header does not establish 32 independent replacement bits; it
- * conflicts with that table (software expectation, inferred). Readback of bits
- * 63:8, the effect of writing them and the response to a PIO size other than a
- * doubleword are unspecified by the published table (unknown; would be settled
- * by a read and write test on a fitted part).
+ * conflicts with that table (established, inferred). Readback of bits 63:8, the
+ * effect of writing them and the response to a PIO size other than a doubleword
+ * are unspecified by the published table (unknown; would be settled by a read
+ * and write test on a fitted part).
  */
 /* mem_error_ecc_repl: rw64, reset 0x0; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software

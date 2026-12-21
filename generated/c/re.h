@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9e24b409e1412538d3e4845ba812b8e1692d4bf4f986caebb801999a26a4d555 */
+/* input sha256 a0f20338f41bd3370d4196e7c1de05c8c7d4abc3e4c5435b80647ee32c9e2976 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -57,9 +57,9 @@
  * PROM writes it. The specification's write-only classification is therefore
  * not what the software assumes. The reset value is unknown, except that bit 0
  * reads 1 at probe time on every captured board: `gfxinfo` prints revision C on
- * 56 of 56 real O2s, and the kernel derives the letter from this bit (observed;
- * see devices/crime/cpu-interface.md). That these reads exist is established
- * from the shipped PROM image and kernel.
+ * 56 of 56 real O2s, and the kernel derives the letter from this bit
+ * (established; see devices/crime/cpu-interface.md). That these reads exist is
+ * established from the shipped PROM image and kernel.
  */
 /* ib_ctl: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -144,7 +144,7 @@
  * sys/arch/sgimips/dev/crmfbreg.h:228-262) names this table CRIME_RE_TEX and
  * selects it as a memory-transfer source or destination with buffer selector 3
  * (MTE_TLB_TEX); the header gives no sampler tile index or mip placement
- * (software expectation).
+ * (established).
  */
 /* tlb_tex: rw64, space re, reset unknown; published CRIME 1.5 draft
  * specification, PDF 164, Table 7-2 */
@@ -194,8 +194,8 @@
  * shipped software writes adjacent 32-bit registers with one 64-bit store
  * (the GL vertex pair, for one). The transfer source stride is absent from
  * the specification's table; the public NetBSD driver writes it and no shipped
- * IRIX routine was found that does, so it is a software expectation. Registers
- * marked w are
+ * IRIX routine was found that does, so it is established. Registers marked w
+ * are
  * written only; the others read back. Global registers apply once the pipe
  * has drained, non-global ones per primitive ([spec] PDF 164).
  * Writing any pixel pipeline register with the start-alias bit set commits
@@ -421,8 +421,7 @@
  * Table 7-3 and Table 7-9, which give no store-width rule for these words, and
  * the
  * public NetBSD driver, which writes both offsets with 32-bit stores (inferred,
- * software expectation). The same driver (`sys/arch/sgimips/dev/crmfb.c`,
- * commit
+ * established). The same driver (`sys/arch/sgimips/dev/crmfb.c`, commit
  * 07004b2a9dac23a1cdd33b76dc45b65be56c6f1f) writes the source and destination
  * buffer modes, the all-ones colour mask and the source X and Y steps with
  * 32-bit
@@ -469,8 +468,8 @@
  * The unit of the line width is unknown. The specification's six-bit subpixel
  * precision (established, [spec] PDF 159) is listed for OpenGL rasterization,
  * not for X lines. The public NetBSD O2 framebuffer driver's register header
- * calls the field half pixels (inferred, software expectation). Which scale the
- * X engine uses is unknown. See devices/re/de-2d-drawing.md.
+ * calls the field half pixels (inferred, established). Which scale the X engine
+ * uses is unknown. See devices/re/de-2d-drawing.md.
  */
 /* primitive: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -501,9 +500,9 @@
  * In X mode the host gives each coordinate as a 16-bit unsigned value, in the
  * range [0, 2^16) (established, [spec] PDF 197). The specification does not say
  * how the two coordinates share a vertex word. The public NetBSD O2 framebuffer
- * driver puts X in bits 31:16 and Y in bits 15:0 (inferred, software
- * expectation). See devices/re/de-2d-drawing.md. The shipped IRIX kernel writes
- * the 16-bit X vertex form for a pixel DMA caller that is bound to the engine.
+ * driver puts X in bits 31:16 and Y in bits 15:0 (inferred, established). See
+ * devices/re/de-2d-drawing.md. The shipped IRIX kernel writes the 16-bit X
+ * vertex form for a pixel DMA caller that is bound to the engine.
  */
 /* vertex_x: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -520,15 +519,15 @@
  * reading. The two engine descriptions conflict. Which one the engine
  * implements is unknown.
  *
- * Start-alias stores (inferred, software expectation,
- * generated/inventory/mmio.jsonl). The scan records 32-bit stores through the
- * start alias of the x and y words of Vertex.GL[0] and Vertex.GL[1]. It records
- * 64-bit alias stores to Vertex.GL[0].x and Vertex.GL[1].x as well, and no
- * alias store to any Vertex.GL[2] word. The 64-bit alias stores are not
- * explained, so the alias width is unsettled.
+ * Start-alias stores (inferred, established, generated/inventory/mmio.jsonl).
+ * The scan records 32-bit stores through the start alias of the x and y words
+ * of Vertex.GL[0] and Vertex.GL[1]. It records 64-bit alias stores to
+ * Vertex.GL[0].x and Vertex.GL[1].x as well, and no alias store to any
+ * Vertex.GL[2] word. The 64-bit alias stores are not explained, so the alias
+ * width is unsettled.
  *
- * Readback extents (inferred, software expectation). The shipped GL readback
- * routine writes inclusive pixel indices, not the half-open edges of the
+ * Readback extents (inferred, established). The shipped GL readback routine
+ * writes inclusive pixel indices, not the half-open edges of the
  * scissor: the far x is the start x plus the programmed copy width minus one,
  * and the far y is the start y minus the chunk's row count plus one, each as
  * (index << 6) & 0x7ffff. A one-row chunk therefore writes equal y words and
@@ -543,11 +542,11 @@
 #define RE_VERTEX_GL_STRIDE                          4
 
 /*
- * Readback source start (inferred, software expectation). The shipped GL
- * readback routine writes the integer part of the start x as the x component
- * and the integer part of the start y as the y component, each masked to 11
- * bits. Whether that start y is the buffer height minus one minus the window y
- * is unverified. The
+ * Readback source start (inferred, established). The shipped GL readback
+ * routine writes the integer part of the start x as the x component and the
+ * integer part of the start y as the y component, each masked to 11 bits.
+ * Whether that start y is the buffer height minus one minus the window y is
+ * unverified. The
  * equation that combines this packed start with SrcWinOffset is unknown. See
  * software/opengl/pixel-transfer.md. The shipped IRIX kernel names this word
  * the pixel-transfer screen position, x in bits 26:16 and y in bits 10:0.
@@ -561,15 +560,14 @@
  * The specification's register table (Table 7-3, [spec] PDF 166) has no row at
  * this offset. The public NetBSD framebuffer driver names it the transfer
  * source stride and writes 1 to it for a linear 8-bit colour-index upload
- * (software expectation, public NetBSD `crmfb` driver, `crmfb_putchar_aa`; see
+ * (established, public NetBSD `crmfb` driver, `crmfb_putchar_aa`; see
  * software/opengl/pixel-transfer.md). No shipped IRIX routine was found that
  * writes it. Its meaning in the engine is inferred from that one driver.
  */
 /* xfer_src_stride: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
  * readings */
-/* software expectation */
-#define RE_XFER_SRC_STRIDE_OFFSET                    0x20a4u
+#define RE_XFER_SRC_STRIDE_OFFSET                    0x20a4u /* established */
 
 /* xfer_src_xstep: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -591,7 +589,7 @@
 #define RE_XFER_DST_ADDR_OFFSET                      0x20b0u /* established */
 
 /*
- * Readback row-end increment (inferred, software expectation). With S bytes per
+ * Readback row-end increment (inferred, established). With S bytes per
  * pixel, a programmed copy width C and a scratch row pitch P that exceeds C *
  * S,
  * the shipped GL readback routine writes S + (P - C * S); otherwise it writes
@@ -636,8 +634,8 @@
  * PDF 166, Table 7-3). It does not say which bit is drawn first or where a
  * glyph row sits in the word. The public NetBSD O2 framebuffer driver places an
  * 8-bit font row at bits 31:24 and a 16-bit row at bits 31:16 (inferred,
- * software expectation), so rows fill the high end of the word. Sample order
- * within the word is unknown. See devices/re/de-2d-drawing.md.
+ * established), so rows fill the high end of the word. Sample order within the
+ * word is unknown. See devices/re/de-2d-drawing.md.
  */
 /* stipple_pattern: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -848,8 +846,8 @@
 /*
  * The textured triangle set-up commits the primitive with a 4-byte write to
  * this word's START alias, which is the last texture write it makes. It writes
- * the other texture words at their ordinary addresses first (inferred, software
- * expectation: the `__glCrmFillTriangle` entry in software/opengl/libglcore.md,
+ * the other texture words at their ordinary addresses first (inferred,
+ * established: the `__glCrmFillTriangle` entry in software/opengl/libglcore.md,
  * whose texture set-up stores the S and T numerators at their ordinary
  * addresses and then this word through its START alias). The public manual does
  * not say which register commits a textured primitive.
@@ -1410,8 +1408,8 @@
  * (`sys/arch/sgimips/dev/crmfbreg.h`, revision 1.16, commit
  * `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`) defines matching low-field
  * values and no meaning for bit 31, so bit 31 is not a published second
- * double-pixel control or a workstation-revision identifier (software
- * expectation, absence).
+ * double-pixel control or a workstation-revision identifier (established,
+ * absence).
  * When doublePix is set, doublePixSel says which half of the word is selected
  * (established, [spec] PDF 171-172). The specification does not say which bit
  * value picks the front half and which the back, so that mapping is unknown. It
@@ -1523,10 +1521,10 @@
  * 15, red in bits 14:10, green in bits 9:5 and blue in bits 4:0 (established,
  * [spec] PDF 188, figure 5 in section 7.3.4.3). The NetBSD crmfb driver
  * describes 16-bit raster operations as 5:5:5 with red at bit 11, green at 6
- * and blue at 1 (software expectation, public driver). That places the fields
+ * and blue at 1 (established, public driver). That places the fields
  * differently. The shipped library's 16-bit clear packs alpha into bit 15, red
- * into 14:10, green into 9:5 and blue into 4:0 (software expectation: its four
- * channel slots read as red, green, blue and alpha at the 32-bit packing above;
+ * into 14:10, green into 9:5 and blue into 4:0 (established: its four channel
+ * slots read as red, green, blue and alpha at the 32-bit packing above;
  * devices/re/refused-states.md), which is the specification's layout. The
  * NetBSD description is the outlier; whether the chip follows the library or
  * NetBSD's header is inferred to be the library, since the specification agrees

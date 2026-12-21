@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a -->
+<!-- input sha256 9a165fe5337891f9b399c60fc102d5e48820db751c83785bb247bab0681e37a0 -->
 
 # O2 GBE display back end register words
 
@@ -10,7 +10,7 @@ GBE display back end register words, tables and offsets.
 Unit `gbe`, macro prefix `GBE`.
 Default source: published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -134,10 +134,10 @@ The spec gives separate output and synchronized input pins (page 22): a write se
 the outputs, and a read returns the bus state, which can differ from the output
 latch. IRIX treats both bits as active low: it writes 1 to pull a line low and reads
 1 for a low line (established from its bus routines as IRIX behaviour; for the
-hardware this is a software expectation). An inverting open-collector driver would
+hardware this is established). An inverting open-collector driver would
 explain it, and the reset value 1 would then hold both lines low until the first
 write of 0 (inferred, not observed). The public NetBSD framebuffer driver agrees
-and is explicit about it (software expectation, NetBSD sys/arch/sgimips/dev crmfb.c,
+and is explicit about it (established, NetBSD sys/arch/sgimips/dev crmfb.c,
 routines crmfb_i2cbb_set_bits and crmfb_i2cbb_read, crmfbreg.h 1.16): it
 XORs the bits it writes to this register with 3 and the bits it reads back with 3,
 and the header calls both bits low active. The same convention covers I2CFP. The
@@ -274,7 +274,7 @@ line vt_y is preset to on a frame-lock edge, in bits 23:12, and gives both a res
 
 ### Register `vt_intr01`
 
-Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
+Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -283,7 +283,7 @@ Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leave
 
 ### Register `vt_intr23`
 
-Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (software expectation, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
+Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

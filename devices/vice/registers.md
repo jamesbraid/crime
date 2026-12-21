@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1e40f717e496f1f8f497a6c73254417890e8856f63290aeb25f17a9b05345a29 -->
+<!-- input sha256 b7d46543c7d05ca87b7df38af6460c24df8332a97447dbacd1131bc474bea821 -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -10,7 +10,7 @@ VICE imaging and compression engine chip, signal processor, bitstream processor,
 Unit `vice`, macro prefix `VICE`.
 Default source: published VICE design specification.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -145,7 +145,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 Published names: revision 2 is "DX" (Vice-B, 099-0123-002) and revision 3 is
 "TRE" (Vice-C, 099-0123-003), spec PDF 44, table 8 (established). The IRIX
 identity probe reads the 32-bit word at offset 0xc, the low half of this doubleword,
-(established, the unnamed VICE probe routine (called from add_cpuboard)). A disassembly of `sbin/hinv` compares the whole word (software expectation; see devices/vice/vice.md).
+(established, the unnamed VICE probe routine (called from add_cpuboard)). A disassembly of `sbin/hinv` compares the whole word (established; see devices/vice/vice.md).
 The upper word is not read by the probe, and its value is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |

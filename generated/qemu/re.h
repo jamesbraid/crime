@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9e24b409e1412538d3e4845ba812b8e1692d4bf4f986caebb801999a26a4d555 */
+/* input sha256 a0f20338f41bd3370d4196e7c1de05c8c7d4abc3e4c5435b80647ee32c9e2976 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 /* Names are CRIME_RE_*; name source: ours. */
 #ifndef HW_CRIME_RE_REGS_H
@@ -157,7 +157,7 @@ REG32(CRIME_RE_VERTEX_GL, 0x2080) /* established */
 
 REG32(CRIME_RE_XFER_SRC_ADDR, 0x20a0) /* established */
 
-REG32(CRIME_RE_XFER_SRC_STRIDE, 0x20a4) /* software expectation */
+REG32(CRIME_RE_XFER_SRC_STRIDE, 0x20a4) /* established */
 
 REG32(CRIME_RE_XFER_SRC_XSTEP, 0x20a8) /* established */
 

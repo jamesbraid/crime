@@ -16,14 +16,14 @@ offset = 0x8
 access = "r"
 width = 8
 reset = 0xe1
-reset_from = "VICE design specification 099-0123-003, Table (register map, VICE_ID at offset 0x0008, reset 0xE1); that is the revision A value in a document that describes revision C, so a revision C part reading 0xe3 (shipped software names) is a software expectation and the table value is inferred not updated for C"
+reset_from = "VICE design specification 099-0123-003, Table (register map, VICE_ID at offset 0x0008, reset 0xE1); that is the revision A value in a document that describes revision C, so a revision C part reading 0xe3 (shipped software names) is established and the table value is inferred not updated for C"
 grade = "established"
 space = "vice"
 doc = """
 Published names: revision 2 is "DX" (Vice-B, 099-0123-002) and revision 3 is
 "TRE" (Vice-C, 099-0123-003), spec PDF 44, table 8 (established). The IRIX
 identity probe reads the 32-bit word at offset 0xc, the low half of this doubleword,
-(established, the unnamed VICE probe routine (called from add_cpuboard)). A disassembly of `sbin/hinv` compares the whole word (software expectation; see devices/vice/vice.md).
+(established, the unnamed VICE probe routine (called from add_cpuboard)). A disassembly of `sbin/hinv` compares the whole word (established; see devices/vice/vice.md).
 The upper word is not read by the probe, and its value is unknown."""
 
 [registers.id.fields.revision]

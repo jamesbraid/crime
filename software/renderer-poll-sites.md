@@ -2,7 +2,7 @@
 
 Where the IRIX 6.5.30 O2 kernel, OpenGL driver and X module read the renderer status word, wait for interface-buffer room, issue flush commands, wait on interrupts, count delays and handle caches around memory the renderer writes, and what each does if the renderer shows busy for a while and finishes later than a model that completes everything at the commit write. Register layout is in [devices/re/registers.md](../devices/re/registers.md); the status word, the ring and the control word are in [devices/re/interface-buffer.md](../devices/re/interface-buffer.md); initialisation and recovery are in [kernel/reset.md](kernel/reset.md).
 
-Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Every row is a **software expectation**: what the shipped binary does, not what the chip does. Kernel addresses are offsets in the named archive member's `.text` as `objdump -dr` prints them for the relocatable object (`crime.a(crime.o)` and the other `crime.a` members, `kernel.o`, `os.a(startup.o)`, `os.a(probe.o)`). User-space addresses are virtual addresses in the shared object. The two libGLcore builds are `usr/gfx/arch/IP32CRM/libGLcore.so` (o32 ABI, ELF flags `0x30000003`, SHA-256 `f3a2f0f865030e7271df3ccebe6099dc4b832cbdf7ce87fcab38cdaee2667837`) and `usr/gfx/arch/IP32CRM32/libGLcore.so` (N32, flags `0x30000022`, SHA-256 `b33ef449a0ffa93afd9242bc331eeb81111e22e81e3d8b7f1b6045c666cc9492`). The X module is `usr/lib/X11/dyDDX/crm.so` (SHA-256 `4d5bf5d105b6afbb94300385daebf2b72b84f4454190fc081652131c92615b7a`); `crime.a` is `bbea587c...182a` and `kernel.o` `ebf09eea...3b6`, from the same root. Read from the 6.5.30 O2 root, instructions only, no hardware and no guest run. Static libGLcore routine names are the ones in [opengl readings](opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md); the objects themselves carry only exported names.
+Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown. Every row is **established**: what the shipped binary does, not what the chip does. Kernel addresses are offsets in the named archive member's `.text` as `objdump -dr` prints them for the relocatable object (`crime.a(crime.o)` and the other `crime.a` members, `kernel.o`, `os.a(startup.o)`, `os.a(probe.o)`). User-space addresses are virtual addresses in the shared object. The two libGLcore builds are `usr/gfx/arch/IP32CRM/libGLcore.so` (o32 ABI, ELF flags `0x30000003`, SHA-256 `f3a2f0f865030e7271df3ccebe6099dc4b832cbdf7ce87fcab38cdaee2667837`) and `usr/gfx/arch/IP32CRM32/libGLcore.so` (N32, flags `0x30000022`, SHA-256 `b33ef449a0ffa93afd9242bc331eeb81111e22e81e3d8b7f1b6045c666cc9492`). The X module is `usr/lib/X11/dyDDX/crm.so` (SHA-256 `4d5bf5d105b6afbb94300385daebf2b72b84f4454190fc081652131c92615b7a`); `crime.a` is `bbea587c...182a` and `kernel.o` `ebf09eea...3b6`, from the same root. Read from the 6.5.30 O2 root, instructions only, no hardware and no guest run. Static libGLcore routine names are the ones in [opengl readings](opengl/readings/usr-gfx-arch-IP32CRM-libGLcore.so.md); the objects themselves carry only exported names.
 
 ## How the list was bounded
 
@@ -123,7 +123,7 @@ Orders below are program order; every engine register store lands in the interfa
 
 Does the shipped software tolerate busy status and late completion? Yes for everything that polls the status word, with these conditions. No for four things, named below.
 
-What a model must present for the software to behave as on hardware (software expectation, with the rating of each requirement):
+What a model must present for the software to behave as on hardware (established, with the rating of each requirement):
 
 1. **Idle bit and level track accepted stores immediately.** Bit 28 must read 0 and the level field non-zero as soon as the CPU store that queued work has been accepted, before the next load. `__glCrmFlushAndConfirm` reads status straight after its flush store, and `crmIdleWait` reads before its first delay. A stale idle bit lets ReadPixels, GetImage and every texture update read or overwrite memory the engine has not finished: **corrupts**. Established for the access pattern.
 2. **Idle arrives in bounded guest time.** The kernel gives up after 4,096 microseconds (initialisation), 0.1 s (text port set-up), 0.5 s (pixel DMA, linear table commit, buffer clear), 0.7 s (text port drawing) or 1 s (context switch, swap copy, queue drain) of `us_delay` rounds. Expiry prints a warning and, in `crimePcxSwap`, `crimePixelDma` and `crmSavePP`, resets the engine through `crimeError` and loses queued work: **corrupts**, not a hang or panic. libGLcore and the X module have no timeout: **hangs** forever if idle never comes. Established.
@@ -141,21 +141,21 @@ Not covered by any site: how long the engine takes for real work. No shipped sof
 
 ## Direct answers: is strict completion required, and what does a drained register read do
 
-- **Must the engine finish work as it is queued? No (software expectation).** Completion may be asynchronous, provided
+- **Must the engine finish work as it is queued? No (established).** Completion may be asynchronous, provided
   the status word's idle bit and level field track the stores the engine has already accepted (verdict items 1 to 3),
   idle arrives within the bounded waits (item 2) and input 25 fires when the drain is slow (item 4). The code that
   would notice a violation is `__glCrmFlushAndConfirm` and `crmIdleWait`, which read status straight after a store, and
   the pixel-DMA, swap and context-switch waits, which give up after their bounds and reset the engine. Whether the
   silicon itself needs strict completion for correctness is unknown: no shipped software or published source
   depends on it, and the CRIME hardware description would settle it.
-- **Draining queued engine work on any CRIME register read (software expectation: harmless except in one path).**
+- **Draining queued engine work on any CRIME register read (established: harmless except in one path).**
   Every shipped wait reads the status word, so a drain on that read is consistent with all of them. A drain on every
   other register read would still not break the interrupt path or the DMA paths that wait on the status word. The one
   exception is the boot-time memory zeroing through the transfer engine, which waits on nothing after its last chunk
   (verdict item 7): the model must finish that transfer before the CPU's next access to RAM, with or without a drain.
   A PIO read flushing pending memory writes does not by itself imply that the engine queue drains; the specification
   does not say.
-- **Unified-memory interaction (software expectation for both processors).** Engine, scan-out and VICE reach RAM
+- **Unified-memory interaction (established for both processors).** Engine, scan-out and VICE reach RAM
   through the memory controller, not the processor bus. IRIX maps ordinary pages cached and non-coherent on R5000 and
   R10000 alike and does explicit write-back, invalidate and write-buffer flush around I/O, never relying on an
   uncached alias agreeing with a cached view

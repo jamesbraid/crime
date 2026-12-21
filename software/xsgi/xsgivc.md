@@ -2,7 +2,7 @@
 
 `libXsgivc.so` is the client side of the X server's video-control extension: the interface through which `gfxinit`, `setmon`, `dualchannel` and the GL window-system layer ask the server to change formats, gamma maps, sync and output levels. It touches no hardware itself ([gbe.md](../../devices/gbe/gbe.md): it imports only the Xlib transport and no file or device calls), so every effect on GBE happens in the server and the X module. This chapter gives each routine's request so a reader can follow a client action to the server code that handles it.
 
-Source: the N32 build `usr/lib32/libXsgivc.so` of IRIX 6.5.30, `objdump -d`. The o32 (`usr/lib/`) and 64-bit (`usr/lib64/`) builds export the same routine names. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Source: the N32 build `usr/lib32/libXsgivc.so` of IRIX 6.5.30, `objdump -d`. The o32 (`usr/lib/`) and 64-bit (`usr/lib64/`) builds export the same routine names. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Request encoding
 

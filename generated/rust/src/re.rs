@@ -1,7 +1,7 @@
 // @generated from devices/re/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9e24b409e1412538d3e4845ba812b8e1692d4bf4f986caebb801999a26a4d555
+// input sha256 a0f20338f41bd3370d4196e7c1de05c8c7d4abc3e4c5435b80647ee32c9e2976
 // O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -655,12 +655,12 @@ pub mod vertex_gl {
     pub const COUNT: u32 = 6;
     pub const STRIDE: u64 = 4;
 }
-/// Readback source start (inferred, software expectation). The shipped GL readback routine writes the integer part of the start x as the x component and  (established)
+/// Readback source start (inferred, established). The shipped GL readback routine writes the integer part of the start x as the x component and the integ (established)
 pub mod xfer_src_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20a0;
 }
-/// The specification's register table (Table 7-3, [spec] PDF 166) has no row at this offset. The public NetBSD framebuffer driver names it the transfer s (software expectation)
+/// The specification's register table (Table 7-3, [spec] PDF 166) has no row at this offset. The public NetBSD framebuffer driver names it the transfer s (established)
 pub mod xfer_src_stride {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20a4;
@@ -680,7 +680,7 @@ pub mod xfer_dst_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20b0;
 }
-/// Readback row-end increment (inferred, software expectation). With S bytes per pixel, a programmed copy width C and a scratch row pitch P that exceeds  (established)
+/// Readback row-end increment (inferred, established). With S bytes per pixel, a programmed copy width C and a scratch row pitch P that exceeds C * S, th (established)
 pub mod xfer_dst_stride {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20b4;

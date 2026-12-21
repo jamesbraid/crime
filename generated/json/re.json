@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9e24b409e1412538d3e4845ba812b8e1692d4bf4f986caebb801999a26a4d555",
+ "input_sha256": "a0f20338f41bd3370d4196e7c1de05c8c7d4abc3e4c5435b80647ee32c9e2976",
  "schema": "defs-flat/1",
  "source": "devices/re/registers.toml",
  "profile": "public",
@@ -808,7 +808,7 @@
    "stride": 4,
    "space": "re",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {

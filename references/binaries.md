@@ -1,6 +1,6 @@
 # Binaries in scope
 
-What each file in the inventory is and why it is read, for the IRIX 6.5.30 O2 configuration. The routines inside each file are indexed in [functions.md](../software/kernel/functions.md), [xmodule.md](../software/xsgi/xmodule.md) and [gl-entry-points.md](../software/opengl/gl-entry-points.md). Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Imports and exports were read with `readelf --dyn-syms` (shared objects and executables) and `nm -u` (kernel objects).
+What each file in the inventory is and why it is read, for the IRIX 6.5.30 O2 configuration. The routines inside each file are indexed in [functions.md](../software/kernel/functions.md), [xmodule.md](../software/xsgi/xmodule.md) and [gl-entry-points.md](../software/opengl/gl-entry-points.md). Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown. Imports and exports were read with `readelf --dyn-syms` (shared objects and executables) and `nm -u` (kernel objects).
 
 ## Kernel objects (`usr/cpu/sysgen/IP32boot/`)
 

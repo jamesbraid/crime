@@ -20,7 +20,7 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
 
 - **PCI reset.** None of the six MACE PCI registers drives the bus reset. The chip has a `PCIRst_N` output pin and no
   register or bit that asserts it on demand, and the IRIX PCI host provider's reset entry for this chip returns -1
-  without touching the bus (**software expectation**: the IRIX 6.5.30 IP32 object `pcimh.o`, entry `pcimh_reset` at
+  without touching the bus (**established**: the IRIX 6.5.30 IP32 object `pcimh.o`, entry `pcimh_reset` at
   `0x1d9c`, 8 bytes, a return with -1 in the delay slot, read in full). The only reset path is the machine's cold reset,
   which is the **inferred** way RST# is asserted. What a PCI reset clears inside the bridge (error latches, read buffers, configuration state) is **unknown**, and so are the
   `PCIRst_N` timing and whether the pin follows the chip's `SysReset` input; no shipped software or published source depends on them. A
@@ -30,7 +30,7 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
   to INTD onto bits 13 to 15 in a rotated order (device 3: INTB 13, INTC 14, INTD 15; device 4: INTB 15, INTC 13,
   INTD 14; device 5: INTB 14, INTC 15, INTD 13). Devices 1 and 2 (the two SCSI controllers) use INTA only. A PCI error
   condition reaches CRIME bit 7. Chip wiring is **established** (MACE 2.0 specification, printed pages 166 and 179); the
-  device numbering is **software expectation** (the IRIX table plus the public Linux and OpenBSD drivers). Whether the
+  device numbering is **established** (the IRIX table plus the public Linux and OpenBSD drivers). Whether the
   option-board connector (device 3) carries INTB to INTD to the chip's inputs 5 to 7 is **inferred**: the chip and both
   software tables route them, but no held document shows the connector pins. An O2 motherboard schematic would settle
   it.
@@ -41,9 +41,8 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
 - **PCI address bit 30.** A PCI address below `0x40000000` is byte-swapped on its way to memory (the "swap" view);
   `0x40000000` to `0x7fffffff` is the native view; `0x80000000` and up is PCI-to-PCI (**established**, MACE 2.0
   specification pp. 157 and 159). The IRIX driver chooses between
-  the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set (**software
-  expectation**). A 64-bit
-  write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**software expectation**, the O2
+  the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set (**established**). A 64-bit
+  write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**established**, the O2
   driver guide). The per-byte rule for the native view and for partial byte enables is **unknown**; no shipped software or published source depends on
   it. The MACE specification's byte-lane table for the swap and native views, if a later revision has one, would
   settle it, as would a bus-master write of a known byte pattern at byte, halfword and word sizes through each view

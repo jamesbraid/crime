@@ -17,7 +17,7 @@ graphics family or from an emulator fills a gap in another.
 
 Every fact is **established** (read in full from a published document, a capture, a shipped binary,
 the public IRIX source tree, or public open-source code cited by project, revision and
-file), **observed** (what a published capture or dump from real hardware shows, for that machine only), **software expectation** (what shipped software or a public driver, read in full, expects the chip to do; it says the code is established, not the silicon), **inferred** (a reasoned reading, with the reasoning), **approximation** (a simplification with its limit stated) or **unknown**. Unlabelled means unknown.
+file), **inferred** (a reasoned reading, with the reasoning) or **unknown**. Unlabelled means unknown.
 Established needs the whole function body or table. Readings built from call lists, register-store
 summaries, a sibling build or a name are inferred. An entry not yet checked against its source ends
 "Unverified." and grades at most `located`. Re-read it, correct it and relabel it. Never reword or

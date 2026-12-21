@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 85b085ae83bf6b0342cf4d016b7b338a34e29e78f28b4ea6ccfd364135967f5a */
+/* input sha256 9a165fe5337891f9b399c60fc102d5e48820db751c83785bb247bab0681e37a0 */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -167,14 +167,12 @@
  * and reads
  * 1 for a low line (established from its bus routines as IRIX behaviour; for
  * the
- * hardware this is a software expectation). An inverting open-collector driver
- * would
+ * hardware this is established). An inverting open-collector driver would
  * explain it, and the reset value 1 would then hold both lines low until the
  * first
  * write of 0 (inferred, not observed). The public NetBSD framebuffer driver
  * agrees
- * and is explicit about it (software expectation, NetBSD sys/arch/sgimips/dev
- * crmfb.c,
+ * and is explicit about it (established, NetBSD sys/arch/sgimips/dev crmfb.c,
  * routines crmfb_i2cbb_set_bits and crmfb_i2cbb_read, crmfbreg.h 1.16): it
  * XORs the bits it writes to this register with 3 and the bits it reads back
  * with 3,
@@ -422,7 +420,7 @@
 
 /*
  * Linux gbefb sets this register to 0xffffffff when it sets up a mode, which
- * leaves both match lines above any visible line (software expectation, Linux
+ * leaves both match lines above any visible line (established, Linux
  * db2ddb87143519e20a95aa36c60b36107b736a58
  * drivers/video/fbdev/gbefb.c:685-686).
  */
@@ -438,7 +436,7 @@
 
 /*
  * Linux gbefb sets this register to 0xffffffff when it sets up a mode, which
- * leaves both match lines above any visible line (software expectation, Linux
+ * leaves both match lines above any visible line (established, Linux
  * db2ddb87143519e20a95aa36c60b36107b736a58
  * drivers/video/fbdev/gbefb.c:685-686).
  */

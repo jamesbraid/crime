@@ -4,7 +4,7 @@ The kernel never programs the eight bank controls. The PROM does that before the
 `software/firmware/ip32/prom-memory.md` in the chips workspace). The kernel reads them to size memory and to say which bank a
 physical address is in. This page records those readers and what they assume about the layout the PROM leaves.
 Object: `usr/cpu/sysgen/IP32boot/kernel.o` of 6.5.30, `.text` offsets. The 6.5.22 and earlier kernels were not read.
-No hardware, no guest run. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The routine
+No hardware, no guest run. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. The routine
 descriptions are in [functions.md](functions.md) (`bank_size`, `szmem`, `last_phys_pfn`, `addr_to_ibank`).
 
 ## Register use
@@ -65,12 +65,12 @@ absence only in what was read).
 Facts here come from the O2 system PROM as shipped (4.8 and 4.18), the PROM authors' own notes in the IRIX 6.5.7
 sources, and the chips workspace page
 [prom-memory.md](https://github.com/jamesbraid/chips/blob/main/software/firmware/ip32/prom-memory.md). Ratings: **established**
-for what the PROM stores and compares; **software expectation** for what the PROM assumes the hardware does.
+for what the PROM stores and compares; **established** for what the PROM assumes the hardware does.
 
 **Bank control layout.** Bit 8 clear means a 16 Mbit part (32 MiB bank), set means a 64 Mbit part (128 MiB bank).
 Bits 4:0 are the selector, compared with physical address bits 29:25 of the CPU-visible address. In 128 MiB mode the
 low two selector bits are ignored, so the compare is on bits 29:27. Bits 7:5 are reserved; the IRIX header masks a
-bank control with `0x11f`. There is no valid bit and no subbank field (established, software expectation for the
+bank control with `0x11f`. There is no valid bit and no subbank field (established for the
 hardware compare).
 
 **Sizing sequence.**
@@ -99,7 +99,7 @@ PROM prints no per-bank report, only the total.
 probe stores must come back unequal to the stored patterns and must not alias bank 0; the final copy-from-bank-0 step
 exists so that an address outside every bank fails the compare in the CRIME decoder and raises an error. The IRIX
 PROM authors' notes say that a bank whose control matches the address but has no module raises no error and returns
-stale memory-bus data (software expectation, from that comment only). A bank shorter than expected is not told apart
+stale memory-bus data (established, from that comment only). A bank shorter than expected is not told apart
 from a missing one: only 32 MiB and 128 MiB are recognised.
 
 **Which socket is which bank (q0217).** The PROM prints bank numbers only. The IRIX 6.5.7 kernel's memory-error

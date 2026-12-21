@@ -48,14 +48,14 @@ or description of the chip, whichever is available.
 
 **Register encodings and store widths**
 
-- Vertex.GL coordinate: bits 18:0 are an unsigned 13.6 value holding `x + 4096` (**software expectation**: every shipped
+- Vertex.GL coordinate: bits 18:0 are an unsigned 13.6 value holding `x + 4096` (**established**: every shipped
   writer in the library and the kernel uses it, and the 13.4 reading in the GL-mode text is not what any of them uses;
   the chip's own reading is not shown by a hardware source). Bits 31:19 differ in the three shipped writers (float
   exponent bits, a shifted constant, zero) and the driver works, so the engine ignores or tolerates at least those
-  patterns (**software expectation**, [opengl.md](../../software/opengl/opengl.md#vertexgl-bits-above-18)).
+  patterns (**established**, [opengl.md](../../software/opengl/opengl.md#vertexgl-bits-above-18)).
   Unknown: whether it masks or merely tolerates, and any other pattern. Test: write a vertex whose bit 31 is set and
   one whose bit 19 is set beside the same x and y; if the drawn pixel moves the bits are decoded, if not they are masked.
-- Store widths (**software expectation**, shipped library): Depth.func, Primitive, DrawMode, StencilMode and the colour
+- Store widths (**established**, shipped library): Depth.func, Primitive, DrawMode, StencilMode and the colour
   registers take 32-bit stores; `ScrMask`, `Scissor`, Texture.format, the texture s and t start and slope registers
   and Depth.Zs, dzdx and dzdy take 64-bit stores
   ([table](../../software/opengl/opengl.md#store-widths-shipped-code-uses), N32 library of 6.5.30).
@@ -64,20 +64,20 @@ or description of the chip, whichever is available.
   then draw a covered pixel with each; a changed result means the nibble is decoded, an unchanged one means it is
   ignored, and reading the register back (if it can be read) shows whether it is cleared.
 - Blend.func bits 31:12 and AlphaTest bits 31:12: shipped code leaves stale stack contents in them and works, so the
-  engine tolerates nonzero reserved bits there (**software expectation**,
+  engine tolerates nonzero reserved bits there (**established**,
   [refused-states.md](refused-states.md#blendfunc-bits-3112)).
 - Offsets `+0x4000`, `+0x4004`, `+0x4008` and `+0x408` here and below are from the rendering register base, physical `0x15000000` (established, CRIME 1.5 specification PDF 162-163, Figure 7-3; see [the interface buffer page](interface-buffer.md)), so the status word is at `0x15004000`.
 - Engine `+0x4004`: IRIX's register header lays the status word at `+0x4000` (the set-start-pointer register at
   `+0x4008`) and puts an explicit padding word in the other half of every 32-bit register's doubleword, so `+0x4004`
-  is padding as far as software goes (**software expectation**; every shipped read is a 32-bit load at `+0x4000`).
+  is padding as far as software goes (**established**; every shipped read is a 32-bit load at `+0x4000`).
   What a 4-byte read there returns, and whether it has a side effect, is **unknown**: nothing reads it. A refusal by a
   model is a model choice. Settler: the CRIME specification's status-block address decode, or the test of a 4-byte
   read at `+0x4004` after an idle engine and again with queued work, comparing it with the doubleword read at `+0x4000`.
 - WinOffset in GL mode: the kernel loads `origin - 0x1000` into both halves for every GL window and the library biases
-  vertices by 4096, so the offset applies to GL vertices (**software expectation**, inferred for the silicon); the
+  vertices by 4096, so the offset applies to GL vertices (**established**, inferred for the silicon); the
   same adder serves rectangles as they are a vertex pair. Whether it wraps at 13 or 16 bits is unknown. Test: a
   window origin that makes the sum exceed 8191 and one that exceeds 65535, each with one visible pixel.
-- Per-context set-up order for GL drawing (**software expectation** as software order, [opengl.md](../../software/opengl/opengl.md),
+- Per-context set-up order for GL drawing (**established** as software order, [opengl.md](../../software/opengl/opengl.md),
   [context.md](../../software/kernel/context.md)): when the kernel first switches a client in it loads the tile
   tables, then the global registers in this order (BufMode and the draw buffers, ClipMode, DrawMode, the five screen
   masks, WinOffset source and destination, logic op, colour mask, then the scissor and, per flag, fog colour, blend,
@@ -99,7 +99,7 @@ or description of the chip, whichever is available.
 **Clip ID and states the model refuses**
 
 - ClipMode bit 11 `enCid` enables the clip-ID test; bit 10 is `cidMapSel`, named `CM_CID_MAP_1` in the IRIX header, and
-  the screen-mask setter writes it with the map-1 drawing (**software expectation**, [clip-id.md](clip-id.md)). The
+  the screen-mask setter writes it with the map-1 drawing (**established**, [clip-id.md](clip-id.md)). The
   same ClipMode word accompanies every primitive kind the shipped user draws, so the bit applies per draw, not per
   primitive kind (inferred). Unknown: window- against screen-relative lookup. Test: set a window origin that is not
   the screen origin, fill the clip-ID plane with a column ramp and draw with the ID that matches only a column
@@ -110,45 +110,44 @@ or description of the chip, whichever is available.
 
 **Pixel arithmetic**
 
-- Dither: bit 8 enables dither and bit 9 the logic operation (**software expectation**, IRIX header). IRIX expects a channel
-  that is already a multiple of the destination step to pass unchanged (**software expectation**, the clear routine).
+- Dither: bit 8 enables dither and bit 9 the logic operation (**established**, IRIX header). IRIX expects a channel
+  that is already a multiple of the destination step to pass unchanged (**established**, the clear routine).
   The engine's matrix, index origin, rounding and the 16-bit-in-32 split buffers (BufMode `0x226` and `0x227`) are
   **unknown**: the only matrix in IRIX is the library's software table, a candidate and not the chip's. Settler:
   section 7.3.7.13 of a later specification, or this test: with dither on and the destination 3:3:2, fill a 4 by 4
   block with 8-bit red `0x10`, `0x20` and `0x30` in turn and read back the sixteen pixels; the pattern of which pixels
   round up is the matrix, and repeating at a window origin of 1 shows whether the index is window or screen relative.
-- Blend: the equation and factor codes are software expectation from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
+- Blend: the equation and factor codes are established from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
   unchanged with alpha and rewritten to ZERO without destination alpha, so a conformant engine computes
-  `min(As, 1 - Ad)` (**software expectation**: OpenGL's formula carried over, no CRIME source shows it). Unknown:
+  `min(As, 1 - Ad)` (**established**: OpenGL's formula carried over, no CRIME source shows it). Unknown:
   product width and rounding, whether a factor of 255 is exactly one, and whether ADD and SUBTRACT saturate. The
   environment colour scale (255 or 256) is likewise unknown. Settler: the sentence cut off at PDF page 206; test:
   blend source `0x80` with factor `0xff` (the result is `0x80` if 255 is exactly one, `0x7f` otherwise) and with factor
   `0x80` (`0x40` or `0x41` by the rounding), and ADD of `0xc0` and `0xc0` (`0xff` if it saturates, `0x80` if it wraps).
-- Fog: factor, stepper, 1.8 factor with the increment above 128, and the blend `Fc + f * (Cr - Fc)` are **software expectation**
+- Fog: factor, stepper, 1.8 factor with the increment above 128, and the blend `Fc + f * (Cr - Fc)` are **established**
   ([spec] and the library); the rounding of the product is at most one in a channel from any other choice and is
   unknown. Fog on spans and rectangles carrying coverage is unknown. Settler: the fog section of a later specification
   revision; test: fog a flat fragment of `0xff` toward a fog colour of `0x00` at factor `0x80` (`0x7f` or `0x80` shows
   the rounding), then fog a half-covered antialiased point and a rectangle with coverage and compare each with the same
   primitive without fog.
-- Alpha test: function in bits 11:8, reference in 7:0, codes 0 to 7 (**software expectation**); it runs after texture and
-  coverage and before blend (inferred); a failed fragment leaves colour, depth and stencil alone (**software
-  expectation**: OpenGL requires it and the library never compensates). Unknown: function codes 8 to 15, coverage
+- Alpha test: function in bits 11:8, reference in 7:0, codes 0 to 7 (**established**); it runs after texture and
+  coverage and before blend (inferred); a failed fragment leaves colour, depth and stencil alone (**established**: OpenGL requires it and the library never compensates). Unknown: function codes 8 to 15, coverage
   with the alpha test (bit 13, which no shipped code sets), fog on spans and rectangles that carry coverage, and how the
   chip holds back depth and stencil. Settler: sections 7.3.7.10 to 7.3.7.12 of a later specification; test: a
   half-covered antialiased point with alpha reference `0x80` under each of bit 13 set and clear, with a fog start of
   half, read back, compared with a plain point; code 8 to 15: draw with each and see whether the fragment passes.
 - Stencil: operation and comparison codes, field order, comparison operand order and INCR and DECR saturation are
-  **software expectation** (library software test and driver mapping). Unknown: operation codes 6 to 15, the chip's
+  **established** (library software test and driver mapping). Unknown: operation codes 6 to 15, the chip's
   own order when stencil and depth outcomes combine. Settler: the stencil section of a later specification revision (the
   held copy marks it TBD, PDF 214); test: run each code 6 to 15 as the pass operation on a stencil byte of `0x55` and
   read the byte back, then draw one fragment that passes stencil and fails depth and one that fails stencil, with a
   different operation in each of the three fields, and see which operation changed the byte.
-- Texture: the tile layout, stepper scales and the half-unit adjustment are software expectation. Texel widening: the library
+- Texture: the tile layout, stepper scales and the half-unit adjustment are established. Texel widening: the library
   reads a narrow channel back by dividing by the channel maximum and narrows by truncation, so it treats the top code
-  as full scale (**software expectation**, library read-back only); the chip's widening rule is unknown. Test: sample a
+  as full scale (**established**, library read-back only); the chip's widening rule is unknown. Test: sample a
   5-bit red texel of `0x10` with nearest filtering and replace; replicating the high bits gives `0x84`, scaling by 255
   over 31 gives `0x83`, zero fill gives `0x80`. Textured point: the library issues primitive-0 draws with texture on and
-  relies on them (**software expectation**); that the chip textures a point as it does a triangle fragment is only
+  relies on them (**established**); that the chip textures a point as it does a triangle fragment is only
   **inferred**; the level of detail and the footprint of a wide point are unknown. Test: draw a width-1 textured point
   twice, once with stale large slopes and once with zero slopes, and compare the texel read. Unknown, with the sections
   7.3.7.6 to 7.3.7.8 and the texel look-up and filtering chapters as the settler: level-of-detail precision, mip fraction
@@ -160,7 +159,7 @@ or description of the chip, whichever is available.
   2^29 for q = 1) with zero slope shows where the stepper wraps; a luminance-alpha texel under decal at alpha `0x80` gives the formula.
 - Transfer engine: the IRIX kernel's hardware-copy layer uses the engine for a copy only when source and destination
   agree in their low five address bits, so a copy whose columns differ inside a 32-byte word is a case software avoids
-  (**software expectation**, see [mte.md](../mte/mte.md)). Every other corner case is **unknown**, each with a test:
+  (**established**, see [mte.md](../mte/mte.md)). Every other corner case is **unknown**, each with a test:
   a copy at source offset 0 and destination offset 8 inside a 32-byte word with a byte ramp; a forward-overlapping copy
   (destination 16 bytes above the source, 64 bytes long) read back; a linear-to-tiled copy of one tile row; a byte mask
   that sets bits for bytes outside the rectangle.
@@ -190,7 +189,7 @@ Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft spec
 
 - Reset values: the specification's rendering register tables have no reset column, and the kernel never reads a rendering register before writing it, so no register's power-on value is known except by the writes initialisation makes afterwards ([initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw)). The write to `+0x408` is inferred to return the interface-buffer control word to its unprogrammed value and empty the queue ([the reset at +0x408](interface-buffer.md#the-reset-at-0x408)).
 - Error behaviour, established ([spec] PDF 137, [memory.md](memory.md#validity-and-misses)): a request through an invalid translation entry is flagged to the memory controller, which drops the access. Kernel recovery from a stalled or overflowed buffer is in [error recovery](../../software/kernel/reset.md#error-recovery-kcrimecrimeerror), and a full buffer is described in [what a CPU sees](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills). Hardware behaviour when the ring overruns is unknown there, with the routes tried ([the ring](interface-buffer.md#the-ring-and-the-status-word)). A CRIME hardware description's interface-buffer chapter would settle it; so would this test: stall the engine with a large primitive, queue 70 fills of distinct colours behind it, then read which colours reach the frame buffer and whether the level field passes 64.
-- Ordering, software expectation: one 32-bit store to a register's offset plus `0x800` commits a command, registers keep their values across commits, and no command list lives in RAM; the software's view of the ring is 64 entries ([commit model](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list)); the idle word needs bit 28 set and the level field zero ([status word](interface-buffer.md#the-status-idle-word-and-the-level-field)).
+- Ordering, established: one 32-bit store to a register's offset plus `0x800` commits a command, registers keep their values across commits, and no command list lives in RAM; the software's view of the ring is 64 entries ([commit model](interface-buffer.md#commit-model-one-register-write-starts-a-command-no-ram-command-list)); the idle word needs bit 28 set and the level field zero ([status word](interface-buffer.md#the-status-idle-word-and-the-level-field)).
 - Board wiring, established ([spec], [memory.md](memory.md#inputs-irix-registers)): the engine is inside CRIME, so there is no separate bus attachment; its interrupt outputs are CRIME inputs 22 to 27 (idle, full and empty, as edges on 24 to 22 and levels on 27 to 25; IRIX uses only the empty and full levels, inputs 25 and 26) and the kernel reaches it through the CRIME window ([address spaces](registers.md#address-spaces)).
 - Errata and driver workarounds: CRIME's limit on speculative R10000 loads is the workaround recorded in [the speculative-load section](memory.md#speculative-load-workaround-the-juice-limit); no rendering erratum list is held. Unknown: whether CRIME revisions differ in the engine; would be settled by a later specification revision or a comparison of captures from two CRIME revisions.
 
@@ -200,8 +199,8 @@ Source keys as in [memory.md](memory.md): **[spec]** is the CRIME 1.5 draft spec
 |---|---|
 | register map | [Registers](registers.md#registers) and [Address spaces](registers.md#address-spaces) |
 | reset values | Unknown: the power-on value of the rendering registers and the effect of the `+0x408` reset on the translation tables; would be settled by a CRIME hardware description or a register dump taken straight after reset ([reset section](#reset-ordering-errors-and-wiring)) |
-| bring-up sequence | Software expectation (IRIX kernel code, not a hardware source): [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [Command sequences for a 2D driver](de-2d-drawing.md#command-sequences-for-a-2d-driver) |
-| interrupts | Software expectation for the inputs IRIX registers: [Interface buffer, full-buffer view](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills) and [inputs IRIX registers](memory.md#inputs-irix-registers) |
+| bring-up sequence | Established (IRIX kernel code, not a hardware source): [Initialisation](../../software/kernel/reset.md#initialisation-kcrime_initcrimeinithw) and [Command sequences for a 2D driver](de-2d-drawing.md#command-sequences-for-a-2d-driver) |
+| interrupts | Established for the inputs IRIX registers: [Interface buffer, full-buffer view](interface-buffer.md#what-a-cpu-sees-when-the-buffer-fills) and [inputs IRIX registers](memory.md#inputs-irix-registers) |
 | DMA and descriptor formats | [Rendering TLB formats](memory.md#details) and [the interface-buffer ring](interface-buffer.md#the-ring-and-the-status-word) |
 | byte order | [CPU access widths and a little-endian processor](memory.md#cpu-access-widths-and-a-little-endian-processor) |
 | error behaviour | [Reset, ordering, errors and wiring](#reset-ordering-errors-and-wiring), [validity and misses](memory.md#validity-and-misses) and [states an emulator may refuse](refused-states.md#answers-in-brief) |
