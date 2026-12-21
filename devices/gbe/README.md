@@ -72,3 +72,19 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | board wiring | [Board strap and errors](#board-strap-and-errors) and [the flat-panel adapter](flat-panel-1600sw.md) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 49451812c26b on 2026-12-21: 9 gaps fixed, 20 hardware-only, 11 model approximations listed below.
+
+- Pixel enable: the model ANDs the horizontal and vertical windows; the specification text says OR and the silicon rule is unknown.
+- `VT_6` forced-low bits: the model drives the sync line low whatever the invert bit says; the specification gives the invert level.
+- Composite sync: the model uses the exclusive OR of the two syncs and ignores `CTRLSTAT` bit 27; the combining rule and the bit's polarity are unknown.
+- `DOTCLK` status: the model resets bits 22 and 23 both set, reads both set as out of range, and locks only inside Linux's 80 to 220 MHz window with no lock delay; the polarity, reset contents and limits are unknown, and the specification's table reads the other way.
+- `CTRLSTAT` bit 4 (monitor sense) reads 1; the page records it as unknown.
+- Board strap: the auxiliary pins are unwired, so the strap reads 0 and IRIX takes its gamma workaround, where 56 of 56 captured boards read 2.
+- Cursor: the model drops the (31, 31) offset the specification states and reads the position as signed 16-bit; the width and sign are unknown.
+- Tile lists: the model reads up to 4096 entries a plane against list RAMs of 128 (normal) and 32 (overlay), and a zero entry in the normal list fetches nothing, which the page records as unknown.
+- Display-ID table: the model reads only the entries it consumes, and uses one fixed start phase (20 dots, one line) where NetBSD's differs by two lines.
+- Colour map: the model has 4608 entries and no write FIFO (`CMFIFO` reads 0 on revision 1, 63 on revision 2); the revision 2 map size, `config`, `bist`, the 10-bit gamma map and the linear bit are not modelled.
+- 1600SW port: the model latches all of bits 4:0, resets the port to 0 and answers the backlight chip with 0xff; only bit 2 is established.
