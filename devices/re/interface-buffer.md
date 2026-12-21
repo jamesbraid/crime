@@ -2,7 +2,7 @@
 
 What shipped IRIX software expects from the rendering engine's host interface buffer: what its two odd registers do, how it reads the status word, and what the CPU is meant to see as the buffer fills. Register layout is in [registers.md](registers.md) (`ib_data`, `ib_addr`, `ib_ctl`, `ib_reset`, `status`, `set_startptr`); the save and restore code is in [../../software/kernel/context.md](../../software/kernel/context.md), the wait messages in [../../software/kernel/diagnostic-messages.md](../../software/kernel/diagnostic-messages.md), the initialisation order in [../../software/kernel/reset.md](../../software/kernel/reset.md).
 
-Labels: **established**, **inferred**, **unknown** (routes tried listed). Tags: `[binary]` a shipped IRIX 6.5.30 O2 object read here (`crime.a` members, `kernel.o`, `crm.so`, `libGLcore.so`, `ip32prom.image`); `[public]` the CRIME 1.5 specification. Offsets of kernel routines are `.text` offsets in the named archive member.
+Labels: **established**, **observed**, **software expectation**, **inferred**, **approximation** or **unknown** (routes tried listed). Tags: `[binary]` a shipped IRIX 6.5.30 O2 object read here (`crime.a` members, `kernel.o`, `crm.so`, `libGLcore.so`, `ip32prom.image`); `[public]` the CRIME 1.5 specification. Offsets of kernel routines are `.text` offsets in the named archive member.
 
 ## Answers
 
