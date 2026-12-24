@@ -23,6 +23,20 @@ are those of [registers.md](registers.md).
 A model therefore has to latch the software-interrupt cause on any write to `MSP_SW_INT`, raise CRIME input 31 while an
 enabled cause is set, and drop it when the cause is cleared. `VICE_INT_EN` is left at 4.
 
+### The trigger write
+
+Established: the trigger is one 32-bit store of zero to host offset `0x1bc` (the low word of slot `0x1b8`), at 0x1be4 in
+`vice_regs_init`, after the 32-bit store of 4 to `0xe014` (the low word of `VICE_INT_EN`) at 0x1bc8. So a model must set
+MSP software interrupt cause (value 4) on that store whatever the value, and raise CRIME input 31 while it is enabled.
+Bit 31 of the CRIME status is what the driver then reads at `0x14000010`.
+
+Inferred: from the signal processor's side the same register is selector 23, written with `CTC1 $23`. Selector *n* is
+host offset `0x100 + 8n`, so `0x1b8` is selector 23, the register map's number. The other form in the specification,
+`CTC1 $31`, would address `0x1f8`, which is `BSP_OUT_BOX` and which the shipped programs read with `CFC1 $31`
+([microcode.md](microcode.md#coprocessor-moves-and-register-selectors)). The host write cannot itself show which
+selector the processor decodes, but a model that applies one selector formula needs no special case: no shipped program
+raises this interrupt.
+
 `viceinit` then registers `viceintr` on CRIME input 31 (`vice_intr_init`, 0x26d4). The device nodes are `vice`,
 `vicedbg` and `vicedms` (major 17, minors 0, 15 and 32, from the product's install commands). The library reads the chip
 ID through ioctl `0x76782000`, which returns the same `VICE_ID` word.
