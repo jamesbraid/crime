@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-3-Clause
-"""Disassemble a VICE .mex program (MSP instruction set). Usage: vice_dis.py [--check] FILE..."""
+"""Disassemble VICE programs: .mex (signal processor) and .bex (bitstream processor).
+
+Usage: vice_dis.py [--check] FILE...
+       vice_dis.py --tables cjpeg.btbl djpeg.btbl
+"""
 import struct
 import sys
 import tomllib
@@ -72,6 +76,62 @@ def dis(w, pc):
     return None
 
 
+def dis_bsp(w, pc):
+    """Return the text of one bitstream processor word, or None if it does not decode."""
+    isa = ISA["bsp"]
+    fmt, rd, rs, rt, imm = w >> 14, w >> 8 & 7, w >> 3 & 7, w & 7, w & 255
+    if fmt == 2:
+        op = w >> 11 & 7
+        return f"{isa['a'][op]} r{rd},{imm:#x}"
+    if fmt == 0:
+        name, cond = isa["b"][w >> 11 & 7], isa["condition"][rd]
+        if name == "NOP":
+            return "NOP" if w == 0 else None
+        if name == "B":
+            return f"B.{cond} {pc + 2 + 2 * (imm - 256 if imm & 128 else imm):x}"
+        if name in ("BREAK", "RESUME"):
+            return name if not w & 0x7ff else None
+        if name == "JR":
+            return f"JR.{cond} r{rt}" if not w & 0xf8 else None
+        return f"{name} r{rd},{imm:#x}"
+    x, rd = w >> 9 & 1, w >> 6 & 7
+    op = w >> 10 & 15
+    if fmt == 1:
+        name = isa["c"][op]
+        if name == "COPYTO":
+            return None if rt else f"COPYTO {isa['alternate'][w >> 6 & 15]},r{rs}"
+        if name == "COPYFROM":
+            return None if rt else f"COPYFROM r{rd},{isa['alternate'][x << 3 | rs]}"
+        if x:
+            if name != "ADD":
+                return None
+            name = "ADDC"
+        if name == "LLOADH":
+            return None if rs else f"LLOADH r{rd},[r{rt}]"
+        if name == "LSTOREH":
+            return None if rd else f"LSTOREH [r{rt}],r{rs}"
+        if name == "ARSHIFT":
+            return None if rt else f"ARSHIFT r{rd},r{rs}"
+        return f"{name} r{rd},r{rs},r{rt}"
+    name = isa["d"].get(str(op))
+    if not name:
+        return None
+    p = w >> 8 & 1
+    if name in ("getBits", "probeBits"):
+        return f"{name} q{x} r{rd},{(w & 15) + 1}"
+    if name == "ShiftStream":
+        return f"{name} q{x} {(w & 15) + 1}"
+    if name == "getBitsR":
+        return f"getBits q{x} r{rd},r{rt}"
+    if name == "pack_bitstream":
+        return f"{name} q{x} {(w >> 4 & 15) + 1},r{rt}"
+    if name == "load_code_pack":
+        return f"{name} q{x} p{p} {imm:#x}"
+    if name == "generic_lookup_pack":
+        return f"{name} q{x} r{rt}"
+    return f"{name} q{x} p{p}"
+
+
 def load(path):
     """Return (load address, instruction words) of a .mex file."""
     data = Path(path).read_bytes()
@@ -79,17 +139,56 @@ def load(path):
     return addr, struct.unpack_from(f">{count}I", data, 16 + 16 * quads)
 
 
+def lookup(table, root, code, size):
+    """Return (bits used, entry) of a left-to-right code in a decode table of 16-entry nodes."""
+    node, used, bits = root, 0, format(code, f"0{size}b") + "0" * 16
+    while used < 16:
+        entry = table[16 * node + int(bits[used:used + 4], 2)]
+        if entry & 0x8000:
+            return used + (entry >> 11 & 3) + 1, entry
+        node, used = entry & 0x7ff, used + 4
+    return 0, 0
+
+
+def check_tables(encode_path, decode_path):
+    """Check that each JPEG encode code walks the decode table to a leaf of the same length."""
+    enc, dec = ([w for (w,) in struct.iter_unpack(">I", Path(p).read_bytes())]
+                for p in (encode_path, decode_path))
+    bad = 0
+    # name, index of the first encode entry, decode root for DC and for AC
+    for name, base, dc_root, ac_root in (("luma", 0, 0, 6), ("chroma", 272, 3, 23)):
+        codes = [(dc_root, size, enc[base + 15 - size]) for size in range(12)]
+        codes += [(ac_root, i & 15, enc[base + 16 + i]) for i in range(1, 256)
+                  if enc[base + 16 + i] >> 21 & 1]
+        wrong = 0
+        for root, size, word in codes:
+            length = word >> 16 & 31
+            used, leaf = lookup(dec, root, word & 0xffff, length)
+            wrong += used != length or leaf >> 5 & 31 != size
+        print(f"{name}: {len(codes)} codes, {wrong} mismatched")
+        bad += wrong
+    return 1 if bad else 0
+
+
 def main(argv):
+    if argv[:1] == ["--tables"]:
+        return check_tables(*argv[1:])
     check = "--check" in argv
     bad = 0
     for path in (a for a in argv if a != "--check"):
-        addr, words = load(path)
+        if path.endswith(".bex"):
+            data = Path(path).read_bytes()
+            addr, size, decode = 0, 2, dis_bsp
+            words = struct.unpack(f">{len(data) // 2}H", data)
+        else:
+            addr, words = load(path)
+            size, decode = 4, dis
         unknown = 0
         for i, w in enumerate(words):
-            text = dis(w, addr + 4 * i)
+            text = decode(w, addr + size * i)
             unknown += text is None
             if not check:
-                print(f"{addr + 4 * i:04x}: {w:08x}  {text or '.word'}")
+                print(f"{addr + size * i:04x}: {w:0{size * 2}x}  {text or '.word'}")
         if check:
             print(f"{path}: {len(words)} words, {unknown} undecoded")
         bad += unknown

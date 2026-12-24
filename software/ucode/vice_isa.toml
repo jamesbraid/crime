@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-3-Clause
-# MSP instruction encodings of the O2 VICE chip; evidence in devices/vice/microcode.md.
-# Words are 32-bit big-endian. Scalar instructions are the MIPS I encodings (vice_dis.py).
+# Instruction encodings of the O2 VICE chip; evidence in devices/vice/microcode.md.
+# MSP words are 32-bit and BSP words 16-bit, both big-endian. MSP scalar instructions are MIPS I.
 
 [fields]
 op = [31, 26]
@@ -96,3 +96,26 @@ swc2 = 0x3a
 0 = ["VCC", "used"]
 1 = ["VCO", "order"]
 2 = ["VCE", "order"]
+
+# Bitstream processor. Bits 15:14 pick the format.
+[bsp.fields]
+a = { opcode = [13, 11], rd = [10, 8], offset = [7, 0] }
+b = { opcode = [13, 11], rd_or_cond = [10, 8], imm = [7, 0], rt = [2, 0] }
+c = { opcode = [13, 10], x = [9, 9], rd = [8, 6], rs = [5, 3], rt = [2, 0] }
+d = { opcode = [13, 10], q = [9, 9], p = [8, 8], rd = [8, 6], low = [7, 0] }
+
+[bsp]
+# format a (10): LoadH/StoreH scale the offset by 2.
+a = ["LoadH", "LoadBl", "LoadBh", "StoreH", "StoreBl", "StoreBh", "LDI_l", "LDI_h"]
+# format b (00): branch offsets count instructions from the delay slot.
+b = ["NOP", "CMPI", "ANDI", "B", "BREAK", "ADDI", "JR", "RESUME"]
+condition = ["eq", "ne", "ge", "lt", "ext0", "ext1", "ext2", "true"]
+# format c (01): ADD with x set is ADDC. COPYTO alternate = x:rd, source rs. COPYFROM
+# destination rd, alternate = x:rs. LLOADH rd,[rt]. LSTOREH [rt],rs.
+c = ["ADD", "SUB", "CMP", "AND", "OR", "LSHIFT", "ARSHIFT", "MULT", "XLATE", "XOR", "ABS", "NEG",
+     "COPYTO", "COPYFROM", "LLOADH", "LSTOREH"]
+alternate = ["rPage", "alpha_h", "alpha_l", "beta_h", "beta_l", "cmp_h", "cmp_l", "mask_h", "mask_l",
+             "root_tbl_ptr", "tbl_res", "block_data", "block_address", "block_ptr", "acc_run",
+             "status_cntl"]
+# format d (11): the opcode names; code 0xb is unused.
+d = { 0 = "getBits", 1 = "probeBits", 2 = "ShiftStream", 3 = "getBitsR", 4 = "generic_lookup_pack", 5 = "leaf_run_level_parse", 6 = "block_run_level_parse", 7 = "load_code_pack_H261", 8 = "generic_leaf_parse", 9 = "block_run_size_parse", 10 = "code_search", 12 = "pack_bitstream", 13 = "load_code_pack", 14 = "byte_align" }

@@ -1,7 +1,8 @@
-# VICE microcode: program files and signal processor instruction encodings
+# VICE microcode: program files, instruction encodings and table formats
 
-This page adds to [vice.md](vice.md) what the shipped programs of the media signal processor (MSP) show about its
-instruction encodings, which the held design specification does not print. Source key: **[vice]** is the *VICE Design
+This page adds to [vice.md](vice.md) what the shipped programs of the media signal processor (MSP) and bitstream
+processor (BSP) show about their instruction encodings and the BSP's table formats, which the held design specification
+prints only in part. Source key: **[vice]** is the *VICE Design
 Specification*, 099-0123-003, version 1.0 (page numbers are PDF pages). The machine-readable tables are
 [vice_isa.toml](../../software/ucode/vice_isa.toml), and [vice_dis.py](../../software/ucode/vice_dis.py) disassembles a
 program from them. The generic microcode decoder in retools reads one fixed field layout per record type and cannot
@@ -169,5 +170,82 @@ no shipped software depends on the answer. A model can report a reserved instruc
 Established: `vice_dis.py --check` decodes all 28261 instruction words of the 32 programs with no undecoded word.
 This shows the tables cover every encoding the programs use. It does not show that each name is right.
 
-Unknown: the instruction encodings and table formats of the bitstream processor's `.bex` and `.btbl` files are not
-covered here.
+It also decodes all 12768 words of the 18 `.bex` files.
+
+## Bitstream processor instruction fields
+
+A `.bex` file is 16-bit big-endian instructions with no header, loaded from instruction address 0 (inferred: offset 0
+is executable start-up code, and every relative branch target lies inside its file). Bits 15:14 pick the format: A `10`,
+B `00`, C `01`, D `11`. The opcode lists and their behaviour are those of Appendix C ([vice] pp. 414-430,
+[summary](vice.md#bitstream-processor-instruction-set)); the columns below, which the appendix's diagrams garble, are
+inferred from the programs. Opcodes are numbered as the appendix lists them.
+
+| Format | Opcode bits | Other fields |
+|---|---|---|
+| A, loads, stores, immediates | 13:11 | register 10:8, offset or immediate 7:0 |
+| B, compare and branch | 13:11 | register or condition 10:8, immediate or signed offset 7:0, `JR` target register 2:0 |
+| C, arithmetic and copies | 13:10 | extension 9, `rD` 8:6, `rS` 5:3, `rT` 2:0 |
+| D, bitstream | 13:10 | `q` 9, `p` 8, `rD` 8:6 |
+
+- Branch offsets count instructions from the delay slot, so the target is the branch address plus 2 plus twice the
+  offset. Loops in all programs close on their poll or load instruction.
+- Conditions 0 to 7 are equal, not equal, greater or equal, less than, `EXT0`, `EXT1`, `EXT2` and always.
+- The extension bit turns `ADD` into `ADDC`.
+- `LLOADH` loads `rD` from the address in `rT`, and `LSTOREH` stores `rS` to the address in `rT`. The specification
+  writes these operands as `rD, rS` and `rS, rT`. The programs' register polls and DMA starts only work this way.
+- `COPYTO` takes its source from `rS` and names the alternate register in bit 9 followed by 8:6. `COPYFROM` writes
+  `rD` and names the alternate register in bit 9 followed by 5:3. Alternate registers are numbered 0 to 15 as the
+  appendix lists them, `rPage` first and `status_cntl` last.
+- In format D, `getBits` and `probeBits` hold the bit count minus one in 3:0; `getBits` with a register count takes it
+  from `rT`; `generic_lookup_pack` names `rT`; `pack_bitstream` holds the length minus one in 7:4 and `rT` in 2:0;
+  `load_code_pack` holds a byte offset from `rPage` in 7:0.
+- `ShiftStream`, `load_code_pack_H261` and `ABS` occur in no program; their fields follow the pattern (inferred).
+
+The programs reach the chip registers at the host offsets (`0x1c0` for `DMA_CTL_CH2`, `0x1f0` and `0x1f8` for the two
+mailboxes) and data RAM at `0x8000` (inferred from the addresses they build). Each program's offsets `0x00c` and `0x010`
+hold `BREAK`, which are the specification's bitstream-error and escape interrupt entry points ([vice] p. 185).
+
+## Bitstream processor table formats
+
+A `.btbl` file is a list of 32-bit big-endian words, each holding one 22-bit table entry in its low bits.
+
+### Decode tables
+
+The table is made of 16-entry nodes; node *n* starts at entry `16n`. A lookup takes the next four bits of the stream as
+the index into a node. Established, by the check below for the JPEG fields:
+
+| Bits | Field |
+|---|---|
+| 15 | leaf: the search ends here |
+| 12:11 | on a leaf, the number of the four bits consumed, minus one |
+| 10:0 | on a non-leaf, the number of the next node; on a leaf, the value |
+
+A JPEG leaf value holds the size category in bits 9:5 and the zero run in bits 3:0 (DC codes have run 0). This differs
+from the specification's run-length figure ([vice] p. 188), which puts the run in 10:6 and the length in 5:0.
+Bit 13 on a leaf is the specification's stop bit (inferred: it is set on the end-of-block entry).
+
+`djpeg.btbl` (672 words) has the luma DC tree at node 0, chroma DC at node 3, luma AC at node 6 and chroma AC at node
+23. Established: `vice_dis.py --tables cjpeg.btbl djpeg.btbl` takes every Huffman code of the encode table (both DC
+sets and both AC sets) and walks the decode table; each ends on a leaf of exactly the code's length and size category.
+
+Inferred: in `m1tabs.btbl` and `m2tabs.btbl` (1264 words each) the leaf of a run-level table holds the run in bits 4:0
+and the level magnitude in 9:5, and the sign follows in the stream. Node 0 of `m1tabs.btbl` decodes the MPEG
+macroblock address increment codes, and node 42 the first run-level codes of MPEG-1's coefficient table. The other
+node roots are not mapped.
+
+### Encode table
+
+`cjpeg.btbl` (544 words) is two blocks of 272 words, luma then chroma. Within a block, word `15 - size` for sizes 0 to
+11 is the DC code of that size category, and word `16 + 16 run + size` is the AC code for a run and size.
+
+| Bits | Field |
+|---|---|
+| 21 | entry valid |
+| 20:16 | code length |
+| 15:0 | code, right justified |
+
+Established: the check above confirms the codes against the decode table. The specification calls the code left
+justified ([vice] pp. 188-189), and only the luma end-of-block entry is (`0x24a000`). Words with bit 21 clear are
+filler.
+
+Unknown: the H.261 table format in practice, since no held program or table is for H.261.
