@@ -63,6 +63,7 @@ On later parts bits 0 and 2 are a CPU bus error and bit 1 goes to `vice_err`, wh
 - Invalid address (any of bits 25 to 27): a bus error, or the VICE path when bit 17 is set.
 - Otherwise an ECC error. `ecc_error_correction` (0xff50) corrects only when bit 21 is clear and bits 24, 23, 20 are exactly `0,1,1` or `1,0,1`. It rewrites the doubleword at the error address (rounded down to 8, through the `0x40000000` memory window), stores 0 to `+0x250` and reports success.
 - Anything else is uncorrectable: SIGBUS to a user process, or `ecc_disable` and "IRIX Killed due to Memory Error".
+- The seven-bit MACE source ID (bits 6:0) is never extracted. The memory error code in `kernel.o`, `dobuserr` at 0x102b0 and the decoder at 0x105c4 onward, has no seven-bit mask and reads only the requester bits, 7 and 15 to 18 (established from software). Its value for the Ethernet client is unknown (see Unknown).
 - The R5000-path cache error handler `ecc_handler` also reads these registers when bit 17 of the saved CP0 Config is set (inferred: no secondary cache). It takes the address from `+0x258` when memory status has bits 18 and 21 (`0x240000`), else from `+0x40` when CPU status has `0x201` or `0x5`, and stores 0 to the register it used (0xd9ec to 0xdcc4). The R10000 handler reads none of them.
 
 ## ECC syndrome encoding
@@ -89,5 +90,6 @@ All 64 are distinct and of odd weight (56 of weight 3, 8 of weight 5), a single-
 
 ## Unknown
 
+- The MACE source ID that the Ethernet client sets in bits 6:0 of the memory error status. The specification defines the field and gives no value per subsystem ([crime] PDF 153; the reading is in [memory.md](../re/memory.md#ecc-coding-read-suppression-and-error-latching)). Settled by a CRIME or MACE revision that tabulates the request message values.
 - Whether a part clears the status latches on a zero write (all software assumes so) and whether that also clears the address registers. Settled by a CRIME document.
 - What sets "multiple errors" and which bit a second error keeps: see [memory.md](../re/memory.md#ecc-coding-read-suppression-and-error-latching).
