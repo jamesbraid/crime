@@ -85,24 +85,27 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 4fe25d86435e on 2026-12-24: 6 gaps fixed, 19 hardware-only, 19 model approximations listed below.
+Last read at 4e87315d70fc on 2026-12-24: 2 gaps fixed, 18 hardware-only, 22 model approximations listed below.
 
-- The model's `legacy-software` profile, which the `o2` machine fixes ("o2" below), reads ID 0xa1 with a zero upper word; the R12000 capture reads 0x1000000000a1. Partial: which upper word a given unit carries.
-- o2 resets CONTROL to 0x100, juice bits 7:5 clear; the page gives 0x20. Partial: whether bits 7:5 reset to 001 on a shipped O2.
-- A write of CONTROL bit 11 cold-resets the model. Partial: whether a shipped O2 resets on that write.
-- CONTROL bits 13:12 are stored and read back in o2 with no effect. Partial: whether an R5000 O2's CRIME generates and checks SysADC parity as the draft's Table 5-9 describes.
-- Register 0x4048 reads 0 in the 1.5 profile, where bits 8:3 are undefined; o2 has no register there. Partial: whether a fitted part implements 0x4048, and its bits 8:3 reset.
-- o2 routes every interrupt cause to IP2; the page's grouping is IP2 to IP6. Partial: which processor line each group drives on shipped CRIME.
-- o2 latches VICE (bit 31) as an edge; the draft makes it a read-only registered copy of the VICE interrupt pin (section 5.7.2, PDF 109). Partial: whether the hardware latches bit 31.
-- o2 accepts bit 30 (SysCorErr) as a software cause; the page lists it as a hardware cause. Partial: whether software can raise bit 30 on a shipped part.
-- Watchdog reads 0; o2 accepts only a zero write and 1.5 refuses writes, so the warm-reset timeout bit never sets.
-- Memory error status clears on a zero write in o2; 1.5 with functional memory transfer accepts the write and keeps the latch. Partial: whether a zero write clears the latch on the part.
-- CPU error enable at 0x50: o2 takes a zero write as a no-op and refuses others. Partial: its enable bits, reset and readback.
-- VICE error address at 0x58 reads 0 in o2 and is refused in 1.5. Partial: its reset and which failed accesses latch it.
-- Refresh counter at 0x248 is refused. Partial: its reset value, since the page gives only "count value".
-- ECC syndrome and check registers read 0 in o2; 1.5 refuses them, except that with functional memory transfer the syndrome reads 0; ECC is not modelled. Partial: the ECC check-bit matrix.
-- The timer is a 32-bit counter in both profiles; writes above bit 31 are refused in 1.5. Partial: the counter width above bit 31.
-- o2 answers 4-byte reads of bank controls and of the ID at offset 4 (prom-id-word). Partial: whether CRIME answers a four-byte read of a bank control.
-- Byte order: CRIME regions are declared big-endian and bytes are reversed per access. Partial: whether CRIME passes the bus through or reverses it for a little-endian processor.
-- The eight-bank profile uses a synthetic 128 MiB bank layout rather than the 16 Mbit geometry. Partial: the SDRAM geometry a given unit fits.
-- The reset-low-RAM option answers RAM at address 0 until a bank write, because 16 Mbit banks are not modelled.
+- Model ID reads 0xb1 in the 1.5 profile and 0xa1 in legacy-software (crime.c `CRIME_ID_REVISION`); the upper word is zero. The `o2` machine uses legacy-software. Partial: which upper word a given unit carries (the R12000 capture reads 0x1000000000a1).
+- Legacy CONTROL reset reads 0x100 with juice bits 7:5 clear; the page gives 0x20. Partial: whether bits 7:5 reset to 001 on a shipped O2.
+- CONTROL bit 8 reads the configured CPU byte order, not a mode-word value. The page says bit 8 has no reset value.
+- The 1.5 profile refuses CONTROL writes other than the cold-reset value; legacy stores bits 13:12 with no effect. Partial: what bits 13:12 do on an R5000 O2's CRIME.
+- A CONTROL write of exactly bit 11 resets the whole model. Partial: whether a shipped O2 resets on that write.
+- Watchdog is not modelled: it reads 0, bit 20 never sets and no reset follows a timeout.
+- Timer is a uint32 counter at 66,666,666 Hz nominal. Partial: the counter width above bit 31.
+- Legacy answers a four-byte read at offset 0x3c with the count. Partial: whether a fitted part returns the same count for a four-byte read there.
+- Legacy routes every interrupt cause to IP2. Partial: which processor line each group drives on shipped CRIME.
+- VICE (bit 31) is latched only in legacy; the 1.5 profile treats it as a level input. Partial: whether the hardware latches bit 31.
+- The 1.5 profile accepts software causes only at bits 28 and 29; legacy also accepts bit 30. Table 5-12 lists bits 31:30 as writable. Partial: whether software can raise bit 30 or 31 on a shipped part.
+- INTMASK upper word is dropped with a log message in legacy and refused in 1.5. Partial: the effect of bits 63:32 on the hardware.
+- The 1.5 profile refuses CPU error status at 0x48 and reads 0x4048 as 0, with no storage for bits 8:3; legacy has 0x48 and refuses 0x4048. Partial: whether a fitted part implements 0x4048 and the reset of its bits 8:3.
+- CPU error enable at 0x50 takes only zero writes (a no-op) in legacy and refuses others; no enable bits are stored. Partial: its enable bits, reset and readback.
+- VICE error address at 0x58 reads 0 in legacy and is refused in 1.5; no VICE error source is modelled. Partial: its reset and which failed accesses latch it.
+- ECC is not modelled: syndrome and check registers read 0 in legacy; 1.5 refuses both, except that with functional memory transfer the syndrome reads 0. Partial: the ECC check-bit matrix.
+- Any MEM_CONTROL write with bit 1 set is refused, so the replacement substitution is unmodelled. Partial: whether bit 1 with bit 0 clear substitutes check bits on writes.
+- A zero write to memory error status clears it in legacy; 1.5 with functional memory transfer accepts the write and keeps the latch. Partial: whether a zero write clears the latch on a shipped part.
+- Refresh at 0x248 is refused. With the eight-bank option (on in `o2`) bank controls describe 128 MiB logical banks, and the reset-low-RAM option (on in `o2`) answers RAM at address 0 until a bank write. Partial: the refresh reset value and the SDRAM geometry a given unit fits.
+- Rejected accesses stop the VM with an internal error in legacy and functional-transfer profiles, instead of returning a bus error. Partial: what a fitted CRIME does with a write to an unclaimed address.
+- Four-byte reads of bank controls are answered in legacy only, and `o2` (`prom-id-word`) also answers one of the ID at offset 4. Partial: whether CRIME answers a four-byte read of a bank control or of the ID.
+- CRIME regions are declared big-endian with bytes reversed per access. Partial: whether CRIME passes the bus through or reverses it for a little-endian processor.
