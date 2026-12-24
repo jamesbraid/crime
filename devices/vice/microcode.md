@@ -18,9 +18,8 @@ takes `/var/arch/vicedx/`, any other value takes `/var/arch/vicetre/`, and the v
 Established: a `.mex` file starts with four big-endian words: the load address (`0x2000` in every file), a second
 address (also `0x2000`), the number of instruction words, and the size of a data block in units of 16 bytes (zero in
 all 32 files). The data block follows the header and the instructions follow the data. The layout of the header words
-is how `vice_mload_msp_code` (0x0d002b70) splits the file. Inferred: the second address is the entry point. This
-corrects the three-word header reading in [vice.md](vice.md#microcode-shipped-with-the-irix-installation-media):
-the fourth word is not an instruction, so the first instruction is at offset 16 and loads at `0x2000`.
+is how `vice_mload_msp_code` (0x0d002b70) splits the file. Inferred: the second address is the entry point. The
+fourth word is not an instruction, so the first instruction is at offset 16 and loads at `0x2000`.
 
 Inferred: the signal processor's program counter is the local address, starting at `0x2000`, since the programs'
 absolute `j` and `jal` targets are in that range.

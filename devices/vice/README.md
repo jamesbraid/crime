@@ -57,33 +57,45 @@ Checklist: complete
 
 ## Cold read
 
-Last read at a6208660ec77 on 2026-12-24: 2 gaps fixed, 14 hardware-only, 28 model approximations listed below.
+Last read at 4e87315d70fc on 2026-12-24: 7 gaps fixed, 44 hardware-only, 40 model approximations listed below.
 
-- VICE_ID reads `0xe1` for every part (the model requires `part-id` 225); a revision C part reads `0xe3` per the hinv evidence above.
-- Registers the page calls undefined or unknown at reset read zero: MSP_PC, MSP_BadAddr, MSP_EPC, MSP_CAUSE, descriptor words and translation entries. Partial: the reset values of MSP_PC, MSP_BadAddr, MSP_EPC and MSP_CAUSE.
-- The output pin is active high (the line is high while VICE_INT and VICE_INT_EN overlap); the page establishes an active-low pin.
-- The chip's interrupt line is never connected to CRIME input 31, and the O2 machine does not create the chip.
-- VICEMSP_COUNT refuses writes; the page's register table keeps it read/write. Partial: whether VICEMSP_COUNT is writable and its reset value.
-- DMA_VICE_PT is 32 bits with the C half always zero. Partial: the width of DMA_VICE_PT (16 or 32 bits).
-- MSP_D_RAM keeps bits above 2:0, which the page does not define.
-- MSP_SW_INT is decoded as CFC1 selector 23. Partial: whether MSP_SW_INT is CFC1 23 or CTC1 31.
-- Channel 2 descriptors follow Table 7 (CTC3/CFC3), not the overview's CTC1/CFC1. Partial: which of PDF 118 and Table 7 is authoritative.
-- Table 7's repeated selector 11 is read as 10 for the first channel 2 label. Partial: whether that label is selector 10 or 11.
-- The software-interrupt strobes need a write of at least 4 bytes. Partial: whether a narrower write latches BSP_SW_INT or MSP_SW_INT.
-- VICE_CFG bit 0 is stored with no effect, and the bus data error cause (VICE_INT bit 6) is never set.
-- The translation buffer entry stride is 8 bytes from `0xf000`. Partial: the entry stride of the translation buffer.
-- DMA bypass is checked per request against VICE_CFG bit 1, and a descriptor whose local address falls in the translation buffer is refused. Partial: when the bypass permission is sampled, and which register holds the host permission for DMA writes into the buffer.
-- A channel reset shows control `0x18` while in reset and keeps the descriptor words and fill value. Partial: what a channel reset clears beyond the state machine and FIFOs.
-- STOP lets the staged unit finish, and a channel reset discards it. Partial: whether a unit in flight completes on STOP.
-- The 16-bit fill pattern repeats high byte first. Partial: the byte order of the fill pattern (open item e).
-- Descriptors are refused for zero width or line count, a width times lines product above 65535, a stride with bit 15 set and more than one line, skip with halt, and edits to the active set. Partial: whether zero means zero or 65536, whether the stride is signed, the skip-and-halt precedence, and what a read-modify of the active descriptor does (open items a, b, c and f).
-- DMA_MEM_PT updates before the target check, so a refused request still updates it, and the write-direction update points of DMA_VICE_PT are the model's rule. Partial: the update points of DMA_VICE_PT for writes and for refused requests.
+- VICE_ID reads `0xe1` for every part, and the model accepts only part-id 225. A TRE part reads `0xe3`, since hinv prints TRE only for that word.
+- The model has 64 translation entries (`+0xf000` to `+0xf1f8`), but IRIX writes and clears 128, so a write at `+0xf200` or above halts it. Partial: the entry count (64 or 128).
+- A translation entry must be a whole 8-byte store or the low word of its slot, and a store with bits 15:2 set halts. Partial: which half of the slot holds the entry; whether bits 15:2 are reserved.
+- A translated DMA address outside the linear and tile ranges faults with code 7 and halts DMA. IRIX's output address `0x00c00000` does this. Partial: whether the linear space reaches `0x00ffffff`.
+- `VICEMSP_COUNT` refuses writes. Partial: whether it is writable, and its reset value.
+- A write to the read-only `VICE_INT` is discarded, although the driver writes 0 there, but a write to a read-only DMA pointer or count halts. Partial: what hardware does with a write to a read-only register.
+- The software-interrupt strobes latch only on a store of at least 4 bytes that ends at the slot's last byte, so `+0x1bc` latches and a 4-byte store at `+0x80` halts. Partial: whether a store to the first half of the slot latches.
+- A descriptor register takes only a store of at least 16 bits that ends at the slot's last byte, and a write to the active set halts. Partial: what a read-modify of the active set does.
+- A descriptor with zero width or lines, width times lines above 65535, a stride with bit 15 set and more than one line, or skip with halt halts the model. Partial: whether zero means 65536; whether the stride is signed; the skip-and-halt precedence.
+- Fill with write direction or with odd width halts the model. Partial: whether fill accepts an odd width.
+- Y/C split, luma-only, interleave, half-pel and chroma-only descriptors halt the model, although the page grades the split modes established.
+- The completion cause latches only when the channel's interrupt enable is set. Partial: which enable gates the completion cause.
+- The fill pattern's high byte goes first. Partial: the byte order of the fill pattern.
+- `DMA_CTL` bit 9 (flush) is stored and no flush is performed, and a GO with bit 9 set halts.
+- While a channel is active, a `DMA_CTL` write other than a reset halts unless it changes only GO, IE or STOP, and a GO rewrite or a STOP clear halts. Partial: what a `DMA_CTL` write during an active transfer does.
+- `DMA_VICE_PT` reads as a 32-bit value. Partial: its width, 16 or 32 bits.
 - DMA state codes 4 and 5 and the descriptor-fetch state are never reported. Partial: the descriptor-fetch state code.
-- MSP instruction RAM is written in 4-byte units, BSP instruction RAM in 2-byte units, and data RAM byte-granular. Partial: the MSP instruction RAM access width (16 or 32 bits).
-- Loads from a denied bank return zero, loads with address errors write zero, and faulted stores write nothing. Partial: the value a faulted load returns.
-- After a halt MSP_PC reads the last decoded PC, and a fresh device reads zero. Partial: the MSP_PC value while halted and after reset.
-- A halt by reset cuts the pipeline at once, EPC for a delay-slot fault is the delay-slot instruction, and BREAK ignores its code field. Partial: where the reset cut falls in the pipeline, the EPC of a delay-slot fault, and the meaning of the BREAK code.
-- Signed overflow on ADD, ADDI and SUB, a halfword at offset 2, and a fetch pair straddling `0x2ffc` stop the model, as does any vector instruction. Partial: the overflow behaviour, the halfword alignment rule and the straddle fetch.
-- A faulting jump-and-link still writes its link register. Partial: whether a faulting jump-and-link writes its link register.
-- Reset is counted in device clocks, and stable-reference off keeps the chip in reset. The qtest fixture uses a 50 MHz device clock where the spec gives 66 MHz. Partial: the clock the shipped board drives (66 or 60 MHz).
-- The BSP, its registers and its mailboxes are refused, so BSP reset values and bring-up have no model value. Partial: the BSP reset values and the BSP_HALT_RESET polarity.
+- The model takes separate device and MSP clock inputs, and a stable-reference property stands in for the 100 ms PLL wait; release needs 16 device clocks. The main qtest fixture uses 60 MHz and 66 MHz. Partial: the clock the shipped board drives.
+- Host writes to the unimplemented holes are discarded and reads return zero. Partial: what a host write to those holes does.
+- Host reads and writes to unassigned ports (`+0x10` to `+0x27`, `+0x1b0`, `+0x7000` to `+0x7fff`) halt the model. Partial: what host access to those ports does.
+- The BSP registers, mailboxes and buffers halt the model, except the `+0x80` strobe, so the driver's BSP steps stop a run. Partial: the BSP reset values; the BSP_HALT_RESET polarity; the bitstream-error and FIFO entry points.
+- `MSP_D_RAM` keeps all 32 bits as written. Partial: whether bits above 2:0 are stored.
+- `VICE_CFG` halts on a write with bits above 1 set, and bit 0 is stored but never checked, so `VICE_INT` bit 6 never sets.
+- After reset `MSP_PC`, `MSP_BadAddr`, `MSP_EPC` and `MSP_CAUSE` read zero, `MSP_PC` reads the last decoded PC while halted, and descriptor words and translation entries also read zero. Partial: those four reset values; the `MSP_PC` value while halted.
+- A write to `MSP_PC` while the MSP runs or drains halts the model. Partial: whether such a write is honoured.
+- The MSP exception interrupt is raised when the pipeline drains, not at detection. Partial: when the interrupt is raised relative to the drain.
+- `MSP_ExcpFlag` takes a plain store, events OR into it, and the capture registers keep the first event while any flag is set. Partial: whether writing zero or writing ones clears the flags.
+- A load from a denied bank or with an address error returns zero. Partial: the value a faulted load returns.
+- A halfword at an offset of 2 mod 4 halts the model. Partial: the halfword alignment rule.
+- A fetch pair starting at `0x2ffc` halts the model. Partial: the second word of that pair.
+- Signed overflow on ADD, ADDI and SUB halts the model. Partial: the overflow behaviour.
+- Vector-unit groups and a few branch-link and delay-slot cases halt the model. Partial: the vector encodings and function codes, since appendix A is missing from the copy.
+- A host or DMA write to MSP instruction RAM while the MSP runs halts the model, and MSP instruction-RAM stores narrower than 4 bytes halt. Partial: whether a fetched word sees a runtime write; the width of MSP instruction RAM.
+- DMA bypass is sampled per request and needs VICE_CFG bit 1 and channel bit 8, and a descriptor whose local address is in the translation buffer halts. Partial: when the permission is sampled; which register holds the host permission for translation-buffer writes; whether bit 1 also gates host-programmed DMA.
+- The interrupt output is a QEMU level, high when cause and enable overlap, with no active-low pin modelled, and no machine creates the chip, so CRIME input 31 is never driven.
+- `MSP_SW_INT` is reached only as coprocessor-1 selector 23. Partial: whether it is CFC1 23 or CTC1 31.
+- A channel reset shows control `0x18` while held and keeps the descriptor words and fill value. Partial: what a channel reset clears.
+- STOP lets the staged unit finish, and a channel reset discards it. Partial: whether a unit in flight completes on STOP.
+- `DMA_MEM_PT` updates after translation and before the target check, so a refused target still updates it. Partial: the update points of the DMA pointers.
+- A halt by reset cuts the pipeline at once, a delay-slot fault puts that instruction in EPC, and BREAK ignores its code field. Partial: where the reset cut falls; the EPC of a delay-slot fault; the meaning of the BREAK code.
