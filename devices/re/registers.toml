@@ -254,6 +254,8 @@ width = 32
 grade = "established"
 space = "re"
 doc = """
+With bit 21 (pixel transfer) set, the IRIX OpenGL library also leaves its fog, texture, alpha, blend, depth and stencil enables on for glDrawPixels and glCopyPixels, so it expects the transferred pixels to go through those stages (devices/re/refused-states.md#fog-texture-depth-and-stencil-on-pixel-transfers).
+
 Point and rectangle primitives are always flat shaded, whatever the shade bit (16) says. Their colour is the foreground colour register alone (established, [spec] PDF 200, section 7.3.7.1). Triangles and lines are smooth shaded only when bit 16 is set.
 
 The specification's table gives bit 8 as logic-op enable and bit 9 as dither

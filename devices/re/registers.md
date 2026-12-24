@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a0f20338f41bd3370d4196e7c1de05c8c7d4abc3e4c5435b80647ee32c9e2976 -->
+<!-- input sha256 94de9324c24dc23ff811c1418c9145f0c414a0ecd08250c5cad0d1c4573ec9c2 -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -236,6 +236,8 @@ below give the bit ranges only.
 | 4:0 | `mode` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 
 ### Register `drawmode`
+
+With bit 21 (pixel transfer) set, the IRIX OpenGL library also leaves its fog, texture, alpha, blend, depth and stencil enables on for glDrawPixels and glCopyPixels, so it expects the transferred pixels to go through those stages (devices/re/refused-states.md#fog-texture-depth-and-stencil-on-pixel-transfers).
 
 Point and rectangle primitives are always flat shaded, whatever the shade bit (16) says. Their colour is the foreground colour register alone (established, [spec] PDF 200, section 7.3.7.1). Triangles and lines are smooth shaded only when bit 16 is set.
 

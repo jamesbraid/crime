@@ -21,7 +21,7 @@ The page follows the draw states the QEMU CRIME renderer stops on. Items A1, A4 
 | Dither formats | RG3_B2 and A1_RGB5 only; not CI, not RGBA8 | established (specification text); inferred (consequences) | OpenGL sets the bit on every visual, CI included |
 | Dither and BufMode `0x104`, `0x100`, `0x103` | CI pixels. The chip does not dither them | inferred (strong) | bit 8 is set by default on these visuals in OpenGL |
 | A4, R8 ClipMode bit 10 | Selects one of two 256-byte-column halves of a one-bit-per-pixel plane, and only matters with bit 11 | inferred | bit 11 is set by the kernel for a window with an empty clip list and, on a CRIME whose revision byte is not 1, for a clip list of six or more rectangles; the X server sets it only with `CRM_USECID` ([the four open states](#the-four-open-states)) |
-| R1 fog | Equation, 1.8 factor and register layouts known; product rounding unknown | established / unknown | OpenGL with GL_FOG, bit 14 set on points, lines, rectangles and textured triangles |
+| R1 fog | Equation, 1.8 factor and register layouts known; product rounding unknown | established / unknown | OpenGL with GL_FOG, bit 14 set on points, lines, rectangles, textured triangles and pixel transfers |
 | R2, R3 stencil and depth | Operation codes 0 to 5 verified in the driver; 6 to 15 never written | established (driver); inferred (chip) | OpenGL only; 2D never |
 | R4 blend | Source factor 12 is sent on alpha visuals | established | OpenGL only; 2D never |
 | R4 Blend.func bits 31:12 | The library leaves them as stale stack contents on every write (both ABIs), so the word `0x208ed045` is a plain add, SRC_ALPHA, ONE_MINUS_SRC_ALPHA. The specification calls the bits reserved | established (library); inferred (chip ignores them) | OpenGL only; the upper half varies by caller |
@@ -99,7 +99,7 @@ Each entry: the state, what the specification and the shipped software establish
 
 - **Established** ([spec] sections 7.3.7.9, PDF 205 to 206; table 7-18; register map PDF 169): the stage blends red, green and blue with the fog colour as `f * (Cr - Fc) + Fc`, leaves alpha alone, comes after texture application and before antialias coverage, alpha test and blend. `f` is an 8-bit value of 1.8 form made from a stepper: the registers are `Fog.Fs`, `dfdx`, `dfdy` at `+0x2178`, `+0x2180`, `+0x2188`, and `Fog.color` at `+0x2170` (red 31:24, green 23:16, blue 15:8). The register map calls the stepper words 9.12, the section's table calls them 1.20; the driver writes `factor * 255 * 4096`, so 9.12 is the one used. The 12 fraction bits are dropped, the value clamped to 0 to 255, and a result above 128 is incremented. The specification's sentence on the increment breaks off, so why it exists is not stated (inferred: it makes 255 mean 256 over 256, exactly 1.0). Full arithmetic: [opengl.md](../../software/opengl/opengl.md#fog) and [pixel-arithmetic.md](pixel-arithmetic.md#fog).
 - **Established** (`__glCrmEnableFogTest`, both ABIs): bit 14 is set exactly when GL_FOG is on in an RGB visual, never in colour-index mode.
-- **Issued by IRIX, established** ([opengl.md](../../software/opengl/opengl.md#fog), `__glCrmPickAllProcs`, `__glCrmPickLineProcs`): untextured fogged triangles clear bit 14 and are Gouraud-shaded with fogged vertex colours ("cheap fog"), so they never reach the stage. Untextured fogged lines keep bit 14 and write `Fog.Fs = 0xff000`, both gradients zero (`__glCrmRenderCheapFogLine`, `0x0d94bcb0`): an identity fog whose factor is 256 over 256 (inferred from the increment rule), colours pre-blended on the CPU. Fogged points, rectangles, textured triangles and hardware antialiased lines use stepper values: a point writes only the start, a rectangle a start with zero slopes ([pixel-arithmetic.md](pixel-arithmetic.md#alpha-test-and-fog-by-primitive)). The X server and kernel never use fog. So the first thing an OpenGL program with GL_FOG hits is bit 14 with start `0xff000` and zero slopes on lines. A model that admits bit 14 for exactly that identity case, and refuses other fog values, passes untextured fogged lines. If the engine's factor for 255 were 255 and not 256 the pass-through would be off by at most one in the low bit (**unknown**, the rounding below).
+- **Issued by IRIX, established**: by points, lines, rectangles, textured triangles and pixel transfers, with real factors; untextured triangles alone are pre-blended on the CPU with bit 14 cleared. The paths are under [who issues the refused combinations](#fog-on-a-line). A model that admits only the identity fog stops ordinary untextured fogged lines. The X server and kernel never use fog.
 - **Unknown** (no shipped software or published source depends on it): the rounding of `f * (Cr - Fc)`, and the stepper range beyond 12 fraction bits. Routes: [pixel-arithmetic.md](pixel-arithmetic.md#fog), plus the specification, both libGLcore builds, `ide.IP32`, MAME, Linux, NetBSD. Fog is not an approximation anyone has hardware evidence for.
 
 ### R2 and R3 Stencil and depth control words
@@ -179,6 +179,98 @@ Rating: Unknown: texel cache behaviour and visibility of CPU texture writes; wou
 
 - Not hardware states. No source applies.
 
+## Who issues the refused combinations
+
+One entry per combination the model stops on: whether the shipped software writes it, by which routine, from which GL calls, and what the software expects back. Addresses are in the N32 `libGLcore.so` (`usr/gfx/arch/IP32CRM32`, sha256 `b33ef449a0ffa93afd9242bc331eeb81111e22e81e3d8b7f1b6045c666cc9492`) unless another file is named. The o32 build was not re-read for these branches.
+
+What "no issuer" means here: nothing in the N32 and o32 `libGLcore.so`, `crm.so` (`4d5bf5d1...`), `Xsgi` (`68792b03...`), `glx.so` (`ba330e08...`) and the kernel objects `crime.a`, `gfx.o` and `rrm.o`, all from IRIX 6.5.30, writes it. The N32 and o32 `libGL.so` hold no DrawMode store at all. Other IRIX releases were not scanned. Indirect GLX rendering runs through `libGLcore` in the server process, so it issues what a local program issues.
+
+Every fallback below is decided before drawing, from the GL state word at context `+30436` and a few context bytes. None of the routines read for this section draws, then reads a result or status back and redraws in software, so the library expects each word it writes to be drawn as OpenGL defines it (established for the routines named).
+
+### Texture on a point
+
+- Established: issued. A width-1 or antialiased point is a hardware point with DrawMode bit 15 set, texture starts and no slopes; a wider point is a textured rectangle with zero slopes. Routines, addresses, GL state and expected result are under [Textured point](#textured-point). GL calls: `glEnable(GL_TEXTURE_2D)` and `glBegin(GL_POINTS)`.
+
+### Texture on a line
+
+- Established: issued, smoothed or not. `__glCrmPickLineProcs` sends a textured line with GL_LINE_SMOOTH off to `__glCrmTexturedLine` (`0x0d94cf20`) at `0x0d951a58` to `0x0d951b18`, at any line width: Primitive is line opcode, skip-last and width times 32 from context `+476`. With GL_LINE_STIPPLE it also sets DrawMode bit 19 and the two stipple words (`0x0d951a7c` to `0x0d951ae8`). The routine writes texture starts and major-axis slopes, plus depth and fog when enabled, and skips the antialias block (`0x0d94d394`). The smoothed case is under [Texture on an antialiased line](#texture-on-an-antialiased-line).
+- Established: the library falls back to CPU lines when the fog hint is GL_NICEST or the texture cannot be used by the engine (state bit `0x1000`, or DrawMode bit 15 clear; `0x0d951a34` to `0x0d951a54`).
+- Expected: a perspective-textured line of the given width, the texture composed with depth, fog, stipple and blend as on a triangle. The slope arithmetic is in [pixel-arithmetic.md](pixel-arithmetic.md#texel-filtering).
+
+### Texture on a rectangle
+
+- Established: issued by two paths, neither of them `glRect` (the rectangle fast path excludes texturing, [pixel-arithmetic.md](pixel-arithmetic.md#alpha-test-and-fog-by-primitive)). A textured point wider than 1 is one ([Textured point](#textured-point)). So is `glDrawPixels` or `glCopyPixels` with texturing enabled, described under [Fog, texture, depth and stencil on pixel transfers](#fog-texture-depth-and-stencil-on-pixel-transfers).
+- Established: `glBitmap` with texturing is not: `__glCrmPickRenderBitmapProcs` (`0x0d951d80`) picks the software bitmap routine when the state word has `0x1008`.
+- Expected: one texture coordinate for the whole rectangle (all slopes zero).
+
+### Fog on a point
+
+- Established: issued with real factors. `RenderPointFog` (`0x0d95c8b0`) writes the vertex's factor times 255 times 4096 to the Fog.Fs start alias and no slope; `RenderPointTextured` (`0x0d95ca60`) does the same and zeroes the slopes only for wide points. GL calls: `glEnable(GL_FOG)` with a fog hint other than GL_NICEST, `GL_POINTS`.
+- Expected: one factor per point. A factor of one is not special.
+
+### Fog on a line
+
+- Established: issued with real factors and a gradient, also without texture and smoothing. An untextured solid RGB line with fog goes to `__glCrmFogRGBLine` (`0x0d938134`, entries 4 and 5 of the line table at `0x0da46398`), which writes Fog.Fs from the first end and the slope on the major axis (`0x0d938268`, `0x0d9382f0` to `0x0d938318`, `0x0d9383a4` to `0x0d9383b4`); with depth the table gives `__glCrmDepthLine` (`0x0d9383c0`), which writes fog too. Antialiased and textured lines write the same pair. GL calls: `glEnable(GL_FOG)`, `GL_LINES`, strips and loops.
+- Established: the identity fog of `__glCrmRenderCheapFogLine` (`0x0d94bcb0`, start `0x000ff000`) wraps only the lines the pick routine has already sent to a CPU line routine (installed at `0x0d9519c4`). An earlier reading that every untextured fogged line arrives that way was wrong.
+- Expected: the factor interpolated linearly along the line.
+
+### Fog on a rectangle
+
+- Established: issued with any factor and zero slopes, by `glRect` (`__glCrmFastRect`, `0x0d9665c0`, [pixel-arithmetic.md](pixel-arithmetic.md#alpha-test-and-fog-by-primitive)), by wide textured points, and by `glBitmap` on an RGB visual (`__glCrmRenderBitmap`, `0x0d940e90`: the raster position's factor times 255 times 4096, slopes zero, DrawMode bit 18 added to the current word). Colour-index bitmaps with fog are drawn by software (`0x0d951e08` to `0x0d951e1c`).
+- Expected: one factor over the whole rectangle.
+
+### Fog, texture, depth and stencil on pixel transfers
+
+- Established: `glDrawPixels` of colour data and `glCopyPixels` build their DrawMode from the program's current word: `(word | 0x00200000) & 0xfff3dfff` plus the stipple bit, at `0x0d957718` to `0x0d957730` (`crmDrawPixelsXfer`, `0x0d956ea0`), `0x0d9586b0` to `0x0d9586cc` (`crmDrawPixelsXfer2`, `0x0d957870`) and `0x0d959cfc` (`crmCopyPixelsXfer`, `0x0d9597b0`). The mask removes bits 13, 18 and 19 only, so fog (14), texture (15), alpha test (11), blend (10), depth (2, 1) and stencil (0) go out with the transfer.
+- Established: `__glCrmPickPixelProcs` (`0x0d953600`) raises a flag at context `+32202` exactly when the state word has fog, texture or depth test (`0x200c`), and the transfer routines then call `__glCrmSetupPixelRenderOps` (`0x0d956910`). It writes the depth start of the raster position with zero slopes, its fog factor with zero slopes, and its texture coordinates with zero slopes.
+- Established: depth-component and stencil-index data use words built from `0x00600000` and the byte lanes to be written (plus bit 7 for a partial stencil write mask and bit 18 for stipple), with no fog, texture or depth bit. With GL_NICEST fog (state `0x1000`) or colour-index fog the same routine clears the flag at `+32196` that allows the engine, which keeps those pixels on the CPU (inferred from the flag's use).
+- Expected (inferred from the set-up, which would be pointless otherwise): every transferred pixel is a fragment with the raster position's fog factor, depth and texture coordinate, run through texture, fog, alpha test, stencil, depth and blend. GL calls: `glDrawPixels`/`glCopyPixels` after `glRasterPos` with GL_FOG, GL_TEXTURE_2D, GL_DEPTH_TEST or GL_STENCIL_TEST enabled.
+- This is the class the model calls fog, depth or stencil "on a pixel transfer".
+
+### Fog on a triangle with the antialias bit or coverage
+
+- Established: bit 12 with bit 14 on a triangle is reachable. `__glCrmPickLineProcs` sets bit 12 in the program's DrawMode word when GL_LINE_SMOOTH is on, the width is at most 1 and the visual is RGB, even when line stipple then sends the line to the CPU (`0x0d951bdc`), and only the next line pick clears it (`0x0d951850`). Triangles, rectangles and points then carry it; a textured fogged triangle keeps bit 14 and writes real fog words. GL calls: `glEnable(GL_LINE_SMOOTH)`, `GL_FOG` and `GL_TEXTURE_2D`, then `GL_TRIANGLES`. A stock program's rectangle with bit 12 has been seen ([pixel-arithmetic.md](pixel-arithmetic.md#alpha-test-and-fog-by-primitive)).
+- Expected: the engine ignores bit 12 on anything but a line, and fogs the triangle as usual (inferred: the library never clears it for them).
+- Established: no issuer for bit 13 (coverage), and polygon smoothing is done on the CPU ([opengl.md](../../software/opengl/opengl.md#antialiasing)).
+
+### Fog on a colour-index draw or a 2D command
+
+- No issuer (established): `__glCrmEnableFogTest` clears bit 14 in colour-index mode, and no X server or kernel DrawMode word has it.
+
+### Depth on an antialiased line
+
+- Established: issued. The pick conditions for the hardware antialiased line do not test depth ([opengl.md](../../software/opengl/opengl.md#antialiasing)), and `__glCrmAntiAliasLineRGB` (`0x0d933200`) writes the depth start and the major-axis depth slope with the other slope zero. GL calls: `glEnable(GL_LINE_SMOOTH)`, `GL_DEPTH_TEST`, width at most 1, RGB, no line stipple.
+- Expected: the ordinary per-fragment depth test and write along the line (inferred: on every fragment the two-wide footprint produces).
+
+### Stencil on an antialiased line
+
+- Established: issued. The pick does not test stencil either, and bit 0 stays in the word from the GL_STENCIL_TEST setter. Expected: the ordinary stencil test per fragment.
+
+### Stipple on an antialiased line
+
+- No issuer (established): the pick takes the CPU path for a smoothed line with line stipple (`0x0d951be0`), and bit 19 is cleared at every pick. The non-smoothed textured stippled line has bit 19 without bit 12. Polygon stipple bit 18 is set only by bitmaps and pixel transfers. The model may keep refusing bits 12 and 19 together on a line.
+
+### Texture on an antialiased line
+
+- Established: issued, by `__glCrmTexturedLine` (`0x0d94cf20`) when `m & 0x8` on the antialias branch. It writes the texture words and slopes and the 64-bit antialias word at `+0x2190` (`0x0d94d4a8`). The library also forces the decal function in place of replace for it ([decal](#decal-on-texel-kinds-5-to-8-alpha-intensity-luminance-luminance-alpha)). Expected: coverage multiplies the textured, fogged fragment's alpha ([opengl.md](../../software/opengl/opengl.md#antialiasing)).
+
+### Depth or stencil on a 2D command
+
+- No issuer for X or kernel drawing (established): `crm.so`, `Xsgi` and `glx.so` hold no store to `+0x21c0` to `+0x21e8` (the same search finds 126 such stores in the N32 `libGLcore.so`), and no 2D draw word has bits 0 to 2. The model may keep refusing it.
+- The GL pixel transfers above do carry these bits and are a different case.
+
+### The other refused values
+
+| Refused | Issued? | Evidence |
+|---|---|---|
+| Stencil operation 6 to 15, compare bit 15 | no | [other state values](#other-state-values-the-model-refuses) |
+| Alpha comparison above 7, logic operation above 15 | no | same |
+| Blend operation above 4, destination factor 12 to 15, source above 12 | no (source 12 is issued and drawn) | same |
+| Texture kinds 0, 3, 9 to 15 | no | same |
+| Dither on a 2D colour pixel | no | [what IRIX sets](#what-irix-6530-sets) |
+| ClipMode bit 10 with bit 11 clear | no: the kernel adds `0x400` only together with `0x800`, and `libGLcore` never writes ClipMode | [ClipMode bit 11](#clipmode-bit-11) |
+| 3:3:2 RGB output | yes, OpenGL on an 8-bit RGB visual | [R7](#r7-output-formats) |
+
 ## The four open states
 
 The O2 model's refusals of decal on texel kinds 5 to 8, ClipMode bit 11, blend source factor 12, and the remaining out-of-range state values. Binaries are the 6.5.30 N32 `libGLcore.so` (`usr/gfx/arch/IP32CRM32`, sha256 `b33ef449...`) and o32 `libGLcore.so` (`usr/gfx/arch/IP32CRM`, `f3a2f0f8...`), `crm.so` and the `crime.a` members. Store sites were found by scanning every executable section for a store with the register's displacement (`sw`, `sd`, `sh`, `sb`), so a register written through a computed base is not counted. Ratings are the three above.
@@ -230,11 +322,11 @@ The model admits a GL draw only if every DrawMode bit lies inside a per-primitiv
 |---|---|---|---|
 | Point (`0x511fff`) | 22, 20, 16, 12:0 | 14 (fog, except the identity case the model clears first); 15 (textured point, width 1 and antialiased; see [Textured point](#textured-point)) | established |
 | Rectangle (`0x551fff`) | 22, 20, 18, 16, 12:0 | 14 (fog with start-only or zero-slope steppers); 15 (a point wider than 1 is drawn as a textured rectangle) | established |
-| Solid line (`0x590fff`) | 22, 20, 19, 16, 11:0 | 14 other than identity fog. Bit 15 does not reach it: with texturing active the pick sends a non-smooth line to the CPU line routines, and the hardware textured line is chosen only on the antialiased branch | established, read from the pick routine's branches |
+| Solid line (`0x590fff`) | 22, 20, 19, 16, 11:0 | 14 (fog with real factors); 15 (textured line, [Texture on a line](#texture-on-a-line)) | established |
 | Antialiased line (`0x511ff8`) | 22, 20, 16, 12:3 | 2:0 (depth test, depth write, stencil); 14 (fog stepper); 15 (the textured form, `__glCrmTexturedLine`) | established |
 | Triangle (`0x5b97ff`) | see opengl.md | bits 14 and 11 outside the model's cases | established |
 
-Bits no primitive sets: 13 (coverage), and 23 and 21 outside the pixel-transfer and clear words. So the model refuses a stock program that draws a smoothed line with depth test or texture enabled, which the library issues in hardware ([the antialiased-line composition](pixel-arithmetic.md#antialiased-lines)). The same reading holds for fogged and textured points and rectangles. These refusals are the model's, not hardware findings: the chip's behaviour for these combinations is unknown (no capture exists), and a guest run that draws a smoothed, depth-tested line would show whether the model stops.
+Bits no primitive sets: 13 (coverage), and 23 and 21 outside the pixel-transfer and clear words. So the model refuses a stock program that draws a smoothed line with depth test or texture enabled, which the library issues in hardware ([the antialiased-line composition](pixel-arithmetic.md#antialiased-lines)). The same reading holds for textured lines and for fogged and textured points and rectangles. These refusals are the model's, not hardware findings: the chip's behaviour for these combinations is unknown (no capture exists), and a guest run that draws a smoothed, depth-tested line would show whether the model stops.
 
 Constant words and computed stores (static scan 2026-12-21 of every `sw` and `sd` to `+0x2018` or its start alias `+0x2818` in the N32 CRIME assembly under `software/opengl/asm/CRIME/`: 166 stores in 17 files, each update written to the register page and then its shadow page). Twelve stores in six routines store a constant word, of three values. `0x00400007` (`FirstClearDepth` and `Fix_zbuffer`, `crm_depth.s`: GL mode, depth test, depth mask and stencil) lies inside the point and rectangle masks. `0x00600040` (`__glCrmUpdatePolyStipple`, `crm_stencil.s`) and `0x00600078` (`crmDrawPixelsXfer2`, `crmReadPixelsXfer` and `crmCopyPixelsXfer`, `crm_pixel.s`, with the four byte enables) also set bit 21, the pixel-transfer bit, which both masks leave out; they belong to the stencil and pixel routines, not to point or rectangle draws (inferred from the routines they sit in). The other 154 stores write the library's draw-mode word (shadow at gc+32088, hardware-view cache at gc+32092), 100 of them unchanged and 54 after an edit. A backward slice of each stored register through loads, stack spills and the `ori`, `andi`, `or` and `and` that edit it gives the constant bits each routine can add, set against the mask of the primitive it draws:
 
@@ -249,7 +341,7 @@ Constant words and computed stores (static scan 2026-12-21 of every `sw` and `sd
 | Pixel transfer: the four `Xfer` routines above and `__glCrmUpdatePolyStipple` (20) | 6:3, 21, 22 | pixel transfer, no point or rectangle mask | 21, by design |
 | `__glCrmPickAllProcs` (2) | none | | none |
 
-The bits the shadow word itself can hold come from its 88 writers, sliced the same way: 11:0 (stencil, depth mask, depth test, byte mask 6:3, bit 7, dither, logic op, blend, alpha test), 12 and 19 (the line pick clears both on every call, then sets 12 for a hardware antialiased line and 19 only in its textured, stippled branch), 14, 15, 16, 20 and 22. No writer sets 13, 17, 18, 21 or 23. So no computed store adds a bit outside the mask of the primitive its routine draws, and the bits a point or rectangle word can carry beyond the mask are the ones the table above lists: 14 and 15 from the setters, plus 19, which reaches a point or rectangle only through a textured stippled antialiased line pick and so with bit 15 already set (inferred: the pick runs on every state validation, whatever is drawn next). Established for the constants and families above (every site read); inferred for the data flow between them, which is a linear backward scan inside each routine and not a path analysis, and whose second-view reloads in `ClearCI`, `ClearRGBA`, the stippled spans and `crmDrawPixelsXfer` were followed only by hand for `crm_span.s`. Not covered: the o32 library and the X module, whose DrawMode words are constants such as `0x2f8` and `0x2002f8`.
+The bits the shadow word itself can hold come from its 88 writers, sliced the same way: 11:0 (stencil, depth mask, depth test, byte mask 6:3, bit 7, dither, logic op, blend, alpha test), 12 and 19 (the line pick clears both on every call, then sets 12 for a hardware antialiased line and 19 only in its textured, stippled branch), 14, 15, 16, 20 and 22. No writer sets 13, 17, 18, 21 or 23. So no computed store adds a bit outside the mask of the primitive its routine draws, and the bits a point or rectangle word can carry beyond the mask are the ones the table above lists: 14 and 15 from the setters, plus 19, which reaches a point or rectangle only through a textured stippled line pick (not antialiased) and so with bit 15 already set (inferred: the pick runs on every state validation, whatever is drawn next). Established for the constants and families above (every site read); inferred for the data flow between them, which is a linear backward scan inside each routine and not a path analysis, and whose second-view reloads in `ClearCI`, `ClearRGBA`, the stippled spans and `crmDrawPixelsXfer` were followed only by hand for `crm_span.s`. Not covered: the o32 library and the X module, whose DrawMode words are constants such as `0x2f8` and `0x2002f8`.
 
 Still open in this family: the fog stepper values for points and textured triangles (R1), and the structural transfer limits (R15).
 
@@ -284,4 +376,4 @@ Two states the O2 model refused when TyrQuake's GL path ran on it: a Blend.func 
 - The stencil operation numbering is the driver's (KEEP 0, ZERO 1), not the specification table's order; the QEMU model follows the driver.
 - The conflict between the specification and the drivers on DrawMode bits 8 and 9 is settled for software by the IRIX source headers, and for the chip by the argument under dither above.
 - Bit 10 of ClipMode is never set without bit 11 by any shipped code. Bit 11 is set in a stock session for a window with an empty clip list, and for complex windows on some CRIME revisions ([the four open states](#the-four-open-states)).
-- Of the refusals, the ones a stock IRIX program can reach are: fog on lines, points and textured triangles (R1), source blend factor 12 on alpha visuals (R4) and DECAL on non-colour textures through the antialiased-primitive path (R10), plus 3:3:2 output and the ABGR visual (R7) for a program that asks for those visuals. The clip-ID clear (R9) is reached by every X start and is accepted today.
+- Of the refusals, a stock IRIX program can reach: fog on points, lines, rectangles, triangles carrying bit 12 and pixel transfers; texture on points, lines, rectangles and antialiased lines; depth and stencil on antialiased lines and on GL pixel transfers ([who issues](#who-issues-the-refused-combinations)); decal on non-colour textures through the antialiased-primitive path (R10); and 3:3:2 output and the ABGR visual (R7) for a program that asks for those visuals. Source blend factor 12 (R4) is drawn. The clip-ID clear (R9) is reached by every X start and is accepted today.

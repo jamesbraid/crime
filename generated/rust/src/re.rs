@@ -1,7 +1,7 @@
 // @generated from devices/re/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a0f20338f41bd3370d4196e7c1de05c8c7d4abc3e4c5435b80647ee32c9e2976
+// input sha256 94de9324c24dc23ff811c1418c9145f0c414a0ecd08250c5cad0d1c4573ec9c2
 // O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -175,7 +175,7 @@ pub mod clipmode {
         }
     }
 }
-/// Point and rectangle primitives are always flat shaded, whatever the shade bit (16) says. Their colour is the foreground colour register alone (establi (established)
+/// With bit 21 (pixel transfer) set, the IRIX OpenGL library also leaves its fog, texture, alpha, blend, depth and stencil enables on for glDrawPixels an (established)
 pub mod drawmode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2018;
