@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9a165fe5337891f9b399c60fc102d5e48820db751c83785bb247bab0681e37a0
+// input sha256 2879239037b06dbc609bdee71476510ff892f0e1239f2fc6d5e17a44090ba57d
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1639,7 +1639,7 @@ pub mod vc_2 {
         }
     }
 }
-/// The shipped IRIX video driver clears it when a capture path stops and holds a path byte in it; that reading is inferred from the start routine. (established)
+/// The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_fiel (established)
 pub mod vc_3 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8000c;

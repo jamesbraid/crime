@@ -2,7 +2,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9a165fe5337891f9b399c60fc102d5e48820db751c83785bb247bab0681e37a0 -->
+<!-- input sha256 2879239037b06dbc609bdee71476510ff892f0e1239f2fc6d5e17a44090ba57d -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
   <doc>GBE display back end register words, tables and offsets.</doc>
   <enum name="ctrlstat_pclk_select">
@@ -389,7 +389,7 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
     <field name="top" start="0" size="12" type="uint" grade="established"/>
   </struct>
   <struct name="VC_2" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x80008" access="rw" reset="0x6">
-    <doc>The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees).</doc>
+    <doc>The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees). IRIX sets the bypass bit for its RGB 5551 packing and never sets auto_field.</doc>
     <field name="cs_bypass" start="4" size="1" type="uint" grade="established"/>
     <field name="full_screen" start="3" size="1" type="uint" grade="established"/>
     <field name="auto_field" start="2" size="1" type="uint" grade="established"/>
@@ -397,7 +397,7 @@ treats the fields as signed. Width and signedness are unresolved. The shipped IR
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="VC_3" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x8000c" access="rw" reset="0x10">
-    <doc>The shipped IRIX video driver clears it when a capture path stops and holds a path byte in it; that reading is inferred from the start routine.</doc>
+    <doc>The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear.</doc>
     <field name="descr_ptr" start="5" size="27" type="uint" grade="established"/>
     <field name="current_field" start="4" size="1" type="uint" grade="established"/>
     <field name="end_of_field" start="3" size="1" type="uint" grade="established"/>

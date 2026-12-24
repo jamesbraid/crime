@@ -541,7 +541,7 @@ width = 32
 grade = "established"
 reset = 0x6
 reset_from = "GBE 1.1 specification VC_2 table, p. 47: vc_flick (bit 1) and vc_autofield (bit 2) reset 1, all other bits 0"
-doc = "The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees)."
+doc = "The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a capture path stops). Bit 0 enables capture DMA (established by the specification text; the start routine agrees). IRIX sets the bypass bit for its RGB 5551 packing and never sets auto_field."
 
 [registers.vc_2.fields]
 cs_bypass = { bits = [4, 4], grade = "established" }
@@ -557,7 +557,7 @@ width = 32
 grade = "established"
 reset = 0x10
 reset_from = "GBE 1.1 specification VC_3 table, p. 47: vc_oddeven (bit 4) resets 1, every other field 0"
-doc = "The shipped IRIX video driver clears it when a capture path stops and holds a path byte in it; that reading is inferred from the start routine."
+doc = "The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear."
 
 [registers.vc_3.fields]
 descr_ptr = { bits = [31, 5], grade = "established" }
