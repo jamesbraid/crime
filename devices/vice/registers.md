@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 add202251f45333d22fc8c5509b96e1696ea7e7eb0b73aa02d6130fdc696ecef -->
+<!-- input sha256 74ca9a383ac822b70bd75f9b33363643d061c6c6670375d3624f116f037fef9f -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -256,10 +256,10 @@ the go and halt bit at 1, while its prose says bit 1 releases reset and
 does not number the go bit. No field is declared until that is settled.
 The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1 asserts it, write 0 releases it) and
 bit 1 as the run control (write 0 runs), which is the opposite polarity of both table 32 (bit 0: 0 = held in reset)
-and the prose. Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
-the register read-only; the sequence writes it, so read/write is kept. All of these are unknown; they would be
-settled by the BSP bring-up the IRIX VICE driver performs (the driver object is not held) or by a write and read
-test on a fitted part.
+and the prose. IRIX's job start writes 3, then 2, and at go 0 (devices/vice/boot.md), which follows section 2.6.1
+(inferred). Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
+the register read-only; the sequence writes it, so read/write is kept. The reset value and what the fitted part
+does are unknown.
 
 ### Register `bsp_cause`
 
