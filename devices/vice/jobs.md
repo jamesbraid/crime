@@ -1,0 +1,166 @@
+# VICE converter jobs: parameter blocks, buffers and results
+
+This page says what the IRIX JPEG converter hands the chip for each job, so that a model can run one real decode and one
+real encode. It completes [boot.md](boot.md), which covers how the driver loads and starts a job.
+
+Sources, all from the product `dmedia_eoe.sw.base` on the IRIX 6.5 base foundation disc 1:
+
+- the converter `usr/lib32/dmedia/imageconverters/vicejpeg.so` (N32, SHA-256
+  `2f4b399b5009ad3080eba1de8d276f406f8d20149b8cf7b91a0141840f05bcea`), "converter" below;
+- `usr/lib32/internal/libvice.so` (SHA-256 `1c3dfb40d25bf66b85aeb767db77bf81652d6ad011d6e87547df6be8cca6a953`);
+- the driver `vice.o` of [boot.md](boot.md) (SHA-256 `9233b1b5217a67f41f5654e18345c013ea990a5f5f21fe4ff2b1d468a0e6aa50`);
+- the programs and tables in `var/arch/vicetre/`, hashed in [microcode.md](microcode.md#program-files).
+
+Facts are established from those files unless a line says otherwise.
+
+## How a buffer becomes a job
+
+The converter fills an 18-word job (program, flags, parameter destination and size) and registers it once with
+`vice_event_start` (libvice `0x0d2227a0`). Each image is then one `vice_dmbuf_send` (libvice `0x0d2237f0`), which
+attaches up to 16 parameter words to the input buffer. The driver's queue callback (`vice.o` `0xd78`) then:
+
+1. takes an output buffer from the registered pool and maps it at translation entries 64 upward;
+2. maps the input buffer at entry 0 upward;
+3. copies the process's entries 126 and 127 (set by `vice_settlb`) into the job's translation table;
+4. overwrites parameter words 0, 1 and 2 with `0x00800000` (input), `0x00c00000` plus the job's header length (output)
+   and `0x00fe0000` (entry 126).
+
+At job start it writes the translation table, one entry per 64 KB page, up to 128 entries (`vice_updatetlb`, `0x2660`),
+and copies the parameter words to data RAM `0x8000`.
+
+### The translation buffer has 128 entries in IRIX's use
+
+The driver writes slots `+0xf000` to `+0xf3f8` (`vice_updatetlb`), accepts entry numbers 0 to 127 in `vice_settlb`
+(`0x1e68`) and clears 128 slots when it stops the chip. The specification describes 64 entries
+([vice.md](vice.md#address-map-and-translation)). The addresses above only work with 128: with 64 entries indexed by
+address bits 21:16, the input at `0x800000` and the output at `0xc00000` would both select entry 0. Inferred: the index
+is address bits 22:16, giving entries 0, 64 and 126 for the three addresses. The converter's limit on an output buffer,
+`0x3e0000` bytes (62 pages, converter `0x6a327a0`), is exactly entries 64 to 125.
+
+## JPEG decode
+
+### Programs
+
+The converter picks by output packing (`0x6a3448c`):
+
+| Output packing | MSP and BSP programs | Packing code | Bytes per pixel |
+|---|---|---|---|
+| `CbYCrY` 4:2:2 (1008) | `dfjpeg.mex`, `dfjpeg.bex` | 1 | 2 |
+| luminance (1005) | `djpeg.mex`, `djpeg.bex` | 0 | 1 |
+| `XBGR`, `ABGR` (1001, 1002) | `djpeg.mex`, `djpeg.bex` | 4 | 4 |
+
+All use the table `djpeg.btbl`. So an ordinary 4:2:2 decode runs `dfjpeg`, not `djpeg`.
+
+### Parameter block
+
+13 words (`0x34` bytes) at data RAM `0x8000`. The value column is a 640 by 480 `CbYCrY` decode.
+
+| Word | Offset | Meaning | Value |
+|---|---|---|---|
+| 0 | `0x00` | VICE address of the compressed data | `0x00800000` |
+| 1 | `0x04` | VICE address of the image | `0x00c00000` |
+| 2 | `0x08` | page set up by `vice_settlb`; the decoder sets none | `0x00fe0000` |
+| 3 | `0x0c` | not set | 0 |
+| 4 | `0x10` | width / 16, rounded down | 40 |
+| 5 | `0x14` | height / 8, rounded up | 60 |
+| 6 | `0x18` | constant; use unknown | 2 |
+| 7 | `0x1c` | packing code | 1 |
+| 8 | `0x20` | bytes per output row (width times bytes per pixel) | 1280 |
+| 9 | `0x24` | compressed bytes to feed: buffer size plus 4 | size + 4 |
+| 10 | `0x28` | not set | 0 |
+| 11 | `0x2c` | height | 480 |
+| 12 | `0x30` | 1 if the height is 243, 2 if 486, else 0 | 0 |
+
+`dfjpeg.mex` rounds word 9 up to 16 and has channel 2 copy that many bytes into the bitstream processor's input buffer
+at `+0x7800`, in 64 KB lines plus a remainder.
+
+### What the input must look like
+
+The converter refuses a buffer whose last byte other than `0xff`, within the final 16, is not `0xd9` (`0x6a3480c`). The
+whole file goes to the chip, headers included. From the marker values the bitstream programs search for:
+
+- the program looks for a `DQT` marker twice, then for `SOS`, so the file needs two separate quantisation table
+  segments;
+- inferred: it never looks for `DHT` or `SOF`, so the Huffman tables are the standard ones built into `djpeg.btbl`, and
+  size and sampling come from the parameter block.
+
+A test file should therefore be baseline 4:2:2 (luma sampled twice horizontally), standard Huffman tables, two `DQT`
+segments and no restart markers. What the programs do with anything else is unknown; running them would settle it.
+
+### Buffers and result
+
+The input buffer is mapped read at entry 0 and the output at entry 64. The image is word 8 bytes per row; the converter
+labels it top to bottom. The signal processor executes `BREAK` when it is done. Just before, `dfjpeg.mex` stores the elapsed `MSP_COUNT`
+at data RAM `0x8000`.
+
+## JPEG encode
+
+### Programs and table
+
+`cjpeg.mex`, `cjpeg.bex` and `cjpeg.btbl`; luminance input uses `cjpeg_luma.mex` and `cjpeg_luma.bex` (converter
+`0x6a32d90`). The converter also reads the 7680 bytes of `cjpeg-mcoef.bin` (SHA-256
+`d079490a487eb5a79c24613d7181221a5578537ca81f6f91c6c3adefd32ceece`) into a 64 KB page and maps it at entry 126
+(converter `0x6a322d8`).
+
+The file is 30 quantisation levels of 256 bytes: 64 signed 16-bit luma values then 64 chroma, each `0x4000 / q` in
+natural (row by row) order. Level 16 is exactly the JPEG standard's example tables scaled the usual way to quality 75,
+and level 26 is the unscaled tables (quality 50). The converter maps a requested quality of 0 to 1 onto a level with a
+101-byte table; its default, 0.75, gives level 16.
+
+### Parameter block
+
+12 words (`0x30` bytes). The value column is 640 by 480 `CbYCrY` at the default quality.
+
+| Word | Offset | Meaning | Value |
+|---|---|---|---|
+| 0 | `0x00` | VICE address of the image | `0x00800000` |
+| 1 | `0x04` | VICE address for the compressed data, past the space left for headers | `0x00c002c0` |
+| 2 | `0x08` | VICE address of the quantisation levels | `0x00fe0000` |
+| 3 | `0x0c` | bytes per quantisation level | 256 |
+| 4 | `0x10` | width / 16, rounded down | 40 |
+| 5 | `0x14` | height / 8, rounded up | 60 |
+| 6 | `0x18` | constant; use unknown | 2 |
+| 7 | `0x1c` | packing code: 0 luminance, 1 `CbYCrY`, 4 `XBGR`/`ABGR`, 5 `RGBA`/`RGBX` | 1 |
+| 8 | `0x20` | bytes per input row | 1280 |
+| 9 | `0x24` | output buffer size in bytes | the pool's buffer size |
+| 10 | `0x28` | quantisation level, 0 to 29 (0 to 26 under bit-rate control) | 16 |
+| 11 | `0x2c` | 1 if the height is 243, 2 if 486, else 0 | 0 |
+
+`cjpeg.mex` loads 256 bytes from word 2 plus word 10 times 256 into data RAM, and has channel 2 drain the bitstream
+output buffer at `+0x7000` to word 1, for word 9 rounded up to 64 KB lines.
+
+The header length in word 1 is `0x2c0` for colour, `0x198` for luminance and 0 when the application sets
+`DM_JPEG_NOHEADERS`. The chip writes only what follows it. The bitstream program ends the data with `FF D9` itself,
+followed by zero halfwords (inferred from `cjpeg.bex` `0xce` to `0xdc`).
+
+### Result
+
+The signal processor writes three words before `BREAK`, and the driver returns the 16 bytes at data RAM `0x8000` with
+the buffer (`vice.o` `0x2864`):
+
+| Data RAM | Meaning |
+|---|---|
+| `0x8000` | compressed bytes: twice `BSP_OUT_COUNT` |
+| `0x8004` | quantisation level used (parameter word 10) |
+| `0x8008` | packing code (parameter word 7) |
+
+The converter then writes the JPEG headers into the space before the data (`0x6a33abc`; luminance headers when the
+third word is 0) and sets the buffer's size to the first word plus the header length. It rejects a level outside 0 to 29
+or a length above `0x3e0000`.
+
+## A minimal acceptance test
+
+A model that loads the programs as [boot.md](boot.md#starting-a-job) describes needs only the translation entries, the
+parameter block and the two buffers:
+
+- Decode: entry 0 upward holds a JPEG file as above, entry 64 upward receives 614400 bytes of `CbYCrY`.
+- Encode: entry 0 upward holds 614400 bytes of `CbYCrY`, entry 64 upward receives the data at offset `0x2c0`, entry 126
+  holds `cjpeg-mcoef.bin`. The bytes from `0x2c0`, with headers built from level 16, form a JPEG file that any decoder
+  should accept.
+
+Neither test has been run; the values come from the converter's code.
+
+## Not covered
+
+The MPEG, DV and resize programs' parameter blocks. Parameter word 6. Whether the decode programs honour restart markers
+or other samplings.

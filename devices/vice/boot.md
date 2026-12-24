@@ -90,8 +90,8 @@ Any VICE interrupt while a job is current ends it (`viceintr`, 0x2754).
 The stop routine (0x1f70), used after each job and on timeout:
 
 1. Writes 0 to `VICE_INT_EN`.
-2. Writes 0 to 128 consecutive 8-byte translation-buffer slots from `+0xf000`. The specification describes 64 entries
-   ([vice.md](vice.md#address-map-and-translation)); what the other 64 writes reach is unknown.
+2. Writes 0 to 128 consecutive 8-byte translation-buffer slots from `+0xf000`. The specification describes 64 entries,
+   but the driver uses all 128 for jobs ([jobs.md](jobs.md#the-translation-buffer-has-128-entries-in-irixs-use)).
 3. Writes 2 to `MSP_CTL_STAT` and 2 to `BSP_HALT_RESET`.
 4. For each DMA channel, unless the job says to leave DMA alone: if `DMA_STAT` bit 0 is set, writes 4 (stop) to
    `DMA_CTL`; polls until the state field reads 1 (halted by stop), with a bounded number of CRIME reads; then writes
@@ -113,5 +113,5 @@ bit 31 of the CRIME software interrupt register (`0x14000020`), which `viceintr`
 The last two rows are from the programs ([microcode.md](microcode.md#coprocessor-moves-and-register-selectors)): the
 bitstream programs poll `0x1f0` for bit 15 before reading their parameters from data RAM.
 
-Unknown: the meaning of each program's parameter words. A model that executes the programs does not need them. Reading
-the parameter setup in the converter libraries would settle them.
+[jobs.md](jobs.md) gives the JPEG programs' parameter words. Those of the other programs are unknown; a model that
+executes the programs does not need them.
