@@ -1,7 +1,7 @@
 # VICE converter jobs: parameter blocks, buffers and results
 
-This page says what the IRIX JPEG converter hands the chip for each job, so that a model can run one real decode and one
-real encode. It completes [boot.md](boot.md), which covers how the driver loads and starts a job.
+This page says what the IRIX media converters hand the chip for each job; the JPEG part is complete enough for a model to run
+one real decode and one real encode. It completes [boot.md](boot.md), which covers how the driver loads and starts a job.
 
 Sources, all from the product `dmedia_eoe.sw.base` on the IRIX 6.5 base foundation disc 1:
 
@@ -160,7 +160,73 @@ parameter block and the two buffers:
 
 Neither test has been run; the values come from the converter's code.
 
+## The other converters
+
+Sources, from the same product and directory as the JPEG converter:
+
+| Converter | SHA-256 |
+|---|---|
+| `vicers.so` | `36079c45795c24529fcd286bb71651b84c35b9f8692fa1fe28b2ec0a79ba3dac` |
+| `vicempeg.so` | `85f1da704566f584c9570518efc0fb6f082485093bcba7c68f77d334ba3e59b2` |
+| `vicedv.so` | `3d67eba7bbd57f0ce5e760908c612774397f1996b4da824c9622d047734ebbc8` |
+
+### Field copy (`rs.mex`)
+
+The converter calls itself a resizer (`vicers.so` `0x69e1740` loads the program, `0x69e1d6c` fills the sizes,
+`0x69e1e58` sends each buffer). The job uses the signal processor only and 7 words (`0x1c` bytes) at data RAM `0x8000`:
+
+| Word | Meaning |
+|---|---|
+| 0 | VICE address of the input, `0x00800000` |
+| 1 | VICE address of the output, `0x00c00000` |
+| 2 | `0x00fe0000`, unused |
+| 3, 4 | input width and height |
+| 5 | output width |
+| 6 | output height; for interlaced output bit 0 alternates 0 and 1 from one buffer to the next, starting at the field order |
+
+The program reads only words 0, 1 and 6. Bit 0 of word 6 moves the source address on by `0x500` bytes, one 640-pixel
+4:2:2 line. With the other bits equal to 288 it takes a second path. It ends by storing the output byte count at data
+RAM `0x8000`: `0x4b000` (640 by 240) or `0x5a000` (640 by 288), which the converter sets as the buffer size. Unknown:
+the filter it applies; disassembling the two paths would settle it.
+
+### MPEG-1 and MPEG-2 decode
+
+`vicempeg.so` `0x6a116b0` loads `mpeg1dec` with `m1tabs.btbl`, or `mpeg2dec` or `mpeg2dec_fld` with `m2tabs.btbl` (the
+second when the picture description does not say 3, which by MPEG-2's picture structure code means a
+field picture (inferred)), for both processors. The job has `0x90` parameter bytes at data RAM `0x8000`. The
+application parses the headers and passes a picture description with each buffer; one send carries the bitstream and
+five more buffers (`vice_dmbuf_msend`). The converter also writes into the bitstream before sending it.
+
+| Offset | Size | Meaning |
+|---|---|---|
+| `0x00` to `0x1b` | words | not written by the converter |
+| `0x1c` | 32 | width times height |
+| `0x28` | 32 | bitstream bytes |
+| `0x2c` | 16 | width / 16 |
+| `0x2e` | 16 | width |
+| `0x30` | 16 | twice the width |
+| `0x32` | 16 | 30 times the width, plus 32 |
+| `0x34` | 16 | height |
+| `0x54` | 16 | macroblocks in the picture, plus 2 |
+| `0x56` | 16 | macroblocks in the picture, minus 1 |
+| `0x6a` | 16 | 7 times the width, plus 16 |
+| `0x70` to `0x8f` | bytes | a constant table |
+
+Unknown: the remaining halfwords, which come from the picture description, and which addresses the driver puts in the
+first words for a five-buffer send. Tracing the driver's multi-buffer path and the application's description would
+settle them.
+
+### DV
+
+`vicedv.so` does part of the work on the host: before a decode it parses the frame with its own code into an
+intermediate buffer, and that buffer, not the DV stream, goes to the chip with 4 parameter words (`0x693480c`,
+`0x69350f0`). For an encode (`0x69356f0`) it loads `dvencodentsc.mex` for 480 lines, else `dvencodepal420.mex` or
+`dvencodepal411.mex`, with a `0x1800`-byte parameter area of tables at data RAM `0x8000` and job flags `0x71`, under
+which the driver does not copy the per-buffer parameter words and instead stores the first two, the input and output
+addresses, at `0x8000` ([boot.md](boot.md#starting-a-job)). Each frame is one `vice_dmbuf_send` (`0x69359cc`).
+Unknown: the layout of the table area and of the intermediate buffer; the converter's table builders would settle them.
+
 ## Not covered
 
-The MPEG, DV and resize programs' parameter blocks. Parameter word 6. Whether the decode programs honour restart markers
+JPEG parameter word 6. Whether the decode programs honour restart markers
 or other samplings.

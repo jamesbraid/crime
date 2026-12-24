@@ -113,5 +113,5 @@ bit 31 of the CRIME software interrupt register (`0x14000020`), which `viceintr`
 The last two rows are from the programs ([microcode.md](microcode.md#coprocessor-moves-and-register-selectors)): the
 bitstream programs poll `0x1f0` for bit 15 before reading their parameters from data RAM.
 
-[jobs.md](jobs.md) gives the JPEG programs' parameter words. Those of the other programs are unknown; a model that
-executes the programs does not need them.
+[jobs.md](jobs.md) gives the parameter words, completely for JPEG and in part for the other converters. A model that
+executes the programs does not need their meanings.
