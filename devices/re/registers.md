@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 94de9324c24dc23ff811c1418c9145f0c414a0ecd08250c5cad0d1c4573ec9c2 -->
+<!-- input sha256 158f6f32ffab42b0bddc692e8dd7a0fbd6fb925154d3e0f577e78aa467563e2e -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -785,7 +785,7 @@ or published source depends on it. The public NetBSD framebuffer header
 values and no meaning for bit 31, so bit 31 is not a published second
 double-pixel control or a workstation-revision identifier (established, absence).
 When doublePix is set, doublePixSel says which half of the word is selected (established, [spec] PDF 171-172). The specification does not say which bit value picks the front half and which the back, so that mapping is unknown. It also does not say which halfword of a 32-bit word holds a 16-bit A1_RGB5 pixel, how the other half is preserved, or how write masks apply to the selected half ([spec] Tables 7-4 and 7-5, PDF 171-172, and figure 7-5, PDF 188).
-The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3) draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8 only. So the bit positions of red, green and blue for pix_type 1 at 32 bits are unknown, and so is whether the low byte is unused. Routes tried: that figure. Not yet tried: the 32-bit RGB paths in the public NetBSD driver and in shipped libGLcore readbacks.
+The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3) draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8 only. For pix_type 1 at 32 bits, software uploading from a linear buffer expects the bytes unused, red, green, blue (inferred, [refused-states.md](refused-states.md#r7-output-formats)). The layout of such a pixel as a linear destination or in a tiled buffer is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

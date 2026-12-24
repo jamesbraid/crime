@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 94de9324c24dc23ff811c1418c9145f0c414a0ecd08250c5cad0d1c4573ec9c2 */
+/* input sha256 158f6f32ffab42b0bddc692e8dd7a0fbd6fb925154d3e0f577e78aa467563e2e */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -1424,10 +1424,10 @@
  * 188).
  * The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3)
  * draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8
- * only. So the bit positions of red, green and blue for pix_type 1 at 32 bits
- * are unknown, and so is whether the low byte is unused. Routes tried: that
- * figure. Not yet tried: the 32-bit RGB paths in the public NetBSD driver and
- * in shipped libGLcore readbacks.
+ * only. For pix_type 1 at 32 bits, software uploading from a linear buffer
+ * expects the bytes unused, red, green, blue (inferred,
+ * [refused-states.md](refused-states.md#r7-output-formats)). The layout of such
+ * a pixel as a linear destination or in a tiled buffer is unknown.
  */
 /* word BUFMODE: 32 bits; published CRIME 1.5 draft specification, public NetBSD
  * O2 framebuffer driver, and shipped IRIX software readings */
