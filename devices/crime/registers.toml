@@ -40,8 +40,8 @@ reset_from = "CRIME 1.5 specification, Table 5-9 (PDF 114 to 115): bits 13:9 and
 doc = "The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (established)."
 
 [registers.control.fields]
-sysadc_gen_enable = { bits = [13, 13], grade = "established" }
-sysadc_check_enable = { bits = [12, 12], grade = "established" }
+sysadc_gen_enable = { bits = [13, 13], grade = "established", doc = "Table 5-9 (PDF 114) defines this bit as parity generation from CRIME to an R5000 and marks it not used in CRIME 1.5; no shipped part has been read." }
+sysadc_check_enable = { bits = [12, 12], grade = "established", doc = "Table 5-9 (PDF 114) defines this bit as CRIME's check of SysADC on data coming from an R5000 and marks it not used in CRIME 1.5; no shipped part has been read." }
 cold_reset = { bits = [11, 11], grade = "established", doc = "The 1.5 draft (Table 5-9, printed page 5-26) says a write of 1 resets the system with power-on reset. Whether the shipped O2 does that on this write is unknown; see questions/README.md." }
 soft_reset = { bits = [10, 10], grade = "unknown", doc = "Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. The effect of a write on the shipped part is unknown; see questions/README.md." }
 watchdog_enable = { bits = [9, 9], grade = "established" }
@@ -128,7 +128,7 @@ grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification, Table 5-15"
 doc = """
-Free-running counter. The specification defines bits 31:0 as read/write with reset zero and gives no field above bit 31 (established, [spec] PDF 113 places it at offset 0x38 and Table 5-15 on PDF 119 defines the low 32 bits). The same page gives a nominal rate of about 66.7 MHz (established as spec prose; not an oscillator measurement). NetBSD's crime header masks 48 bits, so the width above bit 31 is open (see questions/README.md). The low word would sit at offset 0x3c under big-endian addressing, and IRIX's query_cyclecntr returns 0xb400003c as the address of the counter's low word (established, so inferred; software/kernel/functions.md). Whether a four-byte read there returns the same count is unknown. The CPU-interface rule allows doubleword accesses only (established, [spec] PDF 113), and Table 5-1 (printed page 5-5, PDF 93) lists single and partial-word processor requests without saying whether they reach these registers (see questions/README.md). The shipped IRIX kernel reads its low word. It states the resolution as 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see TIME_RESOLUTION."""
+Free-running counter. The specification defines bits 31:0 as read/write with reset zero and gives no field above bit 31 (established, [spec] PDF 113 places it at offset 0x38 and Table 5-15 on PDF 119 defines the low 32 bits). The same page gives a nominal rate of about 66.7 MHz (established as spec prose; not an oscillator measurement). NetBSD's crime header masks 48 bits, so the width above bit 31 is open (see questions/README.md). The low word would sit at offset 0x3c under big-endian addressing, and IRIX's query_cyclecntr returns 0xb400003c as the address of the counter's low word (the value is established as IRIX output, software/kernel/functions.md; that it is the low word is inferred). Whether a four-byte read there returns the same count is unknown. The CPU-interface rule allows doubleword accesses only (established, [spec] PDF 113), and Table 5-1 (printed page 5-5, PDF 93) lists single and partial-word processor requests without saying whether they reach these registers (see questions/README.md). The shipped IRIX kernel reads its low word. It states the resolution as 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see TIME_RESOLUTION."""
 
 [registers.timer.fields]
 count = { bits = [31, 0], grade = "established" }
@@ -209,7 +209,7 @@ width = 64
 grade = "established"
 count = 8
 doc = """
-Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8 (the SDRAM size) resets clear, so with 32 MiB parts bank n starts at n * 32 MiB (established for the specification revision, [spec] PDF 152, table 6-14; no shipped software writes banks 2 to 7). Bits 7:5 are reserved and read as zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev 0.3). The memory-controller registers, from 0x14000200 up, take double-word operations only (established, [spec] PDF 149, section 6.2.7)."""
+Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8 (the SDRAM size) resets clear, so in the 16 Mbit geometry bank n matches a 32 MiB window at n * 32 MiB, bits 4:0 being compared with address bits 29:25 (established for the specification revision, [spec] PDF 152, table 6-14; no shipped software writes banks 2 to 7). Bits 7:5 are reserved and read as zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev 0.3). The memory-controller registers, from 0x14000200 up, take double-word operations only (established, [spec] PDF 149, section 6.2.7)."""
 
 [registers.mem_bank_control.fields]
 sdram_geometry = { bits = [8, 8], grade = "established" }
@@ -319,9 +319,8 @@ offset = 0x4048
 access = "rw"
 width = 64
 grade = "inferred"
-reset = 0x0
 doc = """
-The CRIME 1.5 specification places the CPU error status register here, on its own 16 KiB page so that it can be mapped to user programs (established, [spec] Table 5-7 and its note, PDF 113). Bit layout as in Table 5-17 (PDF 120). The grade stays inferred: whether a fitted part implements this offset is not established."""
+The CRIME 1.5 specification places the CPU error status register here, on its own 16 KiB page so that it can be mapped to user programs (established, [spec] Table 5-7 and its note, PDF 113). Bit layout as in Table 5-17 (PDF 120). Reset: bits 2:0 zero and bits 8:3 undefined in the 1.5 draft ([spec] Table 5-17, PDF 120), so there is no single reset value. The grade stays inferred: whether a fitted part implements this offset is not established."""
 
 [registers.cpu_error_stat_15.fields]
 addr_39_34 = { bits = [8, 3], grade = "established", doc = "Address bits 39:34 of a CPU PIO error. Table 5-17 marks it new in 1.5 \"if it can be implemented\", so whether a fitted part sets it is unknown." }
@@ -347,7 +346,7 @@ re_idle_edge = { bits = [24, 24], grade = "established" }
 re_full_edge = { bits = [23, 23], grade = "established" }
 re_empty_edge = { bits = [22, 22], grade = "established" }
 mem_error = { bits = [21, 21], grade = "established", doc = "One shipped IRIX kernel handler serves this input and the CPU error input as bus errors." }
-cpu_error = { bits = [20, 20], grade = "established", doc = "One shipped IRIX kernel handler serves this input and the memory error input as bus errors; which input the silicon raises for CPU errors is unknown." }
+cpu_error = { bits = [20, 20], grade = "established", doc = "Table 5-5 puts the CPU interface error here. One shipped IRIX kernel handler serves this input and the memory error input as bus errors; whether the shipped silicon raises this input for CPU errors is unknown." }
 gbe3 = { bits = [19, 19], grade = "established", doc = "The shipped IRIX kernel does not use GBE line 3." }
 gbe2 = { bits = [18, 18], grade = "established", doc = "The shipped IRIX kernel does not use GBE line 2." }
 gbe1 = { bits = [17, 17], grade = "established", doc = "The shipped IRIX kernel takes this as pre-blank (GBE line 1)." }
