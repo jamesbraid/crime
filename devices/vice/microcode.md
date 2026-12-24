@@ -4,9 +4,11 @@ This page adds to [vice.md](vice.md) what the shipped programs of the media sign
 processor (BSP) show about their instruction encodings and the BSP's table formats, which the held design specification
 prints only in part. Source key: **[vice]** is the *VICE Design
 Specification*, 099-0123-003, version 1.0 (page numbers are PDF pages). The machine-readable tables are
-[vice_isa.toml](../../software/ucode/vice_isa.toml), and [vice_dis.py](../../software/ucode/vice_dis.py) disassembles a
-program from them. The generic microcode decoder in retools reads one fixed field layout per record type and cannot
-choose a layout by opcode, so it cannot express this instruction set.
+`retools/tools/ucode/isa/vice.toml`, and this disassembles a `.mex` or `.bex` program from them:
+
+```sh
+retools/tools/ucode/ucodedis.py --isa vice djpeg.mex djpeg.bex
+```
 
 ## Program files
 
@@ -199,7 +201,7 @@ no shipped software depends on the answer. A model can report a reserved instruc
 
 ## Decode check
 
-Established: `vice_dis.py --check` decodes all 28261 instruction words of the 32 programs with no undecoded word.
+Established: all 28261 instruction words of the 32 programs decode, with no undecoded word.
 This shows the tables cover every encoding the programs use. It does not show that each name is right.
 
 It also decodes all 12768 words of the 18 `.bex` files.
@@ -257,7 +259,7 @@ from the specification's run-length figure ([vice] p. 188), which puts the run i
 Bit 13 on a leaf is the specification's stop bit (inferred: it is set on the end-of-block entry).
 
 `djpeg.btbl` (672 words) has the luma DC tree at node 0, chroma DC at node 3, luma AC at node 6 and chroma AC at node
-23. Established: `vice_dis.py --tables cjpeg.btbl djpeg.btbl` takes every Huffman code of the encode table (both DC
+23. Established: [vice_dis.py](../../software/ucode/vice_dis.py) `--tables cjpeg.btbl djpeg.btbl` takes every Huffman code of the encode table (both DC
 sets and both AC sets) and walks the decode table; each ends on a leaf of exactly the code's length and size category.
 
 Inferred: in `m1tabs.btbl` and `m2tabs.btbl` (1264 words each) the leaf of a run-level table holds the run in bits 4:0
