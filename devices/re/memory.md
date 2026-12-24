@@ -144,10 +144,36 @@ Sources: kernel objects `kernel.o` (functions `VEC_int`, the unnamed CRIME dispa
 | 16, 17 | retrace, pre-blank | `crime_init` (established) |
 | 18, 19 | GBE lines 2 and 3 | `crime_init` (established) |
 | 20, 21 | bus error, both with the same handler at priority 3 | `mlreset` (established) |
-| 25, 26 | rendering FIFO empty and full levels | `crime_init`, `crmFifoWait` (established) |
+| 25, 26 | rendering FIFO empty and full levels; 25 is one-shot and masked until armed ([below](#no-shipped-software-enables-inputs-22-to-24-or-27)) | `crime_init`, `crmFifoWait` (established) |
 | 28, 29 | at priority 1 and 2 | `mlreset` (established) |
 
 Inferred: inputs 28 and 29 are software interrupts. The end of the dispatcher reads SOFTINT (`+0x20`) and, depending on two kernel flags, ORs in bits 28 and/or 29 and writes it back when either bit is set; nothing in `crime.o` or `kernel.o` reads a CRIME source that would explain them otherwise. NetBSD names them as the two software interrupts (below). Inputs 22-24, 27, 30 and 31 are not registered. The PCI bus driver `pcimh.o` registers input 7 for MACE PCI errors and, for attached devices, inputs among 0 to 15 (established, [errors.md](../crime/errors.md#interrupt-registration-and-handlers)).
+
+## Renderer interrupts: when inputs 22 to 27 assert and what clears them
+
+Inputs 22, 23 and 24 are the latched ("edge") forms of FIFO empty, FIFO full and idle, and inputs 25, 26 and 27 the level forms of the same three (established, [spec] Table 5-5, PDF 106-107). All six read 0 at reset, and INTSTAT (`+0x10`) is read-only; INTMASK (`+0x18`) only gates the CPU interrupt, not the status bit (established, [spec] PDF 106 and 116-117).
+
+- Level inputs 25 to 27 follow the engine and are not latched: nothing clears them but the condition going away (established, [spec] section 5.7.6, PDF 111).
+- Latched inputs 22 to 24 stay set after the condition goes away, until software writes 0 to their bit in the hardware interrupt register `+0x28`; no read clears them (established, [spec] PDF 111 and 117-118, Table 5-13). If the condition still holds at the clear, the bit sets again at once (established, PDF 111). The revision history calls these interrupts level-latched in CRIME 1.1 (established, [spec] printed page 9-8, PDF 230). So a model sets the latch whenever the condition is true, not only on a transition. That CRIME 1.5 silicon does the same is inferred from section 5.7.6.
+- Full: the buffer level rises above the interrupt level programmed in `+0x400` (established, [spec] PDF 185-186).
+- Empty: the specification only names an "interface buffer empty interrupt" (PDF 186). IRIX writes the wanted level into the control word's empty field (bits 20:14) and arms input 25, after polling for `level <= target` ([interface buffer](interface-buffer.md)). Inferred: the condition is `level <= empty field`; with a strict comparison a target of 0 could never fire. Unknown: the chip's compare sense.
+- Idle: no held source defines it. Routes tried: [spec] PDF 106-118 and 160-186, and the software below, none of which enables it. Inferred from the name: the engine has no queued or running work, the state the status word's idle bit reports. Unknown: whether it includes the memory transfer engine.
+
+### No shipped software enables inputs 22 to 24 or 27
+
+Addresses are `.text` offsets in the 6.5.30 IP32 objects. Established from software:
+
+- `mlreset` zeroes INTMASK (`kernel.o` `0x87b4`) and the five per-level mask table entries (`0x87d8`). Every later INTMASK write copies a table entry: `VEC_int` (`0x2c`, `0x64`), `kpreemption` (`0x1d8`), `proc1` (`0x1b64`), `spl0` (`0xb1f4`), the `splhi` group (`0xb258`), `splprof`/`spl65` (`0xb344`), `spl7` (`0xb3c8`), `splx` (`0xb4a4`), `splint` (`0xb4d4`) and `stkscr3` (`0x194c0`).
+- A bit enters the table only through `setcrimevector` (through `setsplmasks`, `0xaa8c`) or `crime_intr_enable` (`0xa248`). A search of the relocations of every object and archive in `IP32boot` (one stub archive, `shareIIstubs.a`, did not parse) finds no registration or enable of input 22, 23, 24 or 27 (inputs passed by the PCI code are slot inputs below 16; that reading is inferred).
+- Input 26: `crime_init` registers it with flags 0 (`crime.o` `0x5628`), so it stays enabled.
+- Input 25: registered with flags 4 (`0x5648`), which skips `setsplmasks`, so it stays masked. `crimeFifoFullHandler` (`0x324`) and `crmFifoWait` (`0x2d30`) enable it, `crimeEmptyWaitTimeout` (`0x144`) and `crimeFifoWaitTimeout` (`0x2b54`) disable it, and the dispatcher disables a flags-4 input as it delivers it (`kernel.o` `0xa464`-`0xa494` and `0xa4bc`-`0xa4dc`): it is one-shot.
+- The kernel's writes of `+0x28` clear only GBE bits 16 to 19. So IRIX never clears the renderer latches; they stay pending in INTSTAT and, being masked, raise nothing.
+
+The X server runs in user space, and the specification puts the interrupt registers outside the engine pages a user process maps (PDF 163, Figure 7-3); no graphics ioctl enables an input ([ioctls](../../software/kernel/ioctls.md)). That it never unmasks them is inferred from those two facts.
+
+Public drivers: NetBSD `crime.c` builds INTMASK from memory, CRIME, VICE and video sources plus what devices register, clears `+0x28` once at attach, and `crmfb` registers no interrupt (established, `sys/arch/sgimips/dev`). OpenBSD `crimebus.h` names the six bits and its `gbe.c` registers no interrupt (established). Linux `ip32-irq.c` treats 22 to 24 as edge interrupts and acknowledges them through `+0x28`, but no driver requests any of the six (established).
+
+For a model: raising idle and empty, as level bits that follow the engine and latches that re-set, matches the specification and is invisible to IRIX, NetBSD, OpenBSD and Linux while they are masked. What IRIX needs is input 25 asserting once the level is at or below the empty field after `crmFifoWait` arms it, and input 26 not asserting without a level above the full field.
 
 ## Registers and sequences
 

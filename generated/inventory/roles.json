@@ -4252,7 +4252,7 @@
 "mips_zfuncs.ma":["# routines in the unit # listed here"],
 "mips_zline.ma":["# routines in the unit # listed here"],
 "mips_zspan.ma":["# routines in the unit # listed here"],
-"mlreset":["id registers one handler id id # on crime inputs # and # at priority # id # to #", "the machine level reset run at start up a # byte routine at offset #"],
+"mlreset":["id id id id id id id id id the id group id id id id id id id id id id and id id", "id registers one handler id id # on crime inputs # and # at priority # id # to #", "the machine level reset run at start up a # byte routine at offset #"],
 "mpsetup":["runs the debugger s four start up steps a # byte routine at # # # # n"],
 "ms_config":["the mouse driver s configuration hook an # byte routine at #"],
 "ms_input":["the mouse driver s input byte hook an # byte routine at #"],

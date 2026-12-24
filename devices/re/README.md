@@ -183,7 +183,7 @@ or description of the chip, whichever is available.
   uncached views of one line, are unknown. Settler: the CRIME 1.1 specification; test: an engine write of a known
   pattern to a line the CPU holds dirty and cached, then a CPU read before and after an invalidate, and a scan-out of
   the same line in the same frame.
-- CRIME renderer timing and the input-25 compare sense: unknown. The held specification (PDF 185-186) says only that the host
+- CRIME renderer timing and the input-25 compare sense: unknown ([when the renderer inputs assert](memory.md#renderer-interrupts-when-inputs-22-to-27-assert-and-what-clears-them) gives the inferred sense). The held specification (PDF 185-186) says only that the host
   can enable the interface-buffer empty interrupt and names no compare sense or timing. Settler: a CRIME hardware description; test:
   program the empty threshold to N, queue entries until the level equals N and then N - 1, and see at which level
   input 25 asserts.
