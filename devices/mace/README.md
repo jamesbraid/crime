@@ -23,12 +23,11 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
   without touching the bus (**established**: the IRIX 6.5.30 IP32 object `pcimh.o`, entry `pcimh_reset` at
   `0x1d9c`, 8 bytes, a return with -1 in the delay slot, read in full). The only reset path is the machine's cold reset,
   which is the **inferred** way RST# is asserted. What a PCI reset clears inside the bridge (error latches, read buffers, configuration state) is **unknown**, and so are the
-  `PCIRst_N` timing and whether the pin follows the chip's `SysReset` input; no shipped software or published source depends on them. A
-  MACE hardware description (its reset chapter or pin timing table) would settle them.
+  `PCIRst_N` timing and whether the pin follows the chip's `SysReset` input; no shipped software or published source depends on them. The pin tables (MACE 2.0 specification, printed pages 188 and 194) list `PCIRst_N` as an output and `SysReset` as an input, with no timing or connection given. CRIME's cold-reset request (processor interface control bit 11) is a plausible software route to `PCIRst_N`, but the specification does not connect the two (**inferred** from pin names only; [chips platform page](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/mace-base.md#pci-reset)). The connection and timing need an O2 board schematic or a later MACE errata; the cleared state is not in the specification.
 - **Device numbers and interrupts.** The bridge has five device positions, numbered 1 to 5. Their INTA lines reach CRIME
   interrupt-status bits 8 to 12 in that order; the IRIX kernel's table agrees. Devices 3, 4 and 5 also route INTB
   to INTD onto bits 13 to 15 in a rotated order (device 3: INTB 13, INTC 14, INTD 15; device 4: INTB 15, INTC 13,
-  INTD 14; device 5: INTB 14, INTC 15, INTD 13). Devices 1 and 2 (the two SCSI controllers) use INTA only. A PCI error
+  INTD 14; device 5: INTB 14, INTC 15, INTD 13). Linux and NetBSD give devices 4 and 5 the other rotation. The order here is that of the chip table, the IRIX table and OpenBSD; the disagreement is unresolved ([chips platform page](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/mace-base.md#interrupt-routing)). Devices 1 and 2 (the two SCSI controllers) use INTA only (**inferred**: the IRIX table gives them no INTB to INTD route, but Linux sends all four pins to the SCSI interrupt). A PCI error
   condition reaches CRIME bit 7. Chip wiring is **established** (MACE 2.0 specification, printed pages 166 and 179); the
   device numbering is **established** (the IRIX table plus the public Linux and OpenBSD drivers). Whether the
   option-board connector (device 3) carries INTB to INTD to the chip's inputs 5 to 7 is **inferred**: the chip and both
@@ -41,12 +40,13 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
 - **PCI address bit 30.** A PCI address below `0x40000000` is byte-swapped on its way to memory (the "swap" view);
   `0x40000000` to `0x7fffffff` is the native view; `0x80000000` and up is PCI-to-PCI (**established**, MACE 2.0
   specification pp. 157 and 159). The IRIX driver chooses between
-  the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set (**established**). A 64-bit
+  the views by setting or clearing bit 30 of the bus address, with a native-view flag that leaves it set (**established**: IRIX 6.5.30 IP32 `pcimh.o`, the routine at `0x18c4`). A 64-bit
   write of `0x0807060504030201` through the swap view reaches memory as `0x0102030405060708` (**established**, the O2
-  driver guide). The per-byte rule for the native view and for partial byte enables is **unknown**; no shipped software or published source depends on
+  driver guide). The per-byte rule for the native view is **inferred** from the O2 driver guide's two transfer modes: a byte at offset `p` sits at `p ^ 3`, a halfword at `p ^ 2`, and the two halves of a 64-bit value arrive swapped ([chips platform page](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/mace-base.md#bus-master-memory-windows)). The placement of partial and disabled byte enables is **unknown**; no shipped software or published source depends on
   it. The MACE specification's byte-lane table for the swap and native views, if a later revision has one, would
-  settle it, as would a bus-master write of a known byte pattern at byte, halfword and word sizes through each view
-  on a real O2, read back from memory.
+  settle it.
+
+- **CPU windows onto PCI memory.** The drawn aperture maps CPU `0x280000000` to `0x2ffffffff` onto PCI `0x80000000` to `0xffffffff` (CPU = PCI + `0x200000000`), and CPU `0x1a000000` to `0x1bffffff` onto PCI `0x80000000` to `0x81ffffff` (**established** as drawn, MACE 2.0 specification pp. 159 and 160). Which low span works depends on the CRIME revision, which is **unknown** for the fitted O2; one CRIME variant hangs on part of it (**established**, printed page 167). ([chips platform page](https://github.com/jamesbraid/chips/blob/main/platforms/ip32/mace-base.md#cpu-apertures-onto-pci-memory))
 
 ## Behaviour checklist
 
@@ -68,3 +68,13 @@ revision 2.0, 16 July 1996 (`sgi-mace-2.0-spec` in the Library); its PDF page nu
 | board wiring | [PCI on the O2](#pci-on-the-o2-answers-to-the-questions-that-land-here) (slots, device numbers, interrupt wiring) and [mace_pci board wiring](https://github.com/jamesbraid/chips/blob/main/devices/mace_pci/README.md#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 4fe25d86435e on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below.
+
+- Bus-master views: the model makes `0x40000000` the swapped view and the low 1 GiB an unswapped alias, the reverse of this page's reading.
+- A 64-bit access to the `0x40000000` view splits into two word accesses and the halves are not exchanged; the chips reading has them arrive swapped (inferred).
+- Bridge inputs 3 to 7 (CRIME bits 11 to 15) are absent, so device 3's INTB to INTD routes and devices 4 and 5 have no model.
+- Only master abort reaches CRIME bit 7; the other PCI error interrupts are absent, where this page says a PCI error condition reaches bit 7.
+- The CPU low memory window is 16 MiB, where the drawn span is 32 MiB.
