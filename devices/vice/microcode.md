@@ -120,16 +120,26 @@ The scales of 16 for codes 4, 10 and 13 agree with how the programs step their b
 `STV` uses offsets 0 to 7 and then adds `0x80`. All the scales are inferred except the 16 that [vice] p. 149 gives
 for `LRV` and `SRV`.
 
+Inferred: `LTV` puts halfword `k = (element / 2 + i) mod 8` of the line into lane *i* of register `vt + k`, and `SWV`
+stores the single register `vt`, rotated left by the element's byte offset. `djpeg.mex` and `cjpeg.mex` load eight rows
+with `LTV` into `v24` to `v31` and store each with `SWV` at elements 0, 2, .. 14, and with these two rules the block
+comes out transposed. The specification (p. 149) instead describes `SWV` as a read across eight registers, under which
+it would not.
+
+Inferred: `LRV` loads the bytes of the quadword below the effective address and not the byte at it, although p. 149
+says "inclusive". The programs pair `LQV` at an address with `LRV` 16 bytes on to load an unaligned quadword.
+
 ## Vector computation
 
 Established ([vice] pp. 150-165): the word is `COP2` (`0x12`), bit 25 set, element (24:21), `vt` (20:16), `vs`
 (15:11), `vd` (10:6), function (5:0). The element field selects the operand as the specification's table 72 describes,
-and the operations' arithmetic, rounding and clamping are those of pp. 151-165.
+and the operations' arithmetic, rounding and clamping are those of pp. 151-165 except as noted below.
 
 Inferred: the function codes below. The specification gives the names and behaviour but its opcode appendix is
 missing. "Used" codes occur in the programs where the named operation fits (for example `VMULF` with a colour matrix,
 `VSAD` in the DV encoder's block measurement, `VMULB` and `VMACB` in the resize filter, whose byte coefficients sum to
-256). "Order" codes occur in no program and are placed by the specification's listing order.
+256). "Order" codes occur in no program and are placed by the numbering of the Nintendo 64's Reality Signal Processor
+(RSP), a related MIPS vector unit; the specification's listing order does not give these numbers.
 
 | Code | Name | Evidence | Code | Name | Evidence |
 |---|---|---|---|---|---|
@@ -137,10 +147,10 @@ missing. "Used" codes occur in the programs where the named operation fits (for 
 | 1 | `VMULU` | order | 26 | `VSAD` | used |
 | 2 | `VRNDP` | used | 27 | `VSAC` | used |
 | 3 | `VMULQ` | used | 28 | `VSUM` | used |
-| 4 | `VMUDL` | order | 29 | `VSAW` | order |
-| 5 | `VMUDM` | order | 30 | `VACC` | order |
-| 6 | `VMUDN` | order | 31 | `VSUC` | order |
-| 7 | `VMUDH` | used | 32 | `VLT` | order |
+| 4 | `VMUDL` | order | 29 | `VSAW` | used |
+| 5 | `VMUDM` | order | 30 | `VACC` | used |
+| 6 | `VMUDN` | order | 31 | `VSUC` | used |
+| 7 | `VMUDH` | used | 32 | `VLT` | used |
 | 8 | `VMACF` | used | 33 | `VEQ` | order |
 | 9 | `VMACU` | order | 34 | `VNE` | order |
 | 10 | `VRNDN` | used | 35 | `VGE` | used |
@@ -148,19 +158,43 @@ missing. "Used" codes occur in the programs where the named operation fits (for 
 | 12 | `VMADL` | order | 37 | `VCH` | used |
 | 13 | `VMADM` | order | 38 | `VCR` | order |
 | 14 | `VMADN` | order | 39 | `VMRG` | order |
-| 15 | `VMADH` | used | 40 | `VAND` | order |
+| 15 | `VMADH` | used | 40 | `VAND` | used |
 | 16 | `VADD` | used | 41 | `VNAND` | order |
 | 17 | `VSUB` | used | 42 | `VOR` | order |
 | 18 | `VSUT` | order | 43 | `VNOR` | order |
 | 19 | `VABS` | used | 44 | `VXOR` | used |
 | 20 | `VADDC` | order | 45 | `VXNOR` | order |
 | 21 | `VSUBC` | order | 50 | `VMULB` | used |
-| 22 | `VADDB` | order | 51 | `VMULBN` | order |
+| 22 | `VADDB` | used | 51 | `VMULBN` | order |
 | 23 | `VSUBB` | order | 52 | `VMACB` | used |
-| 24 | `VACCB` | order | 53 | `VMSUCB` | order |
+| 24 | `VACCB` | used | 53 | `VMSUCB` | order |
 
 `VRNDP` and `VRNDN` take the shift flag in the `vs` field. `VSUM` and `VSAW` take the accumulator third in the element
-field.
+field (0 high, 1 middle, 2 low).
+
+Inferred, what the programs fix (addresses in the `vicetre` builds):
+
+- `VMULF`, `VMACF`, `VADD`, `VACC`: `djpeg.mex` (`0x2770`-`0x2860`) converts YCbCr to RGB with exactly the BT.601
+  factors, for example 1.596 = `VACC` (1) plus `VMACF` by 19529/32768 (0.596). So the fraction product is `a * b >> 15`
+  in the result, not the right shift that p. 158 prints, and these adds accumulate at bits 31:16.
+- `VMULQ`, `VMACQ`: the result sits in bits 15:4 (12-bit value times 16). `mpeg1dec.mex` shifts the DC term left 4
+  before putting it in a `VMULQ` result, and `mpeg2dec.mex` does mismatch control on bit 4. `VMACQ` appears only in
+  the MPEG-1 program, straight after `VMULQ`, as MPEG-1 oddification needs.
+- `VSAW` both reads and writes the accumulator: `mpeg2dec.mex` (`0x23c0`) loads a parity vector into the middle third
+  and sums it with `VSUM`.
+- `VADDB`, `VACCB` with element 2 form the rounded four-sample average `(a + b + c + d + 2) >> 2` for motion
+  compensation.
+- `VMULB`, `VMACB`: `rs.mex` uses coefficients that sum to 256, so the byte result is the accumulator shifted right 8.
+  The specification does not say which bits are written or whether they are rounded.
+
+Unknown: whether code 37 is `VCH` (the RSP numbering), `VCR` or `VCL`; all clip to a signed range on p. 163. The one
+use, `djpeg.mex` and `djfif.mex`, clips to `0x3f80` and adds `0x4000`: a two's complement clip gives output bytes 1 to
+255 and `VCR`'s one's complement clip gives 0 to 255. A JPEG decode compared bytewise on hardware or against SGI's
+software decoder would settle it. The programs also cannot tell `VRNDP` from `VRNDN` beyond one least significant bit,
+so their order rests on the listing and the RSP.
+
+Unknown: whether `VMACF` rounds on every accumulation, as p. 158 says, or only `VMULF` does, as on the RSP. The two
+differ in the last bit.
 
 Unknown: the codes 46 to 49 and 54 to 63, and where `VSUMB`, `VSACB`, `VRND` and `VRNDB` sit. No program uses them, so
 no shipped software depends on the answer. A model can report a reserved instruction for them.
