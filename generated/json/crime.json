@@ -49,6 +49,7 @@
    "stride": 8,
    "space": null,
    "reset": 32,
+   "ro": 256,
    "grade": "established",
    "from": "published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings"
   },
@@ -177,6 +178,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "ro": 2385575935,
    "grade": "established",
    "from": "published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings"
   },
@@ -388,6 +390,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 224,
    "grade": "established",
    "from": "published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings"
   },
