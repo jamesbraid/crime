@@ -33,6 +33,7 @@ expect = { family = 10, rev = 1 }
 offset = 0x8
 access = "rw"
 width = 64
+ro = 0x100
 grade = "established"
 reset = 0x20
 reset_grade = "inferred"
@@ -96,6 +97,7 @@ name_cite = "public NetBSD sgimips crimereg.h and Linux ip32/crime.h register ma
 offset = 0x28
 access = "rw"
 width = 64
+ro = 0x8e30ffff
 grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification rev 0.3, Table 5-13 (PDF 117 to 118), every bit 0; established for the revision the draft describes, no shipped part has been read"
@@ -154,7 +156,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "inferred"
 doc = """
-Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero."""
+Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md."""
 
 [registers.cpu_error_stat.fields]
 addr_39_34 = { bits = [8, 3], grade = "unknown" }
@@ -206,6 +208,7 @@ ecc_enable = { bits = [0, 0], grade = "established", doc = "1 enables memory ECC
 offset = 0x208
 access = "rw"
 width = 64
+rsvd = 0xe0
 grade = "established"
 count = 8
 doc = """
@@ -233,7 +236,7 @@ grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification rev 0.3, Table 6-16 (PDF 153), every bit 0; established for the revision the draft describes, no shipped part has been read"
 doc = """
-The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero."""
+The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md."""
 
 [registers.mem_error_stat.fields]
 invalid_addr_rmw = { bits = [27, 27], grade = "established" }
@@ -274,7 +277,7 @@ width = 64
 grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification rev 0.3, Table 6-18 (PDF 154), every bit 0; established for the revision the draft describes, no shipped part has been read"
-doc = "ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154)."
+doc = "ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154). The syndrome for each data bit, as the shipped kernel decodes it, is in errors.md."
 
 [registers.mem_error_ecc_syn.fields]
 syn_255_192 = { bits = [31, 24], grade = "established" }

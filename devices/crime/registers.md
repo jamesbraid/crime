@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9 -->
+<!-- input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -108,7 +108,7 @@ Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 b
 
 ### Register `cpu_error_stat`
 
-Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero.
+Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -159,7 +159,7 @@ Refresh counter. Table 6-15 gives the reset as "count value", not a number, so t
 
 ### Register `mem_error_stat`
 
-The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero.
+The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -187,7 +187,7 @@ The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwar
 
 ### Register `mem_error_ecc_syn`
 
-ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154).
+ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154). The syndrome for each data bit, as the shipped kernel decodes it, is in errors.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

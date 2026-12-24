@@ -171,11 +171,7 @@
  *     +0x050 that later parts lack. mlreset writes 0x3ff to +0x050 only
  *     when the revision code is 0 [E, k:kernel:mlreset, the store after
  *     get_crimerev returns 0], and print_buserr_rev0 tests bits 0 to 9.
- *     The meaning of each bit is unknown: no shipped software or
- *     published source depends on it (the decoder's messages are in data
- *     the listing does not resolve; routes: kernel.o, crime_busts.o,
- *     the specification, linux, netbsd). No IRIX 6.5.30 graphics attaches
- *     to a revision-0 part.
+ *     The names IRIX prints for these bits are in errors.md.
  *   Memory error status (+0x250, 28 bits) [E, linux crime.h; spec
  *     chapter 6]: 6:0 MACE requester id, 7 MACE
  *     access, 14:8 rendering-engine requester id, 15 rendering access,
@@ -196,7 +192,7 @@
  * Other inputs IRIX registers [E, k:kernel:mlreset, mace:setmaceisavector]:
  * 4 or 5 MACE ISA/misc (caller's choice), 28 and 29 (priority 1 and 2,
  * the software interrupts, from the netbsd names; the dispatcher forces SOFTINT bits 28
- * and 29 under two kernel flags). All other inputs are never registered.
+ * and 29 under two kernel flags). pcimh.o registers 7 and the PCI device inputs (errors.md).
  * CONTROL (+0x08) at boot: bits 13:12 and 9 cleared for CPU implementation
  * < 0x23, else bit 9 cleared and 13:12 set [E]. Fields [E, spec PDF
  * 114-115, table 5-9; names agree with netbsd]: bit 13 enables parity

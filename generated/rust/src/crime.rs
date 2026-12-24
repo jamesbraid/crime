@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9
+// input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -494,7 +494,7 @@ pub mod mem_error_addr {
         }
     }
 }
-/// ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154). (established)
+/// ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154). The syndrome for each (established)
 pub mod mem_error_ecc_syn {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x260;

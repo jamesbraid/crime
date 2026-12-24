@@ -2,7 +2,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9 -->
+<!-- input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a -->
 <genxml unit="crime" prefix="CRIME" title="O2 CRIME memory controller and CPU interface registers" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings">
   <doc>CRIME memory controller and CPU-interface registers, and the interrupt input bit positions.</doc>
   <struct name="ID" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x0" access="r" reset="0xa1">
@@ -56,7 +56,7 @@
     <field name="addr_33_2" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="CPU_ERROR_STAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x48" access="rw" reset="0x0">
-    <doc>Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero.</doc>
+    <doc>Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md.</doc>
     <field name="addr_39_34" start="3" size="6" type="uint" grade="unknown"/>
     <field name="illegal_addr" start="2" size="1" type="uint" grade="established"/>
     <field name="vice_write_parity" start="1" size="1" type="uint" grade="established"/>
@@ -88,7 +88,7 @@
     <field name="refresh_count" start="0" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="MEM_ERROR_STAT" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x250" access="rw" reset="0x0">
-    <doc>The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero.</doc>
+    <doc>The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md.</doc>
     <field name="invalid_addr_rmw" start="27" size="1" type="uint" grade="established"/>
     <field name="invalid_addr_write" start="26" size="1" type="uint" grade="established"/>
     <field name="invalid_addr_read" start="25" size="1" type="uint" grade="established"/>
@@ -109,7 +109,7 @@
     <field name="address" start="0" size="30" type="uint" grade="established"/>
   </struct>
   <struct name="MEM_ERROR_ECC_SYN" size="8" grade="established" from="published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings" register="yes" offset="0x260" access="r" reset="0x0">
-    <doc>ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154).</doc>
+    <doc>ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0 (established, [spec] Table 6-18, PDF 154). The syndrome for each data bit, as the shipped kernel decodes it, is in errors.md.</doc>
     <field name="syn_255_192" start="24" size="8" type="uint" grade="established"/>
     <field name="syn_191_128" start="16" size="8" type="uint" grade="established"/>
     <field name="syn_127_64" start="8" size="8" type="uint" grade="established"/>

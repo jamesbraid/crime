@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9 */
+/* input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -180,7 +180,8 @@
  * Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether
  * fitted parts do is unknown. The spec does not define "invalid address", so
  * whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture
- * routine clears it by writing zero.
+ * routine clears it by writing zero. The fields are the layout of later parts;
+ * the revision-0 bit meanings are in errors.md.
  */
 /* cpu_error_stat: rw64, reset 0x0; published CRIME 1.5 draft specification (rev
  * 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings
@@ -296,7 +297,7 @@
  * unknown: the specification says only that the bits are set by hardware,
  * cleared by software and read/write ([spec] PDF 152 to 153, table 6-16),
  * without a clear polarity. The shipped IRIX capture routine clears it by
- * writing zero.
+ * writing zero. Which bits its handlers require is in errors.md.
  */
 /* mem_error_stat: rw64, reset 0x0; published CRIME 1.5 draft specification (rev
  * 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings
@@ -358,7 +359,8 @@
 
 /*
  * ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice.
- * Resets to 0 (established, [spec] Table 6-18, PDF 154).
+ * Resets to 0 (established, [spec] Table 6-18, PDF 154). The syndrome for each
+ * data bit, as the shipped kernel decodes it, is in errors.md.
  */
 /* mem_error_ecc_syn: r64, reset 0x0; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software

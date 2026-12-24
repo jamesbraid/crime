@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9 */
+/* input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a */
 /* O2 CRIME memory controller and CPU interface registers */
 /* Names are CRIME_*; name source: ours. */
 #ifndef HW_CRIME_REGS_H
@@ -19,6 +19,7 @@ FIELD(CRIME_ID, REV, 0, 4) /* established */
 
 REG64(CRIME_CONTROL, 0x8) /* established */
 #define CRIME_CONTROL_RESET 0x20ull /* inferred */
+#define CRIME_CONTROL_RO 0x100ull /* established */
 FIELD(CRIME_CONTROL, SYSADC_GEN_ENABLE, 13, 1) /* established */
 FIELD(CRIME_CONTROL, SYSADC_CHECK_ENABLE, 12, 1) /* established */
 FIELD(CRIME_CONTROL, COLD_RESET, 11, 1) /* established */
@@ -47,6 +48,7 @@ REG64(CRIME_SOFTINT, 0x20)
  * ip32/crime.h register macro names) */
 REG64(CRIME_HARDINT, 0x28)
 #define CRIME_HARDINT_RESET 0x0ull /* established */
+#define CRIME_HARDINT_RO 0x8e30ffffull /* established */
 
 /* established; name source: public (public NetBSD sgimips crimereg.h and Linux
  * ip32/crime.h register macro names) */
@@ -90,6 +92,7 @@ FIELD(CRIME_MEM_CONTROL, ECC_ENABLE, 0, 1) /* established */
 REG64(CRIME_MEM_BANK_CONTROL, 0x208) /* established */
 #define CRIME_MEM_BANK_CONTROL_COUNT 8
 #define CRIME_MEM_BANK_CONTROL_STRIDE 0x8
+#define CRIME_MEM_BANK_CONTROL_RSVD 0xe0ull /* established */
 FIELD(CRIME_MEM_BANK_CONTROL, SDRAM_GEOMETRY, 8, 1) /* established */
 FIELD(CRIME_MEM_BANK_CONTROL, BASE_MATCH, 0, 5) /* established */
 

@@ -11,6 +11,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 ## Pages
 
 - [CPU interface and memory controller: specification text and public-driver use](cpu-interface.md)
+- [Error registers, ECC, watchdog and refresh: what shipped software does](errors.md)
 - [CRIME.h, the annotated header](CRIME.h)
 
 ## Where to find
