@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f7e3fca6866494c095d394e8cf04d8f0fc72ee9d2a92481ff36a959f9d90c796 -->
+<!-- input sha256 add202251f45333d22fc8c5509b96e1696ea7e7eb0b73aa02d6130fdc696ecef -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -314,7 +314,7 @@ control word.
 
 ### Register `msp_sw_int`
 
-Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The IRIX driver's boot probe stores a 32-bit zero at 0x1bc, the low word of this slot (established from vice.o, see devices/vice/boot.md). The register map gives the MSP selector as CFC1 $23 and the register's own section as CTC1 $31. Selector 23 is this offset by the selector formula (inferred), and no shipped program uses either form, so the register is graded inferred.
+Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The IRIX driver's boot probe stores a 32-bit zero at 0x1bc, the low word of this slot (established from the IRIX VICE driver, see devices/vice/boot.md). The register map gives the MSP selector as CFC1 $23 and the register's own section as CTC1 $31. Selector 23 is this offset by the selector formula (inferred), and no shipped program uses either form, so the register is graded inferred.
 
 ### Register `dma_ctl_ch2`
 
@@ -505,7 +505,7 @@ unimplemented part of a range reads zeros. The access width is not given
 by the map: banks are listed at the 32-bit width of the signal processor's
 scalar unit and the bitstream buffers at the 16-bit width of the bitstream
 processor, which is inferred. The specification gives the translation buffer 64 entries. IRIX's driver
-writes 128 at an 8-byte stride (established from vice.o, see devices/vice/jobs.md), and only the first entry is listed.
+writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devices/vice/jobs.md), and only the first entry is listed.
 
 Array of 1024 registers, stride 2.
 

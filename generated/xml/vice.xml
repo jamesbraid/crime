@@ -2,7 +2,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f7e3fca6866494c095d394e8cf04d8f0fc72ee9d2a92481ff36a959f9d90c796 -->
+<!-- input sha256 add202251f45333d22fc8c5509b96e1696ea7e7eb0b73aa02d6130fdc696ecef -->
 <genxml unit="vice" prefix="VICE" title="O2 VICE imaging and compression engine registers" from="published VICE design specification">
   <doc>VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.</doc>
   <space name="vice" unit="byte"/>
@@ -177,7 +177,7 @@ control word.</doc>
   <struct name="DMA_COUNT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1a8" access="r" space="vice" reset="0x0">
   </struct>
   <struct name="MSP_SW_INT" size="4" grade="inferred" from="published VICE design specification" register="yes" offset="0x1b8" access="w" space="vice" reset="unknown">
-    <doc>Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The IRIX driver's boot probe stores a 32-bit zero at 0x1bc, the low word of this slot (established from vice.o, see devices/vice/boot.md). The register map gives the MSP selector as CFC1 $23 and the register's own section as CTC1 $31. Selector 23 is this offset by the selector formula (inferred), and no shipped program uses either form, so the register is graded inferred.</doc>
+    <doc>Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The IRIX driver's boot probe stores a 32-bit zero at 0x1bc, the low word of this slot (established from the IRIX VICE driver, see devices/vice/boot.md). The register map gives the MSP selector as CFC1 $23 and the register's own section as CTC1 $31. Selector 23 is this offset by the selector formula (inferred), and no shipped program uses either form, so the register is graded inferred.</doc>
   </struct>
   <struct name="DMA_CTL_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c0" access="rw" space="vice" reset="0x10">
   </struct>
@@ -354,7 +354,7 @@ unimplemented part of a range reads zeros. The access width is not given
 by the map: banks are listed at the 32-bit width of the signal processor's
 scalar unit and the bitstream buffers at the 16-bit width of the bitstream
 processor, which is inferred. The specification gives the translation buffer 64 entries. IRIX's driver
-writes 128 at an 8-byte stride (established from vice.o, see devices/vice/jobs.md), and only the first entry is listed.</doc>
+writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devices/vice/jobs.md), and only the first entry is listed.</doc>
   </struct>
   <struct name="BSP_IN_BUF" size="2" grade="inferred" from="published VICE design specification" register="yes" offset="0x7800" access="rw" count="1024" stride="2" space="vice" reset="unknown">
   </struct>
