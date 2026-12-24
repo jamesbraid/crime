@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e7d4f1bb90da42b8cc836e5b8806e5fa57c0f636b41f94f7a871db1a1fb675a8 */
+/* input sha256 8a6cd602ae7a75b037cbefa2923067246c47d38ba7b3f02f3446a4162a227600 */
 /* O2 CRIME memory transfer engine registers and tile layout */
 /* Names are CRIME_MTE_*; name source: ours. */
 #ifndef HW_CRIME_MTE_REGS_H
@@ -12,7 +12,7 @@
 
 REG32(CRIME_MTE_MODE, 0x3000) /* established */
 FIELD(CRIME_MTE_MODE, COPY, 11, 1) /* established */
-FIELD(CRIME_MTE_MODE, STIPPLE, 10, 1) /* established */
+FIELD(CRIME_MTE_MODE, STIPPLE, 10, 1) /* inferred */
 FIELD(CRIME_MTE_MODE, DEPTH, 8, 2) /* established */
 #define CRIME_MTE_MODE_DEPTH_BITS8 0 /* established */
 #define CRIME_MTE_MODE_DEPTH_BITS16 1 /* established */

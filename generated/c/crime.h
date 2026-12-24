@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0a9c9beb14c66de6cfb3e6f289748e047b3c58c8b2f8603a8bb2f38ad7de4011 */
+/* input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -140,14 +140,14 @@
  * so the width above bit 31 is open (see questions/README.md). The low word
  * would sit at offset 0x3c under big-endian addressing, and IRIX's
  * query_cyclecntr returns 0xb400003c as the address of the counter's low word
- * (established, so inferred; software/kernel/functions.md). Whether a four-byte
- * read there returns the same count is unknown. The CPU-interface rule allows
- * doubleword accesses only (established, [spec] PDF 113), and Table 5-1
- * (printed page 5-5, PDF 93) lists single and partial-word processor requests
- * without saying whether they reach these registers (see questions/README.md).
- * The shipped IRIX kernel reads its low word. It states the resolution as
- * 15000, whose unit is inferred to be picoseconds (a 66.67 MHz tick); see
- * TIME_RESOLUTION.
+ * (the value is established as IRIX output, software/kernel/functions.md; that
+ * it is the low word is inferred). Whether a four-byte read there returns the
+ * same count is unknown. The CPU-interface rule allows doubleword accesses only
+ * (established, [spec] PDF 113), and Table 5-1 (printed page 5-5, PDF 93) lists
+ * single and partial-word processor requests without saying whether they reach
+ * these registers (see questions/README.md). The shipped IRIX kernel reads its
+ * low word. It states the resolution as 15000, whose unit is inferred to be
+ * picoseconds (a 66.67 MHz tick); see TIME_RESOLUTION.
  */
 /* timer: rw64, reset 0x0; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -255,11 +255,12 @@
 
 /*
  * Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8
- * (the SDRAM size) resets clear, so with 32 MiB parts bank n starts at n * 32
- * MiB (established for the specification revision, [spec] PDF 152, table 6-14;
- * no shipped software writes banks 2 to 7). Bits 7:5 are reserved and read as
- * zero (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev
- * 0.3). The memory-controller registers, from 0x14000200 up, take double-word
+ * (the SDRAM size) resets clear, so in the 16 Mbit geometry bank n matches a 32
+ * MiB window at n * 32 MiB, bits 4:0 being compared with address bits 29:25
+ * (established for the specification revision, [spec] PDF 152, table 6-14; no
+ * shipped software writes banks 2 to 7). Bits 7:5 are reserved and read as zero
+ * (established, [spec] PDF 152, table 6-14, CRIME 1.5 specification rev 0.3).
+ * The memory-controller registers, from 0x14000200 up, take double-word
  * operations only (established, [spec] PDF 149, section 6.2.7).
  */
 /* mem_bank_control: rw64, reset unknown; published CRIME 1.5 draft
@@ -420,12 +421,13 @@
  * The CRIME 1.5 specification places the CPU error status register here, on its
  * own 16 KiB page so that it can be mapped to user programs (established,
  * [spec] Table 5-7 and its note, PDF 113). Bit layout as in Table 5-17 (PDF
- * 120). The grade stays inferred: whether a fitted part implements this offset
- * is not established.
+ * 120). Reset: bits 2:0 zero and bits 8:3 undefined in the 1.5 draft ([spec]
+ * Table 5-17, PDF 120), so there is no single reset value. The grade stays
+ * inferred: whether a fitted part implements this offset is not established.
  */
-/* cpu_error_stat_15: rw64, reset 0x0; published CRIME 1.5 draft specification
- * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software
- * readings */
+/* cpu_error_stat_15: rw64, reset unknown; published CRIME 1.5 draft
+ * specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX
+ * software readings */
 #define CRIME_CPU_ERROR_STAT_15_OFFSET               0x4048u /* inferred */
 #define CRIME_CPU_ERROR_STAT_15_ADDR_39_34_SHIFT     3 /* established */
 #define CRIME_CPU_ERROR_STAT_15_ADDR_39_34_MASK      0x3full

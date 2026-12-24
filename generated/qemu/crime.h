@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0a9c9beb14c66de6cfb3e6f289748e047b3c58c8b2f8603a8bb2f38ad7de4011 */
+/* input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9 */
 /* O2 CRIME memory controller and CPU interface registers */
 /* Names are CRIME_*; name source: ours. */
 #ifndef HW_CRIME_REGS_H
@@ -145,7 +145,6 @@ REG64(CRIME_MEM_ERROR_ECC_REPL, 0x270)
 FIELD(CRIME_MEM_ERROR_ECC_REPL, CHECK, 0, 8) /* established */
 
 REG64(CRIME_CPU_ERROR_STAT_15, 0x4048) /* inferred */
-#define CRIME_CPU_ERROR_STAT_15_RESET 0x0ull /* inferred */
 FIELD(CRIME_CPU_ERROR_STAT_15, ADDR_39_34, 3, 6) /* established */
 FIELD(CRIME_CPU_ERROR_STAT_15, ILLEGAL_ADDR, 2, 1) /* established */
 FIELD(CRIME_CPU_ERROR_STAT_15, VICE_WRITE_PARITY, 1, 1) /* established */

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "0a9c9beb14c66de6cfb3e6f289748e047b3c58c8b2f8603a8bb2f38ad7de4011",
+ "input_sha256": "6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9",
  "schema": "defs-flat/1",
  "source": "devices/crime/registers.toml",
  "profile": "public",
@@ -737,7 +737,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": 0,
+   "reset": "unknown",
    "grade": "inferred",
    "from": "published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings"
   },

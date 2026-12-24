@@ -2,7 +2,7 @@
 <!-- generated from devices/mte/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e7d4f1bb90da42b8cc836e5b8806e5fa57c0f636b41f94f7a871db1a1fb675a8 -->
+<!-- input sha256 8a6cd602ae7a75b037cbefa2923067246c47d38ba7b3f02f3446a4162a227600 -->
 <genxml unit="mte" prefix="MTE" title="O2 CRIME memory transfer engine registers and tile layout" from="published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings">
   <doc>CRIME memory transfer engine registers, address word and tile geometry.</doc>
   <space name="re" unit="byte"/>
@@ -32,7 +32,7 @@
   <struct name="MODE" size="4" grade="established" from="published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings" register="yes" offset="0x3000" access="rw" space="re" reset="unknown">
     <doc>Table 7-15 gives the register as 32 bits, readable and writable (established, [spec] PDF 183). Bits 31:12 are reserved (established, [spec] PDF 184). Bit 11 selects clear (0) or copy (1) (established, [spec] PDF 184). Bit 10 is described as enabling stipple application during clear operations; the table prints its values as 0 and 1 with enable and disable in that order. The X server sets bit 10 for its stippled fill (established, devices/mte/mte.md), so 1 means enabled (inferred). Pixel depth value 3 is reserved (established, [spec] PDF 184). Buffer selector value 7 is reserved in both the source and destination fields (established, [spec] PDF 184 and 185). Bits 1 and 0 ask for ECC when reading the source and when writing the destination (established, [spec] PDF 185).</doc>
     <field name="copy" start="11" size="1" type="uint" grade="established"/>
-    <field name="stipple" start="10" size="1" type="uint" grade="established"/>
+    <field name="stipple" start="10" size="1" type="uint" grade="inferred"/>
     <field name="depth" start="8" size="2" type="mode_depth" grade="established"/>
     <field name="src_buf" start="5" size="3" type="mode_src_buf" grade="established"/>
     <field name="dst_buf" start="2" size="3" type="mode_dst_buf" grade="established"/>

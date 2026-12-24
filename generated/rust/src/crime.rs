@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0a9c9beb14c66de6cfb3e6f289748e047b3c58c8b2f8603a8bb2f38ad7de4011
+// input sha256 6ce62649d170792a2aa9c070b6458bf5081a5edfd5f1fd1e700a1cd015570eb9
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -282,7 +282,7 @@ pub mod mem_control {
         }
     }
 }
-/// Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8 (the SDRAM size) resets clear, so with 32 MiB parts bank n starts at n * 32  (established)
+/// Reset values differ per bank: bank n resets to n for n = 0 to 7 and bit 8 (the SDRAM size) resets clear, so in the 16 Mbit geometry bank n matches a 3 (established)
 pub mod mem_bank_control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x208;
