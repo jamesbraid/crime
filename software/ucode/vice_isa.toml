@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# MSP instruction encodings of the O2 VICE chip; evidence in devices/vice/microcode.md.
+# Words are 32-bit big-endian. Scalar instructions are the MIPS I encodings (vice_dis.py).
+
+[fields]
+op = [31, 26]
+# Vector compute: op 0x12 with bit 25 set. Moves: op 0x12 with bit 25 clear, rs = 0/2/4/6.
+compute = { element = [24, 21], vt = [20, 16], vs = [15, 11], vd = [10, 6], funct = [5, 0] }
+# Vector load (op 0x32) and store (op 0x3a). offset is signed and scaled by the type.
+load_store = { base = [25, 21], vt = [20, 16], type = [15, 11], element = [10, 7], offset = [6, 0] }
+# element of MFC2/MTC2 is a byte offset: halfword index is element/2.
+move = { rt = [20, 16], vs = [15, 11], element = [10, 7] }
+
+[opcode]
+cop1 = 0x11
+cop2 = 0x12
+cop3 = 0x13
+lwc2 = 0x32
+swc2 = 0x3a
+
+# type = [load, store, offset scale in bytes, evidence as for compute]
+[load_store]
+0 = ["LBV", "SBV", 1, "order"]
+1 = ["LSV", "SSV", 2, "order"]
+2 = ["LLV", "SLV", 4, "order"]
+3 = ["LDV", "SDV", 8, "used"]
+4 = ["LQV", "SQV", 16, "used"]
+5 = ["LRV", "SRV", 16, "used"]
+6 = ["LPV", "SPV", 8, "order"]
+7 = ["LUV", "SUV", 8, "used"]
+8 = ["LXV", "SXV", 8, "order"]
+9 = ["LZV", "SZV", 8, "used"]
+10 = ["LHV", "SHV", 16, "used"]
+11 = ["LFV", "SFV", 16, "used"]
+12 = ["LAV", "SAV", 16, "used"]
+13 = ["LTV", "STV", 16, "used"]
+14 = ["LTWV", "SWV", 16, "order"]
+
+# Names are inferred. "used": the code occurs and its use fits the specification's description;
+# "order": placed by the specification's listing order only.
+[compute]
+0 = ["VMULF", "used"]
+1 = ["VMULU", "order"]
+2 = ["VRNDP", "used"]
+3 = ["VMULQ", "used"]
+4 = ["VMUDL", "order"]
+5 = ["VMUDM", "order"]
+6 = ["VMUDN", "order"]
+7 = ["VMUDH", "used"]
+8 = ["VMACF", "used"]
+9 = ["VMACU", "order"]
+10 = ["VRNDN", "used"]
+11 = ["VMACQ", "used"]
+12 = ["VMADL", "order"]
+13 = ["VMADM", "order"]
+14 = ["VMADN", "order"]
+15 = ["VMADH", "used"]
+16 = ["VADD", "used"]
+17 = ["VSUB", "used"]
+18 = ["VSUT", "order"]
+19 = ["VABS", "used"]
+20 = ["VADDC", "order"]
+21 = ["VSUBC", "order"]
+22 = ["VADDB", "order"]
+23 = ["VSUBB", "order"]
+24 = ["VACCB", "order"]
+25 = ["VSUCB", "order"]
+26 = ["VSAD", "used"]
+27 = ["VSAC", "used"]
+28 = ["VSUM", "used"]
+29 = ["VSAW", "order"]
+30 = ["VACC", "order"]
+31 = ["VSUC", "order"]
+32 = ["VLT", "order"]
+33 = ["VEQ", "order"]
+34 = ["VNE", "order"]
+35 = ["VGE", "used"]
+36 = ["VCL", "order"]
+37 = ["VCH", "used"]
+38 = ["VCR", "order"]
+39 = ["VMRG", "order"]
+40 = ["VAND", "order"]
+41 = ["VNAND", "order"]
+42 = ["VOR", "order"]
+43 = ["VNOR", "order"]
+44 = ["VXOR", "used"]
+45 = ["VXNOR", "order"]
+50 = ["VMULB", "used"]
+51 = ["VMULBN", "order"]
+52 = ["VMACB", "used"]
+53 = ["VMSUCB", "order"]
+# Codes 46-49 and 54-63 are unplaced, as are VSUMB, VSACB, VRND and VRNDB.
+
+# CFC2/CTC2 register number in the vs field.
+[vector_control]
+0 = ["VCC", "used"]
+1 = ["VCO", "order"]
+2 = ["VCE", "order"]
