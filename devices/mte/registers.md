@@ -1,7 +1,7 @@
 <!-- generated from devices/mte/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e7d4f1bb90da42b8cc836e5b8806e5fa57c0f636b41f94f7a871db1a1fb675a8 -->
+<!-- input sha256 8a6cd602ae7a75b037cbefa2923067246c47d38ba7b3f02f3446a4162a227600 -->
 
 # O2 CRIME memory transfer engine registers and tile layout
 
@@ -42,7 +42,7 @@ Table 7-15 gives the register as 32 bits, readable and writable (established, [s
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 11 | `copy` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
-| 10 | `stipple` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | Enables stipple application during clears. The specification lists the two values without saying which is which; 1 = enabled is inferred from the X server, which sets the bit for its stippled fills. |
+| 10 | `stipple` | inferred |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | Enables stipple application during clears. The specification lists the two values without saying which is which; 1 = enabled is inferred from the X server, which sets the bit for its stippled fills. |
 | 9:8 | `depth` | established | bits8=0, bits16=1, bits32=2 | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 7:5 | `src_buf` | established | fb_a=0, fb_b=1, fb_c=2, tex=3, lin_a=4, lin_b=5, cid=6 | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 4:2 | `dst_buf` | established | fb_a=0, fb_b=1, fb_c=2, tex=3, lin_a=4, lin_b=5, cid=6 | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |

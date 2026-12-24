@@ -2,7 +2,7 @@
 
 CRIME memory transfer engine registers, address word and tile geometry.
 
-Also called: MTE, the CRIME memory transfer engine, the "MTE" of the CRIME specification, the DMA clear/copy engine, `mte_zero` and `mte_copy` in the IRIX kernel. It is one of the four units of CRIME's rendering side; there is no separate chip or board.
+Also called: MTE, the CRIME memory transfer engine, the "MTE" of the CRIME specification, the DMA clear/copy engine, `mte_zero` and `mte_copy` in the IRIX kernel. It is one of the four units of CRIME's rendering engine ([spec] PDF 160), with its registers at `+0x3000`; there is no separate chip or board.
 
 Source: published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings.
 
@@ -43,7 +43,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | DMA and descriptor formats | [Address word](mte.md#address-word) and [kernel bulk zero and copy](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte); the specification's register table lists only register writes (no descriptor chain), and the kernel's `mte_engine` descriptor is a software structure described on that page |
 | byte order | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
 | error behaviour | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
-| timing and ordering | [Engine rules from the specification](mte.md#engine-rules-from-the-specification) and [ordering](../../software/kernel/reset.md#settled) |
+| timing and ordering | Ordering: [Engine rules from the specification](mte.md#engine-rules-from-the-specification) and [ordering](../../software/kernel/reset.md#settled). Unknown: how long a command takes; would be settled by hardware timing only, which no held source replaces, so the model completes commands at once ([timing](mte.md#unknown)) |
 | revision differences | [Byte order, errors and workarounds](#byte-order-errors-and-workarounds) |
 | software expectations | [Copy sequence in the X server](mte.md#copy-sequence-in-the-x-server), [fills](mte.md#fills) and [kernel clear](mte.md#kernel-clear-for-comparison) |
 | pixel formats and arithmetic | [Address word](mte.md#address-word) and [tile geometry](registers.md#registers) |
@@ -52,3 +52,18 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | board wiring | Not applicable: the engine is inside CRIME and has no pins of its own |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 4fe25d86435e on 2026-12-24: 3 gaps fixed, 5 hardware-only, 10 model approximations listed below.
+
+- Commands complete inside their commit write and the status word reads idle. Partial: how long a command takes.
+- Linear clear writes the low byte of the fill word to every byte; the byte-lane rule covers tiled fills only. Partial: which fill byte lands in each byte of a linear clear.
+- Linear commands accept only a full byte mask and refuse any other. Partial: what a partial mask does to a linear command.
+- Byte-mask phase counts from the byte column mod 32 at every depth. Partial: whether phase counts from the physical address, and depth-two wiring.
+- A 16-bit fill, or any stippled fill, with an endpoint inside a pixel is refused; an unstippled 32-bit fill is written byte-exact. Partial: fault response for a partial-pixel endpoint.
+- Linear copies whose source and destination share RAM are refused. An overlapping tiled copy runs only within one bank at equal columns with no two tiles sharing RAM, and is refused otherwise; a shifted-column copy with no overlap runs byte-exact. Partial: overlap order, and what a shifted-column copy does.
+- Linear commands refuse the depth and stipple bits and ignore the ECC bits apart from a log note. Partial: whether depth changes a linear clear, and the ECC effect on a clear.
+- Linear-to-tiled and tiled-to-linear copies are refused. Partial: byte order inside a tile for a linear source.
+- Engine reset zeroes every MTE parameter. Partial: reset values.
+- A write to the null start alias (`+0x3870`) commits the pending command without changing a parameter. Partial: whether that alias does anything.

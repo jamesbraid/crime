@@ -20,7 +20,7 @@ Table 7-15 gives the register as 32 bits, readable and writable (established, [s
 
 [registers.mode.fields]
 copy = { bits = [11, 11], grade = "established" }
-stipple = { bits = [10, 10], grade = "established", doc = "Enables stipple application during clears. The specification lists the two values without saying which is which; 1 = enabled is inferred from the X server, which sets the bit for its stippled fills." }
+stipple = { bits = [10, 10], grade = "inferred", doc = "Enables stipple application during clears. The specification lists the two values without saying which is which; 1 = enabled is inferred from the X server, which sets the bit for its stippled fills." }
 src_ecc = { bits = [1, 1], grade = "established" }
 dst_ecc = { bits = [0, 0], grade = "established" }
 
