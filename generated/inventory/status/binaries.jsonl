@@ -17,7 +17,7 @@
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":16,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":17,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":18,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
-{"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":19,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
+{"doc":"devices/re/memory.md#interrupt-controller-as-irix-6530-drives-it","grade":"named-only","row":19,"section":"Interrupt controller as IRIX 6.5.30 drives it","state":"To do"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":20,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":21,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}
 {"doc":"references/binaries.md#kernel-objects-usrcpusysgenip32boot","grade":"understood","row":22,"section":"Kernel objects (`usr/cpu/sysgen/IP32boot/`)","state":"Done"}

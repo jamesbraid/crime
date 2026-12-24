@@ -204,7 +204,7 @@
 {"doc":"devices/vice/vice.md#dma-channels","grade":"understood","row":203,"section":"DMA channels","state":"Done"}
 {"doc":"devices/vice/vice.md#dma-channels","grade":"understood","row":204,"section":"DMA channels","state":"Done"}
 {"doc":"devices/vice/vice.md#dma-channels","grade":"understood","row":205,"section":"DMA channels","state":"Done"}
-{"doc":"devices/vice/vice.md#chip","grade":"understood","row":206,"section":"Chip","state":"Done"}
+{"doc":"devices/vice/boot.md#boot-probe","grade":"named-only","row":206,"section":"Boot probe","state":"To do"}
 {"doc":"devices/vice/vice.md#dma-channels","grade":"understood","row":207,"section":"DMA channels","state":"Done"}
 {"doc":"devices/vice/vice.md#dma-channels","grade":"understood","row":208,"section":"DMA channels","state":"Done"}
 {"doc":"devices/vice/vice.md#dma-channels","grade":"understood","row":209,"section":"DMA channels","state":"Done"}

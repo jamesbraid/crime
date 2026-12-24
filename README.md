@@ -23,15 +23,15 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
-| binaries | 82 | 0 | 1 | 81 | 98.8 | - |
+| binaries | 82 | 1 | 1 | 80 | 97.6 | - |
 | functions | 14184 | 6 | 7920 | 6258 | 44.1 | 15124 (6927) |
 | mmio | 171 | 0 | 1 | 170 | 99.4 | - |
 | tokens | 83 | 0 | 0 | 83 | 100.0 | - |
 | ioctls | 42 | 0 | 0 | 42 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
-| spec-registers | 234 | 0 | 1 | 233 | 99.6 | - |
+| spec-registers | 234 | 1 | 1 | 232 | 99.1 | - |
 
-Checklist key `17b411720e60` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy ce5b83267575.
+Checklist key `02d02f3afc9e` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy ce5b83267575.
 <!-- re-status:end -->
 
 ## What's covered
