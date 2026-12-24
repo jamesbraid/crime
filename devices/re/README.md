@@ -223,18 +223,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at daca8752314c on 2026-12-21: 36 gaps fixed, 62 hardware-only, 25 model approximations listed below.
+Last read at 3b6334b74a9a on 2026-12-24: 2 gaps fixed, 65 hardware-only, 28 model approximations listed below. Partial: only the passages changed since daca8752314c were re-read.
 
 - Little-endian CPU: the model takes the address-invariant rule; the page's working reading is the lane rule, and the chip is unknown.
-- Texture on a point or rectangle is refused; the library issues textured points and relies on them, and the page infers the chip draws them.
+- Texture on a point, line or rectangle is refused; the library issues textured points, lines and wide-point rectangles and relies on them, and the page infers the chip draws them.
+- Fog, texture, alpha test, depth or stencil on a colour pixel transfer is refused; the library leaves those enables on for glDrawPixels and glCopyPixels, and the page infers the chip applies them.
+- A 32-bit linear RGB (pixel type 1) source is read with red in the first byte; the page infers that software expects an unused byte, then red, green and blue.
 - Dither uses a fixed 4 by 4 matrix with its own rounding; the chip's matrix and rounding are unknown and the library's software table differs in rounding.
 - Fog: only a factor of one on points, lines and rectangles; the product is floored and the stepper wraps at 21 bits; the chip's rounding and the fog-on-span cases are unknown.
 - Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged; the chip's formula and rounding are unknown.
 - Alpha test runs before depth and stencil, and coverage with the alpha test is refused; the chip's order is unknown.
 - Stencil increment and decrement saturate and codes 6 to 15 are refused; the page rates saturation established from the library's software test only.
 - Clip-ID table: the model ignores entry bit 15 and treats a zero tile as unloaded; whether the engine requires bit 15 is unknown.
-- Interface buffer: the buffer never fills, level reads 0, input 26 never asserts, and a read of `+0x400` returns 1; the power-on and after-write values are unknown.
-- Smooth-colour and depth steppers wrap modulo 2^21; the chip's width and overflow behaviour are unknown.
+- Interface buffer: the buffer never fills, level reads 0, and under the legacy software profile a read of `+0x400` returns 1; the power-on and after-write values are unknown.
+- Renderer interrupts: the default engine raises none of inputs 22 to 27; with `x-engine=iris` it pulses only the latched idle and empty inputs (24 and 22). The page infers that input 25 asserts once the level is at or below the empty field.
+- Smooth-colour steppers wrap modulo 2^21, and depth is stepped exactly, clamped to 24 bits and refused past a fixed range; the chip's widths and overflow behaviour are unknown.
 - Texture and blend arithmetic is exact-rational with saturating ADD and SUBTRACT and round-to-nearest; 16-bit pixels truncate to 5 bits. The chip's rounding is unknown.
 - An ARGB1555 pixel's alpha bit is set when alpha is at least one half; the chip's threshold is unknown.
 - Decal on texel kinds 5 to 8 uses the OpenGL RGBA decal on expanded texels; the chip's decal arithmetic is unknown.
@@ -246,7 +249,7 @@ Last read at daca8752314c on 2026-12-21: 36 gaps fixed, 62 hardware-only, 25 mod
 - Depth-tag (bit 24) generation-clear semantics are modelled from the driver's use; what the chip does with the bit is unknown.
 - A disabled depth test takes the stencil pass operation; the chip's rule is unknown.
 - A line's depth start is anchored at the first endpoint's 1/64 position; the chip's anchor is unknown.
-- ClipMode bit 11 over an empty mask 0 draws nothing and bit 10 is ignored on GL draws; the chip's behaviour is unknown.
-- The per-primitive DrawMode masks refuse a smoothed line with depth or texture, and fog or texture on points and rectangles; the chip draws some of these, which of them is unknown.
+- ClipMode bit 11 is accepted only over an empty mask 0, where it draws nothing, and bit 10 is then ignored; any other bit 11 command is refused, and the chip's behaviour is unknown.
+- The per-primitive DrawMode masks refuse a smoothed line with depth, stencil or texture, which the library issues; what the chip does with it is unknown.
 - A 12-bit colour index in a 16-bit pixel is stored in the low 16 bits; the chip's placement is unknown.
 - The high CPU alias is taken as the upper half of the full window; which agent answers it is unknown.
