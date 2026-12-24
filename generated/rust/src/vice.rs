@@ -1,7 +1,7 @@
 // @generated from devices/vice/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b7d46543c7d05ca87b7df38af6460c24df8332a97447dbacd1131bc474bea821
+// input sha256 f7e3fca6866494c095d394e8cf04d8f0fc72ee9d2a92481ff36a959f9d90c796
 // O2 VICE imaging and compression engine registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -513,7 +513,7 @@ pub mod dma_count_ch1 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1a8;
 }
-/// Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The register map gives the MSP se (inferred)
+/// Write-only; any write sets the MSP software interrupt cause bit even when it is masked (established, [vice] PDF 47). The IRIX driver's boot probe stor (inferred)
 pub mod msp_sw_int {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1b8;

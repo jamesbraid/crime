@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b7d46543c7d05ca87b7df38af6460c24df8332a97447dbacd1131bc474bea821 */
+/* input sha256 f7e3fca6866494c095d394e8cf04d8f0fc72ee9d2a92481ff36a959f9d90c796 */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -317,10 +317,12 @@
 
 /*
  * Write-only; any write sets the MSP software interrupt cause bit even when it
- * is masked (established, [vice] PDF 47). The register map gives the MSP
- * selector as CFC1 $23 and the register's own section as CTC1 $31, so which
- * form addresses it is unknown, and the register is graded inferred for that
- * reason.
+ * is masked (established, [vice] PDF 47). The IRIX driver's boot probe stores a
+ * 32-bit zero at 0x1bc, the low word of this slot (established from vice.o, see
+ * devices/vice/boot.md). The register map gives the MSP selector as CFC1 $23
+ * and the register's own section as CTC1 $31. Selector 23 is this offset by the
+ * selector formula (inferred), and no shipped program uses either form, so the
+ * register is graded inferred.
  */
 /* msp_sw_int: w32, space vice, reset unknown; published VICE design
  * specification */
@@ -668,8 +670,10 @@
  * unimplemented part of a range reads zeros. The access width is not given
  * by the map: banks are listed at the 32-bit width of the signal processor's
  * scalar unit and the bitstream buffers at the 16-bit width of the bitstream
- * processor, which is inferred. The translation buffer has 64 entries and the
- * specification gives no entry stride, so only its first entry is listed.
+ * processor, which is inferred. The specification gives the translation buffer
+ * 64 entries. IRIX's driver
+ * writes 128 at an 8-byte stride (established from vice.o, see
+ * devices/vice/jobs.md), and only the first entry is listed.
  */
 /* bsp_out_buf: rw16, space vice, reset unknown; published VICE design
  * specification */

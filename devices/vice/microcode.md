@@ -77,8 +77,7 @@ programs, each start of channel 1 follows `MTC3` writes and each start of channe
 settles the conflict between the address map and the common-bus section of the specification
 ([open points](vice.md#conflicts-and-open-points)) in favour of the map: channel 2 is not reached through `CTC1`.
 
-Unknown: which selector raises the MSP software interrupt (`CFC1 $23` or `CTC1 $31` in the specification); no held
-program uses either.
+The write that raises the MSP software interrupt is selector 23 by the selector formula (inferred). The driver's host store to `0x1bc` is established ([boot.md](boot.md#the-trigger-write)). No held program uses either form, so the processor's own form stays unknown.
 
 ## Vector move instructions
 
