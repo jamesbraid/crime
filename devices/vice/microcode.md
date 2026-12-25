@@ -381,7 +381,7 @@ It also decodes all 12768 words of the 18 `.bex` files.
 
 A `.bex` file is 16-bit big-endian instructions with no header, loaded from instruction address 0 (inferred: offset 0
 is executable start-up code, and every relative branch target lies inside its file). Bits 15:14 pick the format: A `10`,
-B `00`, C `01`, D `11`. The opcode lists and their behaviour are those of Appendix C ([vice] pp. 414-430,
+B `00`, C `01`, D `11`. The opcode lists and their behaviour are those of Appendix C ([vice] pp. 252-268,
 [summary](vice.md#bitstream-processor-instruction-set)); the columns below, which the appendix's diagrams garble, are
 inferred from the programs. Opcodes are numbered as the appendix lists them.
 
