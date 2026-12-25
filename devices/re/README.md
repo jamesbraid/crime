@@ -234,7 +234,7 @@ Last read at 3b6334b74a9a on 2026-12-24: 2 gaps fixed, 65 hardware-only, 28 mode
 - Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged; the chip's formula and rounding are unknown.
 - Alpha test runs before depth and stencil, and coverage with the alpha test is refused; the chip's order is unknown.
 - Stencil increment and decrement saturate and codes 6 to 15 are refused; the page rates saturation established from the library's software test only.
-- Clip-ID table: the model ignores entry bit 15 and treats a zero tile as unloaded; whether the engine requires bit 15 is unknown.
+- Clip-ID table: IRIX's entries carry bit 15 and its unused entries are zero; what a plane test does through a zero entry is unknown ([clip-id.md](clip-id.md#a-zero-entry)).
 - Interface buffer: the buffer never fills, level reads 0, and under the legacy software profile a read of `+0x400` returns 1; the power-on and after-write values are unknown.
 - Renderer interrupts: the default engine raises none of inputs 22 to 27; with `x-engine=iris` it pulses only the latched idle and empty inputs (24 and 22). The page infers that input 25 asserts once the level is at or below the empty field.
 - Smooth-colour steppers wrap modulo 2^21, and depth is stepped exactly, clamped to 24 bits and refused past a fixed range; the chip's widths and overflow behaviour are unknown.
