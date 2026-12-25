@@ -70,6 +70,14 @@ Established as what the software requires: `cjpeg.mex` `0x209c` is `sh s7,2(s2)`
 same offset, and `mpeg2dec.mex` `0x21c0` loads a halfword from `0x80fe` with `lh`. A model must complete an aligned
 halfword access at either half of a word.
 
+### Signed overflow
+
+Unknown: whether `add`, `addi` and `sub` trap, wrap or saturate on signed overflow. The programs use them beside
+`addu` and `addiu`, and no code found depends on any of the three answers (a partial search, not a proof). One place
+can overflow in normal use: `dfjpeg.mex` negates `MSP_COUNT` at `0x200c`-`0x2010` and adds the later count at
+`0x2e18`-`0x2e24` with `add`, which overflows if the free-running counter crosses `0x7fffffff` during a job. A model
+should wrap.
+
 ## DMA descriptors as the programs use them
 
 A set is eight registers. The programs' writes are read here as flags, system address high and low, width, stride,
@@ -95,6 +103,44 @@ The signal processor then reads the output count (selector 5), doubles it and re
 `0x299c`-`0x29f0`). So a model should push out what the output FIFO holds on flush, end the channel with `DMA_STAT`
 bit 0 set, and not wait for the descriptor's full count. Inferred: the flush ends the channel. Unknown: the exact
 number of bytes the hardware writes past the last packed halfword.
+
+`0x0200` is the only flush value in the shipped programs (`cjpeg.bex` and `cjpeg_luma.bex`): no go bit and no
+set-pointer bit, written over a control register that holds `0x0011` (established). The driver does not use flush.
+
+### Zero width and zero line count
+
+- Established from the arithmetic: a width of 0 is a 65536 byte line in the FIFO transfers. `djpeg.mex`
+  `0x2060`-`0x2114` and `dfjpeg.mex` `0x2094`-`0x20f4` split a length into `length >> 16` lines of width 0 and a
+  second set for `length & 0xffff` bytes, which starts `(length >> 16) << 16` bytes further on. Stride 0 beside it is
+  taken as contiguous lines (inferred).
+- In the uses examined, a `0x8000` flags word without skip does not mean "no data": the set carries a width and line
+  count written by the program (`dvencodentsc.mex` `0x2024`-`0x203c`, `rs.mex`, OpenGL's copy and set programs), and
+  the drain above is a `0x8060` set with data. So halt means stop after this set's transfer (inferred).
+- Unknown: what a zero width or line count does outside a FIFO transfer. No shipped program found relies on it.
+
+### Skip with halt
+
+A decoder that feeds `length` bytes to the bitstream processor builds channel 2 as follows (`djpeg.mex`
+`0x2068`-`0x2114`; `dfjpeg.mex` and the MPEG decoders do the same):
+
+| Length | Set 0 flags | Set 1 flags |
+|---|---|---|
+| under 64 KB, not zero | `0x4000` (skip) | `0xa060` (remainder, halt) |
+| over 64 KB with a remainder | `0x2060` (lines) | `0xa060` |
+| an exact multiple of 64 KB | `0x2060` | `0xc000` (skip, halt) |
+
+Inferred: skip alone moves to the next set, and `0xc000` transfers nothing and stops the channel there; the program
+writes no set 2, so it cannot expect the channel to run on. Both bits apply, neither overrides the other. No poll of
+`DMA_STAT_CH2` for this chain was found in the JPEG decoders. With `dfjpeg.mex`, which rounds the length up to 16
+first, only a length that is an exact multiple of 64 KB reaches `0xc000`. OpenGL's `main.mex` (SHA-256 begins
+`fe54daacc30d0d90`) also writes `0xc000`, at `0x20d0`, to a set whose width and lines it never wrote.
+
+### Rewriting the set in use
+
+Unknown: whether a running transfer sees a write to its own set or only the next load does. The converter programs
+examined poll `DMA_STAT` bit 0 before they rewrite a channel's sets (for example `cjpeg.mex` `0x2334`-`0x2348`), and no
+program was found that writes a set whose transfer is certainly still running (a linear reading, not a trace of every
+path). A model can copy a set when it loads it.
 
 ## Coprocessor moves and register selectors
 

@@ -189,7 +189,7 @@ build from constants; a word built from parameters at run time would not appear.
 
 | Control word | Use | Programs |
 |---|---|---|
-| `0xa000`, `0x8000` | read a plain block (`0xa000`); halt only (`0x8000`) | most |
+| `0xa000`, `0x8000` | read a plain block and halt (`0xa000`); write one and halt (`0x8000`, [microcode](microcode.md#zero-width-and-zero-line-count)) | most |
 | `0xa800`, `0x8800` | 4:2:2 split on read, merge on write | `rs.mex`, the DV encoders and decoders, `dfjpeg.mex` (merge) |
 | `0xac20`, `0x8c20` | luma only, data RAM C | `cjpeg.mex` and its luma and JFIF variants (read), `djpeg.mex` and `djfif.mex` (write) |
 | `0xb000` | fill | `dfjpeg.mex`, the DV decoders |
