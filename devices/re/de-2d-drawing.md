@@ -36,6 +36,19 @@ has to make where no source decides is advice, not a finding.
   of each X vertex word and Y into bits 15:0 (NetBSD `sys/arch/sgimips/dev/crmfb.c`
   lines 1493 and 1509). The specification does not state this packing, so that
   the chip splits the word the same way is inferred.
+- Established (IRIX 6.5.30 `crm.so` `0x57ad50`): the X server's triangle
+  routine does not clip or range-check vertices. It adds the drawable origin and
+  keeps the low 16 bits of each result, so a negative coordinate reaches the
+  engine as its two's complement (-5 as `0xfffb`) and a sum above 65535 wraps.
+  Pixels outside the window are left to the screen masks.
+- Unknown: how the engine reads such a word. The specification's range is
+  unsigned (PDF 197), which would put -5 at 65531 and stretch the triangle across
+  the clip rectangle. The server's code expects a signed reading (inferred:
+  off-screen vertices are ordinary X input and nothing guards them), but that
+  expectation could be a driver bug. A published read-back or screenshot of a
+  triangle crossing the screen's left edge would settle it. A vertex inside the
+  16-bit range but off the screen is legal by the specification, and clipping
+  removes its pixels.
 
 The specification's Table 7-9 (PDF pages 175-176) gives each window-offset register as 32 bits, X in bits 31:16 and Y in bits 15:0; the description cell of the Y row repeats the X text, so the field name and bit positions are what identify the split. Neither coordinate's signedness is stated. Registers `+0x2050` and `+0x2058` are eight bytes apart, so an eight-byte store at `+0x2050` covers `+0x2050` to `+0x2057` and is not a pair of the two registers; no renderer register is assigned at `+0x2054` or `+0x205c`, and the specification does not describe their read or write behaviour. Rating: established for the layout (PDF 175-176) and for the gap in the map; inferred for the X/Y split, which rests on field names; unknown for padding behaviour (no shipped software depends on it: every shipped store is a 32-bit store to one register or a doubleword to an adjacent pair, [memory.md](memory.md#cpu-access-widths-and-a-little-endian-processor)).
 
@@ -109,16 +122,76 @@ Established (public NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`, `crmfbreg
   origin is the upper-left corner in both X and GL mode, and pixels are
   sampled at their upper-left corner (PDF 198). The specification leaves
   conversion of the OpenGL viewport to that orientation to the host.
-- Unknown: which triangle owns a sample on a shared edge. The traversal figure
-  (figure 7-11, PDF 194) has no annotations, and the sections on PDF 191, 193
-  and 195 are marked "TBD". Only the equal-to-zero case of the edge function
-  is stated (assigned to the positive side, above). No shipped software
-  depends on it: the driver draws each triangle separately and never
-  compensates for a shared edge. A later specification revision that fills
-  those sections would settle it.
+- Unknown: the specification gives no rule for which triangle owns a sample on
+  a shared edge. The traversal figure (figure 7-11, PDF 194) has no annotations,
+  and the sections on PDF 191, 193 and 195 are marked "TBD". For X mode the
+  answer below is inferred from the X server; no GL-mode rule follows from it.
 - Established ([spec] PDF 197): in the primitive list of section 7.3.6.1, the
   triangle item is a heading with no body text. The GL-mode coordinate format
   on the same page is in [devices/re/registers.toml](registers.toml) under `vertex_gl`.
+
+### Which edge pixels an X-mode triangle draws
+
+This applies to DrawMode bit 22 clear. A sample is the pixel's integer
+coordinate (its upper-left corner, [spec] PDF 198).
+
+- Inferred (engine): a sample strictly inside is drawn. A sample exactly on an
+  edge is drawn when the interior lies to its right (larger x); on a horizontal
+  edge, when the interior lies below (larger y). This is the top-left rule. The
+  reasoning is in the three software facts that follow: the X server hands the
+  engine unadjusted vertices, computes the same triangle with this rule when it
+  does not use the engine's triangle, and serves a protocol that requires it. No
+  source read here observes the chip.
+- Established (the protocol): the X Window System Protocol, X11, request
+  `CreateGC` (the fill-rule text that `FillPoly` follows), draws a boundary
+  pixel only if the interior is immediately to its right, and a pixel on a
+  horizontal edge only if the interior is immediately below (copy at
+  `x.org/releases/current/doc/xproto/x11protocol.html`, SHA-256
+  `ef66b4aef805ddbf9e9e8575123fe74e74156c79f5f6e43f3fd7e6bffcd8d7c0`).
+- Established (IRIX 6.5.30 `crm.so`, SHA-256
+  `4d5bf5d105b6afbb94300385daebf2b72b84f4454190fc081652131c92615b7a`): the
+  polygon fill (`0x441990`) sends a three-point polygon with one to five clip
+  rectangles to the hardware triangle routine (`0x57ad50`). That routine adds the
+  drawable origin, sorts the vertices by y and writes them unchanged otherwise:
+  no half-pixel offset and no widened edge. The top and middle vertices go to
+  `+0x2070` and the bottom one to `+0x2078`. Primitive is `0x02000000` with bit
+  17 set when the top x is less than the bottom x, and bit 16 set when the
+  middle vertex is left of the edge from top to bottom. Nothing is drawn for
+  collinear vertices. Writing the foreground at `+0x28d0` starts the triangle
+  and `PixPipeFlush` follows; no outline or second pass is drawn.
+- Established (same binary): the hardware routine declines a triangle 51 or more
+  rows tall when the logic op is copy. The triangle then goes to another
+  routine; the software one (`0x56ad50`, taken for a triangle wholly inside the
+  clip) walks the edges with the X.org polygon edge stepper (`BRESINITPGON`,
+  X.org server 21.1.13 `mi/miscanfill.h`) and draws each row from the left edge
+  to one pixel short of the right edge, for rows from the top y to one short of
+  the bottom y. Those are the pixels of the rule above, so the server draws the
+  same shape by either path only if the engine follows it. A second route, a
+  transfer-engine triangle fill (`0x578260`), was not read for its edge rule.
+
+For the diamond radio button's triangle (408,546), (412,550), (408,554), the rule
+gives 16 pixels: x = 408 at y = 547, 408 to 409 at 548, 408 to 410 at 549, 408 to
+411 at 550, 408 to 410 at 551, 408 to 409 at 552 and 408 at 553. Rows 546 and 554
+get none. Including every edge sample would give 25.
+
+The server does not rely on the rule between triangles of its own making: it
+writes the triangle primitive only for a three-point polygon, and polygons of
+four or more points take other paths. Abutting polygons from separate requests
+rely on the protocol rule to avoid drawing a pixel twice, which matters for XOR.
+Unknown: what the chip does on a tie, and in particular whether bits 17:16 take
+part. The specification, the X server and its protocol were read; published
+output from a real O2 showing a filled triangle's edge pixels would settle it.
+
+- Unknown: the order in which a line or polygon stipple (DrawMode bit 19 or 18)
+  steps across a flat triangle's spans: per pixel or per span, aligned to the
+  screen, or counted from a vertex. The specification gives only the
+  `Stipple.mode` fields (PDF 177, table 7-12), and no shipped software read here
+  stipples a triangle. The X server's triangle routine (`crm.so` `0x57ad50`,
+  established) writes neither `Stipple.mode` nor `Stipple.pattern`. The GL
+  library draws a polygon-stippled triangle with a stencil mask it lays down in
+  32 by 32 tiles ([opengl.md](../../software/opengl/opengl.md), the
+  `__glCrmUpdatePolyStipple` upload), not with the stipple unit (inferred). A
+  real O2's output for a stippled triangle with a known pattern would settle it.
 
 ## Stipple
 
