@@ -202,16 +202,24 @@ descriptors at run time, and none is known.
 - Inferred: compressed input reaches the bitstream processor by channel 2 descriptors with location 6 and internal
   address `+0x7800`, and output leaves from `+0x7000`. `dfjpeg.mex` copies the input in 64 KB lines and a remainder
   ([jobs](jobs.md#jpeg-decode)).
-- Established (IRIX source): bit 7 of the control word is the field-mode bit. Unknown: what it does to addresses; the
-  specification calls it interleave and says it must stay block mode.
-- Unknown: the order of Cb and Cr inside the chroma block of a split or chroma-only transfer. System memory holds
-  `CbYCrY` for the converters ([jobs](jobs.md#jpeg-decode)). Tracing the chroma addresses of `dfjpeg.mex` or a DV
-  encoder through their transforms would settle it.
+- Established (IRIX source): bit 7 of the control word is the field-mode bit. The specification calls it interleave:
+  set, the engine processes descriptors as pairs and interleaves them into the chip's memory, with half-pel
+  ([vice] PDF 111). Its table 43 says the bit must be 0, block mode (PDF 69), and PDF 85 pictures the two fields' lines
+  alternating in data RAM. Unknown: the address arithmetic, and whether a fitted part implements it.
+- Inferred ([vice] PDF 85, 87, 88): a split transfer keeps the bytes in memory order. The luma block holds the Y bytes,
+  16 to a row, and the chroma block holds the chroma bytes, alternating, 16 to a row. The specification draws memory as
+  `Cr Y Cb Y` and the chroma block as `Cr Cb Cr Cb`, so for the converters' `CbYCrY`
+  ([jobs](jobs.md#jpeg-decode)) the block is `Cb Cr Cb Cr`. A 4:2:2 block has a chroma row for every luma row and a
+  4:2:0 block one for every two, with the second line's chroma overwriting the first (PDF 33). Chroma only (bit 2 with
+  split mode `10`, PDF 68) is taken to give the same chroma layout.
+- Conflict: the specification allows the luma-only mode (split mode `11`) for reads only ([vice] PDF 69), but
+  `djpeg.mex` and `djfif.mex` write with it (`0x8c20`). The shipped programs win.
 - Inferred: a translation miss halts the DMA channel with state code 7 and raises the channel's error cause. None of
   the eight MSP exception codes is a translation miss, so it does not appear in `MSP_CAUSE`, although [vice] PDF 37
   speaks of a miss exception to the MSP.
 - Established (IRIX source): the chip has 128 translation entries, so the driver's `+0xf000` to `+0xf3f8` is the whole
-  table. Unknown: what lies above `+0xf3f8`; IRIX's driver and programs do not use it.
+  table. The specification gives the whole 4 KB, `+0xf000` to `+0xfffc`, to a 64-entry buffer ([vice] PDF 24) and
+  defines nothing else there. Unknown: what an access above `+0xf3f8` does; IRIX's driver and programs do not make one.
 
 ## Bitstream processor instruction set
 
@@ -291,7 +299,7 @@ Rating: established (disassembly of the shipped program); the library-side agree
 - Conflict: `msp_i_ram`'s access width. The DMA location table lists MSP instruction RAM at 16 bits (PDF 69), while the defs use 32 bits inferred from the scalar instruction size. Unresolved.
 - `VICE_CFG` bit 1 can also be read as the host's permission for the DMA channels to bypass translation (effective bypass is bit 1 AND channel control bit 8; a denied request uses normal translation). Established ([vice] PDF 33, section 2.7, and table 9, PDF 44): bit 1 is the "MSP TLB Bypass" permission. It lets DMA the MSP itself starts bypass the translation buffer only when the host sets it and channel control bit 8 is also set, and the specification calls it a host-owned safety mechanism; a denied request uses normal translation. Unknown: whether it also gates bypass for host-programmed DMA, which the reading above assumes; it would be settled by reading PDF pages 25, 44 and 64 together.
 - Open: the register that holds the host permission for DMA writes into the translation buffer is not identified in the text read here ([vice] PDF 25). `VICE_CFG` bit 1 is the MSP bypass permission, not this one.
-- Conflict: the translation buffer's entry count. The specification gives 64 entries in a 4 KB window ([vice] PDF 24). The driver writes 128 entries at an 8-byte stride from `+0xf000` to `+0xf3f8` (established from its code; [jobs](jobs.md#the-translation-buffer-has-128-entries-in-irixs-use)). IRIX source (the installed register header) also gives 128, which is taken as the chip's count (established). The driver's output buffer address `0x00c00000` ([jobs](jobs.md#the-translation-buffer-has-128-entries-in-irixs-use)) lies above the 4 MB linear range this page gives (`0x00800000` to `0x00bfffff`, index bits 21:16), while [jobs](jobs.md) infers index bits 22:16, against the 21:16 that PDF 35 gives. Unknown: whether the linear space reaches `0x00ffffff`; under the rule on PDF 25 and 33-35 an address beyond the 4 MB range halts DMA. Would be settled by a DMA transfer to an address above `0x00bfffff` on a fitted part.
+- Conflict: the translation buffer's entry count. The specification gives 64 entries in a 4 KB window ([vice] PDF 24). PDF 33 repeats 64 and PDF 35 takes the index from address bits 21:16. The driver writes 128 entries at an 8-byte stride from `+0xf000` to `+0xf3f8` (established from its code; [jobs](jobs.md#the-translation-buffer-has-128-entries-in-irixs-use)). IRIX source (the installed register header) also gives 128, which is taken as the chip's count (established). The driver's output buffer address `0x00c00000` ([jobs](jobs.md#the-translation-buffer-has-128-entries-in-irixs-use)) lies above the 4 MB linear range this page gives (`0x00800000` to `0x00bfffff`, index bits 21:16), while [jobs](jobs.md) infers index bits 22:16, against the 21:16 that PDF 35 gives. Unknown: whether the linear space reaches `0x00ffffff`; under the rule on PDF 25 and 33-35 an address beyond the 4 MB range halts DMA. Would be settled by a DMA transfer to an address above `0x00bfffff` on a fitted part.
 - Conflict: bitstream-processor interrupt entry points. PDF 61 sends a bitstream error to `0x00c0`, while PDF 185 gives `0x00c` for it and `0x0010` for escape-code detection. PDF 185 prints `?????` for the entries of FIFO empty too long and code not found, so those are unknown. The shipped programs hold `BREAK` at `0x00c` and `0x010` ([microcode](microcode.md#bitstream-processor-instruction-fields)). Unknown: which address the part uses; would be settled by a bitstream error on a fitted part.
 
 - Conflict inside the specification, not only against the report: the design text gives the chip one 15 ns, 66 MHz clock ([vice] PDF 199; the input pin `VClock` is described as 66 MHz), while the AC characteristics table gives the clock period rate as 60 MHz maximum, a 17 ns minimum cycle (table 80, PDF 235). [report] rates the bitstream processor at 60 MHz, which agrees with that table, and no source gives the bitstream processor a separate clock. Established: both numbers are in the specification and the chip has one clock input. Inferred: the report's figure is the characterised maximum of that clock, not a second clock. Unknown: the frequency the shipped board drives (the specification covers revision 3; no shipped software reads or depends on it). Test that would settle it, on hardware: read the free-running counter at `+0x108` twice, a few seconds apart, against a MACE timer; 66 MHz wraps the 32-bit counter in 65 s and 60 MHz in 71.6 s.
