@@ -226,6 +226,32 @@ which the driver does not copy the per-buffer parameter words and instead stores
 addresses, at `0x8000` ([boot.md](boot.md#starting-a-job)). Each frame is one `vice_dmbuf_send` (`0x69359cc`).
 Unknown: the layout of the table area and of the intermediate buffer; the converter's table builders would settle them.
 
+## Who uses VICE
+
+Established, from a search of the IRIX 6.5 Foundation and 6.5.30 application and overlay CDs for files that name
+`libvice.so`, `/dev/vice`, `/var/arch/vice` or a `vice` converter. Patches were not searched, and a program that builds
+the name at run time would be missed.
+
+| User | SHA-256 | Signal-processor programs | What they need |
+|---|---|---|---|
+| JPEG converter `vicejpeg.so`, through `libvice.so` | see [programs](#programs) | `cjpeg*`, `djpeg`, `dfjpeg`, `cjfif`, `djfif` (inferred for the last two) | both processors, tables; DMA to and from the bitstream buffers, luma only, 4:2:2 merge; vector multiply, add, clip |
+| MPEG converter `vicempeg.so` | [above](#the-other-converters) | `mpeg1dec`, `mpeg2dec`, `mpeg2dec_fld` | both processors; byte average, `VMULQ`, `VSAW`, `VSUM` |
+| DV converter `vicedv.so` | [above](#the-other-converters) | `dvc*`, `dvencode*` | `dvc*` both processors, `dvencode*` MSP only; 4:2:2 split and merge, `VSAD`, `VSAC` |
+| resize converter `vicers.so` | [above](#the-other-converters) | `rs` | MSP only; 4:2:2 split and merge, byte multiply and add |
+| OpenGL: `libGL.so` and the CRM `libGLcore.so` | `libGLcore.so` N32 `b33ef449a0ffa93afd9242bc331eeb81111e22e81e3d8b7f1b6045c666cc9492` | 121 files in [`/usr/gfx/ucode/CRM/`](microcode.md#opengls-signal-processor-programs) | MSP only; plain block DMA; vector arithmetic including `VADDC`, `VLT`, the `VCC` select, `VSAW`, `VMUDN` and type 15 stores |
+| `/usr/sbin/ArrayView` | `7b3a4fd8da2be4ea5cce746e4b449abb913176540108a44cf78e4281641b3571` | none found: it names `libvice.so` and no `vice_` function | unknown |
+
+Established (from its symbols): the CRM `libGLcore.so` calls into `libvice.so` to draw, read and copy pixels and images,
+and to apply the colour matrix, colour table, convolution, histogram and pixel zoom. Both `libGL.so` and `libGLcore.so`
+link against `libvice.so`. So once the inventory reports the chip, ordinary OpenGL pixel operations can reach it, not only media
+programs. Unknown: the conditions under which OpenGL chooses the chip over the CPU; tracing `viceCheckRequest` would
+settle it.
+
+Unknown: which commands select the `vice` converters through the digital media libraries. Reading the converter
+selection in `libdmedia.so` would settle it.
+
+No shipped OpenGL program has a bitstream half.
+
 ## Not covered
 
 JPEG parameter word 6. Whether the decode programs honour restart markers
