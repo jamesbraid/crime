@@ -46,6 +46,41 @@ Established (crm.s 2375-2440 and the repeated variants at 3815, 4270, 5954 and o
 
 Established: several fills load an 8-bit-per-mask constant such as `0x0a0a0a0a` and `0x05050505` or `0xa0a0a0a0` (crm.s 27760-27790) into the stipple or colour path, with selection by a `movz` on a depth test. These are checkerboard-like patterns. Their purpose (a dither for sixteen-bit windows is the likeliest) is inferred only.
 
+## The clear value: which byte lands where
+
+FG (`+0x3018`) is one 32-bit register, whatever the depth field says. `crm.so` addresses below are virtual addresses in the 6.5.30 module.
+
+What the specification says:
+
+- Established: FG is the "clear value" ([spec] PDF 183), MTE.mode's `pixDepth` is the "pixel depth used" (PDF 184), and the engine clears and copies byte-aligned on linear buffers and framebuffers (PDF 160). Destination selects 4 and 5 are linear buffers; 0 to 3 and 6, the clip-ID plane, are tiled buffers (PDF 185). A clip-ID clear is therefore a tiled clear in the specification's terms.
+- Unknown: how FG is expanded at any depth, for any destination, and which of its bytes lands at which address, aligned or not. Read for it: PDF 160 and 183 to 186, and a search of the text of all 237 pages for "fill value", "replicate", "expand" and "duplicate".
+
+What software shows:
+
+- Established: the X server's tiled fill for 8-bit windows with a tile four pixels wide (`crmTiledFS8_W4`) writes a row of four different texels to FG (`0x519ef0`), with depth field 0 and byte mask -1. It rotates the word by a phase held with the graphics context, not by the span's start column.
+- Inferred: at depth 0 on a tiled window the byte at byte column X is FG byte `X & 3`, counted from the most significant byte, wherever the span starts. An engine that repeated the low byte would draw one texel in four across the whole span.
+- Established: IRIX 6.5.7's stand-alone graphics library notes that a foreground value for a depth below 32 bits has to be replicated by software, and builds the word that way.
+- Unknown: whether a linear destination takes FG by the same byte lanes. No shipped caller found clears one with anything but 0. Using the tiled rule would rest only on the register and depth field being the same, which no source states.
+- Inferred: the clip-ID plane takes FG by byte lane like the other tiled destinations (PDF 185). Every word software stores for it has four equal bytes, so no software depends on it.
+
+Every FG store found for a linear or clip-ID destination:
+
+| Caller | Store | Destination | Value | Four equal bytes |
+|---|---|---|---|---|
+| kernel `early_mte_zero`, `mte_zero` | `kernel.o` `.text` `0x99e0`, `0x9c60` | linear A | 0 | yes |
+| PROM 4.18 memory clear | `0xbfc062f0` and its copy at image offset `0x10360` | linear A | 0 | yes |
+| X server `crmInitHW..HB` | `0x58a374` | clip ID | 0 | yes |
+| X server `crmDrawCID` | `0x516644`, `0x5167a8` | clip ID | `0xffffffff`, 0 | yes |
+| X server `crmDrawCID`, edge columns | `0x516610`, `0x516728` | clip ID | left mask, right mask or both ANDed, from the tables at `0x5a4280` and `0x5a42a8` | yes (every table word read) |
+
+Established: the other FG stores have no fixed linear or clip-ID destination.
+
+- `crm.so`: the remaining stores are window fills, whose mode word takes its destination select from the window's destination buffer mode word. Inferred: that word only names tile buffers (the values `crmPaintWindowBackground` puts there select buffer 0 or 1; its other writers were not all traced).
+- `libGLcore.so` (N32 and O32): no store at FG's offset. They clear through the kernel request `0x5606` (N32 `0xd942534`, `0xd94a600`, `0xd967b70`, `0xd96dbe4`; O32 `0xd940a88`, `0xd94829c`, `0xd96873c`, `0xd97020c`), whose destination byte is the draw buffer's bits 12:10 for colour and colour-index clears and 2 (tile group C) for depth and stencil. The draw buffer helper writes only 0, 1 or 2 there ([opengl.md](../../software/opengl/opengl.md)).
+- Kernel: `crime_clear_buffer` (`crime_dma.o` `.text` `0xe84`) passes the request's value and destination through unchecked, and `crmLoadGlobalsFromShadow` (`crime.o` `.text` `0x34c8`) restores a saved FG. Neither chooses a value or a destination.
+- `ide.IP32`: its one store at FG's offset from a fixed base (`0xa01143f0`) replicates a byte. It also builds pointers to the engine's register block, whose uses were not all traced.
+- Public drivers: NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f` `crmfb_fill_rect` fills through the MTE only into tiled frame-buffer table A. OpenBSD `2df91d80c104636deeef8124252ddd5951b55fbf` `gbe.c` and Linux `db2ddb87143519e20a95aa36c60b36107b736a58` `gbefb.c` do not use the engine for fills.
+
 ## The PROM's colour method
 
 Established (`ip32prom.image` 4.18, firmware segment, routine at `0x81039c88`, reached through a method table, whole body read): the console graphics driver's set-colour method takes a byte, replicates it into all four bytes of a word, stores that word to the flat colour register (`+0x20d0`) and to the transfer engine's FG register (`+0x3018`). The byte-wide argument and the replication fit 8-bit pixels (the PROM console's pixel size was not checked here), so for 8-bit pixels the shipped firmware expects FG to hold the pixel value repeated four times. Established (inferred): the engine uses FG as a 32-bit pattern and does not widen it for depth 0; whether the depth field changes how FG is read for 16- and 32-bit pixels is not shown by this routine (the kernel's clear, above, passes the library's word through unchanged). A scan of the whole 4.18 image for any code immediate equal to an MTE register offset (`0x3000` to `0x3078` and the `0x3800` to `0x3878` start aliases) finds, besides that colour store, one other user of the engine: a memory-clear routine present twice, in the first-stage code (`0xbfc062f0`) and in a second copy (image offset `0x10360`), with the same sequence. The register sequence in each is read in full; the TLB set-up and slot-wait callees were not. It adds the offsets to a base word loaded from PROM data, which is why a constant-displacement store search misses it. Per chunk of at most `0x20000` bytes it sets up the linear translation, waits for 5 free slots, then writes DST0 (`+0x3030`) with the start address, DST1 (`+0x3038`) with start plus length minus 1, FG (`+0x3018`) with 0, BYTEMASK (`+0x3008`) with -1 and MODE through the start alias (`+0x3800`) with `0x11` (clear, destination select 4, destination ECC bit), the same sequence as the kernel's early clear ([kernel reset page](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte)). The other matches are text strings, font data, a table-initialisation loop and structure offsets. No code immediate in the image equals SRC0 (`+0x3020`) or SRC1 (`+0x3028`), so the PROM issues no MTE copy (established, by absence of the instruction pattern; an address built from a full constant in registers would be missed).
@@ -65,7 +100,7 @@ So the destination select is whatever byte the library sends, read with the spec
 - MTE completion: the engine's MTE idle bit is status bit 25 (NetBSD `CRIME_DE_MTE_IDLE`); the kernel's own MTE spin tests that bit in an expression that is always false, so it never waits ([kernel reset page](../../software/kernel/reset.md#kernel-bulk-zero-and-copy-through-the-mte)), and the idle waits elsewhere use the combined idle bit 28. Interrupts, reset, host-memory transfers and ordering against pixel-pipeline primitives are labelled in `software/kernel/reset.md`: commit order, no MTE-specific interrupt, no reset value any software depends on.
 - Stipple and byte-mask indexing: settled below ("Stipple and byte-mask words as the X server computes them"). The period is counted from the 32-byte block holding the row's first byte.
 - Kernel use of the engine, for reference (IRIX 6.5.7 kernel source, own words): linear copies and clears only, both ends inclusive, each pass at most 32 pages through the paired linear translation entries (an odd starting page is rounded down), ECC enabled on source and destination for copies, source write-back and destination invalidate done by the CPU around the call, and a spin on the MTE flushed bit that is written so that it never waits (as the earlier section on the spin already records). The layer read makes no overlap check.
-- Linear clear with a fill word whose bytes differ: which fill byte lands in each byte of a linear buffer. The byte-lane rule above is for tiled fills; the specification calls FG only the "clear value" (PDF 183) and gives no byte order for a linear clear, and the linear clears read here (PROM and kernel early clear) write FG 0. Unknown: would be settled by a hardware linear clear with four distinct fill bytes.
+- Linear clear with a fill word whose bytes differ: unknown ([the clear value](#the-clear-value-which-byte-lands-where)). A manufacturer description of the clear path would settle it.
 - Overlapping linear copies: whether a copy whose source and destination share bytes runs in a fixed order, and which order, is not stated in the specification or in any shipped software read (unknown: no shipped software read depends on it, and the kernel layer makes no overlap check; a later specification revision would settle it).
 
 The specification does not define the physical depth-two byte-mask wiring or phase, ECC effects on the clear, the fault response for a partial-pixel endpoint at 16 or 32 bits, or timing. Unknown; would be settled by hardware MTE clears at depth 2 starting and ending on byte boundaries inside a pixel with distinguishable masks.
