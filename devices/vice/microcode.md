@@ -3,7 +3,7 @@
 This page adds to [vice.md](vice.md) what the shipped programs of the media signal processor (MSP) and bitstream
 processor (BSP) show about their instruction encodings and the BSP's table formats, which the held design specification
 prints only in part. Source key: **[vice]** is the *VICE Design
-Specification*, 099-0123-003, version 1.0 (page numbers are PDF pages). The machine-readable tables are
+Specification*, 099-0123-003, version 1.0. Page numbers are PDF pages; they match the printed numbers up to page 249. The machine-readable tables are
 `retools/tools/ucode/isa/vice.toml`, and this disassembles a `.mex` or `.bex` program from them:
 
 ```sh
@@ -98,8 +98,9 @@ have no bitstream-processor halves. Addresses below that name one of them are in
 
 Established ([vice] p. 150): the layout is `COP2`, `rs`, `rt` (20:16), `vs` (15:11), element (10:7), zero. Inferred:
 for `MFC2` and `MTC2` the element field is a byte offset, so halfword *k* is encoded as `2k`. The programs use only
-even values, and `rs.mex` loads elements 0, 2, 4 and so on and reads them back as consecutive halfwords. Unknown:
-whether `MFC2` sign-extends the halfword; no program examined depends on it.
+even values, and `rs.mex` loads elements 0, 2, 4 and so on and reads them back as consecutive halfwords. Established as
+specification text ([vice] p. 150): `MFC2` sign-extends the halfword to 32 bits and `MTC2` stores the low 16 bits of
+`rt`. No program examined depends on the sign.
 
 Inferred: `CFC2` and `CTC2` register 0 is `VCC` and register 1 is `VCO`. The converters' programs read register 0
 straight after `VGE`. `BlendAddAndClamp.mex` (`0x2000`-`0x2034`) reads register 1 after `VADDC`, keeps the low eight
@@ -107,9 +108,7 @@ bits (the carries) and writes them to register 0 as a select mask. `__glDoBlendS
 writes `0x0f` or `0xf0` to register 0 to pick one of two pixels. `VCE` 2 follows the order of the specification and no
 program uses it.
 
-Inferred: bit order in `VCC` runs against lane numbers. `__glDoBlendSourceSAT.mex` tests bits 0 and 4 (`0x2070`-`0x2080`)
-for the two alpha values, which sit in lanes 3 and 7. Bit *i* for lane `7 - i` fits, and so does bit *i* for lane
-`i ^ 3`; one program cannot separate them.
+The order of the bits within `VCC` and `VCO` is under [vector computation](#vector-computation).
 
 ## Vector loads and stores
 
@@ -164,8 +163,28 @@ Inferred, byte lanes. The element field is a byte offset into the register and b
 | `LFV`, `SFV` | bytes at offsets 0, 4, 8, 12 | four lanes from `element / 2`, `<< 7`; elements 0 and 8 only |
 | `LAV` | halfwords at offsets 0, 4, 8, 12 | four lanes from `element / 2`; elements 0 and 8 only |
 
-Unknown: `LPV`, `SPV`, `LXV`, `SXV`, `SBV`, `SSV`, `SLV` and `SAV` occur in no program. The programs clamp before
-`SUV` and `SFV`, so what those stores do with a negative or over-range lane is unknown.
+The specification gives the types no program uses ([vice] pp. 145-149), established as specification text:
+
+| Types | Memory | Register |
+|---|---|---|
+| `LPV`, `SPV` | 8 consecutive bytes | the high byte of each lane; a load zeroes the low byte |
+| `LXV` | 8 consecutive bytes | one per lane, sign-extended |
+| `SXV`, `SZV` | 8 consecutive bytes | the low byte of each lane |
+| `SBV`, `SSV`, `SLV`, `SDV` | 1, 2, 4 or 8 consecutive bytes | the same bytes of the register from the element byte onward |
+| `SAV` | 4 alternate halfwords | the four high or four low lanes, chosen by the element |
+
+`SUV`, `SHV` and `SFV` store bits 14:7 of the lane and do not clamp: clamping applies only to results written to a
+register ([vice] pp. 148, 152), so a negative lane comes out as its raw bits 14:7.
+
+The specification limits the element field of loads to the values that keep the data inside the register ([vice] p. 136,
+established as specification text): `LBV` any byte; `LSV` even bytes; `LLV` 0, 4, 8 or 12; `LDV` and `LFV` 0 or 8;
+`LQV`, `LPV`, `LUV`, `LXV`, `LZV`, `LHV` and `LTWV` 0 only. An access smaller than a quadword that crosses a quadword
+boundary still moves in one access; a quadword access moves only the bytes from the address to the end of the
+quadword, and the Rest forms move the others (pp. 133, 145-147; byte marks p. 135).
+
+Conflict: the byte-mark table for `SAV` (p. 135) marks bytes 2, 3, 6, 7, 10, 11, 14 and 15 at address 0 and bytes 0, 1,
+4, 5, 8, 9, 12 and 13 at address 2, where p. 149 says the halfwords start at the effective address. No program uses
+`SAV`, so which holds is unknown.
 
 Inferred: store type 15 behaves as a quadword store in `vcopy.mex` (`0x2458` on), which uses it at offsets 7 to 13
 straight after `SQV` at offsets 0 to 6 from the same base. How it differs from `SQV` is unknown.
@@ -178,32 +197,93 @@ and the operations' arithmetic, rounding and clamping are those of pp. 151-165 e
 
 ### Element selectors
 
-Inferred, from the programs, for the multiply, add and logical operations:
+Established as specification text ([vice] p. 151, table 72); the programs agree for every value they use.
 
 | Element | Second operand |
 |---|---|
 | 0 | `vt` lane for lane |
+| 2, 3 | lane `e - 2` of each pair of lanes, repeated over that pair |
 | 4 to 7 | lane `e - 4` of each group of four, repeated over that group (`[7]` spreads the two alphas of two pixels) |
 | 8 to 15 | lane `e - 8` of `vt` to all eight lanes |
 
-Unknown: 1, 2 and 3 as selectors; no multiply or add in any program uses them. Some operations read the field
-otherwise: for `VSAW`, `VSUM` and `VSAC` it picks an accumulator third, and for `VADDB` and `VACCB` it is a rounding
-shift. `VADDB` with element 1 forms `(a + b + 1) >> 1`.
+The table gives no meaning for element 1, and no multiply or add in any program uses 1, 2 or 3 (unknown for 1). Some
+operations read the field otherwise: for `VSAW` and `VSUM` it picks an accumulator third (0 high, 1 middle, 2 low;
+p. 157), and for the byte add, subtract and sum operations it is a right shift of 0 to 7 (pp. 154-155).
 
 ### Accumulator
 
-Inferred: each halfword lane has a 48-bit accumulator of three 16-bit thirds, high, middle and low.
+Established as specification text:
 
-- `VSAW` element 0, 1 or 2 names high, middle or low. It reads that third into `vd` and writes it from `vs`; the
-  OpenGL `gcnvK` programs save and restore all three.
-- `VACC` adds `vs + vt` into the accumulator at the middle third (bits 31:16) and returns the running result in `vd`.
-- `VMUDN` then `VMADH` form a 16.16 scaled product, and `VMADH` returns accumulator bits 31:16 (`accum.mex`
-  `0x20fc`-`0x2138`).
-- `VSAD` sets the low third to `|vs - vt|` and `VSAC` adds to it. `VSUM` with element *n* sums third *n* over the eight
-  lanes; the total is read from lane 7, and the other lanes are unknown.
-- `VMULQ` places its product from accumulator bit 16, so a following `VMACF` adds fraction bits (`accum.mex`).
+- Each of the eight halfword lanes has a 48-bit accumulator ([vice] pp. 144, 153). `VSAW` element 0, 1 or 2 names its
+  high, middle or low third (p. 157).
+- A byte operation uses two 18-bit accumulators per lane, one for each byte, held in the same storage as the 48-bit
+  one. `VADDB`, `VSUBB`, `VMULB` and `VMULBN` initialise bits 17:16, which are visible only through a right shift.
+  Mixing byte and halfword accumulating instructions leaves the accumulators undefined (p. 154). A footnote on p. 156
+  calls the accumulator of a byte product 16 bits, which the 18-bit statement contradicts.
+- Halfword add and subtract place their result at bits 31:16 (pp. 152-153).
 
-Unknown: the accumulator's width and layout for the byte operations.
+Unknown: where the two byte accumulators sit within the 48 bits, and what a non-accumulating halfword add leaves in
+bits 15:0 and 47:32. No shipped program depends on either.
+
+Inferred, from the programs: `VSAW` reads a third into `vd` and writes it from `vs` (the OpenGL `gcnvK` programs save
+and restore all three); `VMUDN` then `VMADH` form a 16.16 scaled product and `VMADH` returns bits 31:16 (`accum.mex`
+`0x20fc`-`0x2138`); `VSUM` sums one third over the eight lanes and the total is read from lane 7; `VMULQ` places its
+product from bit 16, so a following `VMACF` adds fraction bits (`accum.mex`). These agree with pp. 157-159.
+
+### Arithmetic of each operation
+
+Established as specification text ([vice] pp. 152-164), except where a row or the notes below say otherwise. "Signed"
+clamps to -32768 to 32767, "unsigned" to 0 to 65535, "byte" to 0 to 255 per byte. Clamping applies only to what is
+written to `vd`, never to the accumulator (p. 152). `ACC` is one lane's accumulator, `e` the element field.
+
+| Operation | Accumulator | Rounding | Clamp | `vd` receives |
+|---|---|---|---|---|
+| `VMULF` | replaced by the fraction product plus `0x8000` | half up at bit 15 | signed | `ACC[31:16]` |
+| `VMULU` | as `VMULF` | half up at bit 15 | unsigned | `ACC[31:16]` |
+| `VMACF` | adds the fraction product plus `0x8000` | on every accumulation | signed | `ACC[31:16]` |
+| `VMACU` | adds the fraction product | none | unsigned | `ACC[31:16]` |
+| `VMULQ` | replaced by `vs * vt << 16` | if negative, add `31 << 16` on the way out | 12-bit signed | bits 36:21 |
+| `VMACQ` | if bit 21 is 0 and bits 47:21 are not zero: subtract `32 << 16` when positive, add `31 << 16` when negative | none | 12-bit signed | bits 36:21 |
+| `VRNDP`, `VRNDN` | adds `vt` (`vt << 16` when the `vs` field is 1) only if positive, or only if negative | none | signed | the sum; bits 31:16 (inferred) |
+| `VRND` | adds `vt` or `vt << 16` | none | signed | the sum; bits 31:16 (inferred) |
+| `VMUDL`, `VMADL` | unsigned by unsigned, shifted right 16; replace or add | none | signed | `ACC[15:0]` |
+| `VMUDM`, `VMADM` | signed `vs` by unsigned `vt`; replace or add | none | signed | `ACC[31:16]` |
+| `VMUDN`, `VMADN` | unsigned `vs` by signed `vt`; replace or add | none | signed | `ACC[15:0]` |
+| `VMUDH`, `VMADH` | signed by signed, shifted left 16; replace or add | none | signed | `ACC[31:16]` |
+| `VADD`, `VSUB`, `VSUT`, `VABS` | replaced by the result at bits 31:16 | none | signed | the clamped result |
+| `VACC`, `VSUC` | adds the sum or difference at bits 31:16 | none | signed | the clamped total |
+| `VADDC`, `VSUBC` | unknown | none | none | the wrapped result; carry or borrow to `VCO` |
+| `VLT`, `VEQ`, `VNE`, `VGE`, `VCL`, `VCR`, `VCH`, `VMRG` | unknown | none | none | the selected or clipped operand |
+| `VAND`, `VNAND`, `VOR`, `VNOR`, `VXOR`, `VXNOR` | loaded with the result | none | none | the result |
+| `VADDB`, `VSUBB` | replaced by `a ± b + 2^(e-1)` per byte | `2^(e-1)` | byte, after shifting right `e` | both bytes |
+| `VACCB`, `VSUCB` | adds `a ± b` per byte | none | byte, after shifting right `e` | both bytes |
+| `VSAD`, `VSAC` | replaced by, or adds, the sum of the two byte absolute differences | none | none stated | `vs` unchanged |
+| `VSUMB`, `VSACB` | replaced by, or adds, the sum of the two byte sums | none | byte, after shifting right `e` (inferred to apply to the sum) | the sum |
+| `VMULB`, `VMULBN` | replaced by the byte product, or its negation | none | byte | see below |
+| `VMACB`, `VMSUCB` | adds or subtracts the byte product | none | byte | see below |
+| `VRNDB` | each byte accumulator plus `2^(e-1)`, shifted right `e`, written back | `2^(e-1)` | byte | both bytes |
+| `VSUM` | reads one third of all eight lanes | none | signed | the total, in lane 7 |
+| `VSAW` | the third is replaced by `vs` | none | none | the old third |
+
+Notes:
+
+- `VADD`, `VSUB`, `VSUT`, `VACC` and `VSUC` take `VCO`'s carry bits as carry or borrow in and then clear `VCO` (p. 151).
+  `VSUT` computes `vt - vs`. `VABS` negates `vt` where `vs` is negative; the case `vs = 0` is unknown.
+- A zero shift in `VADDB` or `VSUBB` is taken to add no rounding term (inferred).
+- Conflict: p. 158 says the fraction product is shifted right one bit before the `0x8000` is added. The shipped programs
+  need `a * b >> 15` in `vd` (the BT.601 factors below), so that sentence has the shift direction wrong. The shipped
+  programs win; the same sentence is the only source for `VMACF` rounding on every accumulation. `VMACU`'s entry
+  drops the rounding clause, which reads as deliberate.
+- Conflict: `VMULQ` and `VMACQ` pass bits 36:21 as a 12-bit value (p. 159), and the programs find it in bits 15:4 of
+  `vd`. Inferred: the hardware writes the 12-bit value times 16.
+- Conflict: the text of `VMADM` and `VMADN` says "without accumulation" (p. 161) against their names; it is taken as a
+  copy error (inferred). Unknown: how the clamp of the `ACC[15:0]` results of `VMUDL`, `VMADL`, `VMUDN` and `VMADN`
+  decides an overflow (p. 159 says the clamp hardware works on bits 31:16).
+- `VMULB` and `VMACB`: the specification states no scaling for the multiply forms. `rs.mex` uses coefficients that
+  sum to 256, so `vd` is inferred to receive the accumulator shifted right 8, clamped.
+- `VSAD` and `VSAC` are byte operations (p. 155).
+- A saturating result also sets a bit in a `VCL` register (pp. 143-144, 152), which no move instruction is listed
+  as reading.
 
 Inferred: the function codes below. The specification gives the names and behaviour but its opcode appendix is
 missing. "Used" codes occur in the programs where the named operation fits (for example `VMULF` with a colour matrix,
@@ -246,6 +326,20 @@ with the `VADDC` carries to replace overflowed lanes with all ones, and `__glDoB
 pixel with a constant mask. So the RSP numbering does not hold for codes 36 to 39. The sgi-retools disassembler still
 prints `VCR` for 38 and `VCH` for 37.
 
+Established as specification text ([vice] pp. 151-152, 162-163), the flags:
+
+- `VCO` holds a not-equal bit for each lane in bits 15:8 and a carry or borrow bit in bits 7:0. Slice 0 uses bits 15
+  and 7, slice 7 bits 8 and 0, and `VCC`'s compare bits run the same way (slice 0 in bit 7). So bit `7 - i` belongs to
+  lane `i` (inferred for slice equal to lane; it fits `__glDoBlendSourceSAT.mex`).
+- `VLT`, `VEQ`, `VNE` and `VGE` set their slice's `VCC` compare bit when true and clear the high byte, clear `VCO`, take
+  `vs` into `vd` when true and `vt` otherwise, and read `VCO` for the second half of a double-precision compare.
+- `VMRG` takes `vs` where the `VCC` bit is set and `vt` elsewhere, and does not change `VCC`.
+- For the clips, `VCC`'s low byte holds the direction and the high byte whether `vs` was out of range. `VCL` clips to a
+  two's complement range and `VCR` to a one's complement range; both clear `VCO` and `VCE`. `VCH` is the first half of
+  a double-precision clip, with its sign bits in `VCO` and its flag in `VCE`, and `VCL` finishes it.
+- Conflict: the per-operation text on p. 163 stores `vs` when `vs >= vt`, which would not clip. The DJPEG use clamps at
+  the upper bound, so the hardware writes `vt` there (inferred).
+
 Inferred: `VADDC` wraps and sets the low eight bits of `VCO` to the carries. `VLT` and `VGE` return the smaller or the
 larger operand and set `VCC` (`BlendClamp.mex` `0x2000`; `VGE` against zero clamps negatives). `VSUC` subtracts and
 accumulates.
@@ -253,8 +347,8 @@ accumulates.
 Inferred, what the programs fix (addresses in the `vicetre` builds):
 
 - `VMULF`, `VMACF`, `VADD`, `VACC`: `djpeg.mex` (`0x2770`-`0x2860`) converts YCbCr to RGB with exactly the BT.601
-  factors, for example 1.596 = `VACC` (1) plus `VMACF` by 19529/32768 (0.596). So the fraction product is `a * b >> 15`
-  in the result, not the right shift that p. 158 prints, and these adds accumulate at bits 31:16.
+  factors, for example 1.596 = `VACC` (1) plus `VMACF` by 19529/32768 (0.596). So the fraction product is
+  `a * b >> 15` in the result, and these adds accumulate at bits 31:16.
 - `VMULQ`, `VMACQ`: the result sits in bits 15:4 (12-bit value times 16). `mpeg1dec.mex` shifts the DC term left 4
   before putting it in a `VMULQ` result, and `mpeg2dec.mex` does mismatch control on bit 4. `VMACQ` appears only in
   the MPEG-1 program, straight after `VMULQ`, as MPEG-1 oddification needs.
@@ -262,17 +356,12 @@ Inferred, what the programs fix (addresses in the `vicetre` builds):
   and sums it with `VSUM`.
 - `VADDB`, `VACCB` with element 2 form the rounded four-sample average `(a + b + c + d + 2) >> 2` for motion
   compensation.
-- `VMULB`, `VMACB`: `rs.mex` uses coefficients that sum to 256, so the byte result is the accumulator shifted right 8.
-  The specification does not say which bits are written or whether they are rounded.
 
 Unknown: whether code 37 is `VCH`, `VCR` or `VCL`; all clip to a signed range on p. 163. The one
 use, `djpeg.mex` and `djfif.mex`, clips to `0x3f80` and adds `0x4000`: a two's complement clip gives output bytes 1 to
 255 and `VCR`'s one's complement clip gives 0 to 255. A JPEG decode compared bytewise on hardware or against SGI's
 software decoder would settle it. The programs also cannot tell `VRNDP` from `VRNDN` beyond one least significant bit,
 so their order rests on the listing and the RSP.
-
-Unknown: whether `VMACF` rounds on every accumulation, as p. 158 says, or only `VMULF` does, as on the RSP. The two
-differ in the last bit.
 
 Unknown: the codes 46 to 49 and 54 to 63, and where `VSUMB`, `VSACB`, `VRND` and `VRNDB` sit. No program uses them, so
 no shipped software depends on the answer. A model can report a reserved instruction for them.
