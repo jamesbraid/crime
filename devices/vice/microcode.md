@@ -80,14 +80,36 @@ settles the conflict between the address map and the common-bus section of the s
 
 The write that raises the MSP software interrupt is selector 23 by the selector formula (inferred). The driver's host store to `0x1bc` is established ([boot.md](boot.md#the-trigger-write)). No held program uses either form, so the processor's own form stays unknown.
 
+## OpenGL's signal-processor programs
+
+Established: besides the converters' programs, O2 OpenGL ships 121 signal-processor `.mex` programs in
+`/usr/gfx/ucode/CRM/` (`accum.mex` and 120 files under `vasm/`; `eoe.sw.gfx` on the IRIX 6.5 Foundation 1 CD). They
+have no bitstream-processor halves. Addresses below that name one of them are in these builds:
+
+| Program | SHA-256 |
+|---|---|
+| `accum.mex` | `d9a7fe1362ee0be5f0bc3355ea72ec5539808f4d9372d18108937fc656a15123` |
+| `vasm/BlendAddAndClamp.mex` | `873b9ec01363bf1b73f056a136bdcfcc0116b9dc34591ccf1a55e0b257cf02bd` |
+| `vasm/BlendClamp.mex` | `457261441cd69a44d221dea19b82b383dbbc2c6f16dae9781b68366b3d37ac86` |
+| `vasm/__glDoBlendSourceSAT.mex` | `2741e5a16d5439b08d8d7991adcabbfa5f76c374c9d8ce97328ec3ba74fece05` |
+| `vasm/vcopy.mex` | `be24e55302187817b1d0f4fe0d5722ee616dde7a0666ab04f1c316df4e4965f2` |
+
 ## Vector move instructions
 
 Established ([vice] p. 150): the layout is `COP2`, `rs`, `rt` (20:16), `vs` (15:11), element (10:7), zero. Inferred:
 for `MFC2` and `MTC2` the element field is a byte offset, so halfword *k* is encoded as `2k`. The programs use only
-even values, and `rs.mex` loads elements 0, 2, 4 and so on and reads them back as consecutive halfwords.
+even values, and `rs.mex` loads elements 0, 2, 4 and so on and reads them back as consecutive halfwords. Unknown:
+whether `MFC2` sign-extends the halfword; no program examined depends on it.
 
-Inferred: `CFC2` register 0 is `VCC`; the programs read it straight after `VGE`, which sets `VCC` and clears `VCO`.
-`VCO` 1 and `VCE` 2 follow the order the specification lists them in, and no program uses them. `CTC2` does not occur.
+Inferred: `CFC2` and `CTC2` register 0 is `VCC` and register 1 is `VCO`. The converters' programs read register 0
+straight after `VGE`. `BlendAddAndClamp.mex` (`0x2000`-`0x2034`) reads register 1 after `VADDC`, keeps the low eight
+bits (the carries) and writes them to register 0 as a select mask. `__glDoBlendSourceSAT.mex` (`0x20b8`-`0x20d4`)
+writes `0x0f` or `0xf0` to register 0 to pick one of two pixels. `VCE` 2 follows the order of the specification and no
+program uses it.
+
+Inferred: bit order in `VCC` runs against lane numbers. `__glDoBlendSourceSAT.mex` tests bits 0 and 4 (`0x2070`-`0x2080`)
+for the two alpha values, which sit in lanes 3 and 7. Bit *i* for lane `7 - i` fits, and so does bit *i* for lane
+`i ^ 3`; one program cannot separate them.
 
 ## Vector loads and stores
 
@@ -99,9 +121,9 @@ Inferred: the type codes follow the order in which section 4.6 describes the ope
 
 | Code | Load | Store | Scale | Seen in the programs |
 |---|---|---|---|---|
-| 0 | `LBV` | `SBV` | 1 | no |
-| 1 | `LSV` | `SSV` | 2 | no |
-| 2 | `LLV` | `SLV` | 4 | no |
+| 0 | `LBV` | `SBV` | 1 | load (OpenGL) |
+| 1 | `LSV` | `SSV` | 2 | load (OpenGL) |
+| 2 | `LLV` | `SLV` | 4 | load (OpenGL) |
 | 3 | `LDV` | `SDV` | 8 | load |
 | 4 | `LQV` | `SQV` | 16 | load and store |
 | 5 | `LRV` | `SRV` | 16 | load |
@@ -114,6 +136,7 @@ Inferred: the type codes follow the order in which section 4.6 describes the ope
 | 12 | `LAV` | `SAV` | 16 | load of every other halfword, elements 0 and 8 |
 | 13 | `LTV` | `STV` | 16 | diagonal load and store across eight registers |
 | 14 | `LTWV` | `SWV` | 16 | store |
+| 15 | | | 16 | store (`vcopy.mex`, `vrgb.mex`) |
 
 The scales of 16 for codes 4, 10 and 13 agree with how the programs step their base registers against the offsets:
 `djpeg.mex` stores eight registers with `SHV` 16 bytes apart and then adds 1 to the base for the odd bytes, and
@@ -129,48 +152,103 @@ it would not.
 Inferred: `LRV` loads the bytes of the quadword below the effective address and not the byte at it, although p. 149
 says "inclusive". The programs pair `LQV` at an address with `LRV` 16 bytes on to load an unaligned quadword.
 
+Inferred, byte lanes. The element field is a byte offset into the register and byte `2k` is the high byte of lane *k*.
+"`<< 7`" means the byte sits in bits 14:7 of the lane, so a full-scale byte is `0x7f80`.
+
+| Types | Memory | Register |
+|---|---|---|
+| `LBV`, `LSV`, `LLV` | 1, 2 or 4 bytes | the same bytes from the element onward; `accum.mex` uses `LSV`, the blend programs `LBV` into low bytes and `LLV` at elements 0, 4, 8 and 12 |
+| `LZV`, `SZV` | 8 bytes | one per lane in bits 7:0, zero-extended; a store keeps the low byte (`vcopy.mex`, `accum.mex`) |
+| `LUV`, `SUV` | 8 bytes | one per lane, `<< 7`; `cjpeg.mex` subtracts `0x4000` to level-shift |
+| `LHV`, `SHV` | bytes at offsets 0, 2 .. 14 | lanes 0 to 7, `<< 7` |
+| `LFV`, `SFV` | bytes at offsets 0, 4, 8, 12 | four lanes from `element / 2`, `<< 7`; elements 0 and 8 only |
+| `LAV` | halfwords at offsets 0, 4, 8, 12 | four lanes from `element / 2`; elements 0 and 8 only |
+
+Unknown: `LPV`, `SPV`, `LXV`, `SXV`, `SBV`, `SSV`, `SLV` and `SAV` occur in no program. The programs clamp before
+`SUV` and `SFV`, so what those stores do with a negative or over-range lane is unknown.
+
+Inferred: store type 15 behaves as a quadword store in `vcopy.mex` (`0x2458` on), which uses it at offsets 7 to 13
+straight after `SQV` at offsets 0 to 6 from the same base. How it differs from `SQV` is unknown.
+
 ## Vector computation
 
 Established ([vice] pp. 150-165): the word is `COP2` (`0x12`), bit 25 set, element (24:21), `vt` (20:16), `vs`
 (15:11), `vd` (10:6), function (5:0). The element field selects the operand as the specification's table 72 describes,
 and the operations' arithmetic, rounding and clamping are those of pp. 151-165 except as noted below.
 
+### Element selectors
+
+Inferred, from the programs, for the multiply, add and logical operations:
+
+| Element | Second operand |
+|---|---|
+| 0 | `vt` lane for lane |
+| 4 to 7 | lane `e - 4` of each group of four, repeated over that group (`[7]` spreads the two alphas of two pixels) |
+| 8 to 15 | lane `e - 8` of `vt` to all eight lanes |
+
+Unknown: 1, 2 and 3 as selectors; no multiply or add in any program uses them. Some operations read the field
+otherwise: for `VSAW`, `VSUM` and `VSAC` it picks an accumulator third, and for `VADDB` and `VACCB` it is a rounding
+shift. `VADDB` with element 1 forms `(a + b + 1) >> 1`.
+
+### Accumulator
+
+Inferred: each halfword lane has a 48-bit accumulator of three 16-bit thirds, high, middle and low.
+
+- `VSAW` element 0, 1 or 2 names high, middle or low. It reads that third into `vd` and writes it from `vs`; the
+  OpenGL `gcnvK` programs save and restore all three.
+- `VACC` adds `vs + vt` into the accumulator at the middle third (bits 31:16) and returns the running result in `vd`.
+- `VMUDN` then `VMADH` form a 16.16 scaled product, and `VMADH` returns accumulator bits 31:16 (`accum.mex`
+  `0x20fc`-`0x2138`).
+- `VSAD` sets the low third to `|vs - vt|` and `VSAC` adds to it. `VSUM` with element *n* sums third *n* over the eight
+  lanes; the total is read from lane 7, and the other lanes are unknown.
+- `VMULQ` places its product from accumulator bit 16, so a following `VMACF` adds fraction bits (`accum.mex`).
+
+Unknown: the accumulator's width and layout for the byte operations.
+
 Inferred: the function codes below. The specification gives the names and behaviour but its opcode appendix is
 missing. "Used" codes occur in the programs where the named operation fits (for example `VMULF` with a colour matrix,
 `VSAD` in the DV encoder's block measurement, `VMULB` and `VMACB` in the resize filter, whose byte coefficients sum to
-256). "Order" codes occur in no program and are placed by the numbering of the Nintendo 64's Reality Signal Processor
+256). OpenGL's programs add uses of codes 1, 6, 20 and 42. "Order" codes occur in no program and are placed by the numbering of the Nintendo 64's Reality Signal Processor
 (RSP), a related MIPS vector unit; the specification's listing order does not give these numbers.
 
 | Code | Name | Evidence | Code | Name | Evidence |
 |---|---|---|---|---|---|
 | 0 | `VMULF` | used | 25 | `VSUCB` | order |
-| 1 | `VMULU` | order | 26 | `VSAD` | used |
+| 1 | `VMULU` | used | 26 | `VSAD` | used |
 | 2 | `VRNDP` | used | 27 | `VSAC` | used |
 | 3 | `VMULQ` | used | 28 | `VSUM` | used |
 | 4 | `VMUDL` | order | 29 | `VSAW` | used |
 | 5 | `VMUDM` | order | 30 | `VACC` | used |
-| 6 | `VMUDN` | order | 31 | `VSUC` | used |
+| 6 | `VMUDN` | used | 31 | `VSUC` | used |
 | 7 | `VMUDH` | used | 32 | `VLT` | used |
 | 8 | `VMACF` | used | 33 | `VEQ` | order |
 | 9 | `VMACU` | order | 34 | `VNE` | order |
 | 10 | `VRNDN` | used | 35 | `VGE` | used |
 | 11 | `VMACQ` | used | 36 | `VCL` | order |
 | 12 | `VMADL` | order | 37 | `VCH` | used |
-| 13 | `VMADM` | order | 38 | `VCR` | order |
+| 13 | `VMADM` | order | 38 | merge on `VCC` | used |
 | 14 | `VMADN` | order | 39 | `VMRG` | order |
 | 15 | `VMADH` | used | 40 | `VAND` | used |
 | 16 | `VADD` | used | 41 | `VNAND` | order |
-| 17 | `VSUB` | used | 42 | `VOR` | order |
+| 17 | `VSUB` | used | 42 | `VOR` | used |
 | 18 | `VSUT` | order | 43 | `VNOR` | order |
 | 19 | `VABS` | used | 44 | `VXOR` | used |
-| 20 | `VADDC` | order | 45 | `VXNOR` | order |
+| 20 | `VADDC` | used | 45 | `VXNOR` | order |
 | 21 | `VSUBC` | order | 50 | `VMULB` | used |
 | 22 | `VADDB` | used | 51 | `VMULBN` | order |
 | 23 | `VSUBB` | order | 52 | `VMACB` | used |
 | 24 | `VACCB` | used | 53 | `VMSUCB` | order |
 
-`VRNDP` and `VRNDN` take the shift flag in the `vs` field. `VSUM` and `VSAW` take the accumulator third in the element
-field (0 high, 1 middle, 2 low).
+`VRNDP` and `VRNDN` take the shift flag in the `vs` field.
+
+Inferred: code 38 is a select, `vd = VCC bit ? vs : vt`, not the RSP's `VCR`. `BlendAddAndClamp.mex` (`0x203c`) uses it
+with the `VADDC` carries to replace overflowed lanes with all ones, and `__glDoBlendSourceSAT.mex` (`0x20c4`) picks a
+pixel with a constant mask. So the RSP numbering does not hold for codes 36 to 39. The sgi-retools disassembler still
+prints `VCR` for 38 and `VCH` for 37.
+
+Inferred: `VADDC` wraps and sets the low eight bits of `VCO` to the carries. `VLT` and `VGE` return the smaller or the
+larger operand and set `VCC` (`BlendClamp.mex` `0x2000`; `VGE` against zero clamps negatives). `VSUC` subtracts and
+accumulates.
 
 Inferred, what the programs fix (addresses in the `vicetre` builds):
 
@@ -187,7 +265,7 @@ Inferred, what the programs fix (addresses in the `vicetre` builds):
 - `VMULB`, `VMACB`: `rs.mex` uses coefficients that sum to 256, so the byte result is the accumulator shifted right 8.
   The specification does not say which bits are written or whether they are rounded.
 
-Unknown: whether code 37 is `VCH` (the RSP numbering), `VCR` or `VCL`; all clip to a signed range on p. 163. The one
+Unknown: whether code 37 is `VCH`, `VCR` or `VCL`; all clip to a signed range on p. 163. The one
 use, `djpeg.mex` and `djfif.mex`, clips to `0x3f80` and adds `0x4000`: a two's complement clip gives output bytes 1 to
 255 and `VCR`'s one's complement clip gives 0 to 255. A JPEG decode compared bytewise on hardware or against SGI's
 software decoder would settle it. The programs also cannot tell `VRNDP` from `VRNDN` beyond one least significant bit,
@@ -203,6 +281,9 @@ no shipped software depends on the answer. A model can report a reserved instruc
 
 Established: all 28261 instruction words of the 32 programs decode, with no undecoded word.
 This shows the tables cover every encoding the programs use. It does not show that each name is right.
+
+Established: in the OpenGL programs the only words the tables do not cover are the 21 type 15 stores in each of
+`vcopy.mex` and `vrgb.mex`.
 
 It also decodes all 12768 words of the 18 `.bex` files.
 
