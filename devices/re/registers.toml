@@ -1187,6 +1187,7 @@ space = "re"
 doc = """
 Depth step in x, 25.12 two's complement (established, [spec] PDF 169-170).
 Written through its start alias, as for the start depth."""
+cite = "libGLcore.so N32 b33ef449: rectangle spans (0x0d96b4d0, 0x0d96bb20, 0x0d96c570, 0x0d96c8d0) store the span's depth step times 64 and a zero dz/dy; other depth-tested rectangle writers store zero in both."
 
 [registers.depth_dzdy]
 name_source = "public"

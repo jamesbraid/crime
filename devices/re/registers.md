@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2393ec86cc51db77f7b15b6d298a898198d9387ef11c6bb0ef881841c367d56f -->
+<!-- input sha256 64ce32b5db851b4e3189ed0efbe752f635a1c1ed8894bd20025a66ca74e3d216 -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -90,7 +90,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `colormask` | 0x21b8 | rw | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `depth_func` | 0x21c0 | rw | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `depth_zs` | 0x21c8 | w | 64 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
-| `depth_dzdx` | 0x21d0 | w | 64 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
+| `depth_dzdx` | 0x21d0 | w | 64 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings; libGLcore.so N32 b33ef449: rectangle spans (0x0d96b4d0, 0x0d96bb20, 0x0d96c570, 0x0d96c8d0) store the span's depth step times 64 and a zero dz/dy; other depth-tested rectangle writers store zero in both. |
 | `depth_dzdy` | 0x21d8 | w | 64 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `stencil_mode` | 0x21e0 | rw | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 | `stencil_mask` | 0x21e8 | rw | 32 |  | re | unknown | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
