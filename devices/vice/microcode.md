@@ -62,6 +62,40 @@ Established: all 32 programs decode with the MIPS I values for the primary opcod
 `lhu`, `sb`, `sh`, `sw`, and with the MIPS I `SPECIAL` function codes. The control flow and address arithmetic that
 result are coherent. Inferred: mnemonics of the specification's list that no program uses have their MIPS I values.
 
+### Halfword access at addresses 2 mod 4
+
+Established as what the software requires: `cjpeg.mex` `0x209c` is `sh s7,2(s2)` with `s2` = `0x8000` (set at
+`0x2008`-`0x200c`), a store of `0x7641` to data RAM `0x8002`. It is one of a table of halfword constants at
+`0x8000`-`0x8026` that `LQV` loads at `0x2158`-`0x2160` and the transform then uses. `djpeg.mex` `0x2140` stores at the
+same offset, and `mpeg2dec.mex` `0x21c0` loads a halfword from `0x80fe` with `lh`. A model must complete an aligned
+halfword access at either half of a word.
+
+## DMA descriptors as the programs use them
+
+A set is eight registers. The programs' writes are read here as flags, system address high and low, width, stride,
+lines, internal address and second internal address for registers 0 to 7 of set 0, 8 to 15 of set 1 and so on, with
+`MTC3` for channel 1 and `CTC3` for channel 2 (inferred).
+
+### The bitstream output drain
+
+Established: the signal processor builds it, not the host. `cjpeg.mex` `0x2020`-`0x2060` writes channel 2 set 0:
+internal address `0x7000`; lines `((w9 - 1) >> 16) + 1`, the parameter word 9 (output buffer size) rounded up to 64 KB
+units; system address from parameter word 1; width 0; stride 0; flags `0x8060`; then `DMA_CTL_CH2` = `0x11`. An output
+at `0x00c002c0` with three lines is a buffer of up to 196608 bytes.
+
+The line count is a capacity, not the length, and the transfer is not expected to run it out. `cjpeg.bex` (SHA-256
+`8e8770374bd6eab42db64a14837c55cfc86df045502a4eb3544cb3492151ee12`) ends the stream and the channel itself:
+
+1. `0x00ce`-`0x00dc`: packs `FFD9` and four zero halfwords.
+2. `0x00e0`-`0x00e6`: waits for bit 8 of `status_cntl`.
+3. `0x00ea`-`0x00f2`: writes `0x0200` (flush) to `DMA_CTL_CH2`.
+4. `0x00f4` on: polls `DMA_STAT_CH2` until bit 0 is set, then tells the signal processor through `BSP_OUT_BOX`.
+
+The signal processor then reads the output count (selector 5), doubles it and returns it as the size (`cjpeg.mex`
+`0x299c`-`0x29f0`). So a model should push out what the output FIFO holds on flush, end the channel with `DMA_STAT`
+bit 0 set, and not wait for the descriptor's full count. Inferred: the flush ends the channel. Unknown: the exact
+number of bytes the hardware writes past the last packed halfword.
+
 ## Coprocessor moves and register selectors
 
 Established ([vice] table 70, p. 127): the `rs` field selects `MFC` 0, `CFC` 2, `MTC` 4, `CTC` 6. The programs use

@@ -93,9 +93,32 @@ The stop routine (0x1f70), used after each job and on timeout:
 2. Writes 0 to 128 consecutive 8-byte translation-buffer slots from `+0xf000`. The specification describes 64 entries,
    but the driver uses all 128 for jobs ([jobs.md](jobs.md#the-translation-buffer-has-128-entries-in-irixs-use)).
 3. Writes 2 to `MSP_CTL_STAT` and 2 to `BSP_HALT_RESET`.
-4. For each DMA channel, unless the job says to leave DMA alone: if `DMA_STAT` bit 0 is set, writes 4 (stop) to
-   `DMA_CTL`; polls until the state field reads 1 (halted by stop), with a bounded number of CRIME reads; then writes
-   8 (reset) and 0 to `DMA_CTL`.
+4. Unless job flag bit 12 (`0x1000`) says to leave DMA alone, runs the DMA sequence below (the helper at 0x1fec).
+
+### Stopping and resetting the DMA channels
+
+In order, with offsets naming the 32-bit access (slot + 4):
+
+| Step | Access | Addresses in `.text` |
+|---|---|---|
+| 1 | read `DMA_STAT_CH1` (`0x18c`); if bit 0 is **clear**, write 4 (stop) to `DMA_CTL_CH1` (`0x184`) | 0x1ff8-0x2008, 0x2100 |
+| 2 | read `DMA_STAT_CH2` (`0x1cc`); if bit 0 is **clear**, write 4 to `DMA_CTL_CH2` (`0x1c4`) | 0x2010-0x2018, 0x210c |
+| 3 | for channel 1, if step 1 wrote stop: read `DMA_STAT` until `stat & 0xf00` is `0x100` (halted by stop) | 0x2030-0x2060 |
+| 4 | the same for channel 2, if step 2 wrote stop | 0x2084-0x20b4 |
+| 5 | write 8 (reset) and then 0 to `DMA_CTL_CH1`, then 8 and then 0 to `DMA_CTL_CH2`, whether or not stop was written | 0x20c4-0x20dc |
+
+- A channel whose bit 0 is clear gets the stop, idle or not. A status such as `0x31c` or `0x10` therefore draws a
+  write of 4. Bit 0 set means the channel has finished, which is what the programs wait for after a start
+  ([microcode](microcode.md#dma-descriptors-as-the-programs-use-them)).
+- Each poll reads the status at most 9 times, with one 64-bit read of CRIME `0x14000020` between reads as the delay
+  and no timed wait. If the state never reads 1 the driver prints a message and goes on to the reset.
+- The driver never reads `DMA_CTL` and writes it only as the whole values 4, 8 and 0, so it expects nothing of the
+  descriptor-pointer bits. A model has to accept 4 written over `0x0011` on an active channel.
+- Nothing separates a channel's 8 from its 0 by time. For channel 1 the two stores are adjacent instructions
+  (0x20c4, 0x20c8). For channel 2 three instructions lie between them (0x20cc and 0x20dc), none of them a device
+  access. These are the only reset writes in the driver.
+- Unknown: the minimum time the chip needs reset held. No shipped software shows one. A model should act on a release
+  however soon it follows.
 
 The timeout handler records status `0xe000` for the job, stops the chip and raises the driver's own interrupt by setting
 bit 31 of the CRIME software interrupt register (`0x14000020`), which `viceintr` clears.

@@ -37,6 +37,28 @@ address bits 21:16, the input at `0x800000` and the output at `0xc00000` would b
 is address bits 22:16, giving entries 0, 64 and 126 for the three addresses. The converter's limit on an output buffer,
 `0x3e0000` bytes (62 pages, converter `0x6a327a0`), is exactly entries 64 to 125.
 
+### The addresses in the entries are processor physical addresses
+
+Established (driver object `vice.o`, `vice_updatetlb` `0x2660`-`0x26d0`): each entry comes from a 32-bit number *v* in
+the job's table. Zero writes a zero entry. Otherwise the driver clears bit 19 (`0x80000`) of *v* if set and writes
+`(v << 12) | 3` to the low word of the slot. So *v* is a 4 KB page frame number: the entry is the physical address of a
+64 KB aligned block with the value 3 in its low bits. The driver adds no base and uses no K0 address. `0x04c00003` is
+page frame `0x4c00`, physical `0x04c00000`. The numbers come from the frame numbers of tile-pool pages
+(`vice_tile_pfn` `0x3f64`, and `dms_block_get_tile_list` in `dms.a`), from the `vice_settlb` ioctl (`0x1e68`), and from
+`vice_put_vaddr` (`0x3730`), which translates a process address and masks off the low four bits of the frame number.
+
+- Established (IRIX source): IP32 IRIX numbers the first 256 MB of memory from physical 0 and memory above it from
+  `0x50000000`. Clearing frame bit 19 is its `pfn_to_eccpfn`, which drops the `0x80000000` no-ECC alias.
+- Established (IRIX source, a kernel copy routine that is not in the shipped 6.5.30 kernel): VICE descriptors are also
+  given plain `kvtophys` addresses with translation bypassed.
+- Conflict: the CRIME 1.5 specification's VICE DMA map (PDF p. 49, table 3-2) reserves `0x00000000`-`0x3fffffff` and
+  puts memory at `0x40000000`, its no-ECC alias at `0x80000000`. The shipped driver uses low addresses. Linux adds the
+  `0x40000000` base for other non-PCI bus masters (`arch/mips/sgi-ip32/ip32-dma.c`, commit `c339f4010`).
+- Inferred: VICE reaches the first 256 MB at address 0, as the processor does. A model should map
+  `0x00000000`-`0x0fffffff` to that memory, and keep the specification's windows as well.
+- Unknown: what the two low bits mean individually. The driver sets both in every non-empty entry, for input and output
+  alike, and writes no other value.
+
 ## JPEG decode
 
 ### Programs
