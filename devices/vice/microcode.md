@@ -94,15 +94,41 @@ at `0x00c002c0` with three lines is a buffer of up to 196608 bytes.
 The line count is a capacity, not the length, and the transfer is not expected to run it out. `cjpeg.bex` (SHA-256
 `8e8770374bd6eab42db64a14837c55cfc86df045502a4eb3544cb3492151ee12`) ends the stream and the channel itself:
 
-1. `0x00ce`-`0x00dc`: packs `FFD9` and four zero halfwords.
-2. `0x00e0`-`0x00e6`: waits for bit 8 of `status_cntl`.
-3. `0x00ea`-`0x00f2`: writes `0x0200` (flush) to `DMA_CTL_CH2`.
-4. `0x00f4` on: polls `DMA_STAT_CH2` until bit 0 is set, then tells the signal processor through `BSP_OUT_BOX`.
+1. `0x0078`-`0x00cc`: aligns and pads so that the stream ends on a group of four halfwords
+   ([below](#padding-before-the-end-marker)).
+2. `0x00ce`-`0x00dc`: packs `FFD9` and four zero halfwords.
+3. `0x00e0`-`0x00e6`: waits for bit 8 of `status_cntl`.
+4. `0x00ea`-`0x00f2`: writes `0x0200` (flush) to `DMA_CTL_CH2`.
+5. `0x00f4` on: polls `DMA_STAT_CH2` until bit 0 is set, then tells the signal processor through `BSP_OUT_BOX`.
 
 The signal processor then reads the output count (selector 5), doubles it and returns it as the size (`cjpeg.mex`
 `0x299c`-`0x29f0`). So a model should push out what the output FIFO holds on flush, end the channel with `DMA_STAT`
-bit 0 set, and not wait for the descriptor's full count. Inferred: the flush ends the channel. Unknown: the exact
-number of bytes the hardware writes past the last packed halfword.
+bit 0 set, and not wait for the descriptor's full count. Inferred: the flush ends the channel. Unknown: whether the
+channel writes anything to memory past the last packed halfword.
+
+### Padding before the end marker
+
+Established: the code from `0x0070` to `0x010c` is identical in `cjpeg_luma.bex`, so this applies to both programs.
+
+1. `0x0078`: `byte_align`. `0x0084`-`0x008a`: four packs of 16 one bits, with the instruction's `q` bit set.
+2. `0x008c`-`0x009e`: sets and then clears bit 2 of `status_cntl`. Inferred: this drops the part of a halfword still
+   in the packer, so the stream so far is whole halfwords.
+3. `0x00a2`-`0x00aa`: reads `BSP_OUT_COUNT` (`0x128`) twice. `0x00b0`-`0x00ba`: computes `k = 3 - (count mod 4)`, the
+   first read giving the count rounded down to four and the second the count.
+4. `0x00bc`-`0x00cc`: a ladder of branches and delay slots packs exactly `k` halfwords of `0xFFFF`.
+5. `0x00d4`: packs `FFD9`. `0x00d6`-`0x00dc`: packs four zero halfwords.
+
+Established: the ladder packs 0 to 3 halfwords, leaving the count at 3 mod 4 before `FFD9`. Inferred (the count
+includes halfwords still in the write buffer; otherwise the arithmetic would serve no purpose): `FFD9` completes a group
+of four and the zeros are one more whole group, so the whole output is a multiple of four halfwords (8 bytes) and
+nothing is left over at the bit 8 poll. The size the job returns then includes the `0xFF` fill and 8 zero bytes after
+the end marker.
+
+A buffer that drains only whole groups of four is therefore enough for this program. Unknown: whether bit 8 means "no
+complete group waiting" or a partial group drains by itself; the program never leaves one, so it cannot tell. A model
+must advance `BSP_OUT_COUNT` for each halfword as it is packed, including those still buffered. A count that moves only
+when a group drains always reads 0 mod 4, the program then adds three halfwords every time, and `FFD9` and part of the
+zeros can be left in the buffer.
 
 `0x0200` is the only flush value in the shipped programs (`cjpeg.bex` and `cjpeg_luma.bex`): no go bit and no
 set-pointer bit, written over a control register that holds `0x0011` (established). The driver does not use flush.
@@ -671,8 +697,8 @@ one's complement as JPEG requires (inferred). `generic_lookup_pack rT` emits the
 (`0x0264`, `0x026a`) (inferred that only such entries suit it). `q` 1 inserts a zero byte after `0xFF` output.
 `pack_bitstream` appends bits 7:4 plus 1 bits from the left of `rT`, and `byte_align` pads to a byte boundary with the
 top bits of `cmp_h` ([vice]). The encode path needs 8 cycles to drain ([vice] p. 191). The output write buffer is four
-halfwords and drains only when full ([vice] p. 238), so `cjpeg.bex` pads with `0xFFFF`, writes `0xFFD9` and four zero
-halfwords, then waits for bit 8 (`0x0084`-`0x00e6`). `BSP_OUT_COUNT` counts halfwords.
+halfwords and drains only when full ([vice] p. 238). `cjpeg.bex` ends its output on a group of four before it waits for
+bit 8 ([padding](#padding-before-the-end-marker)). `BSP_OUT_COUNT` counts halfwords.
 
 Established: the check above confirms the codes against the decode table. The specification calls the code left
 justified ([vice] pp. 188-189), and only the luma end-of-block entry is (`0x24a000`). Words with bit 21 clear are

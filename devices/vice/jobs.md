@@ -162,7 +162,7 @@ the buffer (`vice.o` `0x2864`):
 
 | Data RAM | Meaning |
 |---|---|
-| `0x8000` | compressed bytes: twice `BSP_OUT_COUNT` |
+| `0x8000` | compressed bytes: twice `BSP_OUT_COUNT` (inferred: a multiple of 8, [padding](microcode.md#padding-before-the-end-marker)) |
 | `0x8004` | quantisation level used (parameter word 10) |
 | `0x8008` | packing code (parameter word 7) |
 
