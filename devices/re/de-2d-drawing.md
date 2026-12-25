@@ -246,6 +246,19 @@ The library does not send these for a GL triangle on pixel centres: GL vertices
 If the chip owns a left edge the triangle is x >= 1, y >= 1, x + y <= 5 (10
 pixels); if not, x >= 2 with the other two bounds (6 pixels).
 
+The iris emulator's comparison of GL pictures with a real O2 (iris commit
+`d2388417d2424498dee3f9f86c4e2f2630c0ff62`,
+`clanker/testing/o2-image-sweep-against-the-real-o2.md`) does not settle this.
+Its triangle engine takes a sample on a bottom or right edge and not on a top or
+left one (`Edges::new` in `src/dev/crime/re/tri.rs`, whose comment says the
+opposite), but none of the orthographic scenes in `test/gltest/imgsweep.sh`
+puts a sample exactly on an outline edge: with the transform above and the
+128 by 128 window the script uses, we computed no exact hit on any quad,
+triangle, strip, fan or lit fan outline, the clipped and viewport cases
+included. A matching picture there is the same under either rule. The
+perspective cases were not computed, and no scene was built to tie. Unknown,
+therefore, as before.
+
 No capture from real hardware was found. The Library's file and mail search was
 down, so the search covered the stored specifications and reports, SGI's
 *OpenGL on Silicon Graphics Systems* (007-2392-002 and -003) and one web search.
