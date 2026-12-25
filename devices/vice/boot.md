@@ -107,9 +107,10 @@ In order, with offsets naming the 32-bit access (slot + 4):
 | 4 | the same for channel 2, if step 2 wrote stop | 0x2084-0x20b4 |
 | 5 | write 8 (reset) and then 0 to `DMA_CTL_CH1`, then 8 and then 0 to `DMA_CTL_CH2`, whether or not stop was written | 0x20c4-0x20dc |
 
-- A channel whose bit 0 is clear gets the stop, idle or not. A status such as `0x31c` or `0x10` therefore draws a
-  write of 4. Bit 0 set means the channel has finished, which is what the programs wait for after a start
-  ([microcode](microcode.md#dma-descriptors-as-the-programs-use-them)).
+- A channel whose bit 0 is clear gets the stop. Bit 0 set means the channel has no transfer in progress, including an
+  idle channel that was never started ([microcode](microcode.md#dma_stat-bit-0-before-any-start)), so the driver stops
+  only a running one. A status with bit 0 clear, such as `0x31c` or `0x10`, draws a write of 4; an idle channel should
+  not read `0x10`.
 - Each poll reads the status at most 9 times, with one 64-bit read of CRIME `0x14000020` between reads as the delay
   and no timed wait. If the state never reads 1 the driver prints a message and goes on to the reset.
 - The driver never reads `DMA_CTL` and writes it only as the whole values 4, 8 and 0, so it expects nothing of the

@@ -383,10 +383,11 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x188
 access = "r"
 width = 16
-reset = 0x10
-reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
-grade = "established"
+reset = 0x11
+reset_from = "bit 4 from VICE design specification 099-0123-003, Table 6 (PDF 40-41), which gives 0x10; bit 0 from the shipped signal-processor programs, which wait for it on a channel they have not started (devices/vice/microcode.md)"
+grade = "inferred"
 space = "vice"
+doc = "Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specification gives a reset value of 0x10, with the bit clear."
 
 [registers.dma_data_ch1]
 name_source = "public"
@@ -457,10 +458,11 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0x1c8
 access = "r"
 width = 16
-reset = 0x10
-reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
-grade = "established"
+reset = 0x11
+reset_from = "bit 4 from VICE design specification 099-0123-003, Table 6 (PDF 40-41), which gives 0x10; bit 0 from the shipped signal-processor programs, which wait for it on a channel they have not started (devices/vice/microcode.md)"
+grade = "inferred"
 space = "vice"
+doc = "Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specification gives a reset value of 0x10, with the bit clear."
 
 [registers.dma_data_ch2]
 name_source = "public"
@@ -1428,7 +1430,7 @@ descr_pt = { bits = [7, 4], grade = "established" }
 rw = { bits = [3, 3], grade = "established" }
 active = { bits = [2, 2], grade = "established" }
 error = { bits = [1, 1], grade = "established" }
-done = { bits = [0, 0], grade = "established" }
+done = { bits = [0, 0], grade = "established", doc = "Reads 1 while no transfer is in progress, a never-started or reset channel included (inferred from the shipped programs)." }
 
 [words.MBOX]
 width = 32

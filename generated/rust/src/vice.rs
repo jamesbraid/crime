@@ -1,7 +1,7 @@
 // @generated from devices/vice/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11
+// input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be
 // O2 VICE imaging and compression engine registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -518,7 +518,7 @@ pub mod dma_ctl_ch1 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x180;
 }
-/// (established)
+/// Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specif (inferred)
 pub mod dma_stat_ch1 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x188;
@@ -553,7 +553,7 @@ pub mod dma_ctl_ch2 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1c0;
 }
-/// (established)
+/// Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specif (inferred)
 pub mod dma_stat_ch2 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1c8;

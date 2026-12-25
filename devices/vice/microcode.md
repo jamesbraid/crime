@@ -174,6 +174,35 @@ examined poll `DMA_STAT` bit 0 before they rewrite a channel's sets (for example
 program was found that writes a set whose transfer is certainly still running (a linear reading, not a trace of every
 path). A model can copy a set when it loads it.
 
+### `DMA_STAT` bit 0 before any start
+
+Every status poll in the converters' signal-processor programs waits for bit 0 to be **set**: read `$17` or `$25`, `and`
+with 1, branch back on equal. In `djpeg.mex` it is `0x2714`-`0x2728` (`cfc1 zero,$17`, a discarded read; `cfc1 v1,$17`;
+`ori t9,zero,1`; `and v1,v1,t9`; `beq v1,zero,0x2714`). No program waits for the bit to clear.
+
+`djpeg.mex` reaches that poll before it has started channel 1 (established): from entry to `0x2714` it writes only
+channel 2's descriptors and control (`0x2074`-`0x2110`), no branch skips ahead, and its one channel 1 start is at
+`0x2b90`. `djpeg.bex` reaches only the two mailboxes, and the driver loads code and tables with processor stores. The
+same holds on the first pass of `djfif.mex` (poll `0x2708`, start `0x2bb0`), the DV decoders (`dvcntsc.mex` poll
+`0x218c`, starts in routines called later) and `rs.mex` (poll `0x20f4`, start `0x2128`).
+
+So when such a job starts, channel 1 is as the last thing before it left it:
+
+- after any earlier job: the driver's [stop sequence](boot.md#stopping-and-resetting-the-dma-channels), which ends with
+  reset (8) and release (0) on both channels;
+- before the first job since power-on: never written by this driver, whose only `DMA_CTL` writes are in that sequence.
+
+Inferred (these shipped converters would otherwise hang): **bit 0 reads 1 whenever the channel has no transfer in
+progress**, including after power-on and after reset release with nothing transferred. A start clears it until the
+transfer ends. A reset therefore does not leave it clear. The driver fits: it writes stop only to a channel whose bit 0
+is clear, so under this rule it stops only a running channel. No program or driver path needs the bit clear on an idle
+channel. Unknown: whether the hardware sets the bit on reset or derives it from the channel not running, and whether
+firmware uses the channel before IRIX does; the two readings give a program the same value.
+
+The specification's reset value for `DMA_STAT`, `0x10`, has bit 0 clear and so conflicts with the programs. A model
+should reset both `DMA_STAT` registers to `0x11`, set bit 0 again on reset release, on a halt and on a stop, and clear it
+when go starts a transfer.
+
 ## Coprocessor moves and register selectors
 
 Established ([vice] table 70, p. 127): the `rs` field selects `MFC` 0, `CFC` 2, `MTC` 4, `CTC` 6. The programs use

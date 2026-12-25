@@ -2,7 +2,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 -->
+<!-- input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be -->
 <genxml unit="vice" prefix="VICE" title="O2 VICE imaging and compression engine registers" from="published VICE design specification">
   <doc>VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.</doc>
   <space name="vice" unit="byte"/>
@@ -165,7 +165,8 @@ control (DMACTL) and status layouts. The four descriptor sets of each channel
 are separate registers below; every set uses the DMA_DESC_CTL layout for its
 control word.</doc>
   </struct>
-  <struct name="DMA_STAT_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x188" access="r" space="vice" reset="0x10">
+  <struct name="DMA_STAT_CH1" size="2" grade="inferred" from="published VICE design specification" register="yes" offset="0x188" access="r" space="vice" reset="0x11">
+    <doc>Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specification gives a reset value of 0x10, with the bit clear.</doc>
   </struct>
   <struct name="DMA_DATA_CH1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x190" access="rw" space="vice" reset="0x0">
   </struct>
@@ -180,7 +181,8 @@ control word.</doc>
   </struct>
   <struct name="DMA_CTL_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c0" access="rw" space="vice" reset="0x10">
   </struct>
-  <struct name="DMA_STAT_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1c8" access="r" space="vice" reset="0x10">
+  <struct name="DMA_STAT_CH2" size="2" grade="inferred" from="published VICE design specification" register="yes" offset="0x1c8" access="r" space="vice" reset="0x11">
+    <doc>Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specification gives a reset value of 0x10, with the bit clear.</doc>
   </struct>
   <struct name="DMA_DATA_CH2" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1d0" access="rw" space="vice" reset="0x0">
   </struct>

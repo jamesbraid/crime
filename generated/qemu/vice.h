@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 */
+/* input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be */
 /* O2 VICE imaging and compression engine registers */
 /* Names are VICE_*; name source: ours. */
 #ifndef HW_VICE_REGS_H
@@ -191,11 +191,11 @@ FIELD(VICE_BSP_FVALID_BITS, POINTER, 0, 6) /* established */
 REG16(VICE_DMA_CTL_CH1, 0x180)
 #define VICE_DMA_CTL_CH1_RESET 0x10u /* established */
 
-/* established; name source: public (VICE design specification 099-0123-003,
+/* inferred; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_STAT_CH1, 0x188)
-#define VICE_DMA_STAT_CH1_RESET 0x10u /* established */
+#define VICE_DMA_STAT_CH1_RESET 0x11u /* inferred */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
@@ -229,11 +229,11 @@ REG32(VICE_MSP_SW_INT, 0x1b8) /* inferred */
 REG16(VICE_DMA_CTL_CH2, 0x1c0)
 #define VICE_DMA_CTL_CH2_RESET 0x10u /* established */
 
-/* established; name source: public (VICE design specification 099-0123-003,
+/* inferred; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_DMA_STAT_CH2, 0x1c8)
-#define VICE_DMA_STAT_CH2_RESET 0x10u /* established */
+#define VICE_DMA_STAT_CH2_RESET 0x11u /* inferred */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table

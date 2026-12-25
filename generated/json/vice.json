@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11",
+ "input_sha256": "bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be",
  "schema": "defs-flat/1",
  "source": "devices/vice/registers.toml",
  "profile": "public",
@@ -752,8 +752,8 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": 16,
-   "grade": "established",
+   "reset": 17,
+   "grade": "inferred",
    "from": "published VICE design specification"
   },
   {
@@ -850,8 +850,8 @@
    "count": 1,
    "stride": 2,
    "space": "vice",
-   "reset": 16,
-   "grade": "established",
+   "reset": 17,
+   "grade": "inferred",
    "from": "published VICE design specification"
   },
   {

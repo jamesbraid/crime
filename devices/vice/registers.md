@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 -->
+<!-- input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -49,14 +49,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `bsp_avalid_bits` | 0x170 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `bsp_fvalid_bits` | 0x178 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_ctl_ch1` | 0x180 | rw | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
-| `dma_stat_ch1` | 0x188 | r | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_stat_ch1` | 0x188 | r | 16 |  | vice | 0x11 (bit 4 from VICE design specification 099-0123-003, Table 6 (PDF 40-41), which gives 0x10; bit 0 from the shipped signal-processor programs, which wait for it on a channel they have not started (devices/vice/microcode.md)) | inferred | published VICE design specification |
 | `dma_data_ch1` | 0x190 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_mem_pt_ch1` | 0x198 | r | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_vice_pt_ch1` | 0x1a0 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_count_ch1` | 0x1a8 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `msp_sw_int` | 0x1b8 | w | 32 |  | vice | unknown | inferred | published VICE design specification |
 | `dma_ctl_ch2` | 0x1c0 | rw | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
-| `dma_stat_ch2` | 0x1c8 | r | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_stat_ch2` | 0x1c8 | r | 16 |  | vice | 0x11 (bit 4 from VICE design specification 099-0123-003, Table 6 (PDF 40-41), which gives 0x10; bit 0 from the shipped signal-processor programs, which wait for it on a channel they have not started (devices/vice/microcode.md)) | inferred | published VICE design specification |
 | `dma_data_ch2` | 0x1d0 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_mem_pt_ch2` | 0x1d8 | r | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_vice_pt_ch2` | 0x1e0 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
@@ -306,6 +306,8 @@ control word.
 
 ### Register `dma_stat_ch1`
 
+Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specification gives a reset value of 0x10, with the bit clear.
+
 ### Register `dma_data_ch1`
 
 ### Register `dma_mem_pt_ch1`
@@ -321,6 +323,8 @@ Write-only; any write sets the MSP software interrupt cause bit even when it is 
 ### Register `dma_ctl_ch2`
 
 ### Register `dma_stat_ch2`
+
+Bit 0 reads 1 whenever the channel has no transfer in progress, after power-on and reset release too (inferred, devices/vice/microcode.md). The specification gives a reset value of 0x10, with the bit clear.
 
 ### Register `dma_data_ch2`
 
@@ -586,7 +590,7 @@ Array of 512 registers, stride 4.
 | 3 | `rw` | established |  | published VICE design specification |  |
 | 2 | `active` | established |  | published VICE design specification |  |
 | 1 | `error` | established |  | published VICE design specification |  |
-| 0 | `done` | established |  | published VICE design specification |  |
+| 0 | `done` | established |  | published VICE design specification | Reads 1 while no transfer is in progress, a never-started or reset channel included (inferred from the shipped programs). |
 
 ### Word `DMA_DESC_CTL`
 

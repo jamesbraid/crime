@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 */
+/* input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -299,9 +299,14 @@
  * specification */
 #define VICE_DMA_CTL_CH1_OFFSET                      0x180u /* established */
 
-/* dma_stat_ch1: r16, space vice, reset 0x10; published VICE design
+/*
+ * Bit 0 reads 1 whenever the channel has no transfer in progress, after
+ * power-on and reset release too (inferred, devices/vice/microcode.md). The
+ * specification gives a reset value of 0x10, with the bit clear.
+ */
+/* dma_stat_ch1: r16, space vice, reset 0x11; published VICE design
  * specification */
-#define VICE_DMA_STAT_CH1_OFFSET                     0x188u /* established */
+#define VICE_DMA_STAT_CH1_OFFSET                     0x188u /* inferred */
 
 /* dma_data_ch1: rw16, space vice, reset 0x0; published VICE design
  * specification */
@@ -336,9 +341,14 @@
  * specification */
 #define VICE_DMA_CTL_CH2_OFFSET                      0x1c0u /* established */
 
-/* dma_stat_ch2: r16, space vice, reset 0x10; published VICE design
+/*
+ * Bit 0 reads 1 whenever the channel has no transfer in progress, after
+ * power-on and reset release too (inferred, devices/vice/microcode.md). The
+ * specification gives a reset value of 0x10, with the bit clear.
+ */
+/* dma_stat_ch2: r16, space vice, reset 0x11; published VICE design
  * specification */
-#define VICE_DMA_STAT_CH2_OFFSET                     0x1c8u /* established */
+#define VICE_DMA_STAT_CH2_OFFSET                     0x1c8u /* inferred */
 
 /* dma_data_ch2: rw16, space vice, reset 0x0; published VICE design
  * specification */
