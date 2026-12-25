@@ -22,47 +22,47 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `id` | 0x8 | r | 8 |  | vice | 0xe1 | established | published VICE design specification |
-| `hst_bsp_in_box` | 0x28 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `hst_bsp_out_box` | 0x30 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `msp_ctl_stat` | 0x40 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
-| `msp_excp_flag` | 0x48 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
+| `id` | 0x8 | r | 8 |  | vice | 0xe1 (VICE design specification 099-0123-003, Table (register map, VICE_ID at offset 0x0008, reset 0xE1); that is the revision A value in a document that describes revision C, so a revision C part reading 0xe3 (shipped software names) is established and the table value is inferred not updated for C) | established | published VICE design specification |
+| `hst_bsp_in_box` | 0x28 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `hst_bsp_out_box` | 0x30 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `msp_ctl_stat` | 0x40 | rw | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, register map (MSP_CTL_STAT, reset 0x00)) | established | published VICE design specification |
+| `msp_excp_flag` | 0x48 | rw | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, register map (MSP_ExcpFlag, reset 0x00)) | established | published VICE design specification |
 | `msp_pc` | 0x50 | rw | 32 |  | vice | unknown | established | published VICE design specification |
 | `msp_bad_addr` | 0x58 | r | 32 |  | vice | unknown | established | published VICE design specification |
-| `msp_watchpoint` | 0x60 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
+| `msp_watchpoint` | 0x60 | rw | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, register map (MSP_WatchPoint, reset 0x00)) | established | published VICE design specification |
 | `msp_epc` | 0x68 | r | 32 |  | vice | unknown | established | published VICE design specification |
 | `msp_cause` | 0x70 | r | 32 |  | vice | unknown | established | published VICE design specification |
 | `bsp_rpage` | 0x78 | rw | 16 |  | vice | unknown | established | published VICE design specification |
 | `bsp_sw_int` | 0x80 | w | 32 |  | vice | unknown | inferred | published VICE design specification |
-| `msp_d_ram` | 0x100 | rw | 32 |  | vice | 0x0 | established | published VICE design specification |
+| `msp_d_ram` | 0x100 | rw | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, register map (MSP_D_RAM, reset 0x00)) | established | published VICE design specification |
 | `msp_count` | 0x108 | rw | 32 |  | vice | unknown | established | published VICE design specification |
 | `bsp_ctl_stat` | 0x110 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_watchpoint` | 0x118 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_watchpoint` | 0x118 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `bsp_in_count` | 0x120 | r | 32 |  | vice | unknown | established | published VICE design specification |
 | `bsp_out_count` | 0x128 | r | 32 |  | vice | unknown | established | published VICE design specification |
-| `bsp_pc` | 0x140 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_pc` | 0x140 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `bsp_epc` | 0x148 | r | 16 |  | vice | unknown | established | published VICE design specification |
 | `bsp_halt_reset` | 0x150 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_cause` | 0x158 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `int` | 0x160 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_cause` | 0x158 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `int` | 0x160 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `bsp_fifo_ctl_stat` | 0x168 | rw | 16 |  | vice | unknown | established | published VICE design specification |
-| `bsp_avalid_bits` | 0x170 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `bsp_fvalid_bits` | 0x178 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_ctl_ch1` | 0x180 | rw | 16 |  | vice | 0x10 | established | published VICE design specification |
-| `dma_stat_ch1` | 0x188 | r | 16 |  | vice | 0x10 | established | published VICE design specification |
-| `dma_data_ch1` | 0x190 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_mem_pt_ch1` | 0x198 | r | 32 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_vice_pt_ch1` | 0x1a0 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_count_ch1` | 0x1a8 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `bsp_avalid_bits` | 0x170 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `bsp_fvalid_bits` | 0x178 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_ctl_ch1` | 0x180 | rw | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_stat_ch1` | 0x188 | r | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_data_ch1` | 0x190 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_mem_pt_ch1` | 0x198 | r | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_vice_pt_ch1` | 0x1a0 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_count_ch1` | 0x1a8 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `msp_sw_int` | 0x1b8 | w | 32 |  | vice | unknown | inferred | published VICE design specification |
-| `dma_ctl_ch2` | 0x1c0 | rw | 16 |  | vice | 0x10 | established | published VICE design specification |
-| `dma_stat_ch2` | 0x1c8 | r | 16 |  | vice | 0x10 | established | published VICE design specification |
-| `dma_data_ch2` | 0x1d0 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_mem_pt_ch2` | 0x1d8 | r | 32 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_vice_pt_ch2` | 0x1e0 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `dma_count_ch2` | 0x1e8 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `bsp_in_box` | 0x1f0 | r | 16 |  | vice | 0x0 | established | published VICE design specification |
-| `bsp_out_box` | 0x1f8 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `dma_ctl_ch2` | 0x1c0 | rw | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_stat_ch2` | 0x1c8 | r | 16 |  | vice | 0x10 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_data_ch2` | 0x1d0 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_mem_pt_ch2` | 0x1d8 | r | 32 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_vice_pt_ch2` | 0x1e0 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `dma_count_ch2` | 0x1e8 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `bsp_in_box` | 0x1f0 | r | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
+| `bsp_out_box` | 0x1f8 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `dma_ctl_ch1_d1` | 0x1000 | rw | 16 |  | vice | unknown | established | published VICE design specification |
 | `dma_smem_hi_ch1_d1` | 0x1008 | rw | 16 |  | vice | unknown | established | published VICE design specification |
 | `dma_smem_lo_ch1_d1` | 0x1010 | rw | 16 |  | vice | unknown | established | published VICE design specification |
@@ -135,9 +135,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `data_ram_a` | 0x8000 | rw | 32 | 512 | vice | unknown | inferred | published VICE design specification |
 | `data_ram_b` | 0x8800 | rw | 32 | 512 | vice | unknown | inferred | published VICE design specification |
 | `data_ram_c` | 0x9000 | rw | 32 | 512 | vice | unknown | inferred | published VICE design specification |
-| `cfg` | 0xe000 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `cfg` | 0xe000 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `int_reset` | 0xe008 | w | 16 |  | vice | unknown | established | published VICE design specification |
-| `int_en` | 0xe010 | rw | 16 |  | vice | 0x0 | established | published VICE design specification |
+| `int_en` | 0xe010 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `tlb` | 0xf000 | rw | 32 |  | vice | unknown | established | published VICE design specification |
 
 ### Register `id`
