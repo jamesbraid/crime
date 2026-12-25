@@ -407,36 +407,140 @@ inferred from the programs. Opcodes are numbered as the appendix lists them.
 - `ShiftStream`, `load_code_pack_H261` and `ABS` occur in no program; their fields follow the pattern (inferred).
 
 The programs reach the chip registers at the host offsets (`0x1c0` for `DMA_CTL_CH2`, `0x1f0` and `0x1f8` for the two
-mailboxes) and data RAM at `0x8000` (inferred from the addresses they build). Each program's offsets `0x00c` and `0x010`
-hold `BREAK`, which are the specification's bitstream-error and escape interrupt entry points ([vice] p. 185).
+mailboxes) and data RAM at `0x8000` (inferred from the addresses they build). Offsets `0x00c` and `0x010` are the
+specification's bitstream-error and escape entry points ([vice] p. 185). The JPEG programs hold `BREAK` at both;
+`mpeg1dec.bex` and `mpeg2dec.bex` hold `BREAK` at `0x00c` and an escape handler at `0x010`; the DV decoders jump to an
+error handler at `0x00c` and hold the escape handler at `0x010` (established).
+
+The bitstream programs and tables cited below are the `var/arch/vicetre/` files of the 6.5 base foundation disc 1;
+the `vicedx/` copies are byte identical.
+
+| File | SHA-256 |
+|---|---|
+| `cjpeg.bex` | `8e8770374bd6eab42db64a14837c55cfc86df045502a4eb3544cb3492151ee12` |
+| `djpeg.bex` | `16aef871c3246e5db3f97d1d54cf79cda66da547723c64ad347ef1b47eba93bb` |
+| `dvcntsc.bex` | `8b6eae20c980e0dd88d77b1efb99f9cf4d78aac2616b97cfac2ad23b92b0e9ca` |
+| `dvcpal.bex` | `72590a9fbe88fbefea8238f1706cc652f8ee4aefcef4b362d1df169b60640d56` |
+| `mpeg1dec.bex` | `f3991587d247a4a8560a0beabdb91d3f988bb308570aa0d5c517e42df3d3f331` |
+| `mpeg2dec.bex`, `mpeg2dec_fld.bex` | `c8013f14d0a9e5e4c1ce5db963da2e4c141862a925fc28713da59fca35706e5b` |
+| `cjpeg.btbl` | `7ae5a28343b1e5d6ae82ba0e4ad7b8f5b35a9704c7727c20e7faab58f70202f0` |
+| `djpeg.btbl` | `2d027288976b9e8f2b8e6985710bbedec8ea26061d76ee21816484ba2cd0ff61` |
+| `m1tabs.btbl` | `70e2008e526adc3e905c0c2b60c5da5534c380e8e4ec80f6ecb6ca60e0936427` |
+| `m2tabs.btbl` | `44acedc72c6cdc753ee9edaeb4963776661570ba89ead49e19ee498e67fe5276` |
+| `dvcVLC.bin` | `8c65a49c04533b6948c305814d66513172ce3233f6bccbc34e116250302692a2` |
+
+## Bitstream processor lookups and parses
+
+The table walk, leaf fields and bit counts are in [table formats](#bitstream-processor-table-formats). Addresses are
+offsets in the named `.bex` file.
+
+### Single-symbol lookup
+
+`generic_leaf_parse` walks the table from node `root_tbl_ptr`, consumes the code, and leaves the leaf's bits 10:0,
+sign-extended, in `tbl_res` ([vice] pp. 186, 265). Established: the MPEG motion-code node holds `0x7ff` and `0x7fe`
+and `mpeg1dec.bex` multiplies and negates them as -1 and -2 (`0x0632`-`0x0654`). The program reads the result with
+`COPYFROM` and tests no flag after it.
+
+### Coefficient parses
+
+- `block_run_level_parse` decodes symbols until a leaf with the stop bit. `leaf_run_level_parse` decodes one.
+  `mpeg1dec.bex` `0x0552`-`0x056e` uses the leaf form for the first non-intra coefficient, with its own root and
+  `acc_run` -1, then the block form; both carry `q` 1. The intra AC call has `q` 0 (`0x05dc`) (established).
+- `acc_run` holds the scan position last written. A symbol with zero run `r` writes position `acc_run + r + 1` and
+  leaves that in `acc_run`. Established for the software escape path (`0x0030`-`0x003e`); inferred for the hardware,
+  which the initial values of -1 for non-intra and 0 for intra AC agree with.
+- The sign follows each run-level code in the stream, 1 for negative (established from the MPEG tables, whose two-bit
+  codes are level 1 and end of block). The specification's figure with a sign flag in bit 14 ([vice] p. 187) does not
+  match the shipped tables.
+- With `q` 1 the stored value is `2 * level + sign(level)`, the non-intra reconstruction term ([vice] pp. 182-183,
+  191; established, since the escape handler repeats it in software and skips it when `EXT2` is set for intra
+  macroblocks, `0x0046`-`0x0054` and `0x02e2`-`0x02fe`).
+- The value is a signed halfword at `block_ptr + 2 * XLATE(position)` (established for the escape path, inferred for
+  the hardware). The block is taken as cleared beforehand; the parse writes only coded positions ([vice] p. 178).
+- `block_run_size_parse` decodes a JPEG run and size symbol, reads `size` further bits, applies the JPEG sign
+  extension and stores the result at the next position (inferred: `djpeg.bex` adds the DC predictor to the halfword
+  at offset 0, `0x033c`-`0x0340`). Each block is one call with `q` 1 and the DC root, then one with `q` 0 and the AC
+  root (`0x0322`-`0x032e`), so `q` 1 takes a single symbol into position 0 and leaves `acc_run` 0 (inferred). The
+  program then polls status bit 8, write buffer empty, before reading the block.
+- Zero run 15 with size 0 (ZRL) advances 16 positions and stores nothing. The AC parse ends on end of block, which
+  stores nothing, or on filling position 63 (inferred from the JPEG format). Bits consumed are the code and `size`.
+- A leaf with bit 14 set and bit 13 set is an escape: the code is consumed, the instruction is suspended and the
+  processor jumps to `0x010`. The handler reads the run and level itself, stores the value, updates `acc_run` and
+  issues `RESUME`, and the parse goes on. MPEG-1 reads 6 bits of run and 8 of level, with a further 8 bits when the
+  level byte is `0x00` or `0x80` (`mpeg1dec.bex` `0x0010`-`0x005a`); MPEG-2 reads 6 and 12 (`mpeg2dec.bex`
+  `0x0010`-`0x0044`) (established).
+- A leaf with bit 14 set and bit 13 clear is an invalid code and takes the bitstream error entry at `0x00c`
+  (inferred: these fill the code space the standards leave unused). JPEG programs stop with `BREAK` there.
+- A table walk has no other miss result. Unknown: what `tbl_res`, `acc_run` and the stream position hold after an
+  invalid code, and what a run past position 63 does (the DV escape handler tests for it itself). No shipped
+  program reads them.
+
+### Other stream instructions
+
+- `getBits` and `probeBits` take the low four bits of the instruction plus one, 1 to 16, right justified and zero
+  filled; the register form takes `rT[3:0] + 1` (established: `mpeg1dec.bex` `0x0592`-`0x059a` passes size minus
+  one for a DC difference of `size` bits).
+- `XLATE rD,rS` returns the raster index 0 to 63 of scan index `rS[5:0]`: zigzag when `BSP_CTL_STAT` bit 1 is 0,
+  the alternate scan when 1 ([vice] pp. 179, 181, 193; established: `mpeg2dec.bex` `0x004c`-`0x0058` sets the bit
+  from the picture's parameter block and both escape handlers double the result into a halfword address).
+- `code_search` advances until the next 32 stream bits equal `cmp_h:cmp_l` under `mask_h:mask_l`, and leaves the match
+  unconsumed (established: `djpeg.bex` reads the marker and length with `getBits` after it, `0x008e`-`0x009c`).
+  `q` 1 tests byte-aligned positions only ([vice]). `djpeg.bex` sets `p` 1 only for the search for the start of scan
+  (`0x02de`); the meaning is unknown, possibly it turns on byte swallowing for what follows. The specification raises
+  the code-not-found interrupt after 1024K bits without a match, and gives no entry address for it.
+- `load_code_pack_H261` occurs in no shipped program and no H.261 table is held; the VICE converters include none for
+  H.261. The specification describes it as `load_code_pack` with H.261 coding and a left-justified code table
+  ([vice] pp. 184, 188-189). Behaviour unknown: a model should report it as unimplemented.
+
 
 ## Bitstream processor table formats
 
-A `.btbl` file is a list of 32-bit big-endian words, each holding one 22-bit table entry in its low bits.
+A `.btbl` file is a list of 32-bit big-endian words, each holding one 22-bit table entry in its low bits. The words
+go in order into the table RAM at chip offset `+0x5000` with 32-bit stores, so word index is entry index
+([job start](boot.md); [vice] p. 24 gives 1280 entries of 22 bits). `dvcVLC.bin` (272 words) is the DV decode table.
 
 ### Decode tables
 
-The table is made of 16-entry nodes; node *n* starts at entry `16n`. A lookup takes the next four bits of the stream as
-the index into a node. Established, by the check below for the JPEG fields:
+The table is made of 16-entry nodes; node *n* starts at entry `16n`, and `root_tbl_ptr` holds the number of the node a
+lookup starts at. A lookup takes the next four bits of the stream as the index into a node. A non-leaf always consumes
+all four, whatever its bits 12:11 hold. Established, by the check below for the JPEG fields:
 
 | Bits | Field |
 |---|---|
 | 15 | leaf: the search ends here |
+| 14 | on a leaf, exception: escape if bit 13 is set, else bitstream error |
+| 13 | on a leaf, stop: the block parse ends |
 | 12:11 | on a leaf, the number of the four bits consumed, minus one |
 | 10:0 | on a non-leaf, the number of the next node; on a leaf, the value |
 
 A JPEG leaf value holds the size category in bits 9:5 and the zero run in bits 3:0 (DC codes have run 0). This differs
 from the specification's run-length figure ([vice] p. 188), which puts the run in 10:6 and the length in 5:0.
-Bit 13 on a leaf is the specification's stop bit (inferred: it is set on the end-of-block entry).
+Bit 13 on a leaf is the specification's stop bit (inferred: it is set on the end-of-block entry and on every DC leaf;
+a stop leaf without bit 14 stores nothing in the AC parse). The end-of-block leaves are `0xb902` (luma) and `0xa902`
+(chroma) and ZRL has value `0x00f`. Bit 14 alone marks `0xc101`, `0xd901`, `0xd900` and `0xc103` here, and `0xc064`,
+`0xc060`, `0xc066`, `0xd860` and `0xd865` in `m1tabs.btbl`; both bits mark `0xe862` (MPEG escape, code `000001`) and
+`0xe101` (DV escape). One entry, `0xf860` under `0000 0001 1101` at node 66, has both and is taken as an unused code
+(inferred).
 
 `djpeg.btbl` (672 words) has the luma DC tree at node 0, chroma DC at node 3, luma AC at node 6 and chroma AC at node
 23. Established: [vice_dis.py](../../software/ucode/vice_dis.py) `--tables cjpeg.btbl djpeg.btbl` takes every Huffman code of the encode table (both DC
 sets and both AC sets) and walks the decode table; each ends on a leaf of exactly the code's length and size category.
 
 Inferred: in `m1tabs.btbl` and `m2tabs.btbl` (1264 words each) the leaf of a run-level table holds the run in bits 4:0
-and the level magnitude in 9:5, and the sign follows in the stream. Node 0 of `m1tabs.btbl` decodes the MPEG
-macroblock address increment codes, and node 42 the first run-level codes of MPEG-1's coefficient table. The other
-node roots are not mapped.
+and the level magnitude in 9:5, and the sign follows in the stream. The roots `mpeg1dec.bex` sets in `m1tabs.btbl`
+(established from the program, the contents from the walk):
+
+| Node | Table | Set at |
+|---|---|---|
+| `0x00` | macroblock address increment; `0x65` is the escape (add 33), `0x67` stuffing | `0x025a`-`0x0278` |
+| `0x07`, `0x08`, `0x0b` | macroblock type for I, P and B pictures | `0x02c6`-`0x02da` |
+| `0x0e` | coded block pattern | `0x0528` |
+| `0x1c` | motion code, signed | `0x068a` |
+| `0x22` | the values 0, 1 and -1 (dual-prime vector, inferred) | `0x0676` |
+| `0x23`, `0x26` | DC size, luma and chroma | `0x0578`-`0x0584` |
+| `0x29` | first non-intra coefficient | `0x0552` |
+| `0x2a` | later coefficients | `0x0566` |
+| parameter halfword `0x33` | intra AC coefficients, chosen by the host | `0x05d0` |
 
 ### Encode table
 
@@ -448,6 +552,26 @@ node roots are not mapped.
 | 21 | entry valid |
 | 20:16 | code length |
 | 15:0 | code, right justified |
+
+`load_code_pack` builds an index from `root_tbl_ptr`, 1 for luma and 18 for chroma in `cjpeg.bex` (`0x0142`-`0x0162`,
+established), and a signed coefficient it reads at its byte offset from `rPage`:
+
+- With `p` 0 it codes a DC difference: entry `16 * root_tbl_ptr - 1 - size`, then `size` magnitude bits
+  (`0x019a`).
+- With `p` 1 it codes one AC coefficient: a zero is counted in `acc_run`, a nonzero uses entry
+  `16 * root_tbl_ptr + 16 * run + size` and clears the count (`0x01ae`-`0x022c`). The program calls it for the 63
+  positions in zigzag order, so the instruction itself does no scan translation.
+- A run over 15 emits ZRL from `mask_h` (code, left justified) and `mask_l` (length): `0xff20`, 11 for luma and
+  `0xfe80`, 10 for chroma (`0x0146`-`0x0168`). That it is emitted only when a nonzero follows is inferred.
+
+The `p` assignment is the reverse of the specification's ([vice] p. 183); the program wins. Negative magnitudes are
+one's complement as JPEG requires (inferred). `generic_lookup_pack rT` emits the entry at
+`16 * root_tbl_ptr + rT` with the code left justified; `cjpeg.bex` uses it with `rT` 0 for end of block
+(`0x0264`, `0x026a`) (inferred that only such entries suit it). `q` 1 inserts a zero byte after `0xFF` output.
+`pack_bitstream` appends bits 7:4 plus 1 bits from the left of `rT`, and `byte_align` pads to a byte boundary with the
+top bits of `cmp_h` ([vice]). The encode path needs 8 cycles to drain ([vice] p. 191). The output write buffer is four
+halfwords and drains only when full ([vice] p. 238), so `cjpeg.bex` pads with `0xFFFF`, writes `0xFFD9` and four zero
+halfwords, then waits for bit 8 (`0x0084`-`0x00e6`). `BSP_OUT_COUNT` counts halfwords.
 
 Established: the check above confirms the codes against the decode table. The specification calls the code left
 justified ([vice] pp. 188-189), and only the luma end-of-block entry is (`0x24a000`). Words with bit 21 clear are
