@@ -708,14 +708,46 @@ and `mpeg1dec.bex` multiplies and negates them as -1 and -2 (`0x0632`-`0x0654`).
   invalid code, and what a run past position 63 does (the DV escape handler tests for it itself). No shipped
   program reads them.
 
+### Coefficient block order
+
+The block is column-major. The coefficient of horizontal frequency `u` and vertical frequency `v` is halfword `8u + v`
+(byte `16u + 2v`), so the eight halfwords of a 16-byte line are one column of the usual picture of a block.
+
+| Scan | Block index at scan positions 0, 1, 2, ... | Rating |
+|---|---|---|
+| zigzag, bit 1 = 0 | 0, 8, 1, 2, 9, 16, 24, 17, 10, 3 | established |
+| MPEG-2 alternate, bit 1 = 1 | 0, 1, 2, 3, 8, 9, 16, 17: the standard's scan with `u` and `v` exchanged | inferred |
+
+This replaces the earlier statement here that `XLATE` returns the raster index `8v + u`, which came from the
+specification. The shipped programs contradict it.
+
+| Program | What fixes the order |
+|---|---|
+| `dfjpeg` | `dfjpeg.bex` stores each quantisation table, read in the file's zigzag order, straight into the column-major zigzag (`0x0088`-`0x0182`, `0x01a4`-`0x029e`), and `dfjpeg.mex` multiplies it element by element onto the block (`0x2784`-`0x2848`). Needs no other rule |
+| `djpeg` | `djpeg.bex` stores the tables in raster order (`0x00a4`-`0x019e`, `0x01cc`-`0x02c6`); `djpeg.mex` transposes them with `LTV` and `SWV` (`0x2218`-`0x2278`) before the multiply (`0x254c`-`0x2570`) |
+| `djfif.mex` | transposes its table the same way (`0x220c`-`0x228c`) before multiplying (`0x2544`-`0x2560`) |
+| `cjpeg`, `cjpeg_luma` | the 63 `load_code_pack` byte offsets (`0x01b2`-`0x0238`) are twice the column-major zigzag, position by position |
+| MPEG decoders | the MSP transposes once between the two passes of the inverse transform and stores picture rows, so the lines of its input are columns of the block (inferred: `mpeg1dec.mex` `0x2308`-`0x2488`, `0x25ac`-`0x25e0`) |
+| DV decoders | the same transform shape, `dvcntsc.mex` `0x2684`-`0x279c` (inferred); their bitstream programs never write `status_cntl`, so they use the zigzag |
+
+- The DV encoders run no bitstream program, so `XLATE` does not reach them.
+- A model therefore returns `8u + v`, the transpose of the raster index. The encoder is unaffected, since
+  `load_code_pack` takes its offsets from the program.
+- Alternate scan: both scans feed the same MSP transform, so it must use the same layout. No shipped program holds an
+  alternate table or an asymmetric constant that would check it directly.
+- The MPEG quantiser matrices at data RAM `0x8500` and `0x8580` are multiplied element by element onto the block, so
+  the host must supply them column-major (inferred; the builder in `vicempeg.so` has not been read).
+- Unknown: how the DV decoders rearrange a 2-4-8 block; it is MSP work and does not change `XLATE`.
+
 ### Other stream instructions
 
 - `getBits` and `probeBits` take the low four bits of the instruction plus one, 1 to 16, right justified and zero
   filled; the register form takes `rT[3:0] + 1` (established: `mpeg1dec.bex` `0x0592`-`0x059a` passes size minus
   one for a DC difference of `size` bits).
-- `XLATE rD,rS` returns the raster index 0 to 63 of scan index `rS[5:0]`: zigzag when `BSP_CTL_STAT` bit 1 is 0,
-  the alternate scan when 1 ([vice] pp. 179, 181, 193; established: `mpeg2dec.bex` `0x004c`-`0x0058` sets the bit
-  from the picture's parameter block and both escape handlers double the result into a halfword address).
+- `XLATE rD,rS` returns the place in the coefficient block of scan position `rS[5:0]`: zigzag when `BSP_CTL_STAT`
+  bit 1 is 0, the alternate scan when 1 ([vice] pp. 179, 181, 193; established: `mpeg2dec.bex` `0x004c`-`0x0058` sets the
+  bit from the picture's parameter block and both escape handlers double the result into a halfword address). The
+  instruction has no mode operand. The index is [column-major](#coefficient-block-order), not raster.
 - `code_search` advances until the next 32 stream bits equal `cmp_h:cmp_l` under `mask_h:mask_l`, and leaves the match
   unconsumed (established: `djpeg.bex` reads the marker and length with `getBits` after it, `0x008e`-`0x009c`).
   `q` 1 tests byte-aligned positions only ([vice]). `djpeg.bex` sets `p` 1 only for the search for the start of scan
@@ -793,7 +825,8 @@ established), and a signed coefficient it reads at its byte offset from `rPage`:
   (`0x019a`).
 - With `p` 1 it codes one AC coefficient: a zero is counted in `acc_run`, a nonzero uses entry
   `16 * root_tbl_ptr + 16 * run + size` and clears the count (`0x01ae`-`0x022c`). The program calls it for the 63
-  positions in zigzag order, so the instruction itself does no scan translation.
+  positions in zigzag order, at [column-major](#coefficient-block-order) offsets `0x10`, `0x02`, `0x04`, `0x12`,
+  `0x20` and on, so the instruction itself does no scan translation.
 - A run over 15 emits ZRL from `mask_h` (code, left justified) and `mask_l` (length): `0xff20`, 11 for luma and
   `0xfe80`, 10 for chroma (`0x0146`-`0x0168`). That it is emitted only when a nonzero follows is inferred.
 
