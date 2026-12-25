@@ -610,6 +610,50 @@ Established: in the OpenGL programs the only words the tables do not cover are t
 
 It also decodes all 12768 words of the 18 `.bex` files.
 
+### Reading a result soon after it is produced
+
+Inferred: a register result is visible to the next instruction, whatever produced it, so a model runs both processors
+sequentially, with no stale reads in delay slots or after loads. The chip may get there by forwarding or by stalling,
+which changes timing only. This replaces a delay-slot rule taken from the specification
+([scalar unit](vice.md#scalar-unit)).
+
+The counts are static producer and reader pairs, following branches and delay slots, in 144 distinct `.mex` files (the
+two `var/arch/` directories and the OpenGL programs in `usr/gfx/ucode/CRM/` of `eoe.sw.base`) and 8 distinct `.bex`
+files. Distance 1 is the next instruction. In brackets are the pairs whose produced value is read nowhere later, so
+that an old value would leave the producing instruction useless.
+
+| Processor | Producer | Distance 1 | Distance 2 |
+|---|---|---|---|
+| MSP | ALU | 2428 (1967) | 868 (467) |
+| MSP | scalar load | 129 (68) | 70 (35) |
+| MSP | `MFC2` | 10 (10) | 0 |
+| MSP | `CFC2` | 1 (0) | 0 |
+| MSP | `CFC1`, `MFC3` and `CFC3`, the chip registers | 23 (23) | 10 (7) |
+| MSP | `MTC2`, to a vector register | 5 (4) | 17 (4) |
+| MSP | vector load | 236 (213) | 69 (35) |
+| MSP | vector computation | 67 (50) | 158 (108) |
+| BSP | ALU | 638 (545) | 209 (144) |
+| BSP | load | 123 (97) | 150 (126) |
+| BSP | `COPYFROM` | 52 (40) | 16 (16) |
+| BSP | `getBits`, `probeBits` | 0 | 310 (282) |
+
+Cases that only work with the new value:
+
+- `mpeg1dec.mex` `0x225c`-`0x2264`: `ori v0,zero,0x8064`, `lh v0,0(v0)`, `beq v0,zero`. With the address still in
+  `v0` the branch is never taken and the flag is never tested.
+- `dfjpeg.mex` `0x2090`-`0x209c`: `andi at,a0,0xf`, `beq`, then `xor a0,a0,at` in the delay slot and `addi a0,a0,0x10`,
+  which rounds `a0` up to 16. With the old `at`, `0x81`, the result is not a multiple of 16.
+
+No program was found that works only with an old value. Since that many sites need the new one, a site that wanted the
+old value would be at odds with them.
+
+What the programs never or hardly do, so the chip's behaviour there is unknown:
+
+- BSP: no instruction reads a `getBits` or `probeBits` result at distance 1.
+- MSP, at distance 1: no scalar load result is the address of a scalar load; no vector computation's result is
+  read by `MFC2`; an `MFC2` result feeds only the ALU.
+- `CFC2` has one pair at distance 1, and its value is read again later, so it shows nothing.
+
 ## Bitstream processor instruction fields
 
 A `.bex` file is 16-bit big-endian instructions with no header, loaded from instruction address 0 (inferred: offset 0

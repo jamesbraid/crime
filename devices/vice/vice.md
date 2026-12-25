@@ -74,7 +74,11 @@ The scalar unit is a pipelined processor for a subset of MIPS I. The specificati
 - Established ([vice] PDF 125, 130-131): five stages, IF, RD, EX, LS and WB. Two multiplexers in front of the ALU forward results that are still in the pipeline.
 - Established ([vice] PDF 117): an issue group holds at most one scalar and one vector instruction, in either order. Coprocessor moves and vector loads and stores count as scalar instructions for grouping. A branch delay slot always issues alone, and a branch may be the second half of a group whose first half is a vector computation.
 - Established ([vice] PDF 125-126): the branch target is computed in RD and the condition in EX. A taken branch or jump costs no penalty. An untaken branch costs one cycle to refetch the in-line stream. The delay slot executes on both outcomes ([vice] PDF 126, figures 37 and 38).
-- Established ([vice] PDF 131): the programmer must place an instruction with no dependency on the two preceding instructions in the delay slot, or a NOP. The specification states this as a rule on the programmer and gives no interlock for the slot; that the hardware does not stall for it is inferred.
+- Inferred from the shipped programs: an instruction sees the result of every earlier instruction, the one just before it
+  included, in a branch delay slot too; the scalar pipeline forwards or interlocks
+  ([reading a result early](microcode.md#reading-a-result-soon-after-it-is-produced)). This replaces the earlier rule
+  that a delay slot must not depend on the two preceding instructions, with no interlock, taken from the specification
+  ([vice] PDF 131). Programs that run on the chip break that rule and need the new value.
 - Established ([vice] PDF 127): a load, MFCz or CFCz result is available two cycles later, and the hardware interlocks a dependent instruction. The check compares the destination with the RS field of every valid scalar instruction and with the RT field of all of them except LWC2, SWC2 and immediate instructions. The specification says this may cause false stalls, and Table 70 gives the field positions for each instruction.
 - Established ([vice] PDF 127, table 70): in coprocessor moves the RS field selects the transfer: 0 for MFC, 2 for CFC, 4 for MTC and 6 for CTC.
 - Established ([vice] PDF 117): the instruction PC is 32 bits wide, but bits 31:16 and 1:0 are grounded. A `jr` to an unaligned address, or to one with high bits outside instruction RAM, is not detected. A branch offset that carries past instruction RAM is not detected either.
