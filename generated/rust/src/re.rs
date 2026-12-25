@@ -1,7 +1,7 @@
 // @generated from devices/re/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8e0dba368dc124f19c18ba6533e8875ec4da6fd2a3ef797728047654fa2f0e48
+// input sha256 6a830989a5db4430f581eb4a879eb5975a88f2b7a13460a77e1db9e1ddcfb4d2
 // O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

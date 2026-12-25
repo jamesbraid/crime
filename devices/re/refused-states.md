@@ -62,7 +62,7 @@ The page follows the draw states the QEMU CRIME renderer stops on. Items A1, A4 
 | RGBA8 (32-bit pixel) | `0x228` | not listed | yes | inferred: nothing to drop, so the bit has no effect |
 | CI8, CI12 | `0x000`, `0x100`, `0x103`, `0x104`, `0x207` | "RGB dithering" only | yes (in OpenGL) | inferred (strong): no effect |
 
-The example words are decoded from what the BufMode helper (N32 `0x0d943f10`, no symbol) composes, not read from a capture. BufMode words are decoded with [spec] PDF 171 to 172 (tables 7-4 and 7-5): `0x104` is a 16-bit buffer word with a 16-bit colour-index pixel, `0x100` a 16-bit word holding one 8-bit index, and `0x103` the same with double-pixel on and the select bit set (which half that names is unknown, [registers.md](registers.md#word-bufmode)). The RGB type for 8-bit output and the RGBA type for 16-bit output are what that helper chooses from the visual's colour-bit total: a total of 8 or fewer gives type 1, anything above gives type 2.
+The example words are decoded from what the BufMode helper (N32 `0x0d943f10`, no symbol) composes, not read from a capture. BufMode words are decoded with [spec] PDF 171 to 172 (tables 7-4 and 7-5): `0x104` is a 16-bit buffer word with a 16-bit colour-index pixel, `0x100` a 16-bit word holding one 8-bit index, and `0x103` the same with double-pixel on and the select bit set, which names the upper half ([which half](#which-half)). The RGB type for 8-bit output and the RGBA type for 16-bit output are what that helper chooses from the visual's colour-bit total: a total of 8 or fewer gives type 1, anything above gives type 2.
 
 Why the CI modes are not dithered, by the strongest argument available: libGLcore draws colour-index points through the engine with whatever draw word the context last wrote (`StoreCI` writes primitive, position and colour only), and the context has bit 8 set by default. `ClearCI` is no evidence: it builds its own word without bit 8. If the engine dithered an index it would corrupt every default OpenGL colour-index draw. Shipped software would not have worked. This is an inference about the chip, not a measurement. The specification's own wording ("RGB dithering") says the same. A model that ignores bit 8 for CI pixel types is consistent with both.
 
@@ -174,11 +174,39 @@ Rating: Unknown: texel cache behaviour and visibility of CPU texture writes; wou
 ### R15 Structural transfer refusals
 
 - **Established** ([pixel-transfer.md](../../software/opengl/pixel-transfer.md)): the linear table holds at most 32 pages; a chunk is at most `0x20000` bytes (`0x1f000` when the buffer is not page aligned) in whole rows; the source address is masked to 17 bits; the step registers carry a zoom replication count in bits 31:28 over a 17-bit byte step; the `glReadPixels` path widens each row to a multiple of eight bytes and writes inclusive far edges. These bound what any shipped guest issues, and a refusal outside them (strides below 4 or above `0x1ffff`, non-unit frame-buffer steps) costs no shipped guest. Everything else in the structural family (aliasing, overlap, plan size) has no hardware source and is **unknown** or a host limit.
-- **Unknown**: the unused step bits (27:17 linear, 27:11 frame buffer) and a zero step; the CI16 indexed layout; which byte of a 32-bit tiled word holds an 8-bit index. No shipped software or published source depends on any of them, and [pixel-transfer.md](../../software/opengl/pixel-transfer.md#indexed-ci8-transfers) lists the routes tried (the kernel, `libGLcore`, the X module, the specification's register names). No software route is left.
+- **Unknown**: the unused step bits (27:17 linear, 27:11 frame buffer) and a zero step; which byte of a 32-bit tiled word holds an 8-bit index. No shipped software or published source depends on any of them (16-bit indexed layouts are used, [16-bit indexed pixels](#16-bit-indexed-pixels)), and [pixel-transfer.md](../../software/opengl/pixel-transfer.md#indexed-ci8-transfers) lists the routes tried (the kernel, `libGLcore`, the X module, the specification's register names). No software route is left.
 
 ### R16 Host limits and failed allocations
 
 - Not hardware states. No source applies.
+
+## 16-bit indexed pixels
+
+The layouts `0x104` (16-bit word), `0x204` (32-bit word) and `0x206`/`0x207` (32-bit word, two pixels) are all used by shipped software: the X server's 12-bit indexed visual, its read-back ([pixels read past the screen](#pixels-read-past-the-screen)) and OpenGL double buffering, which IRIS GL programs also reach (inferred: `libgl` draws through OpenGL). `crm.so` is sha256 `4d5bf5d1...`, `libGLcore.so` N32 `b33ef449...`, `crime_retrace.o` `1839b4af...`, `rrm.o` `9bbcb04a...`.
+
+### Index bits
+
+- **Established**: the 12-bit index is in bits 11:0. GBE's I12 format draws the index there and leaves 15:12 out ([gbe.md](../gbe/gbe.md#overlay-cursor-and-display-mode-compositing)); `ReadCISpan` (`libGLcore.so` `0x0d942050`) masks each halfword it reads with `0xfff`; `crmValidateReducedGC` (`crm.so` `0x43efdc` to `0x43f040`) masks X colours with `0xfff` and copies them into both halves of the word.
+- **Established** (writes): X fills write 0 in bits 15:12. For a partial plane mask the X module adds `0xf000` when the mask has any of bits 11:8 (`0x43f218` to `0x43f22c`, `0x43fdd4` to `0x43fdf4`). `StoreCI` (`libGLcore.so` `0x0d941ee0`) writes the truncated index with no mask, and a partial `glIndexMask` reaches ColorMask with bits 15:12 clear (`__glCrmPassColorMask` `0x0d940bc0`). What a shaded colour-index fragment puts in 15:12 is **unknown**: no software read here depends on it.
+- **Established** (reads): `crmReadImage16` (`crm.so` `0x517f10`) copies whole halfwords to the client without masking, while the OpenGL reader discards bits 15:12.
+- **Model rule** (inferred): store all 16 bits of the pixel, under ColorMask, return all 16, and display bits 11:0.
+
+### Which half
+
+- **Established** (software): select 1 means bits 31:16 of the 32-bit word (byte offset 0 on this big-endian machine), select 0 bits 15:0. Three routes agree.
+  - `ReadCISpan` takes the halfword at offset 2 when select is 0 and at offset 0 when it is 1 (`0x0d942264`).
+  - `crmReadImage16on32` (`crm.so`) reads whole words and takes offset 0 when the window's buffer-index byte is 1, offset 2 otherwise (`0x518dd0` to `0x518ed0`).
+  - The BufMode helper (`0x0d943f10`, branch at `0x0d944290` to `0x0d9443f8`) sets select to the front index gc+32048 for the front buffer and to its complement for the back. `SwapBuffers` (`0x0d944b90`) toggles that index and sends it with `RRM_SwapBuf`; `crimeSchedSwapBuf` (`crime_retrace.o` `0x20f0`, stores at `0x2188` to `0x2288`) turns index 0 into window-ID `BUF` 1 and index 1 into `BUF` 2; the GBE specification calls `BUF` 1 the lower half and 2 the upper (PDF 44).
+- **Established**: the word does not say which half is displayed; the window-ID entry's `BUF` does. `0x207` is the back buffer while the front index is 0 (lower half shown) and the front buffer while it is 1. jello's `0x1003c207` is `0x207` with leftover stack bits: the helper never writes bits 31:13.
+- **Established**: the X module turns a window's buffer index into select the same way: index 0 clears bits 1:0, so the word is not doubled, and any other index sets both (`crmReadImage16`, `0x517fe4` to `0x518030`). A pixel that is not doubled is therefore expected in bits 15:0.
+- **Model rule** (inferred; no source measures the chip): ignore BufMode bits 31:13. For a 16-bit pixel in a 32-bit word, use bits 15:0 unless double-pixel and select are both set, then bits 31:16, and leave the other half unchanged. Take the pixel value from the low 16 bits of the colour or source pixel and apply ColorMask to it before placing it: OpenGL writes an index and a mask that are not copied into the upper half, and still draws with select 1.
+
+## Pixels read past the screen
+
+- **Established**: the X module pads a read-back row on purpose. `crmReadImage16` (`crm.so` `0x517f10`) transfers straight into the client's buffer only when the buffer and its row stride are 8-byte aligned and the row is a multiple of 8 bytes. Otherwise it moves the right edge out until the row is a multiple of 8 bytes (`0x518064` to `0x518090`), reads into its own buffer and copies only the requested pixels of each row. `crmReadImage16on32` and `crmReadImage16on16` do the same. Its pixel transfer writes linear `0x1504` with destination stride 2.
+- **Inferred** (the same pattern, copy loops not read to the end): `crmReadImage8` and `crmReadImage24` pad and discard likewise, as does `glReadPixels` ([pixel-transfer.md](../../software/opengl/pixel-transfer.md#rgba32-readback-through-the-gl-rectangle)).
+- **Inferred**: a ReadDisplay request, which `scrsave` makes (`XReadDisplay`), never asks the engine for off-screen pixels of its own: `nfbReadDisplay` (`crm.so` `0x556520`) clips to the screen width and height and fills the rest of the reply with `0xff000000`. The padding is added after that clip, so it can still cross the right edge.
+- **Model rule**: copy the mapped pixels and finish the transfer with no error. The value delivered for an unmapped source pixel is not used by these readers, so zero will do. What the chip returns there is **unknown** ([memory.md](memory.md#validity-and-misses)).
 
 ## Who issues the refused combinations
 

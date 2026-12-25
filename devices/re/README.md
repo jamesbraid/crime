@@ -243,7 +243,7 @@ Last read at 3b6334b74a9a on 2026-12-24: 2 gaps fixed, 65 hardware-only, 28 mode
 - Decal on texel kinds 5 to 8 uses the OpenGL RGBA decal on expanded texels; the chip's decal arithmetic is unknown.
 - Level of detail comes from one-pixel finite differences; the chip's derivation is unknown.
 - Q is stepped exactly in 64 bits and a zero Q is refused; the chip's width and zero-Q result are unknown.
-- Double-pixel select 0 draws the last byte and select 1 the first; which half each selector picks is unknown.
+- Double-pixel select 0 draws the last byte and select 1 the first; shipped software expects the same ([which half](refused-states.md#which-half)); the chip is unmeasured.
 - BufMode bits 31:13 are ignored; the chip's reading of them is unknown.
 - Depth.func bits 31:28 are accepted only when all clear or all set; the chip's reading is unknown.
 - Depth-tag (bit 24) generation-clear semantics are modelled from the driver's use; what the chip does with the bit is unknown.

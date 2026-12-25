@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 31e73af494b592f05d6a1734b7c901a92b8951820f61b56ce708b0cca04ea719
+# input sha256 76e5f624df544a5103c6422c443529c7b384a894effc6a6fea809bc93cc666b3
 [package]
 name = "crime-defs"
 version = "0.1.0"
