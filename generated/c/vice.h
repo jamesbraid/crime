@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 74ca9a383ac822b70bd75f9b33363643d061c6c6670375d3624f116f037fef9f */
+/* input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -212,24 +212,28 @@
 #define VICE_BSP_EPC_OFFSET                          0x148u /* established */
 
 /*
- * bsp_halt_reset: the specification's field table puts the reset bit at 0 and
- * the go and halt bit at 1, while its prose says bit 1 releases reset and
- * does not number the go bit. No field is declared until that is settled.
- * The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1
- * asserts it, write 0 releases it) and
- * bit 1 as the run control (write 0 runs), which is the opposite polarity of
- * both table 32 (bit 0: 0 = held in reset)
- * and the prose. IRIX's job start writes 3, then 2, and at go 0
- * (devices/vice/boot.md), which follows section 2.6.1
- * (inferred). Reset value: Table 6 and the prose give 0x00, table 32 gives bit
- * 1 reset 1 (halted). Table 6 lists
- * the register read-only; the sequence writes it, so read/write is kept. The
- * reset value and what the fitted part
- * does are unknown.
+ * bsp_halt_reset: IRIX source (the installed register header) names bit 0
+ * reset, bit 1 halt and bit 2 halt
+ * acknowledge. The specification's table 32 and prose disagree about polarity.
+ * IRIX's job start writes 3, then 2,
+ * then 0 to run (devices/vice/boot.md), so reset and halt are active high
+ * (inferred), as in section 2.6.1 (PDF 59).
+ * Table 6 lists the register read-only; the driver writes it, so read/write is
+ * kept. Reset value unknown:
+ * table 6 and the prose give 0x00, table 32 gives bit 1 set.
  */
 /* bsp_halt_reset: rw16, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_HALT_RESET_OFFSET                   0x150u /* established */
+#define VICE_BSP_HALT_RESET_HALT_ACK_SHIFT           2 /* established */
+#define VICE_BSP_HALT_RESET_HALT_ACK_MASK            0x1u
+#define VICE_BSP_HALT_RESET_HALT_ACK_INPLACE (VICE_BSP_HALT_RESET_HALT_ACK_MASK << VICE_BSP_HALT_RESET_HALT_ACK_SHIFT)
+#define VICE_BSP_HALT_RESET_HALT_SHIFT               1 /* established */
+#define VICE_BSP_HALT_RESET_HALT_MASK                0x1u
+#define VICE_BSP_HALT_RESET_HALT_INPLACE (VICE_BSP_HALT_RESET_HALT_MASK << VICE_BSP_HALT_RESET_HALT_SHIFT)
+#define VICE_BSP_HALT_RESET_RESET_SHIFT              0 /* established */
+#define VICE_BSP_HALT_RESET_RESET_MASK               0x1u
+#define VICE_BSP_HALT_RESET_RESET_INPLACE (VICE_BSP_HALT_RESET_RESET_MASK << VICE_BSP_HALT_RESET_RESET_SHIFT)
 
 /* bsp_cause: r16, space vice, reset 0x0; published VICE design specification */
 #define VICE_BSP_CAUSE_OFFSET                        0x158u /* established */

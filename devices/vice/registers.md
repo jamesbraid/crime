@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 74ca9a383ac822b70bd75f9b33363643d061c6c6670375d3624f116f037fef9f -->
+<!-- input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -251,15 +251,17 @@ Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; 
 
 ### Register `bsp_halt_reset`
 
-bsp_halt_reset: the specification's field table puts the reset bit at 0 and
-the go and halt bit at 1, while its prose says bit 1 releases reset and
-does not number the go bit. No field is declared until that is settled.
-The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1 asserts it, write 0 releases it) and
-bit 1 as the run control (write 0 runs), which is the opposite polarity of both table 32 (bit 0: 0 = held in reset)
-and the prose. IRIX's job start writes 3, then 2, and at go 0 (devices/vice/boot.md), which follows section 2.6.1
-(inferred). Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
-the register read-only; the sequence writes it, so read/write is kept. The reset value and what the fitted part
-does are unknown.
+bsp_halt_reset: IRIX source (the installed register header) names bit 0 reset, bit 1 halt and bit 2 halt
+acknowledge. The specification's table 32 and prose disagree about polarity. IRIX's job start writes 3, then 2,
+then 0 to run (devices/vice/boot.md), so reset and halt are active high (inferred), as in section 2.6.1 (PDF 59).
+Table 6 lists the register read-only; the driver writes it, so read/write is kept. Reset value unknown:
+table 6 and the prose give 0x00, table 32 gives bit 1 set.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 2 | `halt_ack` | established |  | published VICE design specification |  |
+| 1 | `halt` | established |  | published VICE design specification |  |
+| 0 | `reset` | established |  | published VICE design specification |  |
 
 ### Register `bsp_cause`
 

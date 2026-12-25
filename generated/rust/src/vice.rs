@@ -1,7 +1,7 @@
 // @generated from devices/vice/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 74ca9a383ac822b70bd75f9b33363643d061c6c6670375d3624f116f037fef9f
+// input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11
 // O2 VICE imaging and compression engine registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -383,10 +383,40 @@ pub mod bsp_epc {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x148;
 }
-/// bsp_halt_reset: the specification's field table puts the reset bit at 0 and the go and halt bit at 1, while its prose says bit 1 releases reset and do (established)
+/// bsp_halt_reset: IRIX source (the installed register header) names bit 0 reset, bit 1 halt and bit 2 halt acknowledge. The specification's table 32 and (established)
 pub mod bsp_halt_reset {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x150;
+    pub mod halt_ack { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod halt { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod reset { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod bsp_cause {

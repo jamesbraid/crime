@@ -2,7 +2,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 74ca9a383ac822b70bd75f9b33363643d061c6c6670375d3624f116f037fef9f -->
+<!-- input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 -->
 <genxml unit="vice" prefix="VICE" title="O2 VICE imaging and compression engine registers" from="published VICE design specification">
   <doc>VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.</doc>
   <space name="vice" unit="byte"/>
@@ -127,15 +127,14 @@ width is a placeholder and the grade says so.</doc>
     <doc>Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which.</doc>
   </struct>
   <struct name="BSP_HALT_RESET" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x150" access="rw" space="vice" reset="unknown">
-    <doc>bsp_halt_reset: the specification's field table puts the reset bit at 0 and
-the go and halt bit at 1, while its prose says bit 1 releases reset and
-does not number the go bit. No field is declared until that is settled.
-The restart sequence in section 2.6.1 (PDF 59) uses bit 0 as reset (write 1 asserts it, write 0 releases it) and
-bit 1 as the run control (write 0 runs), which is the opposite polarity of both table 32 (bit 0: 0 = held in reset)
-and the prose. IRIX's job start writes 3, then 2, and at go 0 (devices/vice/boot.md), which follows section 2.6.1
-(inferred). Reset value: Table 6 and the prose give 0x00, table 32 gives bit 1 reset 1 (halted). Table 6 lists
-the register read-only; the sequence writes it, so read/write is kept. The reset value and what the fitted part
-does are unknown.</doc>
+    <doc>bsp_halt_reset: IRIX source (the installed register header) names bit 0 reset, bit 1 halt and bit 2 halt
+acknowledge. The specification's table 32 and prose disagree about polarity. IRIX's job start writes 3, then 2,
+then 0 to run (devices/vice/boot.md), so reset and halt are active high (inferred), as in section 2.6.1 (PDF 59).
+Table 6 lists the register read-only; the driver writes it, so read/write is kept. Reset value unknown:
+table 6 and the prose give 0x00, table 32 gives bit 1 set.</doc>
+    <field name="halt_ack" start="2" size="1" type="uint" grade="established"/>
+    <field name="halt" start="1" size="1" type="uint" grade="established"/>
+    <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="BSP_CAUSE" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x158" access="r" space="vice" reset="0x0">
   </struct>

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 74ca9a383ac822b70bd75f9b33363643d061c6c6670375d3624f116f037fef9f */
+/* input sha256 f5cf525f2169a54c50b23a93623a39b4bfc1f639e4c09386b76062682718da11 */
 /* O2 VICE imaging and compression engine registers */
 /* Names are VICE_*; name source: ours. */
 #ifndef HW_VICE_REGS_H
@@ -148,6 +148,9 @@ REG16(VICE_BSP_EPC, 0x148)
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG16(VICE_BSP_HALT_RESET, 0x150)
+FIELD(VICE_BSP_HALT_RESET, HALT_ACK, 2, 1) /* established */
+FIELD(VICE_BSP_HALT_RESET, HALT, 1, 1) /* established */
+FIELD(VICE_BSP_HALT_RESET, RESET, 0, 1) /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
