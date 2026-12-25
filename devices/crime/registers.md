@@ -1,7 +1,7 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a -->
+<!-- input sha256 d06e8f0664e266eb90f1402e0f4108c6ac76313f216793fc046510da9700c900 -->
 
 # O2 CRIME memory controller and CPU interface registers
 
@@ -49,14 +49,14 @@ The CPU interface registers, 0x14000000 to 0x14004048, take double-word accesses
 
 ### Register `control`
 
-The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (established).
+The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead (bits 7:4 write buffer, bits 3:0 command queue, in NetBSD and Linux too), with no stated compare or reset value, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (established).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 13 | `sysadc_gen_enable` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-9 (PDF 114) defines this bit as parity generation from CRIME to an R5000 and marks it not used in CRIME 1.5; no shipped part has been read. |
 | 12 | `sysadc_check_enable` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-9 (PDF 114) defines this bit as CRIME's check of SysADC on data coming from an R5000 and marks it not used in CRIME 1.5; no shipped part has been read. |
 | 11 | `cold_reset` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | The 1.5 draft (Table 5-9, printed page 5-26) says a write of 1 resets the system with power-on reset. Whether the shipped O2 does that on this write is unknown; see questions/README.md. |
-| 10 | `soft_reset` | unknown |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. The effect of a write on the shipped part is unknown; see questions/README.md. |
+| 10 | `soft_reset` | unknown |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. PDF 215 to 216 says revision 1.1 has a warm reset in which only SysRst is asserted to the processor and no mode word is read, and that 1.5 does not. Inferred: where it works it resets the processor only and leaves CRIME registers and memory alone. The shipped PROM and diagnostics store this bit in a loop that only a reset ends (addresses in errors.md), so a model that accepts the write and does nothing leaves the guest looping. Whether shipped parts honour it is unknown. |
 | 9 | `watchdog_enable` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 | 8 | `endian` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Read-only, reset not applicable: 0 little endian, 1 big endian, set by the processor mode word (established, [spec] Table 5-9, PDF 115). No shipped code or public driver tests it. |
 | 7:5 | `juice_mode` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Load-ignore threshold for coherent loads. Resets to 001 (established, [spec] PDF 114 to 115, Table 5-9). |
@@ -83,11 +83,11 @@ Table 5-13 (PDF 117 to 118) marks these bits edge-sensitive: 30 (CPU SysCorErr),
 
 ### Register `watchdog`
 
-The shipped IRIX kernel writes zero at start-up and never arms it.
+The shipped IRIX kernel writes zero at start-up and never arms it. No shipped software reads this register: a constant-address scan of the shipped PROM, kernel and standalone programs finds only that store. The flag bits public software names differ: the IRIX header and Linux use bits 16 and 19, NetBSD's comment uses bits 32 and 31.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 20 | `warm_reset_timeout` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | The specification's "Watchdog soft (warm reset) Time Out" flag, 1 once the watchdog has timed out (Table 5-14). CRIME 1.5 has no warm reset, so it only records the first timeout before a cold reset (established, [spec] Table 5-14). The public IRIX header places its watchdog flags at other bits; the specification's layout is used here. |
+| 20 | `warm_reset_timeout` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | The specification's "Watchdog soft (warm reset) Time Out" flag, 1 once the watchdog has timed out (Table 5-14). CRIME 1.5 has no warm reset, so it only records the first timeout before a cold reset (established, [spec] Table 5-14). Inferred: it survives the warm reset of revision 1.1, whose second timeout depends on it. Whether it survives the cold reset is unknown (the reset column of Table 5-14 says 0). Writing 0 to the register clears it (the bit is read and write). Whether clearing CONTROL bit 9 alone clears it is unknown; IRIX clears the enable and separately writes 0. The public IRIX header places its watchdog flags at other bits; the specification's layout is used here. |
 | 19:0 | `count` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 
 ### Register `timer`
@@ -100,7 +100,7 @@ Free-running counter. The specification defines bits 31:0 as read/write with res
 
 ### Register `cpu_error_addr`
 
-Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 bits (established, [spec] Table 5-16, PDF 120). The spec records it for a SysAD parity error or an invalid address. Whether clearing the status also clears this register or the interrupt cause is unknown. The spec says software would like bits 39:34 captured as well (established, [spec] PDF 233); see the status register.
+Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 bits (established, [spec] Table 5-16, PDF 120). The spec records it for a SysAD parity error or an invalid address. The register is read-only, and whether a zero write to the status also clears it is unknown; shipped software reads it only before or together with that write, so a model may keep the address until the next error (inferred). Whether clearing the status clears the interrupt cause is inferred yes, from the probe routines that zero the status and then test the cause. The spec says software would like bits 39:34 captured as well (established, [spec] PDF 233); see the status register.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -108,7 +108,7 @@ Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 b
 
 ### Register `cpu_error_stat`
 
-Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md.
+Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. A processor access to memory space that matches no bank register is a memory error, not this one (see mem_error_stat). Inferred: bit 2 is for an address no chip claims, or a block read outside memory space; the exact set of addresses is unknown (errors.md). The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -151,7 +151,7 @@ Array of 8 registers, stride 8.
 
 ### Register `mem_refresh`
 
-Refresh counter. Table 6-15 gives the reset as "count value", not a number, so the reset is unknown (established, [spec] PDF 152).
+Refresh counter. Table 6-15 gives the reset as "count value", not a number, so the reset is unknown (established, [spec] PDF 152). Inferred: the unit is memory clocks of 66.7 MHz, since the refresh timer asks every 27 us ([spec] PDF 142), about 1800 clocks, and the field holds at most 2047 (about 30.7 us). Whether a read returns the programmed interval or a running count is unknown. No shipped software touches the register; Linux's mask is 10 bits, which disagrees with the 11 of the table.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -159,7 +159,7 @@ Refresh counter. Table 6-15 gives the reset as "count value", not a number, so t
 
 ### Register `mem_error_stat`
 
-The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md.
+The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md. A processor access to memory space that matches no bank register sets this register (invalid-address and cpu_access bits) and interrupt bit 21 (established, [spec] PDF 137 and 145 to 146); the IRIX PROM authors state that an access to a matched bank with nothing fitted sets nothing.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -177,7 +177,7 @@ The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwar
 | 15 | `re_access` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 | 14:8 | `re_id` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 | 7 | `mace_access` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
-| 6:0 | `mace_id` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
+| 6:0 | `mace_id` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Which MACE block made the request. The values are inferred to be the MACE tag codes (errors.md). |
 
 ### Register `mem_error_addr`
 
@@ -238,7 +238,7 @@ Interrupt status bit positions, from the CRIME 1.5 specification's Table 5-5 (PD
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `vice` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Read by the IRIX VICE probe, which never writes this word to acknowledge it (established, the unnamed VICE probe routine (called from add_cpuboard)). Whether the bit stays set after the VICE cause is cleared, and so whether a later guest that unmasks it sees a spurious interrupt, is unknown. |
+| 31 | `vice` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Read by the IRIX VICE probe, which never writes this word to acknowledge it (established, the unnamed VICE probe routine (called from add_cpuboard)). The bit is a read-only, clocked copy of the VICE interrupt pin, not a latch: Table 5-13 gives it no edge label and the specification says to clear it at VICE (established, [spec] PDF 109 and 117). It drops when the VICE cause is cleared. |
 | 30 | `syscorerr` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings |  |
 | 29 | `soft1` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Registered by the shipped IRIX kernel as its priority 2 software interrupt; the role is inferred from the software interrupt word. |
 | 28 | `soft0` | established |  | published CRIME 1.5 draft specification (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings | Registered by the shipped IRIX kernel as its priority 1 software interrupt; the role is inferred from the software interrupt word. |

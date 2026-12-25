@@ -1,7 +1,7 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a
+// input sha256 d06e8f0664e266eb90f1402e0f4108c6ac76313f216793fc046510da9700c900
 // O2 CRIME memory controller and CPU interface registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -137,7 +137,7 @@ pub mod hardint {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x28;
 }
-/// The shipped IRIX kernel writes zero at start-up and never arms it. (established)
+/// The shipped IRIX kernel writes zero at start-up and never arms it. No shipped software reads this register: a constant-address scan of the shipped PRO (established)
 pub mod watchdog {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30;
@@ -309,7 +309,7 @@ pub mod mem_bank_control {
         }
     }
 }
-/// Refresh counter. Table 6-15 gives the reset as "count value", not a number, so the reset is unknown (established, [spec] PDF 152). (established)
+/// Refresh counter. Table 6-15 gives the reset as "count value", not a number, so the reset is unknown (established, [spec] PDF 152). Inferred: the unit  (established)
 pub mod mem_refresh {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x248;

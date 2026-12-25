@@ -31,6 +31,52 @@ Binaries, sha256: `kernel.o` `ebf09eeae80f3726d7b324e2d829983adee15f79af215d256b
 - The data and instruction bus-error vectors (`VEC_dbe` 0x1c2d4, `VEC_ibe` 0x20ddc) latch `+0x48`, `+0x40`, `+0x250`, `+0x258`, `+0x58`, store 0 to `+0x250` and `+0x48`, read both back, clear the MACE PCI flags, and use the same decoders (`dobuserre` 0x1026c reads `+0x268` and `+0x260`). So a refused processor read must leave CRIME's status and address registers set when the exception is taken.
 - `symmon.IP32`'s exception handler also saves `+0x270` with the others (0xa00104c8 to 0xa0010538).
 
+## Which processor access sets which error
+
+- Memory space that matches no bank register is a memory address error, not a CPU error. The request sets memory error status (an invalid-address bit 25 to 27 and the CPU bit 18) and the memory error address, raises interrupt bit 21 if enabled, and reaches no memory. Established ([spec] PDF 137 and 145 to 146, Table 6-16); IRIX decodes exactly this combination as a processor bus error.
+- Inferred: CPU error status bit 2 and interrupt bit 20 are for an address no chip claims (the reserved ranges of [spec] Table 3-1, PDF 48) or a block read outside memory space ([spec] PDF 227). The specification records the CPU error address on an "invalid address" (Table 5-16, PDF 120) and never defines the term, so the exact set is unknown, including unlisted offsets inside the CRIME window.
+- An R10000 waits for no response to a write, so a refused write can only show as the interrupt and the status; a refused read also takes a bus error (established for the processor, [cpu-interface.md](cpu-interface.md#processor-requests-and-completion)).
+
+## Memory sizing raises no error
+
+PROM 4.18, first-stage segment, routine at image offset 0x5bd4:
+
+- It clears bit 0 of CONTROL (0x5c2c to 0x5c44), then maps each of eight 128 MiB windows from physical `0x40000000` uncached through the TLB.
+- For window `n` it points bank controls `n` to 7 at that window, so every probe address matches a bank. It stores four doublewords at `+0`, `+32 MiB - 8`, `+32 MiB` and `+128 MiB - 8` of the window and loads them back.
+- Its last pass copies bank 0's control into every empty bank (0x6110 to 0x6120).
+
+So no probe is ever an invalid address: an absent bank returns whatever is left on the memory bus, silently (as the IRIX PROM authors note; see [memory-banks.md](../../software/kernel/memory-banks.md#how-the-prom-programs-the-banks)). The scan of the image finds no read or write of `+0x40`, `+0x48`, `+0x250` or `+0x258`. IRIX does not probe: `szmem` (`kernel.o` 0x8e18) only loads the eight bank controls as doublewords and skips those equal to bank 0.
+
+A model must therefore flag nothing for any access that matches a bank register, empty or aliased banks included. Shipped software also expects no error from: 32-bit loads of the ID and bank controls; the PROM's store of 0 to `+0x50` (image 0x83bc) and its store to `+0x270` (0x208); `mlreset`'s store to the read-only `+0x10` (`kernel.o` 0x87bc); accesses to the status at `+0x48`; reads of `+0x58`, which every IRIX bus-error path makes.
+
+## MACE source ID
+
+Bits 6:0 of the memory error status name the MACE block that made the request ([spec] PDF 125 to 126 and 148). The MACE specification says each message between the two chips carries a 6-bit code naming the block (Table 88, PDF 173). Inferred: CRIME saves that code in bits 5:0. The widths differ, no document joins the two fields, bit 6 is unexplained (read 0 by this table), and no shipped software decodes the ID (IRIX prints only that MACE made the access).
+
+| ID | Block |
+|---|---|
+| 0x00, 0x01 | video input 1: register access, memory read |
+| 0x02, 0x03 | video input 2: register access, memory read |
+| 0x04, 0x05, 0x06 | video output: register access, memory read, memory write |
+| 0x08, 0x0b, 0x0c | Ethernet: register access from CRIME, register read reply, interrupt update |
+| 0x09, 0x0a, 0x0d | Ethernet: transmit concatenation buffer, status vector writes, receive data |
+| 0x0e, 0x0f | Ethernet: transmit ring, even and odd |
+| 0x10, 0x11 | ISA register access: devices, flash ROM |
+| 0x12, 0x13 | audio output DMA 1 and 2 |
+| 0x14, 0x15 | serial output DMA 1 and 2 |
+| 0x16 | parallel port DMA |
+| 0x17 | audio input DMA |
+| 0x18, 0x19 | serial input DMA 1 and 2 |
+| 0x1c, 0x1d, 0x1e | PCI register access: configuration and low windows, I/O, memory |
+| 0x20 to 0x2f | PCI prefetch buffers 0 to 15 |
+| others | unused or reserved |
+
+The table names the video input codes "memory read" although video input writes memory; which code each block's write requests carry is not stated beyond those listed.
+
+## Soft reset store
+
+PROM 4.18's reset dispatcher (image 0x6a4 to 0x6ec) sends code 1 to a loop that stores `0x400` to CONTROL (0x838 to 0x84c) until the machine resets; a firmware-segment routine does the same (0xe134), and so does `ide.IP32` (0xa00e47a8). What the bit does on a shipped part is unknown ([register](registers.md#register-control)).
+
 ## Probing for absent hardware
 
 `badaddr`, `badaddr_val`, `wbadaddr` and `wbadaddr_val` (`kernel.o` 0x14270 on) store 0 to `+0x48` and `+0x250`, read both back, clear the MACE flags, make the access, read CONTROL, then read HARDINT `+0x28` and test `0x300080` (bits 21, 20 and 7). Non-zero means the access failed. So a failed access, read or write, must show in HARDINT by the next read, and HARDINT bits 20 and 21 must drop when the status registers are zeroed (inferred from the clear-then-test order; an earlier error would otherwise fail every later probe).
@@ -63,7 +109,7 @@ On later parts bits 0 and 2 are a CPU bus error and bit 1 goes to `vice_err`, wh
 - Invalid address (any of bits 25 to 27): a bus error, or the VICE path when bit 17 is set.
 - Otherwise an ECC error. `ecc_error_correction` (0xff50) corrects only when bit 21 is clear and bits 24, 23, 20 are exactly `0,1,1` or `1,0,1`. It rewrites the doubleword at the error address (rounded down to 8, through the `0x40000000` memory window), stores 0 to `+0x250` and reports success.
 - Anything else is uncorrectable: SIGBUS to a user process, or `ecc_disable` and "IRIX Killed due to Memory Error".
-- The seven-bit MACE source ID (bits 6:0) is never extracted. The memory error code in `kernel.o`, `dobuserr` at 0x102b0 and the decoder at 0x105c4 onward, has no seven-bit mask and reads only the requester bits, 7 and 15 to 18 (established from software). Its value for the Ethernet client is unknown (see Unknown).
+- The seven-bit MACE source ID (bits 6:0, [values](#mace-source-id)) is never extracted. The memory error code in `kernel.o`, `dobuserr` at 0x102b0 and the decoder at 0x105c4 onward, has no seven-bit mask and reads only the requester bits, 7 and 15 to 18 (established from software).
 - The R5000-path cache error handler `ecc_handler` also reads these registers when bit 17 of the saved CP0 Config is set (inferred: no secondary cache). It takes the address from `+0x258` when memory status has bits 18 and 21 (`0x240000`), else from `+0x40` when CPU status has `0x201` or `0x5`, and stores 0 to the register it used (0xd9ec to 0xdcc4). The R10000 handler reads none of them.
 
 ## ECC syndrome encoding
@@ -90,6 +136,7 @@ All 64 are distinct and of odd weight (56 of weight 3, 8 of weight 5), a single-
 
 ## Unknown
 
-- The MACE source ID that the Ethernet client sets in bits 6:0 of the memory error status. The specification defines the field and gives no value per subsystem ([crime] PDF 153; the reading is in [memory.md](../re/memory.md#ecc-coding-read-suppression-and-error-latching)). Settled by a CRIME or MACE revision that tabulates the request message values.
-- Whether a part clears the status latches on a zero write (all software assumes so) and whether that also clears the address registers. Settled by a CRIME document.
+- Whether the MACE source ID really is the MACE message code, and what bit 6 is. A CRIME document of its MACE port would settle it.
+- Which accesses set CPU error status bit 2. A CRIME chapter defining "invalid address" would settle it.
+- Whether a part clears the status latches on a zero write (all software assumes so) and whether that also clears the address registers. The specification makes the address registers read-only and describes only new errors writing them, and no software reads an address after clearing the status, so a model may keep it (inferred). Settled by a CRIME document.
 - What sets "multiple errors" and which bit a second error keeps: see [memory.md](../re/memory.md#ecc-coding-read-suppression-and-error-latching).

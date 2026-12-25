@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a502093a25ae95ee22352ba5ca96eeaf0f5671f675ac07be08cff0b05fd8563a */
+/* input sha256 d06e8f0664e266eb90f1402e0f4108c6ac76313f216793fc046510da9700c900 */
 /* O2 CRIME memory controller and CPU interface registers */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -41,11 +41,13 @@
  * 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8
  * is not part of it. Inferred for shipped parts: the specification describes
  * revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue
- * high-water marks instead, and no shipped software depends on the reset state
- * of bits 7:0 (the kernel's early reset code reads the register and writes it
- * back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear
- * after a reset: a reset-dump build's non-maskable-interrupt path restarts the
- * PROM when both are clear (established).
+ * high-water marks instead (bits 7:4 write buffer, bits 3:0 command queue, in
+ * NetBSD and Linux too), with no stated compare or reset value, and no shipped
+ * software depends on the reset state of bits 7:0 (the kernel's early reset
+ * code reads the register and writes it back with only bits 13:12 and 9
+ * changed). Software expects bits 13:12 clear after a reset: a reset-dump
+ * build's non-maskable-interrupt path restarts the PROM when both are clear
+ * (established).
  */
 /* control: rw64, reset 0x20; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -119,7 +121,11 @@
 #define CRIME_HARDINT_OFFSET                         0x28u /* established */
 
 /*
- * The shipped IRIX kernel writes zero at start-up and never arms it.
+ * The shipped IRIX kernel writes zero at start-up and never arms it. No shipped
+ * software reads this register: a constant-address scan of the shipped PROM,
+ * kernel and standalone programs finds only that store. The flag bits public
+ * software names differ: the IRIX header and Linux use bits 16 and 19, NetBSD's
+ * comment uses bits 32 and 31.
  */
 /* watchdog: rw64, reset 0x0; published CRIME 1.5 draft specification (rev 0.3),
  * public Linux and NetBSD O2 drivers, and shipped IRIX software readings */
@@ -159,10 +165,14 @@
 /*
  * Records address bits 33:2 of a failed CPU programmed-I/O access, in the low
  * 32 bits (established, [spec] Table 5-16, PDF 120). The spec records it for a
- * SysAD parity error or an invalid address. Whether clearing the status also
- * clears this register or the interrupt cause is unknown. The spec says
- * software would like bits 39:34 captured as well (established, [spec] PDF
- * 233); see the status register.
+ * SysAD parity error or an invalid address. The register is read-only, and
+ * whether a zero write to the status also clears it is unknown; shipped
+ * software reads it only before or together with that write, so a model may
+ * keep the address until the next error (inferred). Whether clearing the status
+ * clears the interrupt cause is inferred yes, from the probe routines that zero
+ * the status and then test the cause. The spec says software would like bits
+ * 39:34 captured as well (established, [spec] PDF 233); see the status
+ * register.
  */
 /* cpu_error_addr: r64, reset 0x0; published CRIME 1.5 draft specification (rev
  * 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings
@@ -178,10 +188,12 @@
  * register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no
  * longer supported on 1.5 because SysADC is not used (established, PDF 120).
  * Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether
- * fitted parts do is unknown. The spec does not define "invalid address", so
- * whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture
- * routine clears it by writing zero. The fields are the layout of later parts;
- * the revision-0 bit meanings are in errors.md.
+ * fitted parts do is unknown. A processor access to memory space that matches
+ * no bank register is a memory error, not this one (see mem_error_stat).
+ * Inferred: bit 2 is for an address no chip claims, or a block read outside
+ * memory space; the exact set of addresses is unknown (errors.md). The shipped
+ * IRIX capture routine clears it by writing zero. The fields are the layout of
+ * later parts; the revision-0 bit meanings are in errors.md.
  */
 /* cpu_error_stat: rw64, reset 0x0; published CRIME 1.5 draft specification (rev
  * 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings
@@ -279,7 +291,12 @@
 
 /*
  * Refresh counter. Table 6-15 gives the reset as "count value", not a number,
- * so the reset is unknown (established, [spec] PDF 152).
+ * so the reset is unknown (established, [spec] PDF 152). Inferred: the unit is
+ * memory clocks of 66.7 MHz, since the refresh timer asks every 27 us ([spec]
+ * PDF 142), about 1800 clocks, and the field holds at most 2047 (about 30.7
+ * us). Whether a read returns the programmed interval or a running count is
+ * unknown. No shipped software touches the register; Linux's mask is 10 bits,
+ * which disagrees with the 11 of the table.
  */
 /* mem_refresh: rw64, reset unknown; published CRIME 1.5 draft specification
  * (rev 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software
@@ -297,7 +314,11 @@
  * unknown: the specification says only that the bits are set by hardware,
  * cleared by software and read/write ([spec] PDF 152 to 153, table 6-16),
  * without a clear polarity. The shipped IRIX capture routine clears it by
- * writing zero. Which bits its handlers require is in errors.md.
+ * writing zero. Which bits its handlers require is in errors.md. A processor
+ * access to memory space that matches no bank register sets this register
+ * (invalid-address and cpu_access bits) and interrupt bit 21 (established,
+ * [spec] PDF 137 and 145 to 146); the IRIX PROM authors state that an access to
+ * a matched bank with nothing fitted sets nothing.
  */
 /* mem_error_stat: rw64, reset 0x0; published CRIME 1.5 draft specification (rev
  * 0.3), public Linux and NetBSD O2 drivers, and shipped IRIX software readings

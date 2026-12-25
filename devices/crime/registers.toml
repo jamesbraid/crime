@@ -38,13 +38,13 @@ grade = "established"
 reset = 0x20
 reset_grade = "inferred"
 reset_from = "CRIME 1.5 specification, Table 5-9 (PDF 114 to 115): bits 13:9 and 4:0 reset to 0 and bits 7:5 to 001; bit 8 is the endianness strap, reset not applicable"
-doc = "The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (established)."
+doc = "The shipped IRIX early-reset code writes bits 13:12 and 9 of it. The reset 0x20 is the specification's juice_mode reset alone; the endian strap in bit 8 is not part of it. Inferred for shipped parts: the specification describes revision 1.5, the shipped IRIX kernel header names bits 7:0 as queue high-water marks instead (bits 7:4 write buffer, bits 3:0 command queue, in NetBSD and Linux too), with no stated compare or reset value, and no shipped software depends on the reset state of bits 7:0 (the kernel's early reset code reads the register and writes it back with only bits 13:12 and 9 changed). Software expects bits 13:12 clear after a reset: a reset-dump build's non-maskable-interrupt path restarts the PROM when both are clear (established)."
 
 [registers.control.fields]
 sysadc_gen_enable = { bits = [13, 13], grade = "established", doc = "Table 5-9 (PDF 114) defines this bit as parity generation from CRIME to an R5000 and marks it not used in CRIME 1.5; no shipped part has been read." }
 sysadc_check_enable = { bits = [12, 12], grade = "established", doc = "Table 5-9 (PDF 114) defines this bit as CRIME's check of SysADC on data coming from an R5000 and marks it not used in CRIME 1.5; no shipped part has been read." }
 cold_reset = { bits = [11, 11], grade = "established", doc = "The 1.5 draft (Table 5-9, printed page 5-26) says a write of 1 resets the system with power-on reset. Whether the shipped O2 does that on this write is unknown; see questions/README.md." }
-soft_reset = { bits = [10, 10], grade = "unknown", doc = "Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. The effect of a write on the shipped part is unknown; see questions/README.md." }
+soft_reset = { bits = [10, 10], grade = "unknown", doc = "Table 5-9 (printed page 5-27) marks it not used in CRIME 1.5, and the open-issues list says it is not supported for R10000. PDF 215 to 216 says revision 1.1 has a warm reset in which only SysRst is asserted to the processor and no mode word is read, and that 1.5 does not. Inferred: where it works it resets the processor only and leaves CRIME registers and memory alone. The shipped PROM and diagnostics store this bit in a loop that only a reset ends (addresses in errors.md), so a model that accepts the write and does nothing leaves the guest looping. Whether shipped parts honour it is unknown." }
 watchdog_enable = { bits = [9, 9], grade = "established" }
 endian = { bits = [8, 8], grade = "established", doc = "Read-only, reset not applicable: 0 little endian, 1 big endian, set by the processor mode word (established, [spec] Table 5-9, PDF 115). No shipped code or public driver tests it." }
 juice_mode = { bits = [7, 5], grade = "established", doc = "Load-ignore threshold for coherent loads. Resets to 001 (established, [spec] PDF 114 to 115, Table 5-9)." }
@@ -114,10 +114,11 @@ width = 64
 grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification, Table 5-14"
-doc = "The shipped IRIX kernel writes zero at start-up and never arms it."
+doc = """
+The shipped IRIX kernel writes zero at start-up and never arms it. No shipped software reads this register: a constant-address scan of the shipped PROM, kernel and standalone programs finds only that store. The flag bits public software names differ: the IRIX header and Linux use bits 16 and 19, NetBSD's comment uses bits 32 and 31."""
 
 [registers.watchdog.fields]
-warm_reset_timeout = { bits = [20, 20], grade = "established", doc = "The specification's \"Watchdog soft (warm reset) Time Out\" flag, 1 once the watchdog has timed out (Table 5-14). CRIME 1.5 has no warm reset, so it only records the first timeout before a cold reset (established, [spec] Table 5-14). The public IRIX header places its watchdog flags at other bits; the specification's layout is used here." }
+warm_reset_timeout = { bits = [20, 20], grade = "established", doc = "The specification's \"Watchdog soft (warm reset) Time Out\" flag, 1 once the watchdog has timed out (Table 5-14). CRIME 1.5 has no warm reset, so it only records the first timeout before a cold reset (established, [spec] Table 5-14). Inferred: it survives the warm reset of revision 1.1, whose second timeout depends on it. Whether it survives the cold reset is unknown (the reset column of Table 5-14 says 0). Writing 0 to the register clears it (the bit is read and write). Whether clearing CONTROL bit 9 alone clears it is unknown; IRIX clears the enable and separately writes 0. The public IRIX header places its watchdog flags at other bits; the specification's layout is used here." }
 count = { bits = [19, 0], grade = "established" }
 
 [registers.timer]
@@ -143,7 +144,7 @@ grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification rev 0.3, Table 5-16 (PDF 120), bits 31:0 0; established for the revision the draft describes, no shipped part has been read"
 doc = """
-Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 bits (established, [spec] Table 5-16, PDF 120). The spec records it for a SysAD parity error or an invalid address. Whether clearing the status also clears this register or the interrupt cause is unknown. The spec says software would like bits 39:34 captured as well (established, [spec] PDF 233); see the status register."""
+Records address bits 33:2 of a failed CPU programmed-I/O access, in the low 32 bits (established, [spec] Table 5-16, PDF 120). The spec records it for a SysAD parity error or an invalid address. The register is read-only, and whether a zero write to the status also clears it is unknown; shipped software reads it only before or together with that write, so a model may keep the address until the next error (inferred). Whether clearing the status clears the interrupt cause is inferred yes, from the probe routines that zero the status and then test the cause. The spec says software would like bits 39:34 captured as well (established, [spec] PDF 233); see the status register."""
 
 [registers.cpu_error_addr.fields]
 addr_33_2 = { bits = [31, 0], grade = "established" }
@@ -156,7 +157,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "inferred"
 doc = """
-Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. The spec does not define "invalid address", so whether a refused CPU access sets bit 2 is unknown. The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md."""
+Set by hardware, cleared by software (established, [spec] Table 5-17, PDF 120). This is the CRIME 1.1 offset; the 1.5 specification gives the register's address as 0x14004048 (see cpu_error_stat_15). Bits 1 and 0 are no longer supported on 1.5 because SysADC is not used (established, PDF 120). Bits 8:3 hold address bits 39:34 on 1.5 "if it can be implemented"; whether fitted parts do is unknown. A processor access to memory space that matches no bank register is a memory error, not this one (see mem_error_stat). Inferred: bit 2 is for an address no chip claims, or a block read outside memory space; the exact set of addresses is unknown (errors.md). The shipped IRIX capture routine clears it by writing zero. The fields are the layout of later parts; the revision-0 bit meanings are in errors.md."""
 
 [registers.cpu_error_stat.fields]
 addr_39_34 = { bits = [8, 3], grade = "unknown" }
@@ -223,7 +224,8 @@ offset = 0x248
 access = "rw"
 width = 64
 grade = "established"
-doc = "Refresh counter. Table 6-15 gives the reset as \"count value\", not a number, so the reset is unknown (established, [spec] PDF 152)."
+doc = """
+Refresh counter. Table 6-15 gives the reset as "count value", not a number, so the reset is unknown (established, [spec] PDF 152). Inferred: the unit is memory clocks of 66.7 MHz, since the refresh timer asks every 27 us ([spec] PDF 142), about 1800 clocks, and the field holds at most 2047 (about 30.7 us). Whether a read returns the programmed interval or a running count is unknown. No shipped software touches the register; Linux's mask is 10 bits, which disagrees with the 11 of the table."""
 
 [registers.mem_refresh.fields]
 refresh_count = { bits = [10, 0], grade = "established" }
@@ -236,7 +238,7 @@ grade = "established"
 reset = 0x0
 reset_from = "CRIME 1.5 specification rev 0.3, Table 6-16 (PDF 153), every bit 0; established for the revision the draft describes, no shipped part has been read"
 doc = """
-The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md."""
+The shipped IRIX kernel's `badaddr` stores zero here before a probe and afterwards tests hardware interrupt status bits 21 and 20 (mask 0x300080, with MACE line 7) for an error (established, inferred; see devices/re/memory.md). Whether a zero write clears the latch on the part is unknown: the specification says only that the bits are set by hardware, cleared by software and read/write ([spec] PDF 152 to 153, table 6-16), without a clear polarity. The shipped IRIX capture routine clears it by writing zero. Which bits its handlers require is in errors.md. A processor access to memory space that matches no bank register sets this register (invalid-address and cpu_access bits) and interrupt bit 21 (established, [spec] PDF 137 and 145 to 146); the IRIX PROM authors state that an access to a matched bank with nothing fitted sets nothing."""
 
 [registers.mem_error_stat.fields]
 invalid_addr_rmw = { bits = [27, 27], grade = "established" }
@@ -253,7 +255,7 @@ gbe_access = { bits = [16, 16], grade = "established" }
 re_access = { bits = [15, 15], grade = "established" }
 re_id = { bits = [14, 8], grade = "established" }
 mace_access = { bits = [7, 7], grade = "established" }
-mace_id = { bits = [6, 0], grade = "established" }
+mace_id = { bits = [6, 0], grade = "established", doc = "Which MACE block made the request. The values are inferred to be the MACE tag codes (errors.md)." }
 
 [registers.mem_error_addr]
 name_source = "ours"
@@ -338,7 +340,7 @@ doc = """
 Interrupt status bit positions, from the CRIME 1.5 specification's Table 5-5 (PDF 106 to 108; established). Each bit is ORed with others onto one R10000 interrupt line, IP2 to IP6, given by the CRIME_IP*_CAUSES constants. CRIME signals the processor when a bit in a group asserts or de-asserts (established, PDF 106). Table 5-6 (PDF 109) pairs IP2 to IP6 with cause register bits 10 to 14 and SysAD bits 0 to 4. The prose on PDF 109 and PDF 110 swaps bits 20 and 21. Table 5-5, Table 5-10 (PDF 116) and the revision note on PDF 233 do not, so bit 20 is the CPU interface error and bit 21 the memory error (established)."""
 
 [words.INTBIT.fields]
-vice = { bits = [31, 31], grade = "established", doc = "Read by the IRIX VICE probe, which never writes this word to acknowledge it (established, the unnamed VICE probe routine (called from add_cpuboard)). Whether the bit stays set after the VICE cause is cleared, and so whether a later guest that unmasks it sees a spurious interrupt, is unknown." }
+vice = { bits = [31, 31], grade = "established", doc = "Read by the IRIX VICE probe, which never writes this word to acknowledge it (established, the unnamed VICE probe routine (called from add_cpuboard)). The bit is a read-only, clocked copy of the VICE interrupt pin, not a latch: Table 5-13 gives it no edge label and the specification says to clear it at VICE (established, [spec] PDF 109 and 117). It drops when the VICE cause is cleared." }
 syscorerr = { bits = [30, 30], grade = "established" }
 soft1 = { bits = [29, 29], grade = "established", doc = "Registered by the shipped IRIX kernel as its priority 2 software interrupt; the role is inferred from the software interrupt word." }
 soft0 = { bits = [28, 28], grade = "established", doc = "Registered by the shipped IRIX kernel as its priority 1 software interrupt; the role is inferred from the software interrupt word." }
