@@ -121,6 +121,8 @@ or description of the chip, whichever is available.
   author ([pixel-arithmetic.md](pixel-arithmetic.md#dither)). Still **unknown**: whether the index is screen or
   window relative, how a shaded colour enters, and the 16-bit-in-32 split buffers (BufMode `0x226` and `0x227`).
   Settler for the index: the same threshold sweep in a window whose origin is not a multiple of 4.
+- Stencil: the operation codes, the compare order and DECR stopping at zero are **established** from real-O2 readbacks
+  ([pixel-arithmetic.md](pixel-arithmetic.md#stencil)); INCR at the maximum and the depth-fail case are not measured.
 - Blend: the equation and factor codes are established from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
   unchanged with alpha and rewritten to ZERO without destination alpha, so a conformant engine computes
   `min(As, 1 - Ad)` (**established**: OpenGL's formula carried over, no CRIME source shows it). Unknown:
