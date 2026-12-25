@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2879239037b06dbc609bdee71476510ff892f0e1239f2fc6d5e17a44090ba57d -->
+<!-- input sha256 83b75ca5f0993a3f93f1b00f213a9e4e89dd01d837ec1c448280390bd1fa9bc9 -->
 
 # O2 GBE display back end register words
 
@@ -663,7 +663,7 @@ The shipped IRIX X module packs a line-table entry as index << 11 | xend, one pe
 | `TILE_LIST_BYTES_UNIT` | 0x20 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | a changed tile pointer is seen by adding this |
 | `TILE_LIST_OUTSTANDING` | 0x8 | inferred | published GBE 1.1 specification | Tile-list requests that may be outstanding at once. |
 | `TILE_LIST_PAGE_BYTES` | 0x2000 | inferred | published GBE 1.1 specification | A tile-list request does not cross a page of this size. |
-| `TILE_NUMBER_MASK` | 0x1fff | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Mask the shipped IRIX kernel applies to a physical tile address before it is written into a tile list. |
+| `TILE_NUMBER_MASK` | 0x1fff | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Mask the shipped IRIX kernel applies when it rebuilds a list; tile-flip swaps store unmasked alias entries. A physical tile address before it is written into a tile list. |
 | `TWO_WIRE_WAIT_BIT` | 0x1 | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Bit of the bus register that a start condition waits to read clear. |
 | `TWO_WIRE_WAIT_LIMIT` | 0x3c | established | shipped IRIX kernel binaries, per kudzu devices/gbe/gbe.md | Most delays a start condition polls the bus bit before it gives up. |
 | `VC_TILE_REGS` | 0x5 | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings | VC_4 to VC_8 hold the ten tiles of one captured field, two per register |

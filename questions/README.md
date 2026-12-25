@@ -50,7 +50,7 @@ Asked by a driver for a little-endian processor on the O2. The answers are in [d
 2. **Which pixels a hardware line covers.** The specification's point and line subsections are empty. Routes tried: the specification, NetBSD (draws no lines), the diagnostics and X module (use the hardware line, never compare it). Next route: none in software. Unknown: no shipped software or published source depends on it beyond that the X module sends wide lines to software.
 3. **Primitive opcode 4.** The 6.5.7 stand-alone header names it `flush`; the specification reserves it; nothing issues it. Unknown: no shipped software or published source depends on it.
 4. **What the flush register adds to the interface buffer's ordering**, and the meaning of the two MTE ECC mode bits. Unknown: no shipped software or published source depends on it. Routes tried: the shipped writers (all flush at the end of a batch), the specification ("pipeline flush command").
-5. **Zero entry in the normal-plane tile list** (what GBE displays for an entry of 0, and whether bit 15 means anything there). Unchanged from [devices/gbe/gbe.md](../devices/gbe/gbe.md); the four known list writers never write either.
+5. **Zero entry in the normal-plane tile list** (what GBE displays for an entry of 0, and how GBE decodes the bit 15 that IRIX's tile-flip swaps set). Unchanged from [devices/gbe/gbe.md](../devices/gbe/gbe.md); the four known list writers never write either.
 
 ## Closed 2026-11-11, already answered elsewhere
 
