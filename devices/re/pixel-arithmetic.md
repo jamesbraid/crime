@@ -175,7 +175,12 @@ The register words and the stage's arithmetic are in [opengl.md](../../software/
 - Inferred: with start 255 and slope 0 the stage's factor is 256 over 256, exactly the incoming colour; this rests on the specification's "increment above 128" rule (its sentence breaks off) and not on a read of the engine.
 - Unknown: no shipped software or published source depends on it: the rounding of the product `f * (Cr - Fc)` and the stepper width beyond the 12 fraction bits (routes in opengl.md under "Fog").
 
-What would settle the rounding of the fog mix and the increment above 128: draw a flat triangle with flat colour 0xffffff80, DrawMode 0x00404078 (fog bit 14 set; blend, dither and alpha test clear), BufMode 0x228, Fog.color 0, fog start 0x00080000 (factor 128) and both fog slopes zero, then read back. A red, green and blue value of 127 means the product is floored; 128 means rounded to nearest. A second draw with fog start 0x00081000 (factor 129, which the add-one-above-128 rule makes 130) fixes the increment rule. Rating: unknown (proposed measurement; no result exists).
+Measured on a real O2 ([o2] `clanker/devices/o2-line-stipple-repeat-and-fog-mix.md`, the `fog` scene of `test/gltest/glprim.c`, a white quad fogged to green across its width):
+
+- Established ([o2]): every column of the ramp reads back f8 in the faded channel, where f8 is the stepper value with its 12 fraction bits dropped, clamped to 0 to 255. With an incoming 255 and a fog colour of 0 the output is exactly f8.
+- Inferred: the note's rule is `Fc + f8 * (C - Fc) / 255`, truncated. The specification's arithmetic above (increment over 128, divide by 256) also returns f8 for this ramp if the product is rounded to nearest, halves up, so the measurement does not choose between the two. It does exclude truncating or flooring that product, which reads one low for f8 up to 128, and rounding without the increment. A flat colour other than 0 or 255 would separate the two survivors.
+
+What would settle the rounding of the fog mix and the increment above 128: draw a flat triangle with flat colour 0xffffff80, DrawMode 0x00404078 (fog bit 14 set; blend, dither and alpha test clear), BufMode 0x228, Fog.color 0, fog start 0x00080000 (factor 128) and both fog slopes zero, then read back. A red, green and blue value of 127 means the product is floored; 128 means rounded to nearest. A second draw with fog start 0x00081000 (factor 129, which the add-one-above-128 rule makes 130) fixes the increment rule. Rating: unknown (proposed measurement; the ramp above does not answer it).
 
 ## Antialiased lines
 

@@ -228,7 +228,7 @@ Last read at 3b6334b74a9a on 2026-12-24: 2 gaps fixed, 65 hardware-only, 28 mode
 - Fog, texture, alpha test, depth or stencil on a colour pixel transfer is refused; the library leaves those enables on for glDrawPixels and glCopyPixels, and the page infers the chip applies them.
 - A 32-bit linear RGB (pixel type 1) source is read with red in the first byte; the page infers that software expects an unused byte, then red, green and blue.
 - Dither uses a fixed 4 by 4 matrix with its own rounding; the chip's matrix and flat-colour arithmetic are measured ([pixel-arithmetic.md](pixel-arithmetic.md#dither)) and differ from the library's software table.
-- Fog: only a factor of one on points, lines and rectangles; the product is floored and the stepper wraps at 21 bits; the chip's rounding and the fog-on-span cases are unknown.
+- Fog: only a factor of one on points, lines and rectangles; the product is floored (which a ramp measured on a real O2 excludes, [pixel-arithmetic.md](pixel-arithmetic.md#fog)) and the stepper wraps at 21 bits; the chip's rounding and the fog-on-span cases are unknown.
 - Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged; the chip's formula and rounding are unknown.
 - Alpha test runs before depth and stencil, and coverage with the alpha test is refused; the chip's order is unknown.
 - Stencil increment and decrement saturate and codes 6 to 15 are refused; the page rates saturation established from the library's software test only.
