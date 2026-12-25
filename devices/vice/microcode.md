@@ -248,11 +248,38 @@ The scales of 16 for codes 4, 10 and 13 agree with how the programs step their b
 `STV` uses offsets 0 to 7 and then adds `0x80`. All the scales are inferred except the 16 that [vice] p. 149 gives
 for `LRV` and `SRV`.
 
-Inferred: `LTV` puts halfword `k = (element / 2 + i) mod 8` of the line into lane *i* of register `vt + k`, and `SWV`
-stores the single register `vt`, rotated left by the element's byte offset. `djpeg.mex` and `cjpeg.mex` load eight rows
-with `LTV` into `v24` to `v31` and store each with `SWV` at elements 0, 2, .. 14, and with these two rules the block
-comes out transposed. The specification (p. 149) instead describes `SWV` as a read across eight registers, under which
-it would not.
+### LTV and STV
+
+Both move one 16-byte line and one halfword from each of eight registers. Write `b = vt & ~7` for the group's first
+register and `h = element / 2`. For each `i` from 0 to 7:
+
+| Form | Rule | Rating |
+|---|---|---|
+| `LTV` | lane `i` of register `b + (h + i) mod 8` takes line halfword `(h + i) mod 8` | inferred |
+| `STV` | line halfword `i` takes lane `i` of register `b + (h + i) mod 8` | inferred |
+
+The line halfword `n` is at the effective address plus `2n`. The register number wraps inside the group of eight; the
+address does not wrap, since the address is a line start.
+
+- `LTV` with `SWV`: `cjpeg.mex` `0x2270`-`0x22b0` loads eight lines with `LTV $v24[(16 - 2r) mod 16]` and stores
+  `v24 + k` with `SWV` at element `2k`. With the `LTV` rule the eight stored lines are the transpose of the eight loaded.
+- `STV` with `LTV`: `dvencodentsc.mex` `0x244c`-`0x24c4` stores line `r` with `STV $v(r)[2r]` and reads it straight back
+  with `LTV $v0[(16 - 2r) mod 16]`, between the two passes of its transform (also `0x238c`-`0x2404`,
+  `0x250c`-`0x2584`). The pair has to leave register `k` lane `j` holding what register `j` lane `k` held. Given the
+  `LTV` rule, only the `STV` rule above does that. `cjpeg.mex` `0x26c8`-`0x2700` and `0x2928`-`0x2960` store with
+  `STV $v8[2r]` and load the blocks with `LTV` at `0x28d4`-`0x290c`, and the same rule fits.
+- The group base: the DV programs name `v0 + r` in `STV` together with element `2r`, so the low three bits of `vt` are
+  not added to the element (inferred; adding them gives no transpose). Whether they are ignored or merged by OR makes
+  no difference to any program. Every `LTV`, and every other `STV`, names a multiple of 8.
+- Only even elements occur. Not reached: odd elements.
+- Every `STV` and `LTV` address the programs were read to build is a multiple of 16. Not reached: what address bits 2:0
+  (or 3:0) do. A model should log an unaligned address and treat the line as starting at the address with bits 3:0
+  clear.
+- OpenGL's programs use neither instruction.
+
+`SWV` stores the single register `vt`, rotated left by the element's byte offset (inferred, from the pair above and the
+same code in `djpeg.mex`). The specification (p. 149) instead describes `SWV` as a read across eight registers, under
+which the block would not come out transposed.
 
 Inferred: `LRV` loads the bytes of the quadword below the effective address and not the byte at it, although p. 149
 says "inclusive". The programs pair `LQV` at an address with `LRV` 16 bytes on to load an unaligned quadword.
