@@ -29,6 +29,12 @@ Per transfer:
 
 Inferred: the hardware uses only the low 17 bits of the linear address, so the address is an offset into the 128 KiB window the TLB describes. The code never writes more than 17 bits, which supports this but does not prove it.
 
+Observed under emulation, not on hardware: the iris emulator's author, `clanker/devices/o2-readback-transfer-registers.md` at iris commit `d2388417d2424498dee3f9f86c4e2f2630c0ff62` (public, `github.com/techomancer/iris`), from register traces of IRIX programs.
+
+- Inferred: a GL read sends Primitive `0x03000000` (edge type 0, left to right and bottom to top) with the corners in the GL vertex registers, while the X server's transfers use edge type 2.
+- Inferred: in a GL draw the walk starts at the first vertex and follows the edge type, so with edge type 0 the first row in memory is the bottom row of the image. The note saw this with `mandel` (one 100-pixel CI16 row a transfer, linear steps 2 and 2) and `ipaint` (406 by 78 ABGR bands, steps 4 and 4), whose windows stayed empty until the model did so. A copy without DrawMode bit 22 still uses the X vertices and a top-down walk.
+- Inferred: the engine places the packed source start by adding the source window offset modulo 4096 (an offset word of `0xf020f020` for a window at (32, 32)). The model reads back the right pixels that way.
+
 ## Kernel pixel DMA
 
 Established (`crimePixelDma`, `crmpixdma`; the ioctl number is `0x55f2`, read from the kernel's ioctl dispatch in `crime.c`: below `0x55f3` and not the cursor-position request `0x55f1`, with the 0x28-byte `copyin` that precedes the call; inferred from the order of the dispatch tests, since the code carries no table of request names): a separate graphics ioctl takes a 0x28-byte request and performs the same transfer inside the kernel. Fields (byte offsets, from the code that reads them; the field names are ours): +0x00 user address; +0x04 row stride in bytes (must be at least the width); +0x08 row width in bytes (at most 0x2000); +0x0c rows (at most 0x800); +0x10, +0x14, +0x18, +0x1c the inclusive screen rectangle x0, y0, x1, y1; +0x20 the pixel size in bytes (a 32-bit word); +0x24 a byte holding the vertical zoom; +0x25 flags. The kernel rejects a request whose total span exceeds 0x180000 bytes, or whose fields are out of range, with `EINVAL` (22). +0x20 is what the kernel subtracts to start at the last pixel of a row and adds to the Y step, and +0x24 multiplies the number of rows to give the screen rows covered.

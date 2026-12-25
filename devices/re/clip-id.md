@@ -61,6 +61,13 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Prov
 - Unknown: whether the tile allocator hands out zeroed tiles, which would make map 0 start clear. Routes tried: `crmAllocTiles` (it calls `tile_alloc` with a flag word and does not touch the memory), the kernel allocation helpers in `kernel.o` named around it. Every shipped path that sets plane bits first clears the plane, or uses map 1, so no software depends on map 0 being clear at start-up. A model may start both maps zero.
 - `[binary]` The remaining plane writes are per window: `crmDrawCID`, `crmValidateClip` and the stereo helper `nfbStereoDrawCID..II` clear and set boxes through the same transfer-engine words. Not expanded here; [xmodule.md](../../software/xsgi/xmodule.md) lists them.
 
+## A real O2 with a complex window
+
+Source: the iris emulator author's `clanker/devices/o2-x-server-reads-ib-control-for-clip-id.md` and `clanker/devices/o2-clip-id-plane-layout.md`, programs `test/gltest/bdinfo.c` and `test/gltest/cidtest.sh`, iris commit `d2388417d2424498dee3f9f86c4e2f2630c0ff62`. We hold no raw captures.
+
+- Established (measured on a real O2): the X server's board record reads 2 at byte `+0x29`, and a GL window under a grid of small windows is drawn whole and clipped.
+- Inferred: with that byte not 1, `crmValidateClip` sends zero rectangles and the clip-ID flag for six or more rectangles, so such a machine clips those windows through the plane. This conflicts with the reading above that a stock session never draws the plane, because something must fill it. The traced writers of the plane under `CRM_USECID` are not the whole story, or the clipping has another cause. The measurement does not say which; rereading `crmValidateClip` for its `crmDrawCID` calls would.
+
 ## Unknown
 
 - Whether the engine requires bit 15 of a clip-ID table entry to be set. No shipped code sets it, so either the engine ignores the bit for this table or the bit does not exist for it. Routes tried: all stores to the table in the kernel (one), the diagnostics read earlier ([memory.md](memory.md)), the specification (gives no entry layout), NetBSD (does not use the table). A model should accept entries without the bit. The tile number is bits 14:0, with bit 15 ignored, as in the other tables (inferred: it matches them and the memory map, where 1 GB of RAM at `0x40000000` is tile `0x4000`, bit 14; the only direct evidence is that the IRIX kernel loader sets no bit 15). Unknown beyond that: no shipped software or published source depends on it.
