@@ -109,6 +109,42 @@ whole file goes to the chip, headers included. From the marker values the bitstr
 A test file should therefore be baseline 4:2:2 (luma sampled twice horizontally), standard Huffman tables, two `DQT`
 segments and no restart markers. What the programs do with anything else is unknown; running them would settle it.
 
+### Why `dmICSend` says `bad length/data`
+
+The converter raises it itself, on the host, from the input buffer alone; no job has been sent for that buffer and no
+chip register has been read. Established, from the 6.5.30 build of the converter (N32, SHA-256
+`91e702312cd7beff4537d697686b5a872eb94e634b498a288ee36a9fdd0c04d3`); the foundation build above does the same, with
+the message set at `0x6a34ac4`:
+
+1. It takes the length from `dmBufferGetSize` and the address from `dmBufferMapData` (`0x4046ec`-`0x40470c`).
+2. It reads backwards from the last byte, `data[size - 1]`, over bytes equal to `0xff`, at most 16 bytes in all
+   (`0x404710`-`0x404748`).
+3. If the first other byte is `0xd9`, it calls `vice_dmbuf_send` (`0x4047e8`-`0x404808`).
+4. Otherwise, or if all 16 are `0xff` or the buffer is empty, it sets error 6002, `bad length/data`, and returns -1
+   (`0x40474c`-`0x4047a0`).
+
+Only the last `0xff 0xd9` position matters; the converter does not look for the `0xff` before the `0xd9`. With the
+environment variable `VICENOISE` set when the decoder is opened (`0x403d4c`), it first prints
+`vicejpeg d_send bad length (%d) or data (0x%x)` with the size and the last byte (`0x40474c`-`0x40477c`). The string
+`bad length` is not in `libdmedia.so`.
+
+Inferred: a buffer the encoder produced passes this check on the machine, so its size ends at the end marker, or in
+`0xff` fill after it. A model that returns a size which also counts the four zero halfwords the encoder's bitstream
+program packs after the marker ([padding](microcode.md#padding-before-the-end-marker)) has a last byte of `0x00`, and
+its own output is refused here. Looking at the last 16 bytes of the refused buffer would settle whether that is the case.
+
+### What the converter reads back after a decode
+
+Established (6.5.30 converter, receive routine `0x40499c`): one thing, the status word at `+40` of the record
+`vice_dmbuf_recv` returns. The value `0xe000` gives `hw timeout`, error 6008 (`0x404a2c`, `0x404b4c`). The output
+buffer's size is set to a number the converter worked out from the image format (its state `+164`, `0x404a3c`). It
+reads no length, line count or end-of-image flag from the chip. The driver writes `0xe000` from its timeout handler
+(`vice.o` `0x24e4`; [boot.md](boot.md)) and on a path in its interrupt handler (`0x2bc8`; inferred: a chip fault).
+
+The encode receive routine (`0x403910`) makes the same status test (`0x403964`), and unlike decode it also checks what
+the chip returned: a quantisation level of 0 to 29, a length of 0 to `0x3e0000` (`0x403974`-`0x403998`), and a
+header of the expected size, which the converter itself builds. It does not look at the end of the data.
+
 ### Buffers and result
 
 The input buffer is mapped read at entry 0 and the output at entry 64. The image is word 8 bytes per row; the converter
@@ -162,7 +198,7 @@ the buffer (`vice.o` `0x2864`):
 
 | Data RAM | Meaning |
 |---|---|
-| `0x8000` | compressed bytes: twice `BSP_OUT_COUNT` (inferred: a multiple of 8, [padding](microcode.md#padding-before-the-end-marker)) |
+| `0x8000` | compressed bytes: twice `BSP_OUT_COUNT` as the signal processor reads it; inferred to stop at the end marker ([why](#why-dmicsend-says-bad-lengthdata)) |
 | `0x8004` | quantisation level used (parameter word 10) |
 | `0x8008` | packing code (parameter word 7) |
 

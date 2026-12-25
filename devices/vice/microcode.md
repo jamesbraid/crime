@@ -118,17 +118,23 @@ Established: the code from `0x0070` to `0x010c` is identical in `cjpeg_luma.bex`
 4. `0x00bc`-`0x00cc`: a ladder of branches and delay slots packs exactly `k` halfwords of `0xFFFF`.
 5. `0x00d4`: packs `FFD9`. `0x00d6`-`0x00dc`: packs four zero halfwords.
 
-Established: the ladder packs 0 to 3 halfwords, leaving the count at 3 mod 4 before `FFD9`. Inferred (the count
-includes halfwords still in the write buffer; otherwise the arithmetic would serve no purpose): `FFD9` completes a group
-of four and the zeros are one more whole group, so the whole output is a multiple of four halfwords (8 bytes) and
-nothing is left over at the bit 8 poll. The size the job returns then includes the `0xFF` fill and 8 zero bytes after
-the end marker.
+Established: the ladder packs 0 to 3 halfwords. Inferred (the count includes halfwords still in the write buffer;
+otherwise the arithmetic would serve no purpose): that leaves the count at 3 mod 4, `FFD9` completes a group of four and
+the zeros are one more whole group, so nothing is left over at the bit 8 poll.
+
+Inferred: the count the signal processor then reads does not include those four zero halfwords. The job returns twice
+that count as the size, and the decoder [refuses a buffer](jobs.md#why-dmicsend-says-bad-lengthdata) whose last byte
+other than `0xff` is not `0xd9`. So the value read at the end should count up to and including `FFD9`. One rule that
+gives this and the right `k` (inferred, not the only possible one): the packer holds back a stage of four halfwords that
+are not yet counted, and setting `status_cntl` bit 2 empties it. Then the four `0xFFFF` of step 1 push out the last
+data and are dropped by step 2, and the four zeros push out the fill and `FFD9` and stay uncounted. Unknown: how the
+chip does it. A returned size and the tail of the buffer from a real encode would test it.
 
 A buffer that drains only whole groups of four is therefore enough for this program. Unknown: whether bit 8 means "no
-complete group waiting" or a partial group drains by itself; the program never leaves one, so it cannot tell. A model
-must advance `BSP_OUT_COUNT` for each halfword as it is packed, including those still buffered. A count that moves only
-when a group drains always reads 0 mod 4, the program then adds three halfwords every time, and `FFD9` and part of the
-zeros can be left in the buffer.
+complete group waiting" or a partial group drains by itself; the program never leaves one, so it cannot tell. In a
+model, the count read after step 2 must give the stream's length mod 4 in halfwords. A count that moves only when a
+group drains to memory always reads 0 mod 4, the program then adds three halfwords every time, and `FFD9` and part of
+the zeros can be left in the buffer.
 
 `0x0200` is the only flush value in the shipped programs (`cjpeg.bex` and `cjpeg_luma.bex`): no go bit and no
 set-pointer bit, written over a control register that holds `0x0011` (established). The driver does not use flush.
