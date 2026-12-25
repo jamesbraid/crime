@@ -132,7 +132,7 @@ Each item was left open because no shipped software, specification or published 
 
 - **Linear TLB tag.** Whether the lookup compares an address tag or is indexed by address bits 16:13 alone ([reset.md](../software/kernel/reset.md)).
 - **Invalid or out-of-range rendering TLB entry.** Whether a write through it is dropped or reported, and what a read returns ([memory.md](../devices/re/memory.md)).
-- **Transfer engine completion.** Whether it raises its own interrupt and whether "idle" includes it ([reset.md](../software/kernel/reset.md)).
+- **Transfer engine completion.** Whether it raises its own interrupt ([reset.md](../software/kernel/reset.md)).
 - **Null register write.** What a write to the transfer engine's null register does ([mte.md](../devices/mte/mte.md)).
 - **Reset values** of the rendering and transfer registers, after power-on and after the soft reset ([reset.md](../software/kernel/reset.md)).
 - **GBE line interrupt** when its line is rewritten to the line the beam is on, or behind it ([gbe.md](../devices/gbe/gbe.md)).

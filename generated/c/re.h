@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 de888526e795bd8545311fb2778aa2c2b92fca629297a2c8d80be53ffc15d2d4 */
+/* input sha256 bca48e49db0e5fdebff80f74793c90c79fbc5b50ae23a7192d726520f7a5b0da */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -45,36 +45,41 @@
  * cycles. Above the interrupt level, the host receives an interrupt; it then
  * either polls the status register until the level falls or enables the
  * buffer-empty interrupt (established, [spec] PDF 185). The specification gives
- * no bit layout for these thresholds, so the field bits below stay inferred.
- * The shipped IRIX kernel writes the first value 0x0fefff0a (full 127, empty
- * 63, stall 126, count 10), keeps count at 10 in every later control word, and
- * chooses the thresholds by processor module: R10000-family and RM7000 modules
- * get full 20, empty 0 and stall 19; the other R5000-class modules get full 48,
- * empty 24 and stall 47. Shipped software also reads the word: the kernel's
- * overflow handler loads it into its message, and the PROM loads it at two
- * sites and tests bit 0 only (clear names the graphics record revision B, set
- * revision C, and it picks between two timing-table entries); nothing in the
- * PROM writes it. The specification's write-only classification is therefore
- * not what the software assumes. The reset value is unknown, except that bit 0
- * reads 1 at probe time on every captured board: `gfxinfo` prints revision C on
- * 56 of 56 real O2s, and the kernel derives the letter from this bit
- * (established; see devices/crime/cpu-interface.md). That these reads exist is
- * established from the shipped PROM image and kernel.
+ * no bit layout for these thresholds; the IRIX source names the four fields at
+ * the
+ * bits below. The specification compares strictly: stall when the entries
+ * exceed
+ * the stall level, interrupt when the level rises beyond the interrupt level
+ * (established for the text, [spec] PDF 185 to 186). The shipped IRIX kernel
+ * writes the first value 0x0fefff0a (full 127, empty 63, stall 126, count 10),
+ * keeps count at 10 in every later control word, and chooses the thresholds by
+ * processor module: R10000-family and RM7000 modules get full 20, empty 0 and
+ * stall 19; the other R5000-class modules get full 48, empty 24 and stall 47.
+ * Shipped software also reads the word: the kernel's overflow handler loads it
+ * into its message, and the PROM loads it at two sites and tests bit 0 only
+ * (clear names the graphics record revision B, set revision C, and it picks
+ * between two timing-table entries); nothing in the PROM writes it. The
+ * specification's write-only classification is therefore not what the software
+ * assumes. The reset value is unknown, except that bit 0 reads 1 at probe time
+ * on every captured board: `gfxinfo` prints revision C on 56 of 56 real O2s,
+ * and the kernel derives the letter from this bit (established; see
+ * devices/crime/cpu-interface.md). That these reads exist is established from
+ * the shipped PROM image and kernel.
  */
 /* ib_ctl: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
  * readings */
 #define RE_IB_CTL_OFFSET                             0x400u /* established */
-#define RE_IB_CTL_FULL_SHIFT                         21 /* inferred */
+#define RE_IB_CTL_FULL_SHIFT                         21 /* established */
 #define RE_IB_CTL_FULL_MASK                          0x7fu
 #define RE_IB_CTL_FULL_INPLACE (RE_IB_CTL_FULL_MASK << RE_IB_CTL_FULL_SHIFT)
-#define RE_IB_CTL_EMPTY_SHIFT                        14 /* inferred */
+#define RE_IB_CTL_EMPTY_SHIFT                        14 /* established */
 #define RE_IB_CTL_EMPTY_MASK                         0x7fu
 #define RE_IB_CTL_EMPTY_INPLACE (RE_IB_CTL_EMPTY_MASK << RE_IB_CTL_EMPTY_SHIFT)
-#define RE_IB_CTL_STALL_SHIFT                        7 /* inferred */
+#define RE_IB_CTL_STALL_SHIFT                        7 /* established */
 #define RE_IB_CTL_STALL_MASK                         0x7fu
 #define RE_IB_CTL_STALL_INPLACE (RE_IB_CTL_STALL_MASK << RE_IB_CTL_STALL_SHIFT)
-#define RE_IB_CTL_COUNT_SHIFT                        0 /* inferred */
+#define RE_IB_CTL_COUNT_SHIFT                        0 /* established */
 #define RE_IB_CTL_COUNT_MASK                         0x7fu
 #define RE_IB_CTL_COUNT_INPLACE (RE_IB_CTL_COUNT_MASK << RE_IB_CTL_COUNT_SHIFT)
 
@@ -1330,7 +1335,8 @@
  * memory transfer engine idle bit in the NetBSD driver; the OpenBSD driver
  * names the same bit ready and never reads it. The kernel's transfer-wait
  * routine tests bit 25, which fits an idle reading, so the position is
- * established and the meaning inferred. The start field (5:0) is where the
+ * established. The IRIX source names it the memory transfer engine idle bit,
+ * so the meaning is established too. The start field (5:0) is where the
  * entries not yet committed begin; its meaning is inferred. The specification's
  * register map lists the status registers as a user-space region, placed after
  * the MTE registers in the rendering block (established, [spec] PDF 162 and
@@ -1349,7 +1355,7 @@
 #define RE_STATUS_PIXPIPE_IDLE_SHIFT                 26 /* established */
 #define RE_STATUS_PIXPIPE_IDLE_MASK                  0x1u
 #define RE_STATUS_PIXPIPE_IDLE_INPLACE (RE_STATUS_PIXPIPE_IDLE_MASK << RE_STATUS_PIXPIPE_IDLE_SHIFT)
-#define RE_STATUS_MTE_IDLE_SHIFT                     25 /* inferred */
+#define RE_STATUS_MTE_IDLE_SHIFT                     25 /* established */
 #define RE_STATUS_MTE_IDLE_MASK                      0x1u
 #define RE_STATUS_MTE_IDLE_INPLACE (RE_STATUS_MTE_IDLE_MASK << RE_STATUS_MTE_IDLE_SHIFT)
 #define RE_STATUS_LEVEL_SHIFT                        18 /* established */

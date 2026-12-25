@@ -47,14 +47,16 @@ Above the stall level, host writes stall for the stall count, given in 66 MHz
 cycles. Above the interrupt level, the host receives an interrupt; it then
 either polls the status register until the level falls or enables the
 buffer-empty interrupt (established, [spec] PDF 185). The specification gives
-no bit layout for these thresholds, so the field bits below stay inferred. The shipped IRIX kernel writes the first value 0x0fefff0a (full 127, empty 63, stall 126, count 10), keeps count at 10 in every later control word, and chooses the thresholds by processor module: R10000-family and RM7000 modules get full 20, empty 0 and stall 19; the other R5000-class modules get full 48, empty 24 and stall 47. Shipped software also reads the word: the kernel's overflow handler loads it into its message, and the PROM loads it at two sites and tests bit 0 only (clear names the graphics record revision B, set revision C, and it picks between two timing-table entries); nothing in the PROM writes it. The specification's write-only classification is therefore not what the software assumes. The reset value is unknown, except that bit 0 reads 1 at probe time on every captured board: `gfxinfo` prints revision C on 56 of 56 real O2s, and the kernel derives the letter from this bit (established; see devices/crime/cpu-interface.md). That these reads exist is established from the shipped PROM image and kernel."""
-notes = "The kernel reading graded the four field positions established; the specification gives no layout and the names are the specification's own, so they stay inferred here."
+no bit layout for these thresholds; the IRIX source names the four fields at the
+bits below. The specification compares strictly: stall when the entries exceed
+the stall level, interrupt when the level rises beyond the interrupt level
+(established for the text, [spec] PDF 185 to 186). The shipped IRIX kernel writes the first value 0x0fefff0a (full 127, empty 63, stall 126, count 10), keeps count at 10 in every later control word, and chooses the thresholds by processor module: R10000-family and RM7000 modules get full 20, empty 0 and stall 19; the other R5000-class modules get full 48, empty 24 and stall 47. Shipped software also reads the word: the kernel's overflow handler loads it into its message, and the PROM loads it at two sites and tests bit 0 only (clear names the graphics record revision B, set revision C, and it picks between two timing-table entries); nothing in the PROM writes it. The specification's write-only classification is therefore not what the software assumes. The reset value is unknown, except that bit 0 reads 1 at probe time on every captured board: `gfxinfo` prints revision C on 56 of 56 real O2s, and the kernel derives the letter from this bit (established; see devices/crime/cpu-interface.md). That these reads exist is established from the shipped PROM image and kernel."""
 
 [registers.ib_ctl.fields]
-full = { bits = [27, 21], grade = "inferred" }
-empty = { bits = [20, 14], grade = "inferred" }
-stall = { bits = [13, 7], grade = "inferred" }
-count = { bits = [6, 0], grade = "inferred" }
+full = { bits = [27, 21], grade = "established" }
+empty = { bits = [20, 14], grade = "established" }
+stall = { bits = [13, 7], grade = "established" }
+count = { bits = [6, 0], grade = "established" }
 
 [[registers.ib_ctl.tests]]
 value = 0xfefff0a
@@ -1324,7 +1326,8 @@ public NetBSD driver and no shipped software reads them. Bit 25 is the
 memory transfer engine idle bit in the NetBSD driver; the OpenBSD driver
 names the same bit ready and never reads it. The kernel's transfer-wait
 routine tests bit 25, which fits an idle reading, so the position is
-established and the meaning inferred. The start field (5:0) is where the
+established. The IRIX source names it the memory transfer engine idle bit,
+so the meaning is established too. The start field (5:0) is where the
 entries not yet committed begin; its meaning is inferred. The specification's
 register map lists the status registers as a user-space region, placed after
 the MTE registers in the rendering block (established, [spec] PDF 162 and figure 7-3 on PDF 163)."""
@@ -1334,7 +1337,7 @@ notes = "The kernel reading names the idle bit 28, the occupancy field 24:18 (se
 idle = { bits = [28, 28], grade = "established" }
 setup_idle = { bits = [27, 27], grade = "established" }
 pixpipe_idle = { bits = [26, 26], grade = "established" }
-mte_idle = { bits = [25, 25], grade = "inferred" }
+mte_idle = { bits = [25, 25], grade = "established" }
 level = { bits = [24, 18], grade = "established" }
 rd_ptr = { bits = [17, 12], grade = "established" }
 wr_ptr = { bits = [11, 6], grade = "established" }

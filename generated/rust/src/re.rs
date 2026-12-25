@@ -1,7 +1,7 @@
 // @generated from devices/re/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 de888526e795bd8545311fb2778aa2c2b92fca629297a2c8d80be53ffc15d2d4
+// input sha256 bca48e49db0e5fdebff80f74793c90c79fbc5b50ae23a7192d726520f7a5b0da
 // O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -25,7 +25,7 @@ pub mod ib_addr {
 pub mod ib_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x400;
-    pub mod full { // bits 27:21, inferred
+    pub mod full { // bits 27:21, established
         pub const SHIFT: u32 = 21;
         pub const MASK: u32 = 0x7f;
         pub const fn get(v: u32) -> u32 {
@@ -35,7 +35,7 @@ pub mod ib_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod empty { // bits 20:14, inferred
+    pub mod empty { // bits 20:14, established
         pub const SHIFT: u32 = 14;
         pub const MASK: u32 = 0x7f;
         pub const fn get(v: u32) -> u32 {
@@ -45,7 +45,7 @@ pub mod ib_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod stall { // bits 13:7, inferred
+    pub mod stall { // bits 13:7, established
         pub const SHIFT: u32 = 7;
         pub const MASK: u32 = 0x7f;
         pub const fn get(v: u32) -> u32 {
@@ -55,7 +55,7 @@ pub mod ib_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod count { // bits 6:0, inferred
+    pub mod count { // bits 6:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x7f;
         pub const fn get(v: u32) -> u32 {
@@ -2041,7 +2041,7 @@ pub mod status {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod mte_idle { // bits 25:25, inferred
+    pub mod mte_idle { // bits 25:25, established
         pub const SHIFT: u32 = 25;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
