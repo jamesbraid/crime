@@ -55,8 +55,10 @@ SDRAM internal bank or the front/back side of a two-sided DIMM is **inferred**).
 
 ## Not read
 
-The path from the sizing results to the page-frame database, and how `hinv` formats the main memory line, were not
-read. `scrub_memory` is a doubleword load and store of the same location, called from the ECC error path
+The page-frame numbering that follows from the sizing results is in [frames above 256 MiB](../../devices/re/memory.md#frames-above-256-mib-the-alias-lands-at-0xc0000000-and-up);
+the PROM's memory list stops at 256 MiB, so the kernel learns of the rest from the bank registers alone (established:
+PROM 4.18 (`11230c35`) `0x81003e4c` caps its free range with `0x10000000` at `0x81003e6c`, and `szmem` reads the
+banks). How `hinv` formats the main memory line was not read. `scrub_memory` is a doubleword load and store of the same location, called from the ECC error path
 and from a range scrub; the kernel has no boot-time scrub of all RAM in the routines read here (**inferred**,
 absence only in what was read).
 
