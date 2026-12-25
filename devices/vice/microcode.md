@@ -288,8 +288,9 @@ Notes:
 Inferred: the function codes below. The specification gives the names and behaviour but its opcode appendix is
 missing. "Used" codes occur in the programs where the named operation fits (for example `VMULF` with a colour matrix,
 `VSAD` in the DV encoder's block measurement, `VMULB` and `VMACB` in the resize filter, whose byte coefficients sum to
-256). OpenGL's programs add uses of codes 1, 6, 20 and 42. "Order" codes occur in no program and are placed by the numbering of the Nintendo 64's Reality Signal Processor
-(RSP), a related MIPS vector unit; the specification's listing order does not give these numbers.
+256). OpenGL's programs add uses of codes 1, 6, 20 and 42. "Order" codes occur in no program: most are placed by the
+numbering of the Nintendo 64's Reality Signal Processor (RSP), a related MIPS vector unit, and 36 and 39 by the
+specification's own order of listing (below).
 
 | Code | Name | Evidence | Code | Name | Evidence |
 |---|---|---|---|---|---|
@@ -305,9 +306,9 @@ missing. "Used" codes occur in the programs where the named operation fits (for 
 | 9 | `VMACU` | order | 34 | `VNE` | order |
 | 10 | `VRNDN` | used | 35 | `VGE` | used |
 | 11 | `VMACQ` | used | 36 | `VCL` | order |
-| 12 | `VMADL` | order | 37 | `VCH` | used |
-| 13 | `VMADM` | order | 38 | merge on `VCC` | used |
-| 14 | `VMADN` | order | 39 | `VMRG` | order |
+| 12 | `VMADL` | order | 37 | `VCR` | used |
+| 13 | `VMADM` | order | 38 | `VMRG` | used |
+| 14 | `VMADN` | order | 39 | `VCH` | order |
 | 15 | `VMADH` | used | 40 | `VAND` | used |
 | 16 | `VADD` | used | 41 | `VNAND` | order |
 | 17 | `VSUB` | used | 42 | `VOR` | used |
@@ -321,10 +322,15 @@ missing. "Used" codes occur in the programs where the named operation fits (for 
 
 `VRNDP` and `VRNDN` take the shift flag in the `vs` field.
 
-Inferred: code 38 is a select, `vd = VCC bit ? vs : vt`, not the RSP's `VCR`. `BlendAddAndClamp.mex` (`0x203c`) uses it
-with the `VADDC` carries to replace overflowed lanes with all ones, and `__glDoBlendSourceSAT.mex` (`0x20c4`) picks a
-pixel with a constant mask. So the RSP numbering does not hold for codes 36 to 39. The sgi-retools disassembler still
-prints `VCR` for 38 and `VCH` for 37.
+Inferred: codes 32 to 39 follow the order in which [vice] pp. 162-163 lists the select operations, leaving out the two
+it marks as deleted: `VLT`, `VEQ`, `VNE`, `VGE`, `VCL`, `VCR`, `VMRG`, `VCH`. Three things agree with this order.
+The programs' uses of 32 and 35 fit `VLT` and `VGE`. Code 38 is a select, `vd = VCC bit ? vs : vt`
+(`BlendAddAndClamp.mex` `0x203c` replaces overflowed lanes with all ones using the `VADDC` carries, and
+`__glDoBlendSourceSAT.mex` `0x20c4` picks a pixel with a constant mask). And 37 is used alone as a single-precision
+clip, which p. 152 gives to `VCL` or `VCR`, not `VCH`: `djpeg.mex` and `djfif.mex` clip to `0x3f80` and add `0x4000`,
+which yields output bytes 0 to 255 with `VCR`'s one's complement lower bound and 1 to 255 with `VCL`'s two's
+complement one. The RSP numbers 36 to 39 as `VCL`, `VCH`, `VCR`, `VMRG`, which the use of 38 rules out. 36 and 39
+rest on the listing order alone.
 
 Established as specification text ([vice] pp. 151-152, 162-163), the flags:
 
@@ -357,14 +363,9 @@ Inferred, what the programs fix (addresses in the `vicetre` builds):
 - `VADDB`, `VACCB` with element 2 form the rounded four-sample average `(a + b + c + d + 2) >> 2` for motion
   compensation.
 
-Unknown: whether code 37 is `VCH`, `VCR` or `VCL`; all clip to a signed range on p. 163. The one
-use, `djpeg.mex` and `djfif.mex`, clips to `0x3f80` and adds `0x4000`: a two's complement clip gives output bytes 1 to
-255 and `VCR`'s one's complement clip gives 0 to 255. A JPEG decode compared bytewise on hardware or against SGI's
-software decoder would settle it. The programs also cannot tell `VRNDP` from `VRNDN` beyond one least significant bit,
-so their order rests on the listing and the RSP.
-
 Unknown: the codes 46 to 49 and 54 to 63, and where `VSUMB`, `VSACB`, `VRND` and `VRNDB` sit. No program uses them, so
-no shipped software depends on the answer. A model can report a reserved instruction for them.
+no shipped software depends on the answer. A model can report a reserved instruction for them. The programs cannot
+tell `VRNDP` from `VRNDN` beyond one least significant bit, so their order rests on the listing and the RSP.
 
 ## Decode check
 
