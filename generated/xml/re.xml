@@ -2,7 +2,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bca48e49db0e5fdebff80f74793c90c79fbc5b50ae23a7192d726520f7a5b0da -->
+<!-- input sha256 8e0dba368dc124f19c18ba6533e8875ec4da6fd2a3ef797728047654fa2f0e48 -->
 <genxml unit="re" prefix="RE" title="O2 CRIME rendering engine: interface buffer, linear TLBs and clip state" from="published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings">
   <doc>CRIME rendering engine interface buffer, translation tables, pixel pipeline registers and status.</doc>
   <space name="re" unit="byte"/>
@@ -680,7 +680,7 @@ encoding: the register map names the register (PDF 169) and its field table is e
 from the words the shipped driver stores here. Bits 31:28 have no established
 meaning.</doc>
     <field name="func" start="25" size="3" type="depth_func_func" grade="inferred"/>
-    <field name="tag_clear" start="24" size="1" type="uint" grade="unknown"/>
+    <field name="tag_clear" start="24" size="1" type="uint" grade="inferred"/>
     <field name="clear" start="0" size="24" type="uint" grade="established"/>
   </struct>
   <struct name="DEPTH_ZS" size="8" grade="established" from="published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings" register="yes" offset="0x21c8" access="w" space="re" reset="unknown">

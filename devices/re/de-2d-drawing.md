@@ -285,9 +285,11 @@ horizontal edge at yw = j + 0.5 - 1/64 would settle the other.
   next. The kernel saves the pattern register at a context switch
   ([software/kernel/context.md](../../software/kernel/context.md)), but nothing read so far shows that the
   sequence position is saved too.
-- Inferred from the bit name (DrawMode bit 17): with opaque stipple on, a zero
-  bit in the pattern is drawn in the background colour. With it off, a zero bit
-  draws nothing.
+- Established (CRIME 1.5 register map, PDF 166, `Shade.bgColor` at `+0x20d8`,
+  "background color for opaque stippling"; `crmDrawOpaqueMonoImage` loads it
+  and sets DrawMode bit 17): with opaque stipple on, a zero pattern bit is drawn
+  in `Shade.bgColor`. Inferred: with it off, a zero bit draws nothing (the
+  transparent twin `crmDrawMonoImage` loads no background).
 - Inferred (from software): the NetBSD driver writes the stipple mode as
   `0x001f0000` (NetBSD `sys/arch/sgimips/dev/crmfb.c` line 1481). That sets the
   maximum index to 31 in bits 20:16, which matches the inferred reading above. Its header
@@ -302,7 +304,7 @@ horizontal edge at yw = j + 0.5 - 1/64 would settle the other.
 - Inferred: after index M the sequence wraps to index 0, not back to the starting index K. Reasoning: the tiled-pattern software above starts at K equal to the phase and sets M to the width minus 1; a span longer than the remaining pattern suffix (M - K + 1 samples) draws the pattern correctly only if the sequence continues with indices 0 to M, because wrapping back to K would repeat only the suffix and lose the prefix of the pattern. No capture or published description of the counter exists. This resolves the "Unknown: what the sequence does after the maximum index" as inferred, not established.
 - Established (measured, source under "GL points and lines on a real O2" above): each pattern bit, bit 31 of `Stipple.pattern` first, holds for `maxRepeat + 1` pixels. The driver loads `glLineStipple`'s factor minus 1 as `maxRepeat` and the 16-bit pattern bit-reversed into both halves of the word. The measured case is `glprim --linestipple 2,0x0f0f` on two separate lines.
 - Inferred, contradicting the restart reading in the next line for strips: the position carries over to the next primitive until the mode word is written again. The model writes index and count back to `Stipple.mode`, and the driver loads the mode once per strip, which OpenGL's stipple continuity needs. The sweep has no stippled strip, so the carry-over was not measured. The wrap after `maxIndex` is not discriminated either: a pattern repeated in both halves looks the same wrapping at 15 or 31.
-- Inferred (not a measurement): one pattern bit is consumed per sample along the line's major axis (per rectangle pixel in traversal order for polygon stipple, continuing across row ends), each bit used `max_repeat + 1` times (the repeat count steps from the starting repeat to the maximum, then the index advances), the sample bit is `pattern[31 - index]`, and the counters restart from the programmed K and repeat at every command with no write-back (the last point is doubted above for GL strips). Limitation: the specification gives no counter, repeat or carry-over rule; whether the position carries between commands is unknown (see "Unknown: whether the sequence position carries over"). Adjacent dashed segments that rely on carry-over are not covered.
+- Inferred (not a measurement): one pattern bit is consumed per sample along the line's major axis (per rectangle pixel in traversal order for polygon stipple, continuing across row ends, which nothing shipped exercises: [polygon stipple](#what-indexes-the-polygon-stipple)), each bit used `max_repeat + 1` times (the repeat count steps from the starting repeat to the maximum, then the index advances), the sample bit is `pattern[31 - index]`, and the counters restart from the programmed K and repeat at every command with no write-back (the last point is doubted above for GL strips). Limitation: the specification gives no counter, repeat or carry-over rule; whether the position carries between commands is unknown (see "Unknown: whether the sequence position carries over"). Adjacent dashed segments that rely on carry-over are not covered.
 
 Unknown: whether the stipple sequence position (index and repeat counters) is written back to the Stipple.mode register at the end of a primitive, and whether it carries from one primitive to the next. What software does: the shipped o32 line routines (`__glCrmDepthLine` `0xd936dc0`, `__glCrmFlatColorLine` `0xd94aaf0`, `__glCrmSmoothRGBLine` `0xd9368a4`) send Stipple.pattern and Stipple.mode once when a context flag byte (+0x7498) is clear and then set that flag, and an x-major stippled line whose major-axis difference is 127 or more takes a different routine; the flat colour line is drawn in pieces of at most 127 pixels. No routine in 6.5.30 reads the mode register back. Rating: established for the sends and the 127-pixel limit (already in `software/opengl/libglcore-o32.md`); unknown for chip behaviour; would be settled by a hardware run issuing two stippled lines with no mode rewrite in between and comparing the second line's phase.
 
@@ -315,6 +317,27 @@ Unknown: whether the chip ignores a Primitive word's bits 23:18 and 15:0 on a re
 The shipped one-row stipple writer (the o32 `libGLcore.so` `__glCrmDumpStippledFlatSpan`, and NetBSD's per-row glyph write) programs Stipple.mode as `0x001f0000` (start index 0, maximum index 31, repeat 0) and issues a new 32-bit pattern word before every rectangle of at most 32 pixels. A piece of exactly 32 pixels uses each of the 32 pattern bits once, so it behaves the same whether the chip restarts from the start index at every primitive or wraps from index 31 to 0 and continues from where the previous primitive stopped. The software therefore does not discriminate between the two readings, and it never reads the sequence position back.
 Source: o32 `libGLcore.so` `__glCrmDumpStippledFlatSpan` at `0xd96e850` (already described in `software/opengl/libglcore-o32.md`); NetBSD `sys/arch/sgimips/dev/crmfb.c` line 1481 and already in `de-2d-drawing.md`).
 Rating: established for the programmed values; Unknown for the chip (carry-over and wrap-around rule); would be settled by a hardware run issuing two stippled rectangles of 5 and 5 pixels with the same pattern and mode and comparing the second run's bits.
+
+### What indexes the polygon stipple
+
+- Established (N32 `libGLcore.so`): GL triangles do not set DrawMode bit 18.
+  They take the 32 x 32 pattern from the stencil byte, which the library loads
+  per drawable
+  ([opengl.md](../../software/opengl/opengl.md#fog), `__glCrmUpdatePolyStipple`),
+  so the engine sees an ordinary stencil test.
+- Established (same library): when that path is unavailable (for example the
+  program has the stencil test on) the library draws one-row rectangles of at most 32 pixels
+  with bit 18, Stipple.mode `0x001f0000` and one pattern word each
+  (`__glCrmDumpStippledFlatSpan`; the other stippled spans, `glBitmap` and
+  stippled pixel spans are also one row per word). For polygon spans
+  `__glStippleSpan` (`0x0d9ff080`) picks the row from the window y and rotates
+  the word left by the span's x modulo 32, so bit 31 is the span's first
+  pixel.
+- Inferred (strong): the engine counts the pattern from the primitive's first
+  pixel, starting at the Stipple.mode index, and not from the screen x. A
+  screen-indexed engine would apply the x shift twice. No shipped software draws
+  a polygon-stippled rectangle of more than one row or a triangle with bit 18,
+  so what happens at a row change, and on a triangle, is unknown.
 
 ## Logic operation and plane masks
 
@@ -417,6 +440,7 @@ Rating: established (PDF 169 marks all three as 32-bit read/write global registe
 Rectangle ends are inclusive in both engines. The PROM picks the edge order from the vertices (left to right, bottom to top when its first vertex has the larger `y` after its flip, else top to bottom). A fill writes every pixel once, so the order should not change the result and `0x03020000` is enough (inferred). Clip with the five screen masks and the clip-ID plane exactly as the X module does ([Clipping order](#clipping-order) above, [clip-id.md](clip-id.md)); a driver without clip regions writes `ClipMode = 0` and `ScrMask` is not read.
 
 - Established (CRIME 1.5 specification, revision 0.3, PDF 200, section 7.3.7.1): for colour-index flat shading the foreground colour register takes the colour index least-significant-bit aligned, so a CI8 index occupies bits 7:0 and a CI12 index bits 11:0 of the word. The pixel-depth field of the destination BufMode (not the storage-word depth) picks which: 8-bit pixel depth takes a CI8 value, 16-bit or 32-bit pixel depth takes a CI12 value. An 8-bit index stored in a 32-bit word therefore uses the CI8 form, and the index is the foreground's low eight bits.
+- Established (N32 `libGLcore.so` `__glCrmFlatColorLine`, `0x0d94cae0`, colour-index branch at `0x0d94cda0`): a flat colour-index GL line writes the vertex's index truncated to an integer, unshifted, through `+0x28d0`, so bits 31:24 of the foreground are zero and the index is in the low bits, as for triangles. `__glCrmDownloadCurrentColor` (`0x0d942aa0`) does the same for the current index. A smooth index is stepped on the alpha stepper instead ([spec] PDF 201; [opengl.md](../../software/opengl/opengl.md)).
 
 ### Screen-to-screen copy
 

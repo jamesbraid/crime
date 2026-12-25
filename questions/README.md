@@ -185,6 +185,10 @@ Left open by the states an emulator's renderer refuses; the answers so far are i
 - **Engine arithmetic no source states.** The dither index origin and shaded-colour input (the matrix and flat-colour rule are measured, [pixel-arithmetic.md](../devices/re/pixel-arithmetic.md#dither)); the fog product rounding; the blend product rounding and saturation; the stencil saturation of INCR (DECR's is measured); the rounding inside the texture filters. Routes tried are listed in [refused-states.md](../devices/re/refused-states.md) and in [pixel-arithmetic.md](../devices/re/pixel-arithmetic.md). A model chooses and documents each choice. Triage: hardware only.
 - **Alpha-failed fragments and the depth and stencil buffers.** Colour is not written (published paper); that depth and stencil stay untouched, and no stencil fail operation runs, is established from OpenGL and the pick routines, and the engine's mechanism is unstated ([pixel-arithmetic.md](../devices/re/pixel-arithmetic.md#alpha-test-failed-fragments)). Routes tried: the specification (sections 7.3.7.11, 7.3.7.17 to 7.3.7.19), the O2 technical report, the paper, the driver's pick and enable routines, `ide.IP32` strings. Next route: none in software. Triage: hardware only.
 
+## Depth tag clear and `Fix_zbuffer`
+
+`Fix_zbuffer` relies on a NOTEQUAL stencil test to leave tag-matching pixels alone but does not clear Depth.func bit 24, which the tagged draws need to mean that matching pixels are not discarded ([pixel-arithmetic.md](../devices/re/pixel-arithmetic.md#depthfunc-bit-24-lazy-depth-clear)). Tried: the specification, the header names, both library builds. Next: trace what Depth.func holds at each call of `__glCrmForceNonTagClear`.
+
 ## Blend function reserved bits and textured points
 
 Left open by two states the O2 model refused on a TyrQuake GL run. The answers so far are in [pixel-arithmetic.md](../devices/re/pixel-arithmetic.md#blending) and [refused-states.md](../devices/re/refused-states.md#blendfunc-reserved-bits-and-the-textured-point). Triage: hardware only.

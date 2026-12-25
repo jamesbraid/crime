@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bca48e49db0e5fdebff80f74793c90c79fbc5b50ae23a7192d726520f7a5b0da -->
+<!-- input sha256 8e0dba368dc124f19c18ba6533e8875ec4da6fd2a3ef797728047654fa2f0e48 -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -641,7 +641,7 @@ meaning.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 27:25 | `func` | inferred | never=0, less=1, equal=2, lequal=3, greater=4, notequal=5, gequal=6, always=7 | comparison names: published CRIME 1.5 draft specification, Table 7-25, PDF 213 | Depth comparison. The codes follow the GL order from NEVER (0) to ALWAYS (7). The driver writes the GL function minus GL_NEVER. Codes are established, not a measured chip encoding. |
-| 24 | `tag_clear` | unknown |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | The driver sets this bit on its tagged-clear path (devices/re/pixel-arithmetic.md). What the engine does with it is unknown: no shipped software or published source depends on more than that use. |
+| 24 | `tag_clear` | inferred |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | Lazy depth clear: the stencil byte holds a generation tag, and a pixel whose tag differs from the stencil reference is compared as if it held the clear depth in bits 23:0 (devices/re/pixel-arithmetic.md). Exact per-pixel rules are unknown. |
 | 23:0 | `clear` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings | Clear depth in 24-bit depth-buffer units, computed by the driver from glClearDepth with truncation (devices/re/pixel-arithmetic.md). |
 
 ### Register `depth_zs`

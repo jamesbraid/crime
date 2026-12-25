@@ -1153,9 +1153,9 @@ always = { value = 7, grade = "inferred" }
 
 [registers.depth_func.fields.tag_clear]
 bits = [24, 24]
-grade = "unknown"
-doc = "The driver sets this bit on its tagged-clear path (devices/re/pixel-arithmetic.md). What the engine does with it is unknown: no shipped software or published source depends on more than that use."
-notes = "The bit is not a stencil-only flag. The library sets it only on its tag path (byte gc+31324 clear, depth test on), together with Stencil.mode 0x00ff5002 (devices/re/pixel-arithmetic.md). The chip's use of the bit is not shown by any source, so it stays unknown."
+grade = "inferred"
+doc = "Lazy depth clear: the stencil byte holds a generation tag, and a pixel whose tag differs from the stencil reference is compared as if it held the clear depth in bits 23:0 (devices/re/pixel-arithmetic.md). Exact per-pixel rules are unknown."
+notes = "The library sets the bit only on its tag path (environment variable GLCRMTAGZCLEAR, depth test on), with stencil compare NOTEQUAL against the generation, stencil-fail and depth-fail KEEP, pass REPLACE; its software depth read-back returns the clear depth for a stale tag."
 
 [registers.depth_func.fields.clear]
 bits = [23, 0]

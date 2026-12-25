@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bca48e49db0e5fdebff80f74793c90c79fbc5b50ae23a7192d726520f7a5b0da */
+/* input sha256 8e0dba368dc124f19c18ba6533e8875ec4da6fd2a3ef797728047654fa2f0e48 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -1201,7 +1201,7 @@
 #define RE_DEPTH_FUNC_FUNC_NOTEQUAL                  5 /* inferred */
 #define RE_DEPTH_FUNC_FUNC_GEQUAL                    6 /* inferred */
 #define RE_DEPTH_FUNC_FUNC_ALWAYS                    7 /* inferred */
-#define RE_DEPTH_FUNC_TAG_CLEAR_SHIFT                24 /* unknown */
+#define RE_DEPTH_FUNC_TAG_CLEAR_SHIFT                24 /* inferred */
 #define RE_DEPTH_FUNC_TAG_CLEAR_MASK                 0x1u
 #define RE_DEPTH_FUNC_TAG_CLEAR_INPLACE (RE_DEPTH_FUNC_TAG_CLEAR_MASK << RE_DEPTH_FUNC_TAG_CLEAR_SHIFT)
 #define RE_DEPTH_FUNC_CLEAR_SHIFT                    0 /* established */

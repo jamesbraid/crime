@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bca48e49db0e5fdebff80f74793c90c79fbc5b50ae23a7192d726520f7a5b0da */
+/* input sha256 8e0dba368dc124f19c18ba6533e8875ec4da6fd2a3ef797728047654fa2f0e48 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 /* Names are CRIME_RE_*; name source: ours. */
 #ifndef HW_CRIME_RE_REGS_H
@@ -407,7 +407,7 @@ FIELD(CRIME_RE_DEPTH_FUNC, FUNC, 25, 3) /* inferred */
 #define CRIME_RE_DEPTH_FUNC_FUNC_NOTEQUAL 5 /* inferred */
 #define CRIME_RE_DEPTH_FUNC_FUNC_GEQUAL 6 /* inferred */
 #define CRIME_RE_DEPTH_FUNC_FUNC_ALWAYS 7 /* inferred */
-FIELD(CRIME_RE_DEPTH_FUNC, TAG_CLEAR, 24, 1) /* unknown */
+FIELD(CRIME_RE_DEPTH_FUNC, TAG_CLEAR, 24, 1) /* inferred */
 FIELD(CRIME_RE_DEPTH_FUNC, CLEAR, 0, 24) /* established */
 
 /* established; name source: public (CRIME 1.5 Specification, revision 0.3 (2
