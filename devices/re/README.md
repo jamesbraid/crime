@@ -116,13 +116,11 @@ or description of the chip, whichever is available.
 
 **Pixel arithmetic**
 
-- Dither: bit 8 enables dither and bit 9 the logic operation (**established**, IRIX header). IRIX expects a channel
-  that is already a multiple of the destination step to pass unchanged (**established**, the clear routine).
-  The engine's matrix, index origin, rounding and the 16-bit-in-32 split buffers (BufMode `0x226` and `0x227`) are
-  **unknown**: the only matrix in IRIX is the library's software table, a candidate and not the chip's. Settler:
-  section 7.3.7.13 of a later specification, or this test: with dither on and the destination 3:3:2, fill a 4 by 4
-  block with 8-bit red `0x10`, `0x20` and `0x30` in turn and read back the sixteen pixels; the pattern of which pixels
-  round up is the matrix, and repeating at a window origin of 1 shows whether the index is window or screen relative.
+- Dither: bit 8 enables dither and bit 9 the logic operation (**established**, IRIX header). The matrix and the
+  arithmetic for a flat colour are **established** from a measurement on a real O2 reported by the iris emulator's
+  author ([pixel-arithmetic.md](pixel-arithmetic.md#dither)). Still **unknown**: whether the index is screen or
+  window relative, how a shaded colour enters, and the 16-bit-in-32 split buffers (BufMode `0x226` and `0x227`).
+  Settler for the index: the same threshold sweep in a window whose origin is not a multiple of 4.
 - Blend: the equation and factor codes are established from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
   unchanged with alpha and rewritten to ZERO without destination alpha, so a conformant engine computes
   `min(As, 1 - Ad)` (**established**: OpenGL's formula carried over, no CRIME source shows it). Unknown:
@@ -229,7 +227,7 @@ Last read at 3b6334b74a9a on 2026-12-24: 2 gaps fixed, 65 hardware-only, 28 mode
 - Texture on a point, line or rectangle is refused; the library issues textured points, lines and wide-point rectangles and relies on them, and the page infers the chip draws them.
 - Fog, texture, alpha test, depth or stencil on a colour pixel transfer is refused; the library leaves those enables on for glDrawPixels and glCopyPixels, and the page infers the chip applies them.
 - A 32-bit linear RGB (pixel type 1) source is read with red in the first byte; the page infers that software expects an unused byte, then red, green and blue.
-- Dither uses a fixed 4 by 4 matrix with its own rounding; the chip's matrix and rounding are unknown and the library's software table differs in rounding.
+- Dither uses a fixed 4 by 4 matrix with its own rounding; the chip's matrix and flat-colour arithmetic are measured ([pixel-arithmetic.md](pixel-arithmetic.md#dither)) and differ from the library's software table.
 - Fog: only a factor of one on points, lines and rectangles; the product is floored and the stepper wraps at 21 bits; the chip's rounding and the fog-on-span cases are unknown.
 - Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged; the chip's formula and rounding are unknown.
 - Alpha test runs before depth and stencil, and coverage with the alpha test is refused; the chip's order is unknown.
