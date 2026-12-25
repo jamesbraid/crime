@@ -380,6 +380,50 @@ and restore all three); `VMUDN` then `VMADH` form a 16.16 scaled product and `VM
 `0x20fc`-`0x2138`); `VSUM` sums one third over the eight lanes and the total is read from lane 7; `VMULQ` places its
 product from bit 16, so a following `VMACF` adds fraction bits (`accum.mex`). These agree with pp. 157-159.
 
+### Multiply forms as the programs use them
+
+This section rests on the shipped programs, JPEG, JFIF and MPEG standards and BT.601 alone; the next one gives the
+specification's account. `ACC` is one lane's accumulator, bit 0 lowest. "Slice 31:16" is what `VSAW` and `VSUM` element
+1 name, 15:0 element 2 and the top slice element 0. "Not reached" means no shipped program gets there, so nothing
+depends on it. The first table is the model to build; the second rates each claim and names what depends on it.
+
+| Form | What it does to `ACC` | What `vd` receives | Who uses it |
+|---|---|---|---|
+| `VMULF` | replaced by `2 * vs * vt + 0x8000` | `ACC >> 16`, signed clamp | all converters except `rs.mex`; OpenGL |
+| `VMACF` | adds `2 * vs * vt`, plus an unknown rounding term | `ACC >> 16`, signed clamp | the same |
+| `VMUDH` | replaced by `(vs * vt) << 16` | `ACC >> 16`, signed clamp | the JPEG, MPEG and DV decoders and the JPEG encoders; OpenGL |
+| `VMADH` | adds `(vs * vt) << 16` | `ACC >> 16`, signed clamp | `djpeg`, `djfif`; OpenGL |
+| `VRNDP`, `VRNDN` | add `vt << 16`, one when `ACC` is not negative, the other when it is negative | `ACC >> 16`, signed clamp | `djpeg`, `djfif` |
+| `VMULQ` | replaced by `(vs * vt) << 16`, plus `31 << 16` if the product is negative | bits 36:21 clamped to -2048..2047, times 16 | `mpeg1dec`, `mpeg2dec`, `mpeg2dec_fld`; `accum` |
+| `VMACQ` | moves an even, nonzero 12-bit result one step toward zero | as `VMULQ` | `mpeg1dec` |
+| `VMUDN` | unknown signedness of `vt`; product at bit 0 | bits 15:0; not used on its own | `accum` |
+| `VMULB`, `VMACB` | two accumulators per lane, one per byte: replaced by, or adds, `a * b` | each byte `ACC >> 8`, 0..255 | `rs` |
+| `VMULU` | as `VMULF` (unknown) | unsigned clamp (unknown) | OpenGL blend and colour-table programs |
+
+| Point | Rating and basis |
+|---|---|
+| `VMULF` and `VMACF` give `a * b >> 15` | inferred: the DCT constants are Q15 cosines and `djpeg.mex` uses the BT.601 factors |
+| `VADD` replaces `ACC` with its result at slice 31:16, `VACC` adds there, and `VMACF` adds on top | inferred: `djpeg.mex` `0x2770`-`0x2860` builds `1.164 Y + 1.596 Cr`, `1.164 Y - 0.391 Cb - 0.813 Cr` and `1.164 Y + 2.018 Cb` only this way |
+| `VMULF` rounds by adding half | inferred: `cjpeg.mex` quantises by `VMULF` with a reciprocal table (`0x27d0`-`0x27fc`) and stores the result with no bias (`0x2808`-`0x2840`); the table holds `0x4000 / q` ([jobs](jobs.md#parameter-block-1)). Rounding down would turn every small negative coefficient into -1. All three JPEG encoders depend on it |
+| Whether ties round up or away from zero | unknown; no program depends on it. Add `0x8000`, which rounds ties up |
+| Whether each `VMACF` adds another `0x8000` | unknown. It changes at most the last bit per term: output bit exactness in the DCT, colour and OpenGL programs, nothing else. Choosing none keeps one rounding per chain |
+| `VMACF` clamps `vd` signed, and `ACC` holds more than the clamped range | inferred: `djpeg.mex` red and blue exceed 32767 for bright saturated pixels and are then only clamped below (`0x27b0`); a wrap would make them black. `djpeg`, `djfif` depend on it |
+| `VMUDH`, `VMADH` place the product at slice 31:16 | inferred: in `djpeg.mex` `0x2680`-`0x26f0` `VRNDP` and `VRNDN` then add 63 and 64 from `v11` to values with seven fraction bits |
+| `VMUDH`, `VMADH` clamp signed | inferred: the final inverse DCT sum (`0x2690`) has no other overflow guard before the pixel clip. Only extreme blocks reach it |
+| `VRNDP` and `VRNDN` shift `vt` by 16 when the `vs` field is 1 | inferred: unshifted, 63 and 64 could not change `vd` |
+| Which of the two takes the negative case | unknown beyond the names; swapping them changes one result bit at most in `djpeg`, `djfif` |
+| `VMULQ` divides the product by 32 toward zero, saturates and leaves the value in bits 15:4 | inferred from the MPEG inverse quantiser: `mpeg1dec.mex` `0x2368` shifts the DC term left 4 into the result, and `mpeg2dec.mex` `0x23bc`-`0x23e0` does mismatch control on bit 4. The MPEG decoders depend on it |
+| The `VMACQ` rule | inferred from MPEG-1 oddification; `mpeg1dec.mex` `0x2354` follows `VMULQ` with the same registers |
+| The negative rounding term of `VMULQ` under `accum.mex`'s negative scales | unknown; only OpenGL accumulation depends on it |
+| Signedness of `VMUDN`'s `vt`, and any clamp on its low half | unknown; `accum.mex` `0x20fc` needs the host's scale values to decide. Treat `vt` as unsigned there |
+| `VMULB`, `VMACB` scale by 1/256 | inferred: `rs.mex` filter taps sum to 256. Its rounding is unknown (truncate); the clamp is not reached, since unsigned taps summing to 256 cannot exceed 255 |
+| `-32768 * -32768` in `VMULF` or `VMACF` | not reached in the constants read. Clamp to 32767 |
+| Contents of slices 15:0 and 47:32 after a multiply | not reached by the converters. `VSAW` reads them only in OpenGL programs that save and restore them |
+| Accumulator width above bit 47, and overflow of `ACC` itself | not reached |
+
+`VSAW` element 1 and `VSUM` element 1 name the same slice (`mpeg2dec.mex` `0x23c0`-`0x23d0`, inferred from the parity
+it computes), and `VSUM` element 2 holds the `VSAD` sums in the DV encoders (inferred).
+
 ### Arithmetic of each operation
 
 Established as specification text ([vice] pp. 152-164), except where a row or the notes below say otherwise. "Signed"
