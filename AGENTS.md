@@ -31,7 +31,8 @@ IRIX source rules: `retools/docs/irix-source.md`.
 Take a register or behaviour fact from the highest source that states it and grade it by that source:
 the public IRIX source tree (`irix-657m-src`), then shipped binaries, then public Linux, NetBSD and
 OpenBSD drivers, then published manuals, then notes from other projects. The last may confirm or
-contradict a fact and never supply one. A driver fact is established only once the IRIX source or a
+contradict a fact and never supply one, except a measurement of a real machine published with its test
+program, which counts as published output from real machines (below). A driver fact is established only once the IRIX source or a
 shipped binary confirms it, or, where neither covers the fact, a published document does. Reset values and physical reads follow the shared rules. Emulator runs
 are model behaviour, never hardware evidence. Full text and the checks that enforce it:
 [retools/tools/README-analysis.md](retools/tools/README-analysis.md#evidence-order).
@@ -42,7 +43,8 @@ No hardware is available. Never plan, request or wait for a measurement on a rea
 every question from shipped binaries on any IRIX release (and any disassembly of them), the public
 IRIX source tree, vendor specifications including embedded source or HDL pages, public drivers and
 emulators, manuals and man pages, and published output from real machines (`hinv`, `gfxinfo`,
-`irsaudit`, ide transcripts, X logs and screenshots in newsgroup and mailing-list posts). A row is not
+`irsaudit`, ide transcripts, X logs and screenshots in newsgroup and mailing-list posts, and measurements
+other projects publish with their test programs). A row is not
 finished while any of these still has something to read. Running shipped software under an emulator to
 see which registers it touches is evidence of the driver's expectation, not of hardware behaviour.
 The IRIX source tree is first-rank evidence, and reading it exposes you to vendor source.
