@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6a830989a5db4430f581eb4a879eb5975a88f2b7a13460a77e1db9e1ddcfb4d2 */
+/* input sha256 2393ec86cc51db77f7b15b6d298a898198d9387ef11c6bb0ef881841c367d56f */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -1415,11 +1415,12 @@
  * 7-5, PDF 171-172, and figure 7-5, PDF 188) does not say which value picks
  * which half. Shipped software expects select 1 to be the high-order half (bits
  * 31:16 of a 32-bit word) and select 0, or no doubling, the low-order half
- * (established as software's expectation; binaries and addresses in
- * refused-states.md, which half). Which half is displayed is set by the
- * window's GBE BUF field, not by this word. A 12-bit index is in bits 11:0 of
- * its 16-bit pixel. That the other half is preserved and that write masks apply
- * to the pixel before it is placed are inferred; the chip is unmeasured.
+ * (established as software's expectation; binaries and addresses in this
+ * field's source and in refused-states.md, which half). Which half is displayed
+ * is set by the window's GBE BUF field, not by this word. A 12-bit index is in
+ * bits 11:0 of its 16-bit pixel. That the other half is preserved and that
+ * write masks apply to the pixel before it is placed are inferred; the chip is
+ * unmeasured.
  * The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3)
  * draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8
  * only. For pix_type 1 at 32 bits, software uploading from a linear buffer

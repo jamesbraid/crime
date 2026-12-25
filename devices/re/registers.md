@@ -1,7 +1,7 @@
 <!-- generated from devices/re/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6a830989a5db4430f581eb4a879eb5975a88f2b7a13460a77e1db9e1ddcfb4d2 -->
+<!-- input sha256 2393ec86cc51db77f7b15b6d298a898198d9387ef11c6bb0ef881841c367d56f -->
 
 # O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 
@@ -783,7 +783,7 @@ or published source depends on it. The public NetBSD framebuffer header
 `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`) defines matching low-field
 values and no meaning for bit 31, so bit 31 is not a published second
 double-pixel control or a workstation-revision identifier (established, absence).
-When doublePix is set, doublePixSel says which half of the word is selected (established, [spec] PDF 171-172). The specification ([spec] Tables 7-4 and 7-5, PDF 171-172, and figure 7-5, PDF 188) does not say which value picks which half. Shipped software expects select 1 to be the high-order half (bits 31:16 of a 32-bit word) and select 0, or no doubling, the low-order half (established as software's expectation; binaries and addresses in refused-states.md, which half). Which half is displayed is set by the window's GBE BUF field, not by this word. A 12-bit index is in bits 11:0 of its 16-bit pixel. That the other half is preserved and that write masks apply to the pixel before it is placed are inferred; the chip is unmeasured.
+When doublePix is set, doublePixSel says which half of the word is selected (established, [spec] PDF 171-172). The specification ([spec] Tables 7-4 and 7-5, PDF 171-172, and figure 7-5, PDF 188) does not say which value picks which half. Shipped software expects select 1 to be the high-order half (bits 31:16 of a 32-bit word) and select 0, or no doubling, the low-order half (established as software's expectation; binaries and addresses in this field's source and in refused-states.md, which half). Which half is displayed is set by the window's GBE BUF field, not by this word. A 12-bit index is in bits 11:0 of its 16-bit pixel. That the other half is preserved and that write masks apply to the pixel before it is placed are inferred; the chip is unmeasured.
 The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3) draws no 32-bit RGB layout. It shows CI8, CI12, RG3_B2, A1_RGB5 and RGBA8 only. For pix_type 1 at 32 bits, software uploading from a linear buffer expects the bytes unused, red, green, blue (inferred, [refused-states.md](refused-states.md#r7-output-formats)). The layout of such a pixel as a linear destination or in a tiled buffer is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -793,7 +793,7 @@ The pixel figure (established, [spec] PDF 188, figure 7-5 in section 7.3.4.3) dr
 | 7:4 | `pix_type` | established | ci=0, rgb=1, rgba=2, abgr=3, ycrcb=15 | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 3:2 | `pix_depth` | established | bits8=0, bits16=1, bits32=2 | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
 | 1 | `double_pix` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
-| 0 | `double_pix_sel` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |  |
+| 0 | `double_pix_sel` | established |  | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings; select 1 = bits 31:16: IRIX 6.5.30 libGLcore.so N32 (sha256 b33ef449) 0x0d942264 and 0x0d944290-0x0d9443f8; crm.so (sha256 4d5bf5d1) 0x518dd0-0x518ed0; crime_retrace.o (sha256 1839b4af) 0x2188-0x2288 |  |
 
 ### Word `IBADDR_HI`
 
