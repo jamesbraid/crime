@@ -193,6 +193,58 @@ output from a real O2 showing a filled triangle's edge pixels would settle it.
   `__glCrmUpdatePolyStipple` upload), not with the stipple unit (inferred). A
   real O2's output for a stippled triangle with a known pattern would settle it.
 
+### Which edge pixels a GL triangle draws
+
+This applies to DrawMode bit 22 set. Coordinates here are screen coordinates
+relative to the window, x to the right and y down, with the library's 4096 bias
+removed. Pixel (i, r) is sampled at the integer point (i, r).
+
+- Unknown (engine): which side of an exact edge owns a sample. The
+  specification gives only the E = 0 statement and the conflicting signs above,
+  calls Primitive bits 17:16 a traversal direction (PDF 174, table 7-7) and
+  does not say whether ties depend on it. The X-mode top-left rule above comes
+  from the X server's expectation and does not carry over. (DrawMode bits 17
+  and 16 are a different field: opaque stipple and smooth shading.)
+- Established (IRIX 6.5.30 N32 `libGLcore.so`, SHA-256
+  `b33ef449a0ffa93afd9242bc331eeb81111e22e81e3d8b7f1b6045c666cc9492`): a
+  vertex at GL window coordinates (xw, yw), in a window H rows high, is sent as
+  x = xw - 0.5 and y = H - 0.5 - yw - 1/64, each rounded to 1/64 pixel by the
+  single-precision addition of the bias (`CheckViewport` `0x0d9438f0`;
+  `__glMipsClipCheckFrustum` adds it). The 1/64 is the context word at +3676,
+  which `__glSoftResetContext` computes at `0x0d9ce16c` to `0x0d9ce1b4` as the
+  smallest halving of 1.0 that still changes 135168.0; round to nearest or
+  toward zero gives 1/64. The set-up routines write these values unchanged.
+  The engine therefore samples the GL triangle 1/64 pixel below each pixel
+  centre.
+- Inferred (from that transform): ties happen with ordinary GL input. A
+  vertical edge at xw = i + 0.5, or within 1/128 of it, lands on a sample
+  column, so the engine's rule decides it. A horizontal edge ties only when yw
+  is within 1/128 of j + 0.5 - 1/64. A 45 degree diagonal through pixel centres
+  misses the shifted samples, so for two triangles split along it those pixels
+  go to the one below (in GL terms) whatever the chip's rule is. Some slopes
+  still pass through a sample, for example 64 pixels across and 2 down. Integer
+  GL vertices put vertical and horizontal edges half a pixel from the samples.
+- Inferred: the library's software triangle filler for states the engine cannot
+  draw (`__glCrmFillSlowTriangle` `0x0d949390`, with `__glSnapXLeft`
+  `0x0d9fbfa0` and `__glSnapXRight` `0x0d9fc100`) is no guide to the chip. It
+  owns bottom and right ties, but it samples the same coordinates at
+  (i + 0.5, r + 0.5), half a pixel from the engine's samples.
+
+For engine vertices (1,1), (5,1), (1,5) all three edges pass through samples,
+and nothing read says which of those the chip draws.
+The library does not send these for a GL triangle on pixel centres: GL vertices
+(1.5, H - 1.5), (5.5, H - 1.5), (1.5, H - 5.5) arrive as (1, 63/64),
+(5, 63/64), (1, 4 + 63/64). The top and diagonal edges then miss every sample.
+If the chip owns a left edge the triangle is x >= 1, y >= 1, x + y <= 5 (10
+pixels); if not, x >= 2 with the other two bounds (6 pixels).
+
+No capture from real hardware was found. The Library's file and mail search was
+down, so the search covered the stored specifications and reports, SGI's
+*OpenGL on Silicon Graphics Systems* (007-2392-002 and -003) and one web search.
+A readback from an O2 of one GL triangle with a vertical left edge and one with
+a vertical right edge, both at xw = i + 0.5, would settle the common case; a
+horizontal edge at yw = j + 0.5 - 1/64 would settle the other.
+
 ## Stipple
 
 - Established ([spec] PDF 177): the stipple mode word holds a starting index
