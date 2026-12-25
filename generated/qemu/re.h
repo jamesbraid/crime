@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 158f6f32ffab42b0bddc692e8dd7a0fbd6fb925154d3e0f577e78aa467563e2e */
+/* input sha256 de888526e795bd8545311fb2778aa2c2b92fca629297a2c8d80be53ffc15d2d4 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 /* Names are CRIME_RE_*; name source: ours. */
 #ifndef HW_CRIME_RE_REGS_H
@@ -24,7 +24,7 @@ FIELD(CRIME_RE_IB_CTL, EMPTY, 14, 7) /* inferred */
 FIELD(CRIME_RE_IB_CTL, STALL, 7, 7) /* inferred */
 FIELD(CRIME_RE_IB_CTL, COUNT, 0, 7) /* inferred */
 
-REG32(CRIME_RE_IB_RESET, 0x408) /* inferred */
+REG32(CRIME_RE_IB_RESET, 0x408) /* established */
 
 /* established; name source: public (CRIME 1.5 Specification, revision 0.3 (2
  * June 1997), rendering engine register tables) */
@@ -495,7 +495,7 @@ FIELD(CRIME_RE_BUFMODE, DOUBLE_PIX_SEL, 0, 1) /* established */
 
 #define CRIME_RE_IBADDR_HI_WIDTH 32 /* inferred; word */
 FIELD(CRIME_RE_IBADDR_HI, START_FLAG, 13, 1) /* inferred */
-FIELD(CRIME_RE_IBADDR_HI, LANE, 11, 2) /* inferred */
+FIELD(CRIME_RE_IBADDR_HI, LANE, 11, 2) /* established */
 #define CRIME_RE_IBADDR_HI_LANE_NONE 0 /* inferred */
 #define CRIME_RE_IBADDR_HI_LANE_WORD1 1 /* inferred */
 #define CRIME_RE_IBADDR_HI_LANE_WORD0 2 /* inferred */

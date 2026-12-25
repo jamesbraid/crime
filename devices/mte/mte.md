@@ -11,6 +11,12 @@ Established, [spec] PDF 186: a host commits an operation by offsetting its last 
 Public header copies: besides NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f` `sys/arch/sgimips/dev/crmfbreg.h:238-272` (ordinary MTE registers, depth field bits 9:8 with values 0, 1, 2 for 8, 16 and 32 bits, stipple bit 10, copy bit 11, frame-buffer selectors A, B, C as 0, 1, 2) and lines 315-316 (START offset `0x800`), a copy of the same header exists in GXemul. Its `crmfb.c` uses native 32-bit MTE parameters and commits with the final parameter.
 Rating: established.
 
+A clear or copy that hits an invalid linear entry, or a page outside installed RAM, is covered under [validity and misses](../re/memory.md#validity-and-misses). Widths other than a 32-bit store are under [access widths](../re/interface-buffer.md#access-widths-other-than-a-32-bit-store).
+
+## Reserved mode values
+
+The specification marks mode bits 31:12, depth value 3 and buffer selector 7 as reserved and says nothing about what a start does with them ([spec] PDF 184 to 185). IRIX source declares bits 31:12 reserved too. What the engine does with any of the three (ignore, mask, do nothing, hang) is unknown. No shipped writer sets bits 31:12. The kernel clear cannot produce depth 3, but it shifts the destination byte of the request into the mode word without a range check ([kernel clear](#kernel-clear-for-comparison)), so a client can ask for selector 7; no shipped library does. A CRIME hardware description would settle it, as would a start with each value and a read of the status word and the destination.
+
 ## Address word
 
 Established (read from the X server and from NetBSD `crmfb_fill_rect` and `crmfb_scroll`): each of SRC0, SRC1, DST0 and DST1 is one 32-bit word with a column in bits 31:16 and a row in bits 15:0. The column is a **byte** column, whatever the pixel size. NetBSD shifts the pixel x left by 0, 1 or 2 for 8, 16 or 32 bit pixels, and writes the last byte of the last pixel as the end column (`((x + w) << shift) - 1`). The X server does the same: its shift is 17 for 16-bit and 18 for 32-bit pixels (crm.s 26899-26900, 27045-27048). For 16-bit pixels its start word is `row | (x << 17)` and its end word is `row_end | ((x_end - 1) << 17) | 0x10000`, with `x_end` the exclusive end pixel (crm.s 26940-26958); for 32-bit pixels the shift is 18 and the constant `0x30000`. That is the byte column NetBSD writes as `((x + w) << shift) - 1`, with the low bits of the last byte's column carried by the constant.

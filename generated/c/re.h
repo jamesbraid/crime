@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 158f6f32ffab42b0bddc692e8dd7a0fbd6fb925154d3e0f577e78aa467563e2e */
+/* input sha256 de888526e795bd8545311fb2778aa2c2b92fca629297a2c8d80be53ffc15d2d4 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -82,25 +82,26 @@
  * The published interface-buffer address map lists the data RAM, the address
  * RAM and the control word, and no register at the doubleword after the control
  * word (established, [spec] PDF 163-164, Table 7-1). The public NetBSD driver
- * does not access that doubleword either. Its name, width and access come from
- * the shipped kernel's zero stores, so they stay inferred. See
- * software/kernel/reset.md. The shipped IRIX kernel writes zero here, waits 10
- * microseconds and rewrites the interface-buffer control word. Whether that
- * control word is ib_ctl is inferred. The writers are the kernel's hardware
- * initialisation, its error recovery, its early initialisation and the
- * diagnostics, each a 32-bit store of zero. In the initialisation, the error
- * recovery and the diagnostics the next engine write is the control word, after
- * the 10 microsecond wait (in the error recovery the store sits in the delay
- * slot of the wait call); the early initialisation follows it with the
- * dual-channel probe and no control-word write. The kernel reloads the
- * translation tables after the initialisation and not after the error recovery,
- * so whether the write clears them is unknown; inferred: it empties the queue
- * and returns the control word to its unprogrammed value.
+ * does not access that doubleword either. IRIX source names a reset field here,
+ * after the control word and one unused word (established). The effect of a
+ * nonzero store is unknown. See software/kernel/reset.md. The shipped IRIX
+ * kernel writes zero here, waits 10 microseconds and rewrites the
+ * interface-buffer control word. Whether that control word is ib_ctl is
+ * inferred. The writers are the kernel's hardware initialisation, its error
+ * recovery, its early initialisation and the diagnostics, each a 32-bit store
+ * of zero. In the initialisation, the error recovery and the diagnostics the
+ * next engine write is the control word, after the 10 microsecond wait (in the
+ * error recovery the store sits in the delay slot of the wait call); the early
+ * initialisation follows it with the dual-channel probe and no control-word
+ * write. The kernel reloads the translation tables after the initialisation and
+ * not after the error recovery, so whether the write clears them is unknown;
+ * inferred: it empties the queue and returns the control word to its
+ * unprogrammed value.
  */
 /* ib_reset: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
  * readings */
-#define RE_IB_RESET_OFFSET                           0x408u /* inferred */
+#define RE_IB_RESET_OFFSET                           0x408u /* established */
 
 /*
  * The frame-buffer tables A, B and C each hold 64 doublewords, the texture
@@ -417,24 +418,12 @@
  * the primitive register. The specification does not say what a read or a write
  * of either gap does (established, [spec] Table 7-3, PDF 165).
  *
- * Which half of a 64-bit store reaches a 32-bit window-offset register is
- * unknown. No shipped software or published source depends on it, as far as the
- * constant-address scan shows. The scan records only 4-byte stores to the
- * source
- * and drawing window-offset registers (generated/inventory/mmio.jsonl). Routes
- * tried: [spec]
- * Table 7-3 and Table 7-9, which give no store-width rule for these words, and
- * the
- * public NetBSD driver, which writes both offsets with 32-bit stores (inferred,
- * established). The same driver (`sys/arch/sgimips/dev/crmfb.c`, commit
- * 07004b2a9dac23a1cdd33b76dc45b65be56c6f1f) writes the source and destination
- * buffer modes, the all-ones colour mask and the source X and Y steps with
- * 32-bit
- * stores and only the translation-table words with 64-bit stores; zero offsets
- * and
- * an all-ones mask do not show where the bytes land. Not checked: whether a
- * copy loop stores doublewords across
- * these words.
+ * A 64-bit store to a window-offset register has no register in its other half.
+ * Inferred: the upper word reaches the register
+ * (devices/re/interface-buffer.md#access-widths-other-than-a-32-bit-store). The
+ * constant-address scan records only 4-byte stores to both registers
+ * (generated/inventory/mmio.jsonl), and the public NetBSD driver uses 32-bit
+ * stores too.
  */
 /* winoffset_src: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -1471,8 +1460,10 @@
  * ib_addr holds the address half of each queued write. Software decodes its
  * upper 32 bits (IBADDR_HI, the word at the register's own address in
  * big-endian layout) as the register's doubleword index within its group, the
- * group, a byte lane code and one flag bit; the hardware meaning of the lane
- * code and the flag is inferred. The index is address bits 10:3 and the group
+ * group, a byte lane code and one flag bit. IRIX source declares the lane code
+ * as a 2-bit word-write mask and the flag as a start bit (established); which
+ * mask bit is which word is inferred from the replay code. The index is address
+ * bits 10:3 and the group
  * is address bits 14:12 of the register; bit 11, the start alias, is the
  * address bit left out, so the flag is inferred to mark an entry written
  * through the start alias. Replay by software writes lane 3 as one
@@ -1487,7 +1478,7 @@
 #define RE_IBADDR_HI_START_FLAG_SHIFT                13 /* inferred */
 #define RE_IBADDR_HI_START_FLAG_MASK                 0x1u
 #define RE_IBADDR_HI_START_FLAG_INPLACE (RE_IBADDR_HI_START_FLAG_MASK << RE_IBADDR_HI_START_FLAG_SHIFT)
-#define RE_IBADDR_HI_LANE_SHIFT                      11 /* inferred */
+#define RE_IBADDR_HI_LANE_SHIFT                      11 /* established */
 #define RE_IBADDR_HI_LANE_MASK                       0x3u
 #define RE_IBADDR_HI_LANE_INPLACE (RE_IBADDR_HI_LANE_MASK << RE_IBADDR_HI_LANE_SHIFT)
 #define RE_IBADDR_HI_LANE_NONE                       0 /* inferred */

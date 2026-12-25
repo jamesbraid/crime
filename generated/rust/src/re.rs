@@ -1,7 +1,7 @@
 // @generated from devices/re/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 158f6f32ffab42b0bddc692e8dd7a0fbd6fb925154d3e0f577e78aa467563e2e
+// input sha256 de888526e795bd8545311fb2778aa2c2b92fca629297a2c8d80be53ffc15d2d4
 // O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -66,7 +66,7 @@ pub mod ib_ctl {
         }
     }
 }
-/// The published interface-buffer address map lists the data RAM, the address RAM and the control word, and no register at the doubleword after the contr (inferred)
+/// The published interface-buffer address map lists the data RAM, the address RAM and the control word, and no register at the doubleword after the contr (established)
 pub mod ib_reset {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x408;
@@ -2302,7 +2302,7 @@ pub mod ibaddr_hi {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod lane { // bits 12:11, inferred
+    pub mod lane { // bits 12:11, established
         pub const SHIFT: u32 = 11;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
