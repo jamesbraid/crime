@@ -277,12 +277,18 @@ settle them.
 ### DV
 
 `vicedv.so` does part of the work on the host: before a decode it parses the frame with its own code into an
-intermediate buffer, and that buffer, not the DV stream, goes to the chip with 4 parameter words (`0x693480c`,
-`0x69350f0`). For an encode (`0x69356f0`) it loads `dvencodentsc.mex` for 480 lines, else `dvencodepal420.mex` or
-`dvencodepal411.mex`, with a `0x1800`-byte parameter area of tables at data RAM `0x8000` and job flags `0x71`, under
-which the driver does not copy the per-buffer parameter words and instead stores the first two, the input and output
-addresses, at `0x8000` ([boot.md](boot.md#starting-a-job)). Each frame is one `vice_dmbuf_send` (`0x69359cc`).
-Unknown: the layout of the table area and of the intermediate buffer; the converter's table builders would settle them.
+intermediate buffer, and that buffer, not the DV stream, goes to the chip. The decode job loads `dvcntsc`, `dvcpal411`
+or `dvcpal420` with `dvcVLC.bin` (`0x6934efc`-`0x6935100`), has job flags `0x77` (`0x6934f90`) and a `0x1800`-byte
+parameter area at data RAM `0x8000` (`0x6934fac`-`0x6934fb4`). The encode job (`0x69356f0`) loads `dvencodentsc.mex`
+for 480 lines, else `dvencodepal420.mex` or `dvencodepal411.mex`, with job flags `0x71` and a parameter area of the
+same size (`0x69358a0`-`0x69358d0`). Each frame is one `vice_dmbuf_send` (`0x69359cc`).
+
+Both flag words have bit 5 (`0x20`) set and bit 3 clear. The driver then copies the parameter area from the library's
+job buffer and stores the first two address words, input `0x00800000` and output `0x00c00000` plus the header length,
+at `0x8000` (`vice.o` `0x1000`-`0x1024`, `0x25d8`-`0x263c`; [boot.md](boot.md#starting-a-job)). The DV decoders
+[clear the input word before they read it](microcode.md#the-dv-decoders-read-their-input-address-after-clearing-it).
+Unknown: the layout of the rest of the parameter area and of the intermediate buffer; the converter's table builders
+would settle them.
 
 ## Who uses VICE
 

@@ -84,6 +84,45 @@ A set is eight registers. The programs' writes are read here as flags, system ad
 lines, internal address and second internal address for registers 0 to 7 of set 0, 8 to 15 of set 1 and so on, with
 `MTC3` for channel 1 and `CTC3` for channel 2 (inferred).
 
+### The DV decoders read their input address after clearing it
+
+Established (`dvcntsc.mex`, SHA-256 begins `d1c5f3e380f51001`): word 0 of data RAM holds the input address at entry
+([jobs](jobs.md#dv)), and the program clears that word before it reads it.
+
+- `0x2020`-`0x2034`: `s7` = `0x8000`, then `lw s1,4(s7)` saves the output address. Word 0 is not saved.
+- `0x2074`-`0x208c`: `v0` = `0x30`, `v1` = 0, `a0` = `0x8000`; `SQV $v30,0(a0)` (`0xe89e2000`: offset 0, element 0)
+  with `addi v1,v1,1`, `bne v1,v0,0x2080` and `addi a0,a0,16` in the delay slot. `$v30` is zero from the `VXOR` of it
+  with itself at `0x2018`. This clears `0x8000`-`0x82ff`; the two loops that follow clear the same span at `0x8800` and
+  `0x9000`. The body runs before the first test, so no reading of the branch or its delay slot spares `0x8000`.
+- `0x20c0`: `lw v0,0(s7)`, the only load of `0x8000` in the program. `0x20c4`-`0x20d4` write its halves to channel 2
+  set 0 as the system address (registers 2 and 1). The set is internal address `0x7800`, width and stride `0xf1e0`, 2
+  lines, flags `0xa060`; `0x2140` starts it with `0x11`.
+
+`dvcpal411.mex` (`53b6fd6cfdf929e4`) has the same order at the same addresses, with 3 lines of `0xc000`.
+`dvcpal420.mex` (`d48a7b0acde65f92`) has it at `0x2058` (save), `0x20a4` (first clear store) and `0x20e4` (load), also
+3 lines of `0xc000`.
+
+Established: nothing puts the address back. The driver (`vice.o`, SHA-256 `9233b1b5217a67f4`) writes data RAM for a job
+at `0x25d8`-`0x263c`, before it starts the processors, and the program polls only `BSP_OUT_BOX` (`0x2154`) and
+`DMA_STAT` (`0x218c`) afterwards, both after the start at `0x2140`. So the loaded word is 0 and the transfer starts at
+system address 0.
+
+Inferred: system address 0 reaches translation entry 0, where the driver maps the input buffer, as `0x00800000` does.
+The shipped decoders would otherwise read no input. The entry index is then address bits 22:16, and the two transfers
+run through entries 0-1 (NTSC, `0x1e3c0` bytes) and 0-2 (PAL, `0x24000` bytes). Unknown: whether bit 23 and above are
+ignored for every address below `0x00800000`; no other transfer examined uses one. No run on hardware has been observed.
+
+### Where the other programs' system addresses come from
+
+Established: the JPEG, resize and DV encoder programs take theirs from parameter words that hold `0x00800000`,
+`0x00c00000` plus the header length, or `0x00fe0000` ([jobs](jobs.md#how-a-buffer-becomes-a-job)), plus offsets. The DV
+encoders read words 0 and 1 (`0x2084`, `0x208c`) and clear nothing first. `dfjpeg.mex` (`fa79866377cc4f25`) writes
+address 0 to channel 1 set 3 (`0x2078`-`0x207c`) under fill flags `0xb000` (inferred: a fill reads no memory). The
+eight OpenGL programs that write address registers load them from arguments or data RAM; none builds one from a
+constant. Inferred: the N32 `libGLcore.so` (`b33ef449a0ffa93a`) forms those words as `0x00800000 + (entry << 16) +
+offset` (`0xd9399d4`-`0xd9399e8`, `0xd939c9c`, `0xd93a718`). Unknown: the addresses in the MPEG decoders' further
+buffer words and in OpenGL paths not read.
+
 ### The bitstream output drain
 
 Established: the signal processor builds it, not the host. `cjpeg.mex` `0x2020`-`0x2060` writes channel 2 set 0:
