@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be */
+/* input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -172,9 +172,15 @@
 #define VICE_BSP_CTL_STAT_FLAGS_SHIFT                12 /* established */
 #define VICE_BSP_CTL_STAT_FLAGS_MASK                 0xfu
 #define VICE_BSP_CTL_STAT_FLAGS_INPLACE (VICE_BSP_CTL_STAT_FLAGS_MASK << VICE_BSP_CTL_STAT_FLAGS_SHIFT)
-#define VICE_BSP_CTL_STAT_EXT_SHIFT                  9 /* established */
-#define VICE_BSP_CTL_STAT_EXT_MASK                   0x7u
-#define VICE_BSP_CTL_STAT_EXT_INPLACE (VICE_BSP_CTL_STAT_EXT_MASK << VICE_BSP_CTL_STAT_EXT_SHIFT)
+#define VICE_BSP_CTL_STAT_EXT0_SHIFT                 11 /* inferred */
+#define VICE_BSP_CTL_STAT_EXT0_MASK                  0x1u
+#define VICE_BSP_CTL_STAT_EXT0_INPLACE (VICE_BSP_CTL_STAT_EXT0_MASK << VICE_BSP_CTL_STAT_EXT0_SHIFT)
+#define VICE_BSP_CTL_STAT_EXT1_SHIFT                 10 /* inferred */
+#define VICE_BSP_CTL_STAT_EXT1_MASK                  0x1u
+#define VICE_BSP_CTL_STAT_EXT1_INPLACE (VICE_BSP_CTL_STAT_EXT1_MASK << VICE_BSP_CTL_STAT_EXT1_SHIFT)
+#define VICE_BSP_CTL_STAT_EXT2_SHIFT                 9 /* established */
+#define VICE_BSP_CTL_STAT_EXT2_MASK                  0x1u
+#define VICE_BSP_CTL_STAT_EXT2_INPLACE (VICE_BSP_CTL_STAT_EXT2_MASK << VICE_BSP_CTL_STAT_EXT2_SHIFT)
 
 /* bsp_watchpoint: rw16, space vice, reset 0x0; published VICE design
  * specification */

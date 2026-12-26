@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be",
+ "input_sha256": "673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf",
  "schema": "defs-flat/1",
  "source": "devices/vice/registers.toml",
  "profile": "public",
@@ -478,8 +478,26 @@
   {
    "unit": "vice",
    "kind": "field",
-   "name": "bsp_ctl_stat.ext",
+   "name": "bsp_ctl_stat.ext0",
    "hi": 11,
+   "lo": 11,
+   "grade": "inferred",
+   "from": "published VICE design specification"
+  },
+  {
+   "unit": "vice",
+   "kind": "field",
+   "name": "bsp_ctl_stat.ext1",
+   "hi": 10,
+   "lo": 10,
+   "grade": "inferred",
+   "from": "published VICE design specification"
+  },
+  {
+   "unit": "vice",
+   "kind": "field",
+   "name": "bsp_ctl_stat.ext2",
+   "hi": 9,
    "lo": 9,
    "grade": "established",
    "from": "published VICE design specification"

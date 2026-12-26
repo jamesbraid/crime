@@ -1,7 +1,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be -->
+<!-- input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf -->
 
 # O2 VICE imaging and compression engine registers
 
@@ -231,7 +231,9 @@ Bit layout from the specification's figure 47 (PDF 178-179). The reset value is 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 15:12 | `flags` | established |  | published VICE design specification |  |
-| 11:9 | `ext` | established |  | published VICE design specification |  |
+| 11 | `ext0` | inferred |  | published VICE design specification; continues the order fixed for ext2; no shipped BSP program tests or sets it |  |
+| 10 | `ext1` | inferred |  | published VICE design specification; continues the order fixed for ext2; no shipped BSP program tests or sets it |  |
+| 9 | `ext2` | established |  | published VICE design specification; mpeg1dec.bex (sha256 f3991587) 0x02e2-0x02fe sets it for intra macroblocks and the escape handler's B.ext2 at 0x0046 tests it; mpeg2dec.bex (sha256 c8013f14) 0x02cc-0x02e8 and 0x0030 |  |
 
 ### Register `bsp_watchpoint`
 

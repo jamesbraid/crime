@@ -2,7 +2,7 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bb6c9869c4c3ecbbdb75a30d60a3ac1938489f1099ee61abb99f338b616d34be -->
+<!-- input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf -->
 <genxml unit="vice" prefix="VICE" title="O2 VICE imaging and compression engine registers" from="published VICE design specification">
   <doc>VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.</doc>
   <space name="vice" unit="byte"/>
@@ -111,7 +111,9 @@ width is a placeholder and the grade says so.</doc>
   <struct name="BSP_CTL_STAT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x110" access="rw" space="vice" reset="unknown">
     <doc>Bit layout from the specification's figure 47 (PDF 178-179). The reset value is in conflict: Table 6 says 0x00, while the text under the figure gives reset 1 for FIMASK (bit 7), SIMASK (bit 6), WBEMT (bit 8) and BRESET (bit 2) and 0 for the flag, EXT and scan bits, which makes 0x1c4 with the encode-pipeline-empty bit (bit 0) unstated. Unknown which; would be settled by reading the register after a reset on a fitted part.</doc>
     <field name="flags" start="12" size="4" type="uint" grade="established"/>
-    <field name="ext" start="9" size="3" type="uint" grade="established"/>
+    <field name="ext0" start="11" size="1" type="uint" grade="inferred"/>
+    <field name="ext1" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="ext2" start="9" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="BSP_WATCHPOINT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x118" access="rw" space="vice" reset="0x0">
   </struct>

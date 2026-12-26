@@ -806,6 +806,7 @@ inferred from the programs. Opcodes are numbered as the appendix lists them.
 - Branch offsets count instructions from the delay slot, so the target is the branch address plus 2 plus twice the
   offset. Loops in all programs close on their poll or load instruction.
 - Conditions 0 to 7 are equal, not equal, greater or equal, less than, `EXT0`, `EXT1`, `EXT2` and always.
+  [Which status bits the last three test](#ext-conditions) is below.
 - The extension bit turns `ADD` into `ADDC`.
 - `LLOADH` loads `rD` from the address in `rT`, and `LSTOREH` stores `rS` to the address in `rT`. The specification
   writes these operands as `rD, rS` and `rS, rT`. The programs' register polls and DMA starts only work this way.
@@ -865,8 +866,8 @@ and `mpeg1dec.bex` multiplies and negates them as -1 and -2 (`0x0632`-`0x0654`).
   codes are level 1 and end of block). The specification's figure with a sign flag in bit 14 ([vice] p. 187) does not
   match the shipped tables.
 - With `q` 1 the stored value is `2 * level + sign(level)`, the non-intra reconstruction term ([vice] pp. 182-183,
-  191; established, since the escape handler repeats it in software and skips it when `EXT2` is set for intra
-  macroblocks, `0x0046`-`0x0054` and `0x02e2`-`0x02fe`).
+  191; established, since the escape handler repeats it in software and skips it when [`EXT2`](#ext-conditions) is
+  set for intra macroblocks, `0x0046`-`0x0054` and `0x02e2`-`0x02fe`).
 - The value is a signed halfword at `block_ptr + 2 * XLATE(position)` (established for the escape path, inferred for
   the hardware). The block is taken as cleared beforehand; the parse writes only coded positions ([vice] p. 178).
 - `block_run_size_parse` decodes a JPEG run and size symbol, reads `size` further bits, applies the JPEG sign
@@ -887,6 +888,24 @@ and `mpeg1dec.bex` multiplies and negates them as -1 and -2 (`0x0632`-`0x0654`).
 - A table walk has no other miss result. Unknown: what `tbl_res`, `acc_run` and the stream position hold after an
   invalid code, and what a run past position 63 does (the DV escape handler tests for it itself). No shipped
   program reads them.
+
+### EXT conditions
+
+Addresses are `mpeg1dec.bex`, then `mpeg2dec.bex`.
+
+Established: condition 6, `EXT2`, tests `status_cntl` (`BSP_CTL_STAT`) bit 9. After the macroblock type lookup,
+`0x02e2`-`0x02fe` (`0x02cc`-`0x02e8`) sets bit 9 if type bit 0 (intra) is set and clears it if not. The escape
+handler's `B.ext2` at `0x0046` (`0x0030`) skips the `2 * level + sign` step, which only non-intra blocks take: the
+intra AC parse has `q` 0 (`0x05dc`, `0x05da`) and the non-intra parses `q` 1. Nothing else changes a bit per
+macroblock.
+
+Inferred: condition 4, `EXT0`, tests bit 11 and condition 5, `EXT1`, bit 10, continuing that order. No shipped BSP
+program branches on either, with `B` or `JR`, or sets bit 10 or 11 from a constant.
+
+The other writes leave bit 9 to the sequence above. The MPEG programs OR data RAM halfword `0x34` into the register
+once, at job start (`0x0062`-`0x006e`, `0x004c`-`0x0058`); the DV decoders' MSP programs keep bits 11 to 9 as
+they read them (`dvcntsc.mex` `0x2118`-`0x2134`); the driver writes `0xf4` and `0xc0`; and the JPEG programs branch on
+none of the three. The `vicetre` and `vicedx` BSP programs are byte identical.
 
 ### Coefficient block order
 
@@ -990,6 +1009,14 @@ all four, whatever its bits 12:11 hold. Established, by the check below for the 
 | 12:11 | on a leaf, the number of the four bits consumed, minus one |
 | 10:0 | on a non-leaf, the number of the next node; on a leaf, the value |
 
+Established: in an MPEG coefficient table (`m1tabs.btbl`, `m2tabs.btbl`) the leaf value is the level magnitude in bits
+10:5 and the zero run in bits 4:0, and the sign follows in the stream. The walk from node `0x29`, `0x2a` or `0x42`
+gives exactly the 111 run and level codes of, in turn, ITU-T H.262 (ISO/IEC 13818-2, 2000) Table B.14 in its
+first-coefficient form, Table B.14 in its later form, and Table B.15, with runs 0 to 31 and levels 1 to 40 in both
+files. MPEG-1's table is taken to be B.14; ISO/IEC 11172-2 was not read. Six level bits are needed: read as 9:5, the
+nine codes for levels 32 to 40 lose their top bit (34 reads as 2). The end-of-block leaves are `0xa861` at node
+`0x2a` and `0xb861` at `0x42`; their value is not a run and level.
+
 A JPEG leaf value holds the size category in bits 9:5 and the zero run in bits 3:0 (DC codes have run 0). This differs
 from the specification's run-length figure ([vice] p. 188), which puts the run in 10:6 and the length in 5:0.
 Bit 13 on a leaf is the specification's stop bit (inferred: it is set on the end-of-block entry and on every DC leaf;
@@ -1003,8 +1030,7 @@ a stop leaf without bit 14 stores nothing in the AC parse). The end-of-block lea
 23. Established: [vice_dis.py](../../software/ucode/vice_dis.py) `--tables cjpeg.btbl djpeg.btbl` takes every Huffman code of the encode table (both DC
 sets and both AC sets) and walks the decode table; each ends on a leaf of exactly the code's length and size category.
 
-Inferred: in `m1tabs.btbl` and `m2tabs.btbl` (1264 words each) the leaf of a run-level table holds the run in bits 4:0
-and the level magnitude in 9:5, and the sign follows in the stream. The roots `mpeg1dec.bex` sets in `m1tabs.btbl`
+`m1tabs.btbl` and `m2tabs.btbl` are 1264 words each. The roots `mpeg1dec.bex` sets in `m1tabs.btbl`
 (established from the program, the contents from the walk):
 
 | Node | Table | Set at |
@@ -1015,9 +1041,12 @@ and the level magnitude in 9:5, and the sign follows in the stream. The roots `m
 | `0x1c` | motion code, signed | `0x068a` |
 | `0x22` | the values 0, 1 and -1 (dual-prime vector, inferred) | `0x0676` |
 | `0x23`, `0x26` | DC size, luma and chroma | `0x0578`-`0x0584` |
-| `0x29` | first non-intra coefficient | `0x0552` |
-| `0x2a` | later coefficients | `0x0566` |
+| `0x29` | first non-intra coefficient (B.14) | `0x0552` |
+| `0x2a` | later coefficients (B.14) | `0x0566` |
 | parameter halfword `0x33` | intra AC coefficients, chosen by the host | `0x05d0` |
+
+No program loads `0x42` (B.15) as a constant; inferred: the host passes it in halfword `0x33` when a picture selects
+that table.
 
 ### Encode table
 

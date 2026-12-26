@@ -212,7 +212,9 @@ Bit layout from the specification's figure 47 (PDF 178-179). The reset value is 
 
 [registers.bsp_ctl_stat.fields]
 flags = { bits = [15, 12], grade = "established" }
-ext = { bits = [11, 9], grade = "established" }
+ext0 = { bits = [11, 11], grade = "inferred", cite = "continues the order fixed for ext2; no shipped BSP program tests or sets it" }
+ext1 = { bits = [10, 10], grade = "inferred", cite = "continues the order fixed for ext2; no shipped BSP program tests or sets it" }
+ext2 = { bits = [9, 9], grade = "established", cite = "mpeg1dec.bex (sha256 f3991587) 0x02e2-0x02fe sets it for intra macroblocks and the escape handler's B.ext2 at 0x0046 tests it; mpeg2dec.bex (sha256 c8013f14) 0x02cc-0x02e8 and 0x0030" }
 
 [registers.bsp_watchpoint]
 name_source = "public"
