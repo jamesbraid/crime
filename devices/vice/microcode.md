@@ -811,6 +811,7 @@ inferred from the programs. Opcodes are numbered as the appendix lists them.
 - In format D, `getBits` and `probeBits` hold the bit count minus one in 3:0; `getBits` with a register count takes it
   from `rT`; `generic_lookup_pack` names `rT`; `pack_bitstream` holds the length minus one in 7:4 and `rT` in 2:0;
   `load_code_pack` holds a byte offset from `rPage` in 7:0.
+- [`NEG`](bsp.md#neg-and-abs) takes its operand from `rT`, not `rS` (established).
 - `ShiftStream`, `load_code_pack_H261` and `ABS` occur in no program; their fields follow the pattern (inferred).
 
 The programs reach the chip registers at the host offsets (`0x1c0` for `DMA_CTL_CH2`, `0x1f0` and `0x1f8` for the two
@@ -912,6 +913,38 @@ specification. The shipped programs contradict it.
 - The MPEG quantiser matrices at data RAM `0x8500` and `0x8580` are multiplied element by element onto the block, so
   the host must supply them column-major (inferred; the builder in `vicempeg.so` has not been read).
 - Unknown: how the DV decoders rearrange a 2-4-8 block; it is MSP work and does not change `XLATE`.
+
+### The JPEG decoders do not reload two chroma quantiser rows
+
+`djpeg.mex` and `djfif.mex` keep the current quantisation table, already transposed, in `$v24` to `$v31` and multiply
+line `u` of a block (horizontal frequency `u`) by `$v(24+u)`. Each macroblock starts by loading all eight registers from
+the luma table. Between blocks only six are reloaded from the current table: `$v30` is not, and `$v26` is loaded only on
+the path taken after the last block, where nothing uses it. The chroma table, 0x80 bytes further on, therefore never
+reaches `$v26` or `$v30`, and columns 2 and 6 of every Cb and Cr block are multiplied by the luma values.
+
+The reload that should supply one of them is instead a second `LQV $v31` from offset 112. In `djpeg.mex` it is the word
+`0xca9f2007` at file offset `0x50c`, instruction address `0x24fc`; `$v31` was already loaded at `0x24b8`. Register and
+offset fields agree with each other and with every other row load, so no other reading of the word makes it a load of
+`$v30`.
+
+Addresses are instruction addresses in the `vicetre` builds:
+
+| Loads of | `djpeg.mex` | `djfif.mex` |
+|---|---|---|
+| `$v24` to `$v31`, `LTV`, transposing the tables | `0x2218`-`0x2234` | `0x220c`-`0x2228` |
+| `$v26`, `LQV`, macroblock start | `0x242c` | `0x2424` |
+| `$v30`, `LQV`, macroblock start (the only one) | `0x2434` | `0x242c` |
+| `$v26`, `LQV`, after the last block | `0x24e8` | `0x24e0` |
+| second `$v31`, between blocks | `0x24fc` | `0x24f4` |
+
+The `vicedx` builds have the same loads, each [doubled](#revision-b-programs-load-every-vector-register-twice). The
+inverse transform is shared by the RGB and YCbCr output paths, so both are affected. `dfjpeg.mex` loads all eight
+luma and all eight chroma rows, and the three encoders (`cjpeg.mex`, `cjpeg_luma.mex`, `cjfif.mex`) reload all eight
+registers for each block.
+
+Established: SGI's programs contain these loads, so under the [load encoding](#vector-loads-and-stores) above they
+dequantise those two chroma columns with the luma table. Inferred: a real O2 shows the same colour error whenever the
+two tables differ in those columns; no hardware decode has been compared. A model should run the loads as written.
 
 ### Other stream instructions
 

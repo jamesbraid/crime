@@ -1,7 +1,7 @@
 # VICE bitstream processor behaviour
 
-This page says how the bitstream processor's (BSP) stream input, immediates and stream output behave, as far as the
-shipped programs show. It rests only on shipped code. The instruction encoding is in
+This page says how the bitstream processor's (BSP) stream input, immediates, negation and stream output behave, as far
+as the shipped programs show. It rests only on shipped code. The instruction encoding is in
 `retools/tools/ucode/isa/vice.toml`, summarised under [instruction fields](microcode.md#bitstream-processor-instruction-fields).
 
 Programs are the `var/arch/vicetre/` files of the IRIX 6.5 base foundation disc 1 unless a line says otherwise; `.bex`
@@ -69,6 +69,33 @@ program reads the stream after only one of them. A model should treat either res
 In the nine programs the only `ADDI` immediate with the top bit set is `0x80`. Besides the DV sites it appears in the
 MPEG decoders (`mpeg1dec.bex` `0x1ea`, `0x1ec`, `0x5e4`, `0x738`); at `0x738` an `LDI_h` overwrites the high byte, so
 that one shows nothing.
+
+## NEG and ABS
+
+Established: `NEG` does not take its operand from `rS`. It writes to `rD` the negative of the register in bits 2:0
+(`rT`). Every `NEG` in the shipped programs has 0 in bits 5:3 and the same register in `rD` and `rT`, so no program
+tells `rT` from `rD` as the source; a model should read `rT`. The disassembler prints all three fields, so `0x6c41`
+lists as `NEG r1,r0,r1`.
+
+- DV escape amplitude: an 8-bit magnitude goes to `r1` and its sign bit to `r0` (`dvcntsc.bex` `0x10c`, `0x114`). The
+  `NEG` at `0x120` runs only when `r0` is 1 and its `r1` is stored as the coefficient (`0x144`). Negating `r0` would
+  give -1 and discard the magnitude.
+- MPEG motion vectors: `mpeg1dec.bex` `0x0652` and `mpeg2dec.bex` `0x0650` negate the residual in `r6` when the motion
+  code in `r0` is negative, then add it to `r0`. Negating `r0` would cancel the code to zero.
+
+| Program | Addresses of `NEG` | Word |
+|---|---|---|
+| `dvcntsc.bex` | `0x0120` | `0x6c41` |
+| `dvcpal.bex` | `0x0122` | `0x6c41` |
+| `mpeg1dec.bex` | `0x0652`, `0x06b4` | `0x6d86` (`r6`) |
+| `mpeg1dec.bex` | `0x066c` | `0x6c41` |
+| `mpeg1dec.bex` | `0x06d2` | `0x6c00` (`r0`) |
+| `mpeg2dec.bex`, `mpeg2dec_fld.bex` | `0x0650`, `0x06b2` | `0x6d86` |
+| `mpeg2dec.bex`, `mpeg2dec_fld.bex` | `0x066a` | `0x6c41` |
+| `mpeg2dec.bex`, `mpeg2dec_fld.bex` | `0x06d0` | `0x6c00` |
+
+The `vicedx` copies are identical, and no other `.bex` file uses `NEG`. No program uses `ABS`; that its operand is also
+`rT` is inferred from `NEG`.
 
 ## Stream output and flush
 
