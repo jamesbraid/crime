@@ -14,6 +14,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 - [Bring-up, job start and completion under IRIX](boot.md)
 - [Converter jobs: parameter blocks, buffers and results](jobs.md)
 - [Microcode: program files, instruction encodings and table formats](microcode.md)
+- [Bitstream processor behaviour](bsp.md)
 
 ## Used by
 

@@ -242,6 +242,59 @@ The specification's reset value for `DMA_STAT`, `0x10`, has bit 0 clear and so c
 should reset both `DMA_STAT` registers to `0x11`, set bit 0 again on reset release, on a halt and on a stop, and clear it
 when go starts a transfer.
 
+## Addresses below 0x00800000
+
+The DV decoders start input DMA at system address 0
+([why](#the-dv-decoders-read-their-input-address-after-clearing-it)).
+
+Inferred: more than address 0 reaches translation entries. The NTSC transfer runs from 0 to `0x1e3bf` and the PAL one
+to `0x23fff` (`dvcntsc.mex` `d1c5f3e380f51001` `0x20d8`-`0x20e8`; `dvcpal411.mex` `53b6fd6cfdf929e4`, the same
+addresses), so those addresses translate as `0x00800000` onward does, through entries 0 to 2. Unknown: everything
+from `0x00030000` to `0x007fffff`; no shipped program or driver path uses an address there.
+
+Unknown: what a transfer does when its entry is missing. The driver (`vice.o` `9233b1b5217a67f4`) writes a zero entry
+for every unmapped page (`vice_updatetlb` `0x2660`) and enables no DMA interrupt: it writes `0x7c` to `VICE_INT_EN`
+(`0x252c`). Its handler does test `VICE_INT` against `0x102`, to run the DMA stop sequence (`0x29b8`-`0x29cc`) and to
+write the causes to `VICE_INT_RESET` again after stopping the chip (`0x2ae0`-`0x2b08`), but the code does not
+say which fault each bit is. No program tests for a fault. A model should report the access and not guess a result.
+
+## DMA_STAT after an error
+
+Unknown: whether `DMA_STAT` bit 0 reads 1 when a transfer halts on an error. What the shipped code tests:
+
+- The converters' MSP programs, the MPEG BSP programs and `cjpeg.bex` wait for bit 0 to be set and test nothing else.
+- OpenGL's `vcopy.mex` (`be24e55302187817`, `0x24ac`-`0x24f0`), `vrgb.mex` (`298465d5cf9b4e15`, `0x2468`-`0x24d8`) and
+  `main.mex` (`fe54daacc30d0d90`, `0x26ec`-`0x2714`) wait only while bit 2 is set and bit 0 is clear. Inferred: bit 2
+  says a transfer is outstanding. What it reads on an idle or halted channel is unknown.
+- The driver writes stop only to a channel with bit 0 clear, then waits for bits 11:8 to read 1
+  (`vice.o` `0x1ff8`-`0x2060`). No shipped code reads any other value of that field or an error bit.
+
+So neither answer breaks a program. With bit 0 set the program runs on with a short transfer; with it clear the job
+spins until the driver's timeout. Reading bit 0 as "no transfer in progress"
+([before any start](#dma_stat-bit-0-before-any-start)) would set it, which is an extrapolation.
+
+## Stride bit 15
+
+Established: the stride is the distance from one line's start to the next. `mpeg1dec.bex` (`f3991587d247a4a8`,
+`0x158`-`0x176`) fetches lines 16 bytes wide with the picture width as stride, and `rs.mex` (`0f80da508033746e`,
+`0x2054`-`0x2060`) lines of `0x10` with `0x500`.
+
+Inferred: bit 15 is part of the value, not a sign or a flag. The only constants with it set are the DV decoders' input
+transfers, `0xf1e0` for NTSC and `0xc000` for PAL, each equal to the width, reading a packed buffer upward from
+address 0 (`dvcntsc.mex` `0x20d8`-`0x20e0`, `dvcpal411.mex` the same addresses). A negative stride would put the
+second line below the buffer. A model should take the stride as unsigned.
+
+Unknown: whether `libGLcore.so` ever passes a negative row step for OpenGL's programs to load as a stride
+(`main.mex` takes some from data RAM). Tracing how it fills those parameter words would settle it.
+
+## VMACF rounding
+
+Unknown: whether `VMACF` adds its own `0x8000`, as `VMULF` does. No shipped program or driver compares a result of the
+chip with an expected value, and the constants read allow either: the
+[multiply chains](#multiply-forms-as-the-programs-use-them) start from `VMULF` or a `VADD`, and a difference is at most
+the last bit per term. Routes tried: the colour, quantiser and DCT chains of the converters' programs, not every
+chain in the MPEG, DV and OpenGL programs. Add none.
+
 ## Coprocessor moves and register selectors
 
 Established ([vice] table 70, p. 127): the `rs` field selects `MFC` 0, `CFC` 2, `MTC` 4, `CTC` 6. The programs use
