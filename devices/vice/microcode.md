@@ -1038,9 +1038,10 @@ established), and a signed coefficient it reads at its byte offset from `rPage`:
   `0xfe80`, 10 for chroma (`0x0146`-`0x0168`). That it is emitted only when a nonzero follows is inferred.
 
 The `p` assignment is the reverse of the specification's ([vice] p. 183); the program wins. Negative magnitudes are
-one's complement as JPEG requires (inferred). `generic_lookup_pack rT` emits the entry at
-`16 * root_tbl_ptr + rT` with the code left justified; `cjpeg.bex` uses it with `rT` 0 for end of block
-(`0x0264`, `0x026a`) (inferred that only such entries suit it). `q` 1 inserts a zero byte after `0xFF` output.
+one's complement as JPEG requires (inferred). `generic_lookup_pack rT` emits the entry at `16 * root_tbl_ptr + rT` with
+the code left justified; `cjpeg.bex` uses it with `rT` 0 for end of block (`0x0264`, `0x026a`) (inferred that only such
+entries suit it). How `rT` enters the index is in doubt: [one path passes 1 where end of block is
+wanted](bsp.md#andi-writes-no-register). `q` 1 inserts a zero byte after `0xFF` output.
 `pack_bitstream` appends bits 7:4 plus 1 bits from the left of `rT`, and `byte_align` pads to a byte boundary with the
 top bits of `cmp_h` ([vice]). The encode path needs 8 cycles to drain ([vice] p. 191). The output write buffer is four
 halfwords and drains only when full ([vice] p. 238). `cjpeg.bex` ends its output on a group of four before it waits for

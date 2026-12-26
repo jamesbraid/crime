@@ -1,7 +1,7 @@
 # VICE bitstream processor behaviour
 
-This page says how the bitstream processor's (BSP) stream input, immediates, negation and stream output behave, as far
-as the shipped programs show. It rests only on shipped code. The instruction encoding is in
+This page says how the bitstream processor's (BSP) stream input, immediates, compares, negation and stream output
+behave, as far as the shipped programs show. It rests only on shipped code. The instruction encoding is in
 `retools/tools/ucode/isa/vice.toml`, summarised under [instruction fields](microcode.md#bitstream-processor-instruction-fields).
 
 Programs are the `var/arch/vicetre/` files of the IRIX 6.5 base foundation disc 1 unless a line says otherwise; `.bex`
@@ -61,14 +61,58 @@ program reads the stream after only one of them. A model should treat either res
 | Instruction | Immediate | Rating and basis |
 |---|---|---|
 | `ADDI` | unsigned | established: the DV decoders add `0x80` six times to the block pointer from `0x8800` (`dvcntsc.bex` `0x238`), and their MSP reads the blocks upward at `0x8880`, `0x8900` and on (`dvcntsc.mex` `0x2184`, `0x21e0` onward). Sign extension would write downward |
-| `CMPI` | unsigned | inferred: `djpeg.bex` `0x1b0` compares an 8-bit probe with `0xff`, and `mpeg1dec.bex` `0x1a` compares an 8-bit level with `0x80`; sign-extended, neither could ever match |
-| `ANDI` | unknown | the one immediate with bit 7 set (`mpeg1dec.bex` `0x28`) is applied to an 8-bit value, so both readings agree |
+| `CMPI` | unsigned | established: `mpeg1dec.bex` `0x00b4` compares the byte after a start code with `0xb0` and takes `lt` for a slice ([why](#cmpi-and-ordering)) |
+| `ANDI` | unknown | the one immediate with bit 7 set (`mpeg1dec.bex` `0x28`) is applied to an 8-bit value, so both readings agree. [`ANDI` writes no register](#andi-writes-no-register) |
 | `LDI_l`, `LDI_h` | a byte, no extension | established: the programs build halfwords from the two in either order |
 | load and store offsets | unknown | no program uses one of `0x80` or more |
 
 In the nine programs the only `ADDI` immediate with the top bit set is `0x80`. Besides the DV sites it appears in the
 MPEG decoders (`mpeg1dec.bex` `0x1ea`, `0x1ec`, `0x5e4`, `0x738`); at `0x738` an `LDI_h` overwrites the high byte, so
 that one shows nothing.
+
+## ANDI writes no register
+
+Established: `ANDI rD,imm` sets the condition flags from `rD AND imm` and leaves `rD` as it was. The word has one
+register field, bits 10:8, laid out as in `CMPI` (which only reads it) and `ADDI` (which writes it), so the encoding
+does not decide this; the MPEG decoders do. Addresses are `mpeg1dec.bex`, then `mpeg2dec.bex`
+(`mpeg2dec_fld.bex` is the same file as the latter).
+
+| `ANDI` at | What reads the register afterwards, and needs it unmasked |
+|---|---|
+| `0x0028`, no MPEG-2 counterpart | `r7` is the 8-bit escape level. The `ANDI` tests its sign and `0x004a` doubles the level |
+| `0x00f8`, `0x00e2` | `r5` is the macroblock address. The `ANDI` picks a block buffer by its parity; `0x010e` (`0x00f8`) compares the whole address with the count |
+| `0x033e`, `0x0328` | `r1`, the macroblock type, is ORed with the DCT type bit at `0x034c` (`0x0336`) and the result is stored as the new type |
+| `0x034e`, `0x0338` | that type, in `r0`, is stored in the delay slot (`0x0352`, `0x033c`) and tested again at `0x035a` (`0x0344`) |
+| `0x035a`, `0x0344` and `0x0372`, `0x035c` | the next `ANDI` tests another bit of the same type: `8` after `1`, then `4` after `8` |
+| `0x051c`, `0x051a` | `0x0522` (`0x0520`) tests a second bit of `r3` |
+| `0x0546`, `0x0544` | `r2` is the coded block pattern, shifted by the `ADD` before the `ANDI` once per block; masking it would lose the later blocks |
+
+The other MPEG uses decide nothing, because no later read depends on the difference: `0x011c`, `0x02e2`, `0x030a`,
+`0x0376`, `0x03e2`, `0x0424`, `0x043a`, `0x0458`, `0x04b6`, `0x04c0`, `0x0522` and `0x054c` (`mpeg2dec.bex` `0x0106`,
+`0x02cc`, `0x02f4`, `0x0360`, `0x03cc`, `0x0422`, `0x0438`, `0x0456`, `0x04b4`, `0x04be`, `0x0520` and `0x054a`). The
+DV, JPEG decoder and `dfjpeg.bex` programs have no `ANDI`.
+
+The one use in `cjpeg.bex` and `cjpeg_luma.bex`, `0x0258`, cuts the other way if
+[`generic_lookup_pack`](microcode.md#encode-table) indexes by the whole of `rT`. It copies the block counter (3 and 2
+luma, 1 Cb, 0 Cr) to `r6`, tests bit 1, zeroes `r6` on the luma path (`0x025e`, `0x0260`) and on the chroma path passes
+`r6` to `generic_lookup_pack` as it stands (`0x026a`). With `r6` unmasked, Cb would look up entry 289, the run 0 size 1
+code, instead of 288, end of block. `cjpeg_luma.bex` never takes the chroma path. So either the lookup does not use
+all of `rT`, or SGI's colour encoder ends every Cb block wrongly; the second is not credible but no output from a real
+machine has been checked. Unknown: how `rT` enters the index. A model can stand in entry
+`16 * root_tbl_ptr`, end of block, which is what each shipped call is for.
+
+## CMPI and ordering
+
+Registers are 16 bits. Established: `CMPI` zero-extends its immediate. `mpeg1dec.bex` `0x00b4` (`mpeg2dec.bex` `0x009e`)
+branches on `lt` against `0xb0` to tell slice start codes, `0x01` to `0xaf`, from the higher header codes. With the
+immediate sign-extended to `0xffb0`, a signed compare would find no slice and an unsigned one would take every header
+for a slice.
+
+Unknown: whether `lt` and `ge` after `CMPI` or `CMP` order their operands as signed or unsigned. With the immediate
+zero-extended both orders give the same answer at `0x00b4`, and at every other `lt` or `ge` compare examined the
+operands are small non-negative numbers (block and picture-type counts, coefficient positions, macroblock addresses,
+motion values). After a logical or arithmetic instruction `ge` does test the result's sign (`mpeg1dec.bex` `0x064c`,
+`0x064e`), which says nothing about how a compare sets it.
 
 ## NEG and ABS
 
