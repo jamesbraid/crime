@@ -368,7 +368,7 @@ Inferred: the type codes follow the order in which section 4.6 describes the ope
 | 12 | `LAV` | `SAV` | 16 | load of every other halfword, elements 0 and 8 |
 | 13 | `LTV` | `STV` | 16 | diagonal load and store across eight registers |
 | 14 | `LTWV` | `SWV` | 16 | store |
-| 15 | | | 16 | store (`vcopy.mex`, `vrgb.mex`) |
+| 15 | | `ST15` | 16 | store (`vcopy.mex`, `vrgb.mex`); [below](#store-type-15) |
 
 The scales of 16 for codes 4, 10 and 13 agree with how the programs step their base registers against the offsets:
 `djpeg.mex` stores eight registers with `SHV` 16 bytes apart and then adds 1 to the base for the odd bytes, and
@@ -412,6 +412,34 @@ Carrying on into the next bank and wrapping to the start of this one both fit th
 The 16-bit offsets of scalar loads and stores are another matter. All 1157 of them in the 144 distinct `.mex` files lie
 between 0 and `0x7ff`, so no program tells a signed offset from an unsigned one. Sign extension, as in MIPS I, is
 inferred.
+
+### Store type 15
+
+It has no published name; `ST15` is the label `ucodedis.py` prints. Of the 153 `.mex` files in IRIX 6.5.30's
+`eoe` and `dmedia_eoe` products (both release disc sets), only `vasm/vcopy.mex` and `vasm/vrgb.mex` use it, 21 times
+each, and none loads with type 15 (established, every code word scanned). Whether the chip has a load form is unknown:
+no shipped software depends on it.
+
+Established (those two programs): every use stores element 0 of `$v15`-`$v21` to seven consecutive quadwords, from
+base `0x8000`, `0x8800` or `0x9000`, at offsets 7 to 13 in `vcopy.mex` (`0x23bc`-`0x23dc`, `0x2458`-`0x2470`,
+`0x2478`-`0x2490`) and 0 to 6 in `vrgb.mex` (`0x23e4`-`0x2404`, `0x2408`-`0x2420`, `0x2428`-`0x2440`). Each lane is a
+byte loaded with `LZV` and multiplied by 16 with `VMUDH`.
+
+Established as what the software requires: a lane `0x00p0` reads back as the halfword `0xp000`, with `p` from 0 to 15,
+in lane order. The programs use each halfword as the low half of a DMA system address:
+
+- `vrgb.mex` (`0x202c`-`0x2030`) takes `(halfword & 0xf000) + 0x1000` as the end of the 4 KiB page;
+- both add the offset within the page, bits 11:4, to the first halfword (`vcopy.mex` `0x2494`-`0x249c`, `vrgb.mex`
+  `0x2444`-`0x244c`), so bits 11:0 of a stored halfword are zero.
+
+The byte is the page's 4 KiB position in its 64 KiB block: the driver computes it as the frame number's low four bits
+(`vice.o` `vice_put_vaddr` `0x39a0`-`0x39dc`, [jobs](jobs.md#the-addresses-in-the-entries-are-processor-physical-addresses)).
+That these are the bytes the two programs load is inferred. A quadword store (`SQV`) would leave `0x00p0` and address
+the wrong page.
+
+Unknown: whether the instruction swaps the two bytes of each lane or shifts the lane left by 8. With `p` below 16 the
+high byte of every lane is zero, so no shipped use tells them apart, and a model may do either. No use has a nonzero
+element or an unaligned address, so what those do is also unknown.
 
 ### LTV and STV
 
@@ -483,9 +511,6 @@ quadword, and the Rest forms move the others (pp. 133, 145-147; byte marks p. 13
 Conflict: the byte-mark table for `SAV` (p. 135) marks bytes 2, 3, 6, 7, 10, 11, 14 and 15 at address 0 and bytes 0, 1,
 4, 5, 8, 9, 12 and 13 at address 2, where p. 149 says the halfwords start at the effective address. No program uses
 `SAV`, so which holds is unknown.
-
-Inferred: store type 15 behaves as a quadword store in `vcopy.mex` (`0x2458` on), which uses it at offsets 7 to 13
-straight after `SQV` at offsets 0 to 6 from the same base. How it differs from `SQV` is unknown.
 
 ## Vector computation
 
@@ -739,8 +764,8 @@ tell `VRNDP` from `VRNDN` beyond one least significant bit, so their order rests
 Established: all 28261 instruction words of the 32 programs decode, with no undecoded word.
 This shows the tables cover every encoding the programs use. It does not show that each name is right.
 
-Established: in the OpenGL programs the only words the tables do not cover are the 21 type 15 stores in each of
-`vcopy.mex` and `vrgb.mex`.
+Established: all 43834 signal-processor words of the 153 `.mex` files decode, counting type 15 as `ST15`
+([store type 15](#store-type-15)).
 
 It also decodes all 12768 words of the 18 `.bex` files.
 

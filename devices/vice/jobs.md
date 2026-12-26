@@ -41,8 +41,10 @@ is address bits 22:16, giving entries 0, 64 and 126 for the three addresses. The
 
 Established (driver object `vice.o`, `vice_updatetlb` `0x2660`-`0x26d0`): each entry comes from a 32-bit number *v* in
 the job's table. Zero writes a zero entry. Otherwise the driver clears bit 19 (`0x80000`) of *v* if set and writes
-`(v << 12) | 3` to the low word of the slot. So *v* is a 4 KB page frame number: the entry is the physical address of a
-64 KB aligned block with the value 3 in its low bits. The driver adds no base and uses no K0 address. `0x04c00003` is
+`(v << 12) | 3` to the low word of the slot. So *v* is a 4 KB page frame number; this routine does not mask it. For a
+process buffer `vice_put_vaddr` stores one number per 4 KB page with its low four bits cleared, so each entry names a
+64 KB aligned block, and keeps those four bits, the page's position in the block, as a byte per page
+(`0x39a0`-`0x39dc`). The driver adds no base and uses no K0 address. `0x04c00003` is
 page frame `0x4c00`, physical `0x04c00000`. The numbers come from the frame numbers of tile-pool pages
 (`vice_tile_pfn` `0x3f64`, and `dms_block_get_tile_list` in `dms.a`), from the `vice_settlb` ioctl (`0x1e68`), and from
 `vice_put_vaddr` (`0x3730`), which translates a process address and masks off the low four bits of the frame number.
