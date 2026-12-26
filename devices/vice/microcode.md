@@ -255,7 +255,7 @@ The order of the bits within `VCC` and `VCO` is under [vector computation](#vect
 
 Established ([vice] pp. 145-149): loads are primary opcode `0x32` (`LWC2`) and stores `0x3a` (`SWC2`), with base
 (25:21), `vt` (20:16), type (15:11), element (10:7, a byte offset into the register) and offset (6:0). The offset is
-signed (inferred) and scaled by the access size.
+[unsigned](#the-offset-field) and scaled by the access size.
 
 Inferred: the type codes follow the order in which section 4.6 describes the operations, with the rest forms at 5.
 
@@ -282,6 +282,44 @@ The scales of 16 for codes 4, 10 and 13 agree with how the programs step their b
 `djpeg.mex` stores eight registers with `SHV` 16 bytes apart and then adds 1 to the base for the odd bytes, and
 `STV` uses offsets 0 to 7 and then adds `0x80`. All the scales are inferred except the 16 that [vice] p. 149 gives
 for `LRV` and `SRV`.
+
+### The offset field
+
+Established as what the software requires: the seven-bit field is 0 to 127, and the address is `base + field * scale`.
+`ucodedis.py` still prints it as signed, so add 128 times the scale to a negative offset in its listing. Two programs
+store data at a known address and read it back through a field of 64 or more:
+
+| Program | Data stored | Load | Unsigned | Signed | Signed, wrapped in the bank |
+|---|---|---|---|---|---|
+| `dfjpeg` | `dfjpeg.bex` (SHA-256 `23b19731b754f9dc4a6bbddff0988c42c3c7e46eb6e349eb200167baf4b86ba5`) puts the two quantisation tables at `0x9700`-`0x97ff` (`0x0060`-`0x029e`) | `dfjpeg.mex` (`2b57ea15c0268c67`) `0x2290` `LQV`, base `0x9000`, field 112 | `0x9700` | `0x8f00`, another bank | `0x9700` |
+| `cjfif` | `cjfif.mex` (`54d05dd9911325f9`) `0x2240`-`0x225c` stores four BT.601 factors at `0x8200`-`0x8207` | `0x2270` `LDV`, base `0x8000`, field 64 | `0x8200` | `0x7e00` | `0x8600` |
+
+The multiplies at `0x23b4`-`0x2420` of `cjfif.mex` take the four halfwords it loads as the luma factors and the first
+Cb factor, so only the unsigned reading works. It also rules out a signed field that wraps inside the 2 KB bank. For a
+quadword access the two readings cannot be told apart, since 128 steps of 16 bytes are one bank; `LDV` steps by 8.
+
+Every load and store in the programs with a field of 64 or more (addresses and hashes are of the `vicetre` builds; the
+`vicedx` ones repeat the loads):
+
+| Program and addresses | Base | Field | Readings that work |
+|---|---|---|---|
+| `dfjpeg.mex` `0x2290`, `0x229c`-`0x22a4`: scales the tables and copies them to offset `0x700` of all three banks | `0x9000`, `0x8000`, `0x8800`, plus up to `0xf0` | 112 | unsigned or wrapped |
+| `dfjpeg.mex` `0x2308`-`0x2440` (luma) and `0x278c`-`0x2974` (chroma): the inverse transform reads them | start of the current bank | 112 to 127 | unsigned or wrapped |
+| `cjfif.mex` `0x2270` | `0x8000` | 64 | unsigned |
+| OpenGL `main.mex` (`fe54daacc30d0d90`) `0x2278`-`0x22e4`: `SQV` clears a quadword, then `sh` fills halfwords of it, `0x7b0`-`0x7de` above the same base | `0x8000`, `0x8800` | 123 to 125 | unsigned or wrapped |
+| OpenGL `L2RGBAbb`, `bh`, `hb`, `hh` `0x2004`-`0x200c`: loads those three quadwords | the same | 123 to 125 | unsigned or wrapped |
+| OpenGL `gcnv7pbb`, `pbh`, `phb`, `phh`: saves and reloads three registers | the same | 121, 122, 127 | any that keeps the pairs together; signed leaves data RAM from `0x8000` |
+
+No access needs a signed field.
+
+Unknown: what an access does when `field * scale` carries it past the end of the base's bank. No such access was found:
+none of the sites above, and none while running the converters' scalar code on sample parameter blocks. That run
+reaches only part of the MPEG decoders, lacks the data behind one base pointer of the DV decoders, and leaves out OpenGL.
+Carrying on into the next bank and wrapping to the start of this one both fit the programs.
+
+The 16-bit offsets of scalar loads and stores are another matter. All 1157 of them in the 144 distinct `.mex` files lie
+between 0 and `0x7ff`, so no program tells a signed offset from an unsigned one. Sign extension, as in MIPS I, is
+inferred.
 
 ### LTV and STV
 
