@@ -529,7 +529,9 @@ Byte operands are unsigned (established: [vice] pp. 144, 154, and `rs.mex` `0x24
 
 `VSAD` and `VSAC` keep one sum per halfword lane, the two bytes' absolute differences added, in the low third, and
 write `vs` to `vd`; the element field is unused ([vice] p. 155; the low third is established from the DV encoders,
-which follow them with `VSUM` element 2: `dvencodentsc.mex` `0x20f8`-`0x2130`). `VSUM` element 0, 1 or 2 takes the
+which follow them with `VSUM` element 2: `dvencodentsc.mex` `0x20f8`-`0x2130`). Established: all 48 `VSAD` and `VSAC`
+words in the shipped programs have element 0. Byte adds use element 1 or 2 only (`VADDB`, `VACCB`; no program has
+`VSUBB` or `VSUCB`), so no shipped program fixes the rounding for an element of 8 or more. `VSUM` element 0, 1 or 2 takes the
 high, middle or low third of all eight lanes and writes the signed-clamped total to lane 7, which the program reads
 with `MFC2` element 14. Unknown: what the other seven lanes of `VSUM`'s `vd` get. [vice] p. 241 lists a `vsum2`
 regression that fails on revision 1 silicon without giving a cause.
@@ -553,7 +555,7 @@ depends on it. The first table is the model to build; the second rates each clai
 | `VMUDH` | replaced by `(vs * vt) << 16` | `ACC >> 16`, signed clamp | the JPEG, MPEG and DV decoders and the JPEG encoders; OpenGL |
 | `VMADH` | adds `(vs * vt) << 16` | `ACC >> 16`, signed clamp | `djpeg`, `djfif`; OpenGL |
 | `VRNDP`, `VRNDN` | add `vt << 16`, one when `ACC` is not negative, the other when it is negative | `ACC >> 16`, signed clamp | `djpeg`, `djfif` |
-| `VMULQ` | replaced by `(vs * vt) << 16`, plus `31 << 16` if the product is negative | bits 36:21 clamped to -2048..2047, times 16 | `mpeg1dec`, `mpeg2dec`, `mpeg2dec_fld`; `accum` |
+| `VMULQ` | replaced by `(vs * vt) << 16`, plus `31 << 16` if the product is negative | `ACC[47:21]` clamped to -2048..2047, times 16 | `mpeg1dec`, `mpeg2dec`, `mpeg2dec_fld`; `accum` |
 | `VMACQ` | moves an even, nonzero 12-bit result one step toward zero | as `VMULQ` | `mpeg1dec` |
 | `VMUDN` | unknown signedness of `vt`; product at bit 0 | bits 15:0; not used on its own | `accum` |
 | `VMULB`, `VMACB` | two accumulators per lane, one per byte: replaced by, or adds, `a * b` | each byte `ACC >> 8`, 0..255 | `rs` |
@@ -573,7 +575,9 @@ depends on it. The first table is the model to build; the second rates each clai
 | Which of the two takes the negative case | unknown beyond the names; swapping them changes one result bit at most in `djpeg`, `djfif` |
 | `VMULQ` divides the product by 32 toward zero, saturates and leaves the value in bits 15:4 | inferred from the MPEG inverse quantiser: `mpeg1dec.mex` `0x2368` shifts the DC term left 4 into the result, and `mpeg2dec.mex` `0x23bc`-`0x23e0` does mismatch control on bit 4. The MPEG decoders depend on it |
 | The `VMACQ` rule | inferred from MPEG-1 oddification; `mpeg1dec.mex` `0x2354` follows `VMULQ` with the same registers |
-| The negative rounding term of `VMULQ` under `accum.mex`'s negative scales | unknown; only OpenGL accumulation depends on it |
+| `VMULQ` keeps its negative rounding term in `ACC`, where `VMACQ` or `VMACF` reads it | inferred: MPEG-1 inverse quantisation is exact only so. For a product of -64 the standard gives -1, which `VMACQ` reaches from a stored -64 + 31; from a bare -64 it gives -2, and for a product of -1 it gives -1 for 0. Every product in `mpeg1dec.mex` is even, so `31` never leaves a multiple of 32 for `VMACQ` to misread. `mpeg2dec` reads only `vd` and agrees either way |
+| `accum.mex` under a negative scale | inferred from the row above: its `VMACF` after `VMULQ` carries the 31 into `vd`. No shipped software fixes the value |
+| The clamp of `VMULQ` and `VMACQ` covers all of `ACC[47:21]` | inferred: MPEG products reach about 252000 after the shift, and the standards saturate them. This clamp, lane for lane (element 0), is the programs' only coefficient saturation; `VMACQ` applies it after oddification, as MPEG-1 orders the two, and `mpeg2dec` before its mismatch parity |
 | Signedness of `VMUDN`'s `vt`, and any clamp on its low half | unknown; `accum.mex` `0x20fc` needs the host's scale values to decide. Treat `vt` as unsigned there |
 | `VMULB`, `VMACB` scale by 1/256 | inferred: `rs.mex` filter taps sum to 256. Its rounding is unknown (truncate); the clamp is not reached, since unsigned taps summing to 256 cannot exceed 255 |
 | `-32768 * -32768` in `VMULF` or `VMACF` | not reached in the constants read. Clamp to 32767 |
@@ -595,7 +599,7 @@ written to `vd`, never to the accumulator (p. 152). `ACC` is one lane's accumula
 | `VMULU` | as `VMULF` | half up at bit 15 | unsigned | `ACC[31:16]` |
 | `VMACF` | adds the fraction product plus `0x8000` | on every accumulation | signed | `ACC[31:16]` |
 | `VMACU` | adds the fraction product | none | unsigned | `ACC[31:16]` |
-| `VMULQ` | replaced by `vs * vt << 16` | if negative, add `31 << 16` on the way out | 12-bit signed | bits 36:21 |
+| `VMULQ` | replaced by `vs * vt << 16`, then rounded in place | [as the programs fix it](#multiply-forms-as-the-programs-use-them) | 12-bit signed | bits 36:21 |
 | `VMACQ` | if bit 21 is 0 and bits 47:21 are not zero: subtract `32 << 16` when positive, add `31 << 16` when negative | none | 12-bit signed | bits 36:21 |
 | `VRNDP`, `VRNDN` | adds `vt` (`vt << 16` when the `vs` field is 1) only if positive, or only if negative | none | signed | the sum; bits 31:16 (inferred) |
 | `VRND` | adds `vt` or `vt << 16` | none | signed | the sum; bits 31:16 (inferred) |
@@ -630,7 +634,7 @@ Notes:
   programs win; the same sentence is the only source for `VMACF` rounding on every accumulation. `VMACU`'s entry
   drops the rounding clause, which reads as deliberate.
 - Conflict: `VMULQ` and `VMACQ` pass bits 36:21 as a 12-bit value (p. 159), and the programs find it in bits 15:4 of
-  `vd`. Inferred: the hardware writes the 12-bit value times 16.
+  `vd`. Inferred: the hardware writes the 12-bit value times 16, and the clamp also sees the bits above 36.
 - Conflict: the text of `VMADM` and `VMADN` says "without accumulation" (p. 161) against their names; it is taken as a
   copy error (inferred). Unknown: how the clamp of the `ACC[15:0]` results of `VMUDL`, `VMADL`, `VMUDN` and `VMADN`
   decides an overflow (p. 159 says the clamp hardware works on bits 31:16). Only `accum.mex` uses one of them, and no
@@ -875,7 +879,8 @@ and `mpeg1dec.bex` multiplies and negates them as -1 and -2 (`0x0632`-`0x0654`).
 - A leaf with bit 14 set and bit 13 set is an escape: the code is consumed, the instruction is suspended and the
   processor jumps to `0x010`. The handler reads the run and level itself, stores the value, updates `acc_run` and
   issues `RESUME`, and the parse goes on. MPEG-1 reads 6 bits of run and 8 of level, with a further 8 bits when the
-  level byte is `0x00` or `0x80` (`mpeg1dec.bex` `0x0010`-`0x005a`); MPEG-2 reads 6 and 12 (`mpeg2dec.bex`
+  level byte is `0x00` or `0x80` (`mpeg1dec.bex` `0x0010`-`0x005a`; after `0x00` the next byte is the level, after
+  `0x80` it is that byte minus 256, at `0x0014`-`0x0026`); MPEG-2 reads 6 and 12 (`mpeg2dec.bex`
   `0x0010`-`0x0044`) (established).
 - A leaf with bit 14 set and bit 13 clear is an invalid code and takes the bitstream error entry at `0x00c`
   (inferred: these fill the code space the standards leave unused). JPEG programs stop with `BREAK` there.
