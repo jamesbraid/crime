@@ -26,10 +26,10 @@
 {"count":128,"name":"IntfBuf.data[128]","offset":"0x0","page":163,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
 {"count":128,"name":"IntfBuf.addr[128]","offset":"0x200","page":164,"reached_in_code":2,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
 {"count":1,"name":"IntfBuf.ctl","offset":"0x400","page":164,"reached_in_code":1,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-1","width":32,"window":"RE"}
-{"count":64,"name":"TLB.fbA[64]","offset":"0x1000","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
-{"count":64,"name":"TLB.fbB[64]","offset":"0x1200","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
-{"count":64,"name":"TLB.fbC[64]","offset":"0x1400","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
-{"count":28,"name":"TLB.tex[28]","offset":"0x1600","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":64,"name":"TLB.fbA[64]","offset":"0x1000","page":164,"reached_in_code":2,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":64,"name":"TLB.fbB[64]","offset":"0x1200","page":164,"reached_in_code":2,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":64,"name":"TLB.fbC[64]","offset":"0x1400","page":164,"reached_in_code":2,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":28,"name":"TLB.tex[28]","offset":"0x1600","page":164,"reached_in_code":3,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
 {"count":4,"name":"TLB.cid[4]","offset":"0x16e0","page":164,"reached_in_code":1,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
 {"count":16,"name":"TLB.linearA[16]","offset":"0x1700","page":164,"reached_in_code":2,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
 {"count":16,"name":"TLB.linearB[16]","offset":"0x1780","page":164,"reached_in_code":2,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
@@ -122,35 +122,35 @@
 {"count":1,"name":"MTE.ﬂush","offset":"0x3078","page":184,"reached_in_code":1,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
 {"count":1,"name":"CTRLSTAT","offset":"0x0","page":36,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"DOTCLK","offset":"0x4","page":36,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"I2C","offset":"0x8","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"I2C","offset":"0x8","page":37,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"SYSCLK","offset":"0xc","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"I2CFP","offset":"0x10","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"I2CFP","offset":"0x10","page":37,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"DEVICE_ID","offset":"0x14","page":37,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"VT_0","offset":"0x10000","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_1","offset":"0x10004","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_2","offset":"0x10008","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_3","offset":"0x1000c","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_4","offset":"0x10010","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_5","offset":"0x10014","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_1","offset":"0x10004","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_2","offset":"0x10008","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_3","offset":"0x1000c","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_4","offset":"0x10010","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_5","offset":"0x10014","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"VT_6","offset":"0x10018","page":39,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_7","offset":"0x1001c","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_7","offset":"0x1001c","page":39,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"VT_8","offset":"0x10020","page":39,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"VT_9","offset":"0x10024","page":39,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_10","offset":"0x10028","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_10","offset":"0x10028","page":39,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"VT_11","offset":"0x1002c","page":39,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"VT_12","offset":"0x10030","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_13","offset":"0x10034","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_14","offset":"0x10038","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_15","offset":"0x1003c","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_16","offset":"0x10040","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_17","offset":"0x10044","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_18","offset":"0x10048","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"VT_19","offset":"0x1004c","page":41,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"OVR_0","offset":"0x20000","page":42,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_13","offset":"0x10034","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_14","offset":"0x10038","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_15","offset":"0x1003c","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_16","offset":"0x10040","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_17","offset":"0x10044","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_18","offset":"0x10048","page":40,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_19","offset":"0x1004c","page":41,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"OVR_0","offset":"0x20000","page":42,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"OVR_1","offset":"0x20004","page":42,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"OVR_2","offset":"0x20008","page":42,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"FRM_0","offset":"0x30000","page":43,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
-{"count":1,"name":"FRM_1","offset":"0x30004","page":43,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"FRM_0","offset":"0x30000","page":43,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"FRM_1","offset":"0x30004","page":43,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"FRM_2","offset":"0x30008","page":43,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"FRM_3","offset":"0x3000c","page":43,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
 {"count":1,"name":"DID","offset":"0x40000","page":44,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}

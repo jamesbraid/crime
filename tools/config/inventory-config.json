@@ -187,7 +187,6 @@
         "issplhi",
         "issplprof",
         "spl[1356]",
-        "spl65",
         "splecc",
         "splgio[012]",
         "splhi_relnet",
@@ -195,7 +194,6 @@
         "splimp",
         "splnet",
         "spltty",
-        "splvme",
         "splxecc",
         "setsplmasks"
       ]
@@ -352,10 +350,8 @@
         "node_getfirstfree",
         "node_getmaxclick",
         "first_address",
-        "last_phys_pfn",
         "next_seg",
         "mlclosure",
-        "szmem",
         "error_(?:mark|reclaim)_page",
         "cpu_(?:godown|isvalid|powerdown|waitforreset)",
         "add_cpu",

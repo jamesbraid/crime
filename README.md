@@ -24,14 +24,14 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 82 | 1 | 1 | 80 | 97.6 | - |
-| functions | 14184 | 6 | 7920 | 6258 | 44.1 | 15124 (6927) |
-| mmio | 171 | 0 | 1 | 170 | 99.4 | - |
-| tokens | 83 | 0 | 0 | 83 | 100.0 | - |
+| functions | 14188 | 6 | 7920 | 6262 | 44.1 | 15128 (6931) |
+| mmio | 204 | 0 | 7 | 197 | 96.6 | - |
+| tokens | 98 | 17 | 0 | 81 | 82.7 | - |
 | ioctls | 42 | 0 | 0 | 42 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 234 | 2 | 1 | 231 | 98.7 | - |
 
-Checklist key `02d02f3afc9e` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy ce5b83267575.
+Checklist key `819791b03fb6` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy ce5b83267575.
 <!-- re-status:end -->
 
 ## What's covered
