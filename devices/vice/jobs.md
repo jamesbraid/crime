@@ -306,10 +306,10 @@ the name at run time would be missed.
 | `/usr/sbin/ArrayView` | `7b3a4fd8da2be4ea5cce746e4b449abb913176540108a44cf78e4281641b3571` | none found: it names `libvice.so` and no `vice_` function | unknown |
 
 Established (from its symbols): the CRM `libGLcore.so` calls into `libvice.so` to draw, read and copy pixels and images,
-and to apply the colour matrix, colour table, convolution, histogram and pixel zoom. Both `libGL.so` and `libGLcore.so`
+and to apply the colour matrix, colour table, convolution and histogram. Both `libGL.so` and `libGLcore.so`
 link against `libvice.so`. So once the inventory reports the chip, ordinary OpenGL pixel operations can reach it, not only media
-programs. Unknown: the conditions under which OpenGL chooses the chip over the CPU; tracing `viceCheckRequest` would
-settle it.
+programs. Which calls and state choose the chip over the CPU is in
+[vice-paths.md](../../software/opengl/vice-paths.md).
 
 Unknown: which commands select the `vice` converters through the digital media libraries. Reading the converter
 selection in `libdmedia.so` would settle it.

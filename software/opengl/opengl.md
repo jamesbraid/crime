@@ -1,6 +1,6 @@
 # libGLcore to CRIME command stream
 
-How the IRIX 6.5.30 N32 OpenGL driver (`usr/gfx/arch/IP32CRM32/libGLcore.so`) turns transformed vertices into CRIME rendering-engine writes. Register names and encodings are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h); context offsets are in [glcore_crime.h](include/glcore_crime.h). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
+How the IRIX 6.5.30 N32 OpenGL driver (`usr/gfx/arch/IP32CRM32/libGLcore.so`) turns transformed vertices into CRIME rendering-engine writes. Register names and encodings are in [devices/re/CRIME_RE.h](../../devices/re/CRIME_RE.h); context offsets are in [glcore_crime.h](include/glcore_crime.h). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Which calls run microcode on the VICE signal processor is in [vice-paths.md](vice-paths.md).
 
 ## Where the work happens
 

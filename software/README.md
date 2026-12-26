@@ -30,6 +30,7 @@
 | [opengl.md](opengl/opengl.md) | libGLcore to CRIME command stream | How the IRIX 6.5.30 N32 OpenGL driver (`usr/gfx/arch/IP32CRM32/libGLcore.so`) turns transformed vertices into CRIME... |
 | [pixel-transfer.md](opengl/pixel-transfer.md) | Pixel transfer: DrawPixels, ReadPixels and the kernel pixel DMA | How IRIX 6.5.30 moves pixels between user memory and the frame buffer. |
 | [sample-implementation.md](opengl/sample-implementation.md) | Public-source code in libGLcore | Much of `libGLcore.so` is not board code. |
+| [vice-paths.md](opengl/vice-paths.md) | Which OpenGL calls run a VICE program | Which calls and state make the O2 OpenGL library run microcode on the VICE signal processor, and when it uses the... |
 
 ## xsgi
 

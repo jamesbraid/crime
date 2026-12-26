@@ -548,7 +548,7 @@
       "table": "functions in usr/gfx/arch/IP32CRM/libGLcore.so",
       "templated": 974,
       "to_do": 0,
-      "understood_distinct": 1447,
+      "understood_distinct": 1448,
       "understood_with_open": 55
     },
     {
@@ -598,7 +598,7 @@
       "table": "functions in usr/gfx/arch/IP32CRM32/libGLcore.so",
       "templated": 1106,
       "to_do": 0,
-      "understood_distinct": 667,
+      "understood_distinct": 668,
       "understood_with_open": 9
     },
     {
@@ -1367,7 +1367,7 @@
       "table": "functions",
       "templated": 6847,
       "to_do": 6,
-      "understood_distinct": 4166,
+      "understood_distinct": 4167,
       "understood_with_open": 87
     },
     {
@@ -1389,7 +1389,7 @@
       "table": "functions (distinct names)",
       "templated": 4090,
       "to_do": 0,
-      "understood_distinct": 3449,
+      "understood_distinct": 3450,
       "understood_with_open": 84
     },
     {
