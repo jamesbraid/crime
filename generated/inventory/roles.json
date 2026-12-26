@@ -4018,6 +4018,7 @@
 "lookup_cmd":["finds a command by name in a table a # byte routine at address #"],
 "lookup_regname":["reads a debugger register by name a # byte routine at # # # # n"],
 "m":["cheap fog id the triangle module id calls gc # for each vertex the provoking vertex s colour for all three under flat shading id clear points the three colour pointers vertex record # at the blended results clears state word bit id sets id smooth clears drawmode bit # and sets bit # id calls the saved base routine at gc # and restores everything", "gc # gl polygon offset point # line #", "id gc # the enable word id the byte at gc # colour mode nonzero is rgb zero is colour index and the other gc words named by offset", "software per fragment fog through id", "the enable word id gc # bit for each capability by running every enum from # to # through id the software attribute module id", "the function stores id in gc # and also in gc # based words and then calls validation steps through function pointers at gc # to # and id the call outs are decoded in the next section", "the hardware fog stage with the stepper values above applied after texturing as gl requires", "the validation call outs are decoded below"],
+"m1tabs.btbl":["id and id are # words each"],
 "mace.o":["the mace interrupt mask and interrupt vector # bytes with # routines inferred"],
 "mace_hwgraph_lookup":["finds the mace device vertex of the hardware graph an # byte routine at offset #"],
 "mace_intr":["the common mace interrupt entry"],

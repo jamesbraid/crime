@@ -186,7 +186,7 @@
 {"doc":"devices/vice/vice.md#chip","grade":"understood","row":185,"section":"Chip","state":"Done"}
 {"doc":"devices/vice/vice.md#media-signal-processor","grade":"understood","row":186,"section":"Media signal processor","state":"Done"}
 {"doc":"devices/vice/vice.md#media-signal-processor","grade":"understood","row":187,"section":"Media signal processor","state":"Done"}
-{"doc":"devices/vice/vice.md#bitstream-processor-and-mailboxes","grade":"understood","row":188,"section":"Bitstream processor and mailboxes","state":"Done"}
+{"doc":"devices/vice/boot.md#starting-a-job","grade":"named-only","row":188,"section":"Starting a job","state":"To do"}
 {"doc":"devices/vice/vice.md#bitstream-processor-and-mailboxes","grade":"understood","row":189,"section":"Bitstream processor and mailboxes","state":"Done"}
 {"doc":"devices/vice/vice.md#bitstream-processor-and-mailboxes","grade":"understood","row":190,"section":"Bitstream processor and mailboxes","state":"Done"}
 {"doc":"devices/vice/vice.md#bitstream-processor-and-mailboxes","grade":"understood","row":191,"section":"Bitstream processor and mailboxes","state":"Done"}
