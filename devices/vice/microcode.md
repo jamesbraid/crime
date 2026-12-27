@@ -822,6 +822,15 @@ Established: in `gcnv7pbb.mex` (`9c2f6d4cd368f76b`) and `gcnvL7pbb.mex` (`e9bf4d
 
 Inferred: this is a bug in SGI's programs. After the first outer iteration the register holds the last load of the one before, and on entry whatever an earlier program left, so one tap of those three results is taken from the wrong pixels. No output from a real machine was found to compare.
 
+### Three more results from SGI's filter chains
+
+These are how the shipped library and programs behave, so a model that reproduces them is right. No output from a real machine was found to compare.
+
+- Established (`mnmphb.mex`, `299b8315b3328a80`): the minmax stage that also writes pixels loses its lower clamp. Each `VGE $v24,$v16,$v1[9]` (`0x2040`) is followed by `VLT $v24,$v16,$v1[8]` (`0x2044`), which reads the source again and overwrites the result; `$v25` to `$v27` do the same at `0x2054`-`0x2088`. `cltpbb` and `csbphb` clamp the result register twice. The library picks this program for halfword input and byte output (`__viceLoadMNMCode` `0xda39fec`, `0xda3a090`). Inferred: `SZV` keeps the low byte, so a value below zero comes out near 255.
+- Inferred: a luminance draw with an alpha scale below 1.0 comes out with alpha 255, a library bug. Late expansion is correctly refused (`viceLateLumaConvert` `0xda4194c` wants alpha scale 1.0 and alpha bias 0), so `L2RGBAbh` expands first (`0xda3f21c`). It adds an alpha of `0x7fff` (`main.mex` `0x22e8`-`0x22f4`) to channels that are otherwise 0 to 255, and the following `csbphb` scales that halfword: `0x7fff` times 0.75 still stores as 255.
+- Inferred: a colour table on a luminance draw changes alpha too, as OpenGL asks of an RGBA table, since a luminance pixel has alpha 1.0 before the transfer operations. `cltphb` clamps its input to 0 to 255 (`0x2050`-`0x2054`), so `0x7fff` reads the last entry. A table with internal format `GL_LUMINANCE` expands last and leaves alpha at 1.0.
+- Established (`__viceSetHCoef`): a bias becomes the integer part of `bias * 255 + 0.5`, truncated toward zero (`0xda3f5a8`-`0xda3f680`; `32767` in place of `255` for wider input). A bias of -0.1 is -25.5 before the addition and -25 after, where rounding to nearest could give -26. Inferred: this puts a following colour table's index one high for some pixels.
+
 ## Bitstream processor instruction fields
 
 A `.bex` file is 16-bit big-endian instructions with no header, loaded from instruction address 0 (inferred: offset 0
