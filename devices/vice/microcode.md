@@ -771,15 +771,9 @@ It also decodes all 12768 words of the 18 `.bex` files.
 
 ### Reading a result soon after it is produced
 
-Inferred: a register result is visible to the next instruction, whatever produced it, so a model runs both processors
-sequentially, with no stale reads in delay slots or after loads. The chip may get there by forwarding or by stalling,
-which changes timing only. This replaces a delay-slot rule taken from the specification
-([scalar unit](vice.md#scalar-unit)).
+Inferred: a scalar or BSP register result is visible to the next instruction, whatever produced it, in delay slots and after loads too. The chip may get there by forwarding or by stalling, which changes timing only. This replaces a delay-slot rule taken from the specification ([scalar unit](vice.md#scalar-unit)). Vector loads are [the exception](#vector-loads-read-early).
 
-The counts are static producer and reader pairs, following branches and delay slots, in 144 distinct `.mex` files (the
-two `var/arch/` directories and the OpenGL programs in `usr/gfx/ucode/CRM/` of `eoe.sw.base`) and 8 distinct `.bex`
-files. Distance 1 is the next instruction. In brackets are the pairs whose produced value is read nowhere later, so
-that an old value would leave the producing instruction useless.
+The counts are static producer and reader pairs, following branches and delay slots, in 144 distinct `.mex` files (the two `var/arch/` directories and the OpenGL programs in `usr/gfx/ucode/CRM/` of `eoe.sw.base`) and 8 distinct `.bex` files. Distance 1 is the next instruction. In brackets are the pairs whose produced value is read nowhere later. For vector loads that does not show the reader needs the new value: in a loop the old value's reader is the instruction after the next load.
 
 | Processor | Producer | Distance 1 | Distance 2 |
 |---|---|---|---|
@@ -803,15 +797,22 @@ Cases that only work with the new value:
 - `dfjpeg.mex` `0x2090`-`0x209c`: `andi at,a0,0xf`, `beq`, then `xor a0,a0,at` in the delay slot and `addi a0,a0,0x10`,
   which rounds `a0` up to 16. With the old `at`, `0x81`, the result is not a multiple of 16.
 
-No program was found that works only with an old value. Since that many sites need the new one, a site that wanted the
-old value would be at odds with them.
-
 What the programs never or hardly do, so the chip's behaviour there is unknown:
 
 - BSP: no instruction reads a `getBits` or `probeBits` result at distance 1.
 - MSP, at distance 1: no scalar load result is the address of a scalar load; no vector computation's result is
   read by `MFC2`; an `MFC2` result feeds only the ALU.
 - `CFC2` has one pair at distance 1, and its value is read again later, so it shows nothing.
+
+### Vector loads read early
+
+Established: a vector computation in the instruction after a vector load can see the register's old value. The one-channel convolution programs need it. In `cnvL3pbb.mex` (SHA-256 begins `e81e45bd7437ef27`), `0x20ac`-`0x20b8` run `VMULF` with `$v16`, `LQV $v17`, `VMACF` with `$v17`, `LRV $v17`. `LQV` and `LRV` are the two halves of one unaligned row, so the `VMACF` must read the previous row, complete, and not the half-loaded new one; the `VMULF` likewise reads the `$v16` loaded before the `LQV` at `0x20a8`. The `cnvL5` and `cnvL7` programs do the same. The `gcnvK5` and `gcnvK7` programs fit: `gcnvK5pbb.mex` (`2df98aaabb3ec96f`) `0x2100`-`0x2140` loads the next filter row into `$v8`-`$v12` while the multiplies still take the current one.
+
+Established: other readers one instruction later need the new value. `gcnv7pbb.mex` (`9c2f6d4cd368f76b`) `0x2204`-`0x2218` loads `$v8` and stores it at once, three times. `L2RGBAbb.mex` (`67ad493d4e5eebb0`) `0x2070`-`0x2074` loads a pixel chunk that the next `VMUDH` must already see, or every eighth pixel comes from the previous chunk; the other three `L2RGBA` programs match.
+
+Inferred: the difference is issue grouping, not a fixed load delay. A computation issued in one group with the load reads the registers before the load writes them; a store cannot share a group with a load, both counting as scalar ([scalar unit](vice.md#scalar-unit)). One grouping fits every case above: from each branch target, take two adjacent instructions together when one is a vector computation and the other is not, leave a delay slot alone, and never group `VSAW` with a load. The `VSAW` exception is needed only by `gcnvK5pbh`, `gcnvK5phb` and `gcnvK7pbb`, and nothing else supports it. A fixed rule that the next computation reads the old value fits everything except `L2RGBA`.
+
+Unknown: the pairing rules themselves. A model that does not group instructions should give a vector computation directly after a vector load the old value, and every other reader the new one; only `L2RGBA` then differs from what SGI evidently meant.
 
 ## Bitstream processor instruction fields
 

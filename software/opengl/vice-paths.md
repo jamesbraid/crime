@@ -2,7 +2,7 @@
 
 Which calls and state make the O2 OpenGL library run microcode on the VICE signal processor, and when it uses the CPU instead. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
-Addresses are in the o32 `usr/gfx/arch/IP32CRM/libGLcore.so` of IRIX 6.5.30 (SHA-256 `f3a2f0f865030e72...`), read with Ghidra. The N32 build in `IP32CRM32/` names the same functions and program files (established, its symbol and string tables); its code was not compared (unknown). `gc+N` is a byte offset into the GL context. Program names are files in `/usr/gfx/ucode/CRM/vasm/`, except `accum.mex` one directory up; the environment variable `VICEUCODEDIR` replaces the `vasm` directory (established, `vice_gfxfile` `0xda3bd40`). The program name table is at `0xda4fae8` (established). The programs themselves were not read for this page.
+Addresses are in the o32 `usr/gfx/arch/IP32CRM/libGLcore.so` of IRIX 6.5.30 (SHA-256 `f3a2f0f865030e72...`), read with Ghidra. The N32 build in `IP32CRM32/` names the same functions and program files (established, its symbol and string tables); its code was not compared (unknown). `gc+N` is a byte offset into the GL context. Program names are files in `/usr/gfx/ucode/CRM/vasm/`, except `accum.mex` one directory up; the environment variable `VICEUCODEDIR` replaces the `vasm` directory (established, `vice_gfxfile` `0xda3bd40`). The program name table is at `0xda4fae8` (established). The programs themselves were read only for [the colour table parameters](#colour-table-parameters).
 
 ## When VICE is used at all
 
@@ -39,6 +39,17 @@ No VICE program (inferred, from the pickers `__glCrmPickDrawPixels` `0xd9532b4`,
 Established (`__viceSetHCoef`): one job holds `main.mex` plus one program per stage, in the order RGB or luminance expansion (`rgbpbb`, `L2RGBA*`), scale and bias, colour table, convolution, post-convolution scale and bias, post-convolution table, colour matrix, post-matrix scale and bias, post-matrix table, histogram, minmax. Luminance can stay one channel through the chain and expand last (`viceLateLumaConvert` `0xda4194c`). A chain is refused at 12 or more programs, or a program that would pass 4 KiB of instructions (`__viceMapCode` `0xda3e804`). Inferred from the loaders: the `bb`, `bh`, `hb`, `hh` endings (after `p` for packed) name a stage's input and output element width, so a lone stage uses `bb` and a chain uses `bh`, `hh`, `hb`; `bu` and `hu` are variants chosen by a context word of unknown meaning. The loader never picks `gcnv3*` or `gcnv5*` (`__viceLoadGCNVCode` `0xda37ed4`).
 
 `viceCheckRequest` also refuses more than two tables plus histograms, or more than 2048 units of table storage, where each costs entries times components, a histogram twice that, and a wide 2D filter adds 512 (inferred).
+
+## Colour table parameters
+
+The `clt*` programs take one (multiplier, address) halfword pair per channel from offset `0x50` of the `0x90`-byte second parameter block. Nothing in the path reads a VICE or CRIME register: every input is GL state or a constant.
+
+- Established (`__viceSetHCoef` `0xda3ebb0`): it clears the block's first 160 bytes (`0xda3ec14`) and points the first table's pairs at `+0x50` (`0xda3ec5c`).
+- Established (`__viceSetHTableParam` `0xda37550`): the multiplier is `width / 256 * 32767` truncated, `0x7fff` for 256 entries. The addresses are the table's running offset plus 0, 1, 2, 3 for `GL_RGBA`. `GL_LUMINANCE` and `GL_LUMINANCE_ALPHA` zero the multipliers and repeat offsets for the channels they do not index; the first pair's multiplier is always set.
+- Established (`__viceSetHCoef` `0xda40464`-`0xda404cc`): the tables' data RAM base, `0x9700` less their total size (and less the area counted at program block `+0x4e`, when in use), is then added to the four addresses, so one 256-entry RGBA table gives `0x9300`-`0x9303`.
+- Established (`cltpbb.mex`, SHA-256 begins `26311240c90ab447`, `0x2018`-`0x2060`): `VMULU` takes only the first pair's multiplier, for all channels. `main.mex` (`0x2338`-`0x23a0`) copies `0x90` bytes to data RAM `0x8700` and `0x8f00`, where the program reads `+0x50` (inferred: the source is this block).
+- Established (`__viceSetHTableParam` `0xda37570`-`0xda375a0`; the N32 build does the same): it chooses the case by the table's internal format as the application passed it (table `+8`), and writes nothing for any other value than `GL_RGBA`, `GL_LUMINANCE` and `GL_LUMINANCE_ALPHA`. `__glLoadColorTableParams` (`0xd9cd0bc`) stores a sized format such as `GL_RGBA8` there unchanged and puts the base format at `+0x48`, which is what `viceCheckRequest` tests. So a sized RGBA, luminance or luminance-alpha table still runs on VICE, with all four pairs left at (0, base).
+- Inferred: a real O2 then reads the table's first byte for every channel of every pixel. This is a library bug, not a model fault: (0, `0x9300`) four times is the correct block for a `GL_RGBA8` table of 256 entries. An unsized `GL_RGBA` table gets the pairs above. No output from a real machine was found to compare.
 
 ## 16-bit drawables
 

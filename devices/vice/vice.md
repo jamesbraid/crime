@@ -75,7 +75,8 @@ The scalar unit is a pipelined processor for a subset of MIPS I. The specificati
 - Established ([vice] PDF 117): an issue group holds at most one scalar and one vector instruction, in either order. Coprocessor moves and vector loads and stores count as scalar instructions for grouping. A branch delay slot always issues alone, and a branch may be the second half of a group whose first half is a vector computation.
 - Established ([vice] PDF 125-126): the branch target is computed in RD and the condition in EX. A taken branch or jump costs no penalty. An untaken branch costs one cycle to refetch the in-line stream. The delay slot executes on both outcomes ([vice] PDF 126, figures 37 and 38).
 - Inferred from the shipped programs: an instruction sees the result of every earlier instruction, the one just before it
-  included, in a branch delay slot too; the scalar pipeline forwards or interlocks
+  included, in a branch delay slot too (except [a vector load's](microcode.md#vector-loads-read-early), which a
+  computation just after it can miss); the scalar pipeline forwards or interlocks
   ([reading a result early](microcode.md#reading-a-result-soon-after-it-is-produced)). This replaces the earlier rule
   that a delay slot must not depend on the two preceding instructions, with no interlock, taken from the specification
   ([vice] PDF 131). Programs that run on the chip break that rule and need the new value.
