@@ -810,9 +810,17 @@ Established: a vector computation in the instruction after a vector load can see
 
 Established: other readers one instruction later need the new value. `gcnv7pbb.mex` (`9c2f6d4cd368f76b`) `0x2204`-`0x2218` loads `$v8` and stores it at once, three times. `L2RGBAbb.mex` (`67ad493d4e5eebb0`) `0x2070`-`0x2074` loads a pixel chunk that the next `VMUDH` must already see, or every eighth pixel comes from the previous chunk; the other three `L2RGBA` programs match.
 
-Inferred: the difference is issue grouping, not a fixed load delay. A computation issued in one group with the load reads the registers before the load writes them; a store cannot share a group with a load, both counting as scalar ([scalar unit](vice.md#scalar-unit)). One grouping fits every case above: from each branch target, take two adjacent instructions together when one is a vector computation and the other is not, leave a delay slot alone, and never group `VSAW` with a load. The `VSAW` exception is needed only by `gcnvK5pbh`, `gcnvK5phb` and `gcnvK7pbb`, and nothing else supports it. A fixed rule that the next computation reads the old value fits everything except `L2RGBA`.
+Inferred: the difference is issue grouping, not a fixed load delay. A computation issued in one group with the load reads the registers before the load writes them; a store cannot share a group with a load, both counting as scalar ([scalar unit](vice.md#scalar-unit)). One grouping fits every adjacent load and computation in the `cnvL`, `gcnv` and `L2RGBA` programs: from each branch target, take two adjacent instructions together when one is a vector computation and the other is not, leave a delay slot alone, and issue `VSAW` alone. A fixed rule that the next computation reads the old value fits everything except `L2RGBA`.
+
+Inferred: `VSAW` issues alone. This rests on the programs only, at three sites: `gcnvK5pbh.mex` (`2a418310a209a65a`) `0x2220`-`0x2228`, `gcnvK5phb.mex` (`8043253c9cb14e3c`) `0x2210`-`0x2218` and `gcnvK7pbb.mex` (`a1d52c428c6771f5`) `0x2138`-`0x2140`. Each runs `VSAW`, `LDV $v8`, then a multiply by `$v8` that needs the old row. If `VSAW` took the load into its group, the multiply would issue a group later and read four lanes of the next row. The sites show only that `VSAW` does not group with a load; grouping it with no scalar instruction at all fits them equally.
 
 Unknown: the pairing rules themselves. A model that does not group instructions should give a vector computation directly after a vector load the old value, and every other reader the new one; only `L2RGBA` then differs from what SGI evidently meant.
+
+### The 7x7 prologues leave `$v12` unloaded
+
+Established: in `gcnv7pbb.mex` (`9c2f6d4cd368f76b`) and `gcnvL7pbb.mex` (`e9bf4d26fc654370`) the prologue loads `$v8`-`$v11` (`0x204c`-`0x2064`) and jumps (`0x2068`) to `0x2104`, which loads `$v13`-`$v15`. The only load of `$v12` in either program is in the second half of the loop, at `0x20fc`, and no instruction computes into it. So the first pass of every outer iteration multiplies a `$v12` it did not load, at `0x2124` (into `$v24`), `0x2150` (`$v25`) and `0x217c` (`$v26`). The `pbh` builds do the same (load at `0x20f8`, uses at `0x2120`, `0x214c`, `0x2178`); the `phb` and `phh` builds load `$v12` before the jump.
+
+Inferred: this is a bug in SGI's programs. After the first outer iteration the register holds the last load of the one before, and on entry whatever an earlier program left, so one tap of those three results is taken from the wrong pixels. No output from a real machine was found to compare.
 
 ## Bitstream processor instruction fields
 

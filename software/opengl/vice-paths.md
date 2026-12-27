@@ -2,7 +2,7 @@
 
 Which calls and state make the O2 OpenGL library run microcode on the VICE signal processor, and when it uses the CPU instead. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
-Addresses are in the o32 `usr/gfx/arch/IP32CRM/libGLcore.so` of IRIX 6.5.30 (SHA-256 `f3a2f0f865030e72...`), read with Ghidra. The N32 build in `IP32CRM32/` names the same functions and program files (established, its symbol and string tables); its code was not compared (unknown). `gc+N` is a byte offset into the GL context. Program names are files in `/usr/gfx/ucode/CRM/vasm/`, except `accum.mex` one directory up; the environment variable `VICEUCODEDIR` replaces the `vasm` directory (established, `vice_gfxfile` `0xda3bd40`). The program name table is at `0xda4fae8` (established). The programs themselves were read only for [the colour table parameters](#colour-table-parameters).
+Addresses are in the o32 `usr/gfx/arch/IP32CRM/libGLcore.so` of IRIX 6.5.30 (SHA-256 `f3a2f0f865030e72...`), read with Ghidra. The N32 build in `IP32CRM32/` names the same functions and program files (established, its symbol and string tables); its code was not compared (unknown). `gc+N` is a byte offset into the GL context. Program names are files in `/usr/gfx/ucode/CRM/vasm/`, except `accum.mex` one directory up; the environment variable `VICEUCODEDIR` replaces the `vasm` directory (established, `vice_gfxfile` `0xda3bd40`). The program name table is at `0xda4fae8` (established). The programs themselves were read only for [the colour table parameters](#colour-table-parameters) and [the 7x7 filter layouts](#7x7-general-filters-of-two-or-three-components).
 
 ## When VICE is used at all
 
@@ -50,6 +50,15 @@ The `clt*` programs take one (multiplier, address) halfword pair per channel fro
 - Established (`cltpbb.mex`, SHA-256 begins `26311240c90ab447`, `0x2018`-`0x2060`): `VMULU` takes only the first pair's multiplier, for all channels. `main.mex` (`0x2338`-`0x23a0`) copies `0x90` bytes to data RAM `0x8700` and `0x8f00`, where the program reads `+0x50` (inferred: the source is this block).
 - Established (`__viceSetHTableParam` `0xda37570`-`0xda375a0`; the N32 build does the same): it chooses the case by the table's internal format as the application passed it (table `+8`), and writes nothing for any other value than `GL_RGBA`, `GL_LUMINANCE` and `GL_LUMINANCE_ALPHA`. `__glLoadColorTableParams` (`0xd9cd0bc`) stores a sized format such as `GL_RGBA8` there unchanged and puts the base format at `+0x48`, which is what `viceCheckRequest` tests. So a sized RGBA, luminance or luminance-alpha table still runs on VICE, with all four pairs left at (0, base).
 - Inferred: a real O2 then reads the table's first byte for every channel of every pixel. This is a library bug, not a model fault: (0, `0x9300`) four times is the correct block for a `GL_RGBA8` table of 256 entries. An unsized `GL_RGBA` table gets the pairs above. No output from a real machine was found to compare.
+
+## 7x7 general filters of two or three components
+
+The loader and the coefficient writer test the filter differently, so a `GL_RGB` or `GL_LUMINANCE_ALPHA` 7x7 filter on a colour image gets a program that cannot read its coefficients.
+
+- Established (`__viceLoadGCNVCode` `0xda37ed4`): for width 7 it loads `gcnvL7*` when the image has one channel, `gcnvK7*` when the image and the filter both have four, and otherwise `gcnv7*` (`0xda37f4c`-`0xda37f78`; program names from the table at `0xda4fae8`).
+- Established (`viceConvolve` `0xda38428`): it writes one weight per tap, transposed, only for a luminance or intensity image or a one-component 7x7 filter (`0xda38d00`-`0xda38d34`). Every other case gets four halfwords per tap, the `gcnvK` layout (`0xda39440`-`0xda39618`), 392 bytes for 7x7 in the `0x1c0` it reserves.
+- Established (`__glim_ConvolutionFilter2DEXT` `0xd9d100c`): the filter's component count is that of its internal format, 3 for `GL_RGB`, which the argument check (`0xd9d0a90`) reduces to the base format first. `viceCheckRequest` accepts 7x7 without testing the count (`0xda412d0`-`0xda412dc`).
+- Inferred: `gcnv7*` takes those halfwords as single weights, so the filtered image is wrong on a real O2 too. This is a library bug. No output from a real machine was found to compare.
 
 ## 16-bit drawables
 
