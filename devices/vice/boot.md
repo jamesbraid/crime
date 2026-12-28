@@ -7,11 +7,16 @@ unstripped, SHA-256 `9233b1b5217a67f41f5654e18345c013ea990a5f5f21fe4ff2b1d468a0e
 `.text`. Everything is established from that code unless a line says otherwise. Offsets are from the chip window at
 `0x17000000` and name the 8-byte register slot. The driver reads and writes a 32-bit register at slot + 4 and a 16-bit
 one at slot + 6, which confirms the big-endian lane placement that [vice.md](vice.md) infers. Register and bit names
-are those of [registers.md](registers.md).
+are those of [registers.md](registers.md). The behaviour checklist for the unit, this page included, is on
+[the VICE page](README.md#behaviour-checklist).
+
+Also asked as: the VICE probe, how IRIX starts a VICE job, loading VICE microcode, `vice.o`, `viceinit`, `viceintr`,
+the VICE job timeout and the VICE DMA reset sequence.
 
 ## Boot probe
 
-`vice_regs_init` (0x1b0c) runs from `viceinit` (0x0).
+`vice_regs_init` (0x1b0c) runs from `viceinit` (0x0). The kernel runs the same sequence earlier, from `add_cpuboard`
+(established, 6.5.30 `kernel.o` 0x8168), so on a normal boot the driver finds the entry already there.
 
 1. If the hardware inventory already holds a VICE entry, the driver only records the window address.
 2. Otherwise it writes `4` (MSP software interrupt) to `VICE_INT_EN` and waits 10 us.
@@ -20,11 +25,16 @@ are those of [registers.md](registers.md).
 5. If bit 31 is set, it writes the value read from `VICE_INT` to `VICE_INT_RESET` and adds the inventory entry with the
    word read from `VICE_ID`.
 
+The probe only writes to the chip before CRIME has confirmed it: a read from the window of an O2 without VICE never
+returns, because CRIME waits for the chip (established, IRIX source, the installed header `vice/vice_drv.h`). A machine
+without the chip has to accept the two writes.
+
 A model therefore has to latch the software-interrupt cause on any write to `MSP_SW_INT`, raise CRIME input 31 while an
 enabled cause is set, and drop it when the cause is cleared. `VICE_INT_EN` is left at 4.
 
-- `MSP_SW_INT`: established. `vice_regs_init` (vice.o, at offset 0x1b0c) stores zero here to raise the software
-  interrupt that CRIME then reports, which is how it finds the chip.
+- `MSP_SW_INT` (`+0x1b8`): established. The probe stores a 32-bit zero at `+0x1bc` (0x1be4); the store's effect is to
+  raise the MSP software interrupt cause, which the driver then sees as CRIME input 31 and clears through
+  `VICE_INT_RESET`.
 
 ### The trigger write
 
@@ -46,43 +56,59 @@ ID through ioctl `0x76782000`, which returns the same `VICE_ID` word.
 
 ## Starting a job
 
-The driver starts one queued job at a time (the routine at 0x228c). The job says which processors it uses, what to load
-and where its images are in a buffer the library filled. All loading is by processor stores; no DMA is used to load.
+The driver starts one queued job at a time (the routine at 0x228c). The job carries flags, which say what to load
+and run, and offsets into a buffer the library filled. All loading is by processor stores; no DMA is used to load.
 
-1. Parameters: if the job has a parameter block, the driver copies it into data RAM at the offset the job gives, with
-   64-bit stores. If it has a start doubleword, it then stores 8 bytes at data RAM `0x8000`.
-2. Signal processor, if used:
+| Job flag | Meaning |
+|---|---|
+| `0x1` | run the signal processor |
+| `0x2` | run the bitstream processor |
+| `0x4` | load tables |
+| `0x8` | take the parameter block from the job itself instead of the buffer |
+| `0x10` | code need not be reloaded |
+| `0x20` | also store the first 8 bytes of the job's own parameter block at data RAM `0x8000` |
+| `0x40` | report the clock counter at completion instead of the elapsed count |
+| `0x1000` | do not reset the DMA channels when stopping |
+
+1. Parameters: copy the block to data RAM at the offset the job gives, with 64-bit stores (0x25d8-0x265c). The source
+   is the job (flag `0x8`) or offset `0xb000` of its buffer. Flag `0x20` then stores 8 bytes from the job's own block
+   at data RAM `0x8000`.
+2. Signal processor, if used (0x2308-0x23ac):
    1. If code is to be loaded: write 0 to `MSP_CTL_STAT` (reset), then copy the program into the instruction RAM with
-      32-bit stores. The destination comes from the job.
-   2. Write 2 to `MSP_CTL_STAT` (release reset, not running) and read `VICE_ID` three times as a delay.
+      32-bit stores. Source offset, destination and length come from the job.
+   2. Write 2 to `MSP_CTL_STAT` (release reset, not running) and read `VICE_ID` once, as a delay.
    3. Write 7 to `MSP_D_RAM` (all three banks) and the entry address to `MSP_PC`.
-3. Bitstream processor, if used:
-   1. Write 3 to `BSP_HALT_RESET`, delay, write 2.
-   2. If code is to be loaded: copy the program to `+0x4000` with 16-bit stores. It comes from offset `0xd000` of the
-      job's buffer.
-   3. Write `0xf4` to `BSP_CTL_STAT`, delay, write `0xc0`, delay. The pulse resets both bit counters and the valid-bit
-      count and leaves both interrupts masked.
-   4. Write 0 to `BSP_CAUSE` and the entry address to `BSP_PC`.
-4. If code is to be loaded and the job has tables: copy them to `+0x5000` with 32-bit stores, from offset `0xe000` of
-   the job's buffer.
-5. Load the job's translation buffer entries.
+3. Bitstream processor, if used (0x23b8-0x24c0):
+   1. Write 3 to `BSP_HALT_RESET`, read `VICE_ID` once, write 2.
+   2. If code is to be loaded: copy the program to `+0x4000` with 16-bit stores, from offset `0xd000` of the job's
+      buffer.
+   3. Write `0xf4` to `BSP_CTL_STAT`, read `VICE_ID`, write `0xc0`, read `VICE_ID`.
+   4. Write 0 to `BSP_CAUSE` (a read-only register) and the entry address to `BSP_PC`, as a 32-bit store at `+0x144`.
+4. If code is to be loaded and flag `0x4` is set: copy the tables to `+0x5000` with 32-bit stores, from offset `0xe000`
+   of the job's buffer.
+5. Write all 128 translation-buffer slots from `+0xf000` (0x2660): each nonzero page frame number in the job's table
+   becomes `(frame << 12) | 3` (valid and writable) after bit 19 of the frame is cleared, and a zero stays zero.
 6. Write 0 to `VICE_INT` (a read-only register), write `0x7c` to `VICE_INT_EN` (both software causes, both processor
    exceptions and bad data; no DMA cause), and read `BSP_OUT_BOX` and `BSP_IN_BOX` to clear their new-message bits.
-7. Go: write 3 to `MSP_CTL_STAT`, then 0 to `BSP_HALT_RESET`. With a debugger attached the driver signals it instead and
-   leaves the go to it.
-8. Arm a 100-tick timeout.
+7. Go (0x21d0): record `MSP_COUNT`, write 3 to `MSP_CTL_STAT`, then 0 to `BSP_HALT_RESET`. A debugger that has asked
+   for a start signal is signalled instead, and starts the job itself.
+8. Arm a 100-tick timeout, unless a debugger is attached.
 
-The driver skips the code and table loads when the previous job had the same program and the job asks for reuse. It
-does not write `BSP_FIFO_CTL_STAT` or `VICE_CFG` in this path.
+The code and table loads are skipped when the job has flag `0x10` and the same owner (job word 0) as the one before it.
+The driver does not write `BSP_FIFO_CTL_STAT` or `VICE_CFG` in this path.
 
-- `BSP_CTL_STAT`: established. The start routine in vice.o at offset 0x228c writes `0xf4` and then `0xc0` to reset
-  both bit counters and the valid-bit count before each job that uses the bitstream processor.
+- `BSP_CTL_STAT` (`+0x110`): established. The driver's 16-bit stores at `+0x116` of `0xf4` (0x2444) then `0xc0` (0x2480)
+  take bits 5, 4 and 2 from one to zero, which resets the output counter, the input counter and the valid-bit count,
+  and leave the bit 7 and 6 interrupt masks set ([bit layout](vice.md#bitstream-processor-and-mailboxes)).
 
 ## Completion and results
 
-Any VICE interrupt while a job is current ends it (`viceintr`, 0x2754).
+A VICE interrupt while a job is current ends it (`viceintr`, 0x2754).
 
-- The handler reads `VICE_INT` and `MSP_COUNT` and writes the `VICE_INT` value to `VICE_INT_RESET`.
+- The handler reads `VICE_INT` and `MSP_COUNT` and writes the `VICE_INT` value to `VICE_INT_RESET`. If `VICE_INT` reads
+  zero it does nothing more. The job's status is that value, and its clock count is the `MSP_COUNT` difference since the
+  go, so the counter has to run (flag `0x40` returns the raw value).
+- With a debugger attached, the handler signals it and leaves the job current.
 - A signal processor exception is normal when `MSP_ExcpFlag` has its breakpoint bit, so a program reports completion by
   executing `BREAK`. Other flags are printed with `MSP_EPC` and `MSP_BadAddr`, and `MSP_ExcpFlag` is cleared.
 - A bitstream processor interrupt is normal when `BSP_CAUSE` reads 4. Any other value is printed as a decode error.
@@ -127,8 +153,8 @@ In order, with offsets naming the 32-bit access (slot + 4):
 - Unknown: the minimum time the chip needs reset held. No shipped software shows one. A model should act on a release
   however soon it follows.
 
-The timeout handler records status `0xe000` for the job, stops the chip and raises the driver's own interrupt by setting
-bit 31 of the CRIME software interrupt register (`0x14000020`), which `viceintr` clears.
+The timeout handler (0x215c) stops the chip and raises the driver's own interrupt by setting bit 31 of the CRIME
+software interrupt register (`0x14000020`). `viceintr` clears that bit and records status `0xe000` for the job.
 
 ## The host and microcode interface
 
@@ -145,3 +171,22 @@ bitstream programs poll `0x1f0` for bit 15 before reading their parameters from 
 
 [jobs.md](jobs.md) gives the parameter words, completely for JPEG and in part for the other converters. A model that
 executes the programs does not need their meanings.
+
+## Cold read
+
+Last read at 5ecfa107c532 on 2026-12-28, this page against the QEMU model: 0 non-hardware gaps left.
+
+The model is `sgi-vice` on `sgi-origami` at b9ee65669ee1. It takes every access on the driver's probe, start and stop
+paths described here: the software-interrupt strobe at `+0x1bc`, the discarded writes to `VICE_INT` and `BSP_CAUSE`,
+all 128 translation slots, and a DMA reset released by the next store. With `vice=off` the O2 machine accepts writes to
+the window and fails reads; the probe only writes there. Its one approximation on these paths is that a cause stays hidden until
+DMA transfers already under way have ended.
+
+Left for hardware or a chip document:
+
+- The minimum time a DMA channel needs reset held.
+- Whether the one `VICE_ID` read is needed as a delay, and how long it takes.
+- What a fitted part does with the writes to the read-only `VICE_INT` and `BSP_CAUSE`; the driver expects nothing of
+  them.
+- The reset values of `BSP_CTL_STAT` and `BSP_HALT_RESET`, where the specification contradicts itself
+  ([conflicts](vice.md#conflicts-and-open-points)); the driver writes both before it uses them.
