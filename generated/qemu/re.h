@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 64ce32b5db851b4e3189ed0efbe752f635a1c1ed8894bd20025a66ca74e3d216 */
+/* input sha256 eebab615071b1c7c12e22e3a832d1e2c783b8922dfcfa76ebbcedf02d99cba63 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 /* Names are CRIME_RE_*; name source: ours. */
 #ifndef HW_CRIME_RE_REGS_H
@@ -427,20 +427,20 @@ FIELD(CRIME_RE_STENCIL_MODE, REF, 24, 8) /* inferred */
 FIELD(CRIME_RE_STENCIL_MODE, VALUE_MASK, 16, 8) /* inferred */
 FIELD(CRIME_RE_STENCIL_MODE, FUNC, 12, 4) /* inferred */
 #define CRIME_RE_STENCIL_MODE_FUNC_NEVER 0 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FUNC_LESS 1 /* inferred */
+#define CRIME_RE_STENCIL_MODE_FUNC_LESS 1 /* established */
 #define CRIME_RE_STENCIL_MODE_FUNC_EQUAL 2 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FUNC_LEQUAL 3 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FUNC_GREATER 4 /* inferred */
+#define CRIME_RE_STENCIL_MODE_FUNC_LEQUAL 3 /* established */
+#define CRIME_RE_STENCIL_MODE_FUNC_GREATER 4 /* established */
 #define CRIME_RE_STENCIL_MODE_FUNC_NOTEQUAL 5 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FUNC_GEQUAL 6 /* inferred */
+#define CRIME_RE_STENCIL_MODE_FUNC_GEQUAL 6 /* established */
 #define CRIME_RE_STENCIL_MODE_FUNC_ALWAYS 7 /* inferred */
 FIELD(CRIME_RE_STENCIL_MODE, FAIL_OP, 8, 4) /* inferred */
-#define CRIME_RE_STENCIL_MODE_FAIL_OP_KEEP 0 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FAIL_OP_ZERO 1 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FAIL_OP_REPLACE 2 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FAIL_OP_INCR 3 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FAIL_OP_DECR 4 /* inferred */
-#define CRIME_RE_STENCIL_MODE_FAIL_OP_INVERT 5 /* inferred */
+#define CRIME_RE_STENCIL_MODE_FAIL_OP_KEEP 0 /* established */
+#define CRIME_RE_STENCIL_MODE_FAIL_OP_ZERO 1 /* established */
+#define CRIME_RE_STENCIL_MODE_FAIL_OP_REPLACE 2 /* established */
+#define CRIME_RE_STENCIL_MODE_FAIL_OP_INCR 3 /* established */
+#define CRIME_RE_STENCIL_MODE_FAIL_OP_DECR 4 /* established */
+#define CRIME_RE_STENCIL_MODE_FAIL_OP_INVERT 5 /* established */
 FIELD(CRIME_RE_STENCIL_MODE, DEPTH_FAIL_OP, 4, 4) /* inferred */
 FIELD(CRIME_RE_STENCIL_MODE, PASS_OP, 0, 4) /* inferred */
 

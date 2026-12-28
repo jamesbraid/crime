@@ -1,7 +1,7 @@
 // @generated from devices/re/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 64ce32b5db851b4e3189ed0efbe752f635a1c1ed8894bd20025a66ca74e3d216
+// input sha256 eebab615071b1c7c12e22e3a832d1e2c783b8922dfcfa76ebbcedf02d99cba63
 // O2 CRIME rendering engine: interface buffer, linear TLBs and clip state
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1863,12 +1863,12 @@ pub mod stencil_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
         pub const NEVER: u32 = 0; // inferred
-        pub const LESS: u32 = 1; // inferred
+        pub const LESS: u32 = 1; // established
         pub const EQUAL: u32 = 2; // inferred
-        pub const LEQUAL: u32 = 3; // inferred
-        pub const GREATER: u32 = 4; // inferred
+        pub const LEQUAL: u32 = 3; // established
+        pub const GREATER: u32 = 4; // established
         pub const NOTEQUAL: u32 = 5; // inferred
-        pub const GEQUAL: u32 = 6; // inferred
+        pub const GEQUAL: u32 = 6; // established
         pub const ALWAYS: u32 = 7; // inferred
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
@@ -1920,12 +1920,12 @@ pub mod stencil_mode {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const KEEP: u32 = 0; // inferred
-        pub const ZERO: u32 = 1; // inferred
-        pub const REPLACE: u32 = 2; // inferred
-        pub const INCR: u32 = 3; // inferred
-        pub const DECR: u32 = 4; // inferred
-        pub const INVERT: u32 = 5; // inferred
+        pub const KEEP: u32 = 0; // established
+        pub const ZERO: u32 = 1; // established
+        pub const REPLACE: u32 = 2; // established
+        pub const INCR: u32 = 3; // established
+        pub const DECR: u32 = 4; // established
+        pub const INVERT: u32 = 5; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Keep,

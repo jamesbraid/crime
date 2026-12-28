@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 64ce32b5db851b4e3189ed0efbe752f635a1c1ed8894bd20025a66ca74e3d216 */
+/* input sha256 eebab615071b1c7c12e22e3a832d1e2c783b8922dfcfa76ebbcedf02d99cba63 */
 /* O2 CRIME rendering engine: interface buffer, linear TLBs and clip state */
 #ifndef RE_GEN_H
 #define RE_GEN_H
@@ -362,7 +362,8 @@
  * registers from the first (inferred for the engine, established as what
  * software writes; see ClipMode).
  * Enabled inside-select masks combine as a union (inferred); how outside-select
- * masks combine is unknown.
+ * masks combine is unknown, and no shipped software sets one. A CRIME hardware
+ * description would settle it.
  */
 /* scrmask: rw64, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -410,7 +411,7 @@
  * to 176, Table 7-9, the WinOffset format). The specification does not say
  * whether the two halves are signed. The kernel writes each half as the window
  * origin minus 4096 (see software/kernel/context.md), so the sign convention is
- * unknown.
+ * unknown; a CRIME hardware description would settle it.
  *
  * The Y row's description in Table 7-9 repeats the X row's text. The field
  * names
@@ -468,7 +469,9 @@
  * precision (established, [spec] PDF 159) is listed for OpenGL rasterization,
  * not for X lines. The public NetBSD O2 framebuffer driver's register header
  * calls the field half pixels (inferred, established). Which scale the X engine
- * uses is unknown. See devices/re/de-2d-drawing.md.
+ * uses is unknown; a read-back of X lines of known width
+ * on an O2, or a later specification revision, would settle it. See
+ * devices/re/de-2d-drawing.md.
  */
 /* primitive: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -515,8 +518,11 @@
  * 13.6 fixed point (established, [spec] PDF 166). The GL-mode text on PDF 197
  * instead gives 13.4 unsigned fixed point over [0, 2^13) (established). The
  * feature list on PDF 159 gives 6-bit subpixel precision, which fits the 13.6
- * reading. The two engine descriptions conflict. Which one the engine
- * implements is unknown.
+ * reading. The two engine descriptions conflict. Every shipped library and
+ * kernel writer
+ * uses 13.6 holding the coordinate plus 4096 (established for the software,
+ * devices/re/README.md). The chip's own reading is not shown by a hardware
+ * source; a CRIME hardware description would settle it.
  *
  * Start-alias stores (inferred, established, generated/inventory/mmio.jsonl).
  * The scan records 32-bit stores through the start alias of the x and y words
@@ -608,8 +614,16 @@
  * the starting repeat count and the maximum repeat count (established, [spec]
  * PDF 177, Table 7-12). The specification's reserved range is 23:20, which
  * includes bit 20, the top bit of max_index. max_index is therefore inferred
- * (conflict). The specification does not say what the sequence does after
- * max_index, so that behaviour is unknown.
+ * (conflict). The specification does not say what follows max_index. The
+ * sequence
+ * wraps, because shipped stippled lines rely on the pattern repeating
+ * (established for the software), and it is inferred to wrap to index 0, not
+ * the
+ * starting index. In line stipple each pattern bit holds for max_repeat + 1
+ * pixels (established, measured on an O2 by another project). Unknown: the
+ * repeat count at the wrap, and whether index and count carry to the next
+ * primitive; two stippled lines with no mode write between them would show it
+ * (devices/re/de-2d-drawing.md).
  */
 /* stipple_mode: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -633,8 +647,11 @@
  * PDF 166, Table 7-3). It does not say which bit is drawn first or where a
  * glyph row sits in the word. The public NetBSD O2 framebuffer driver places an
  * 8-bit font row at bits 31:24 and a 16-bit row at bits 31:16 (inferred,
- * established), so rows fill the high end of the word. Sample order within the
- * word is unknown. See devices/re/de-2d-drawing.md.
+ * established), so rows fill the high end of the word. In GL line stipple bit
+ * 31 is drawn first
+ * (established, measured on an O2 by another project). For other primitives a
+ * nonzero start index is inferred to count down from bit 31. See
+ * devices/re/de-2d-drawing.md.
  */
 /* stipple_pattern: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -800,7 +817,9 @@
 /*
  * Texture format word, 64 bits (established, [spec] PDF 179, Table 7-14). Bits
  * 63:48 are reserved. The table names six fields and their bit ranges but gives
- * no description for any of them, so what each field computes is unknown here.
+ * no description for any of them. The field notes give what the shipped library
+ * writes; that the shifts convert a divided coordinate to texels and the masks
+ * implement repeat is inferred (devices/re/pixel-arithmetic.md).
  */
 /* tex_format: rw64, space re, reset unknown; published CRIME 1.5 draft
  * specification, PDF 179, Table 7-14 */
@@ -830,7 +849,8 @@
  * the specification, PDF 186, names a START_OFFSET without giving its value).
  * Its write width is unknown: the public manual gives no START width for the
  * texture plane words, and the survey of shipped software records no 8-byte
- * START store to any of the 64-bit texture plane words (unknown).
+ * START store to any of the 64-bit texture plane words (unknown). A CRIME
+ * hardware description would settle it.
  */
 /* tex_sqs: w64, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -951,8 +971,12 @@
  * factor (1.0 unfogged) times 255.0 times 4096.0, truncated, which is the 9.12
  * reading with 0 to 255 in the integer part (established, shipped OpenGL
  * library, point and line routines). The untextured fogged line is parked at a
- * start of 255 in the integer part with both slopes zero. Rounding and the
- * stepper width beyond the 12 fraction bits are unknown.
+ * start of 255 in the integer part with both slopes zero. On an O2 a fog ramp
+ * reads the factor as the stepper with its 12 fraction bits dropped, clamped to
+ * 0 to 255, and excludes a floored product (established, measured by another
+ * project). The rounding of the fog mix and the stepper width are unknown; a
+ * flat fragment of a middle colour fogged at factor 128 and 129 would settle
+ * the rounding (devices/re/pixel-arithmetic.md).
  */
 /* fog_fs: w32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -987,13 +1011,17 @@
  * [spec] PDF 206, section 7.3.7.10). The coverage value is a 0.8 fixed-point
  * number, computed from a 128 by 8 slope-and-distance table and a 128 by 4-bit
  * endpoint table, both in ROM (established, [spec] PDF 206-207). The ROM
- * contents are not published, so they are unknown.
+ * contents are not published. Another project measured the slope-and-distance
+ * coverage on an O2; the table is in devices/re/pixel-arithmetic.md. The
+ * endpoint ROM is unknown, and reading back line ends on an O2 would settle it.
  * The register map gives this word as a 2.12 two's complement value for both
  * the slope and the ideal minor coordinate (established, [spec] register map,
  * PDF 169). The antialiasing register table on PDF 180 gives the same bit split
  * but calls both halves 2.14 (established), and the prose on PDF 207 says 2.12.
  * software/opengl/opengl.md reads both halves as 2.14, the precision the
- * driver's arithmetic uses. The precision is not resolved here. The bit split
+ * driver's arithmetic uses. The shipped library computes both as 2.14
+ * (established for the software); what the chip decodes is unknown, and the
+ * minor-axis drift of a long line of known slope would settle it. The bit split
  * below is the one PDF 180 and the driver reads share. The driver reduces the
  * ideal minor coordinate modulo four pixels (inferred,
  * software/opengl/opengl.md). The shipped IRIX library writes the minor-axis
@@ -1080,8 +1108,9 @@
  * row with no factor given, and the destination factor table has no such code
  * (established absence, [spec] Tables 7-20 and 7-21, PDF 208-209). The
  * specification's factor arithmetic therefore omits it. It also gives no clamp
- * for ADD or SUBTRACT. Both are unknown here; see
- * devices/re/pixel-arithmetic.md.
+ * for ADD or SUBTRACT. Both are unknown here; an ADD of two channels of 0xc0
+ * read back on an O2 would settle the ADD clamp
+ * (devices/re/pixel-arithmetic.md).
  * Bits 31:12 are reserved in the specification (PDF 180). The shipped library
  * writes them from an uninitialised stack slot (established, [binary] libGLcore
  * __glCrmPassBlendFunc, both ABIs), so only bits 11:0 are defined. That the
@@ -1255,8 +1284,14 @@
  * masked reference below the masked stored value (API order), LEQUAL, GREATER
  * and GEQUAL likewise with the reference on the left, and its operation table
  * saturates increment and decrement; the driver sends both straight to the
- * engine. These are software expectations for the engine (inferred). Codes 6 to
- * 15 and bit 15 are unknown.
+ * engine. Readbacks from a real O2, published by another project, confirm
+ * operation
+ * codes 0 to 5 and the reference-first operand order (established,
+ * devices/re/pixel-arithmetic.md). Operation codes 6 to 15, comparison codes 8
+ * to
+ * 15 and bit 15 are unknown; drawing with each and reading the stencil byte
+ * back
+ * would settle them.
  */
 /* stencil_mode: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -1272,22 +1307,22 @@
 #define RE_STENCIL_MODE_FUNC_MASK                    0xfu
 #define RE_STENCIL_MODE_FUNC_INPLACE (RE_STENCIL_MODE_FUNC_MASK << RE_STENCIL_MODE_FUNC_SHIFT)
 #define RE_STENCIL_MODE_FUNC_NEVER                   0 /* inferred */
-#define RE_STENCIL_MODE_FUNC_LESS                    1 /* inferred */
+#define RE_STENCIL_MODE_FUNC_LESS                    1 /* established */
 #define RE_STENCIL_MODE_FUNC_EQUAL                   2 /* inferred */
-#define RE_STENCIL_MODE_FUNC_LEQUAL                  3 /* inferred */
-#define RE_STENCIL_MODE_FUNC_GREATER                 4 /* inferred */
+#define RE_STENCIL_MODE_FUNC_LEQUAL                  3 /* established */
+#define RE_STENCIL_MODE_FUNC_GREATER                 4 /* established */
 #define RE_STENCIL_MODE_FUNC_NOTEQUAL                5 /* inferred */
-#define RE_STENCIL_MODE_FUNC_GEQUAL                  6 /* inferred */
+#define RE_STENCIL_MODE_FUNC_GEQUAL                  6 /* established */
 #define RE_STENCIL_MODE_FUNC_ALWAYS                  7 /* inferred */
 #define RE_STENCIL_MODE_FAIL_OP_SHIFT                8 /* inferred */
 #define RE_STENCIL_MODE_FAIL_OP_MASK                 0xfu
 #define RE_STENCIL_MODE_FAIL_OP_INPLACE (RE_STENCIL_MODE_FAIL_OP_MASK << RE_STENCIL_MODE_FAIL_OP_SHIFT)
-#define RE_STENCIL_MODE_FAIL_OP_KEEP                 0 /* inferred */
-#define RE_STENCIL_MODE_FAIL_OP_ZERO                 1 /* inferred */
-#define RE_STENCIL_MODE_FAIL_OP_REPLACE              2 /* inferred */
-#define RE_STENCIL_MODE_FAIL_OP_INCR                 3 /* inferred */
-#define RE_STENCIL_MODE_FAIL_OP_DECR                 4 /* inferred */
-#define RE_STENCIL_MODE_FAIL_OP_INVERT               5 /* inferred */
+#define RE_STENCIL_MODE_FAIL_OP_KEEP                 0 /* established */
+#define RE_STENCIL_MODE_FAIL_OP_ZERO                 1 /* established */
+#define RE_STENCIL_MODE_FAIL_OP_REPLACE              2 /* established */
+#define RE_STENCIL_MODE_FAIL_OP_INCR                 3 /* established */
+#define RE_STENCIL_MODE_FAIL_OP_DECR                 4 /* established */
+#define RE_STENCIL_MODE_FAIL_OP_INVERT               5 /* established */
 #define RE_STENCIL_MODE_DEPTH_FAIL_OP_SHIFT          4 /* inferred */
 #define RE_STENCIL_MODE_DEPTH_FAIL_OP_MASK           0xfu
 #define RE_STENCIL_MODE_DEPTH_FAIL_OP_INPLACE (RE_STENCIL_MODE_DEPTH_FAIL_OP_MASK << RE_STENCIL_MODE_DEPTH_FAIL_OP_SHIFT)

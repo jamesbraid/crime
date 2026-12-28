@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "64ce32b5db851b4e3189ed0efbe752f635a1c1ed8894bd20025a66ca74e3d216",
+ "input_sha256": "eebab615071b1c7c12e22e3a832d1e2c783b8922dfcfa76ebbcedf02d99cba63",
  "schema": "defs-flat/1",
  "source": "devices/re/registers.toml",
  "profile": "public",
@@ -2552,7 +2552,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.func.less",
    "value": 1,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2568,7 +2568,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.func.lequal",
    "value": 3,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2576,7 +2576,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.func.greater",
    "value": 4,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2592,7 +2592,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.func.gequal",
    "value": 6,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2617,7 +2617,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.fail_op.keep",
    "value": 0,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2625,7 +2625,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.fail_op.zero",
    "value": 1,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2633,7 +2633,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.fail_op.replace",
    "value": 2,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2641,7 +2641,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.fail_op.incr",
    "value": 3,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2649,7 +2649,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.fail_op.decr",
    "value": 4,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
@@ -2657,7 +2657,7 @@
    "kind": "enum_value",
    "name": "stencil_mode.fail_op.invert",
    "value": 5,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings"
   },
   {
