@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6fd0ad9c1f43f2ddb01d2ba37f70c589bfce28ca26637d682ddebf81b1887e72 */
+/* input sha256 cdc399df98b3c1cc5e707a0860c6979edcb9471b1a2cf17e12f7a9a88591a25f */
 /* O2 GBE display back end register words */
 /* Names are GBE_*; name source: ours. */
 #ifndef HW_GBE_REGS_H
@@ -11,6 +11,7 @@
 #include "hw/core/registerfields.h"
 
 REG32(GBE_CTRLSTAT, 0x0) /* established */
+#define GBE_CTRLSTAT_RESET 0x3ffffc1u /* established */
 FIELD(GBE_CTRLSTAT, PCLK_SELECT, 28, 2) /* established */
 #define GBE_CTRLSTAT_PCLK_SELECT_EXTERNAL 0 /* established */
 #define GBE_CTRLSTAT_PCLK_SELECT_DIFFERENTIAL 1 /* established */
@@ -41,6 +42,7 @@ FIELD(GBE_CTRLSTAT, MONITOR_SENSE, 4, 1) /* established */
 FIELD(GBE_CTRLSTAT, CHIP_REV, 0, 4) /* established */
 
 REG32(GBE_DOTCLOCK, 0x4) /* established */
+#define GBE_DOTCLOCK_RESET 0x0u /* established */
 FIELD(GBE_DOTCLOCK, TEST, 24, 2) /* established */
 FIELD(GBE_DOTCLOCK, OUT_OF_LOCK, 23, 1) /* established */
 FIELD(GBE_DOTCLOCK, OUT_OF_RANGE, 22, 1) /* established */
@@ -52,10 +54,12 @@ FIELD(GBE_DOTCLOCK, M_MINUS_1, 0, 8) /* established */
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_I2C, 0x8)
+#define GBE_I2C_RESET 0x3u /* established */
 FIELD(GBE_I2C, SDC, 1, 1) /* established */
 FIELD(GBE_I2C, SDA, 0, 1) /* established */
 
 REG32(GBE_SYSCLK, 0xc) /* established */
+#define GBE_SYSCLK_RESET 0x8u /* established */
 FIELD(GBE_SYSCLK, DIVIDER, 12, 3) /* established */
 FIELD(GBE_SYSCLK, CURRENT_GAIN, 10, 2) /* established */
 FIELD(GBE_SYSCLK, VOLTAGE_GAIN, 8, 2) /* established */
@@ -64,12 +68,14 @@ FIELD(GBE_SYSCLK, TM, 0, 4) /* established */
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_I2CFP, 0x10)
+#define GBE_I2CFP_RESET 0x3u /* established */
 FIELD(GBE_I2CFP, SDC, 1, 1) /* established */
 FIELD(GBE_I2CFP, SDA, 0, 1) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_DEVICE_ID, 0x14)
+#define GBE_DEVICE_ID_RESET 0x666u /* established */
 
 REG32(GBE_VT_XY, 0x10000) /* established */
 #define GBE_VT_XY_RESET 0x80000000u /* established */
@@ -78,34 +84,40 @@ FIELD(GBE_VT_XY, Y, 12, 12) /* established */
 FIELD(GBE_VT_XY, X, 0, 12) /* established */
 
 REG32(GBE_VT_XYMAX, 0x10004) /* established */
+#define GBE_VT_XYMAX_RESET 0x0u /* established */
 FIELD(GBE_VT_XYMAX, VTOTAL, 12, 12) /* established */
 FIELD(GBE_VT_XYMAX, HTOTAL, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_VSYNC, 0x10008)
+#define GBE_VT_VSYNC_RESET 0x0u /* established */
 FIELD(GBE_VT_VSYNC, ON, 12, 12) /* established */
 FIELD(GBE_VT_VSYNC, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_HSYNC, 0x1000c)
+#define GBE_VT_HSYNC_RESET 0x0u /* established */
 FIELD(GBE_VT_HSYNC, ON, 12, 12) /* established */
 FIELD(GBE_VT_HSYNC, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_VBLANK, 0x10010)
+#define GBE_VT_VBLANK_RESET 0x0u /* established */
 FIELD(GBE_VT_VBLANK, ON, 12, 12) /* established */
 FIELD(GBE_VT_VBLANK, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_HBLANK, 0x10014)
+#define GBE_VT_HBLANK_RESET 0x0u /* established */
 FIELD(GBE_VT_HBLANK, ON, 12, 12) /* established */
 FIELD(GBE_VT_HBLANK, OFF, 0, 12) /* established */
 
 REG32(GBE_VT_FLAGS, 0x10018) /* established */
+#define GBE_VT_FLAGS_RESET 0x0u /* established */
 FIELD(GBE_VT_FLAGS, STEREO_FORCED_HIGH, 6, 1) /* established */
 FIELD(GBE_VT_FLAGS, SYNC_LOW, 5, 1) /* established */
 FIELD(GBE_VT_FLAGS, COMPOSITE_SYNC_HIGH, 4, 1) /* established */
@@ -115,56 +127,66 @@ FIELD(GBE_VT_FLAGS, VERTICAL_FORCED_LOW, 1, 1) /* established */
 FIELD(GBE_VT_FLAGS, VERTICAL_INVERT, 0, 1) /* established */
 
 REG32(GBE_VT_F2RF_LOCK, 0x1001c) /* established */
+#define GBE_VT_F2RF_LOCK_RESET 0x0u /* established */
 FIELD(GBE_VT_F2RF_LOCK, FRAME_LOCK_Y, 12, 12) /* established */
 FIELD(GBE_VT_F2RF_LOCK, STEREO_TOGGLE_Y, 0, 12) /* established */
 
 REG32(GBE_VT_INTR01, 0x10020) /* established */
+#define GBE_VT_INTR01_RESET 0x0u /* established */
 FIELD(GBE_VT_INTR01, LINE0, 12, 12) /* established */
 FIELD(GBE_VT_INTR01, LINE1, 0, 12) /* established */
 
 REG32(GBE_VT_INTR23, 0x10024) /* established */
+#define GBE_VT_INTR23_RESET 0x0u /* established */
 FIELD(GBE_VT_INTR23, LINE2, 12, 12) /* established */
 FIELD(GBE_VT_INTR23, LINE3, 0, 12) /* established */
 
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_FP_HDRV, 0x10028)
+#define GBE_FP_HDRV_RESET 0x0u /* established */
 FIELD(GBE_FP_HDRV, ON, 12, 12) /* established */
 FIELD(GBE_FP_HDRV, OFF, 0, 12) /* established */
 
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_FP_VDRV, 0x1002c)
+#define GBE_FP_VDRV_RESET 0x0u /* established */
 FIELD(GBE_FP_VDRV, ON, 12, 12) /* established */
 FIELD(GBE_FP_VDRV, OFF, 0, 12) /* established */
 
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_FP_DE, 0x10030)
+#define GBE_FP_DE_RESET 0x0u /* established */
 FIELD(GBE_FP_DE, ON, 12, 12) /* established */
 FIELD(GBE_FP_DE, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_HPIXEN, 0x10034)
+#define GBE_VT_HPIXEN_RESET 0x0u /* established */
 FIELD(GBE_VT_HPIXEN, ON, 12, 12) /* established */
 FIELD(GBE_VT_HPIXEN, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_VPIXEN, 0x10038)
+#define GBE_VT_VPIXEN_RESET 0x0u /* established */
 FIELD(GBE_VT_VPIXEN, ON, 12, 12) /* established */
 FIELD(GBE_VT_VPIXEN, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_HCMAP, 0x1003c)
+#define GBE_VT_HCMAP_RESET 0x0u /* established */
 FIELD(GBE_VT_HCMAP, ON, 12, 12) /* established */
 FIELD(GBE_VT_HCMAP, OFF, 0, 12) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_VT_VCMAP, 0x10040)
+#define GBE_VT_VCMAP_RESET 0x0u /* established */
 FIELD(GBE_VT_VCMAP, ON, 12, 12) /* established */
 FIELD(GBE_VT_VCMAP, OFF, 0, 12) /* established */
 
@@ -174,10 +196,12 @@ FIELD(GBE_DID_START_XY, STARTY, 12, 12) /* established */
 FIELD(GBE_DID_START_XY, STARTX, 0, 12) /* established */
 
 REG32(GBE_CRS_START_XY, 0x10048) /* established */
+#define GBE_CRS_START_XY_RESET 0x0u /* established */
 FIELD(GBE_CRS_START_XY, STARTY, 12, 12) /* established */
 FIELD(GBE_CRS_START_XY, STARTX, 0, 12) /* established */
 
 REG32(GBE_VC_START_XY, 0x1004c) /* established */
+#define GBE_VC_START_XY_RESET 0x0u /* established */
 FIELD(GBE_VC_START_XY, STARTY, 12, 12) /* established */
 FIELD(GBE_VC_START_XY, STARTX, 0, 12) /* established */
 
@@ -263,6 +287,7 @@ FIELD(GBE_CMAP, B, 8, 8) /* established */
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
  * crmfbreg.h register macro names) */
 REG32(GBE_CMAP_FIFO, 0x58000)
+#define GBE_CMAP_FIFO_RESET 0x0u /* established */
 FIELD(GBE_CMAP_FIFO, FREE, 0, 6) /* established */
 
 /* established; name source: public (public Linux gbefb.c and NetBSD sgimips
@@ -281,6 +306,7 @@ FIELD(GBE_CRS_POS, X, 0, 16) /* established */
 /* established; name source: public (GBE specification (18 July 1996), memory
  * map and register tables) */
 REG32(GBE_CRS_CTL, 0x70004)
+#define GBE_CRS_CTL_RESET 0x0u /* established */
 FIELD(GBE_CRS_CTL, CROSSHAIR, 1, 1) /* established */
 FIELD(GBE_CRS_CTL, ENABLE, 0, 1) /* established */
 
@@ -330,6 +356,7 @@ FIELD(GBE_VC_3, FIELD_SELECT, 0, 1) /* established */
 REG32(GBE_VC_TILES, 0x80010) /* established */
 #define GBE_VC_TILES_COUNT 5
 #define GBE_VC_TILES_STRIDE 0x4
+#define GBE_VC_TILES_RESET 0x0u /* established */
 FIELD(GBE_VC_TILES, TILE_FIRST, 16, 16) /* established */
 FIELD(GBE_VC_TILES, TILE_SECOND, 0, 16) /* established */
 

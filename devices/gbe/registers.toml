@@ -3,7 +3,12 @@ unit = "gbe"
 prefix = "GBE"
 name_source = "ours"
 title = "O2 GBE display back end register words"
-doc = "GBE display back end register words, tables and offsets."
+doc = """
+GBE display back end register words, tables and offsets. GBE is the O2 display chip, the "Graphics Back End"; the IRIX kernel and X module call it `crm`, Linux `gbefb`, NetBSD `crmfb`, and IRIX source names the second revision Arsenic. It sits at physical 0x16000000 on the O2.
+
+Accesses are 32 bits and aligned; unused bits read as undefined (GBE 1.1 specification p. 34). Reset values are revision 1.1's, from the specification; revision 2's are unknown, and a revision 2 specification would settle them. The window-ID, colour, gamma and cursor colour tables and the cursor glyph RAM have no stated reset (pp. 44 to 46); IRIX loads them before use, and a dump of an O2 taken before any write would settle their contents.
+
+The behaviour checklist and the unit's cold read are in README.md. This page was last read against QEMU `sgi-origami` b9ee65669ee1 at c166b5c: the hardware-only gaps are those the README and gbe.md list."""
 from = "published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings"
 public_from = ["published GBE 1.1 specification", "shipped IRIX"]
 
@@ -33,6 +38,9 @@ offset = 0x58000
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 45: the free count resets to 000000 (rev 1.1 only; no read of a part at reset)"
+doc = "Bits 5:0 count the free entries of the 64-deep colour-map write FIFO, which drains during blanking (p. 18). An empty FIFO reads 63 on revision 2 and 0 on revision 1 (the six-bit wrap of 64 on revision 1 is inferred), so 0 on revision 1 means empty or full."
 
 [registers.cmap_fifo.fields]
 free = { bits = [5, 0], grade = "established" }
@@ -44,7 +52,9 @@ offset = 0x70004
 access = "rw"
 width = 32
 grade = "established"
-doc = "The shipped IRIX text port writes 1 after the glyph and colours are loaded; what the other bits mean there is unknown."
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 46: enable and crosshair reset zero (rev 1.1 only; no read of a part at reset)"
+doc = "The specification names only bit 0 (enable) and bit 1 (crosshair) (p. 46). The shipped IRIX text port writes 1 after the glyph and colours are loaded."
 
 [registers.crs_ctl.fields]
 enable = { bits = [0, 0], grade = "established" }
@@ -74,6 +84,8 @@ offset = 0x10048
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX kernel writes the same vertical part as DID_START_XY, with one line added (0x1000), and the horizontal blank end minus 54 with total pixels added when that is negative; the 54 is a kernel constant. The placement of the parts follows the fields here (inferred)."
 
 [registers.crs_start_xy.fields]
@@ -85,11 +97,13 @@ offset = 0x0
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x3ffffc1
+reset_from = "GBE 1.1 specification register table, p. 36: chip revision 1, all ten pin pairs 11, bits 26 to 29 zero; bit 4 (monitor sense) has no reset and is 0 in this value (rev 1.1 only; no read of a part at reset)"
 doc = """
 Pin pair n is data at bit 6+2n and an active-low output enable at bit 7+2n, for
 n = 0 to 9. Reset is 11 for every pair (data high, output disabled), so every pin
 is an input. Bit 4 is the monitor sense input from the DAC, read-only, so software
-can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown. Bits 26 (half-phase) and 27 (composite
+can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown (the DAC data sheet or an O2 schematic would settle it). A data bit whose output is disabled reads the pin. Bits 26 (half-phase) and 27 (composite
 sync polarity, "1 makes csync active low") reset to zero. No IRIX source write sets
 bit 27; the diagnostics set bit 26 for the 1600SW panel. Bits 3:0 are the chip
 revision, read-only: 1 is the original part and 2 its successor (IRIX source)."""
@@ -175,6 +189,7 @@ width = 32
 grade = "established"
 reset = 0x0
 reset_from = "GBE 1.1 specification register table, p. 44: every field resets zero (rev 1.1 only; no read of a part at reset)"
+doc = "This is the word in use: hardware copies DID_CONTROL into it at the beginning of blanking (p. 44)."
 
 [registers.did_inhwctrl.fields]
 dma_enable = { bits = [16, 16], grade = "established" }
@@ -196,7 +211,7 @@ access = "rw"
 width = 32
 grade = "established"
 reset = 0x0
-reset_from = "GBE 1.1 specification register table, p. 41: every field resets zero (rev 1.1 only; no read of a part at reset)"
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX kernel writes a vertical part of minus (vertical blank start minus vertical blank end minus 1) when that difference is positive, else the difference, masked to 12 bits, and a horizontal part of the horizontal blank end minus 20 (total pixels added when the blank end is below 20). The bit placement of the two parts is not stated by the kernel and follows the fields here."
 
 [registers.did_start_xy.fields]
@@ -208,6 +223,8 @@ offset = 0x4
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 36: M, N, P, tdwni and tupi reset zero; status bits 22 and 23 have no reset (rev 1.1 only; no read of a part at reset)"
 doc = """
 Bits 22 (out of range) and 23 (out of lock) are PLL status bits. The table leaves their
 reset contents and polarity unspecified, and the PLL text (pp. 30-32) leaves the cycle
@@ -241,6 +258,8 @@ offset = 0x10030
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX timing routine writes it only for the default set-up and panel set-ups 130 and 131, and only when no dual-channel option is fitted."
 
 [registers.fp_de.fields]
@@ -266,8 +285,10 @@ counter and FP_VDRV and the "y" halves with the vertical counter, but it
 compares both halves of FP_DE with the horizontal counter. The totals
 shipped software writes for two fixed panels (806 and 771, 1065 and 1024)
 look like line counts, not pixel counts (inferred from magnitude); which
-counter FP_DE really uses is unknown. The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted."""
+counter FP_DE really uses is unknown (a scope on the panel signals would settle it). The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted."""
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)"
 
 [registers.fp_hdrv.fields]
 on = { bits = [23, 12], grade = "established" }
@@ -284,6 +305,8 @@ offset = 0x1002c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted."
 
 [registers.fp_vdrv.fields]
@@ -314,7 +337,7 @@ width = 32
 grade = "established"
 reset = 0x0
 reset_from = "GBE 1.1 specification register table, p. 43: every field resets zero (rev 1.1 only; no read of a part at reset)"
-doc = "The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word."
+doc = "The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word. This is the word in use: hardware copies FRM_CONTROL into it at the beginning of blanking (p. 43)."
 
 [registers.frm_inhwctrl.fields]
 dma_enable = { bits = [0, 0], grade = "established" }
@@ -360,6 +383,8 @@ offset = 0x8
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x3
+reset_from = "GBE 1.1 specification register table, p. 37: sda and sdc reset 1 (rev 1.1 only; no read of a part at reset)"
 doc = """
 Monitor DDC bus. Bit 0 is the data line and bit 1 the clock line; both reset to 1.
 The spec gives separate output and synchronized input pins (page 22): a write sets
@@ -386,6 +411,8 @@ offset = 0x10
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x3
+reset_from = "GBE 1.1 specification register table, p. 37: sda and sdc reset 1 (rev 1.1 only; no read of a part at reset)"
 doc = """
 Flat-panel I2C bus, same layout and active-low polarity as I2C: data at bit 0 and
 clock at bit 1, both reset to 1. The spec places external pullups on the flat-panel
@@ -458,7 +485,7 @@ width = 32
 grade = "established"
 reset = 0x0
 reset_from = "GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)"
-doc = "The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word."
+doc = "The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word. This is the word in use: hardware copies OVR_CONTROL into it at the beginning of blanking (p. 42)."
 
 [registers.ovr_inhwctrl.fields]
 dma_enable = { bits = [0, 0], grade = "established" }
@@ -482,6 +509,8 @@ offset = 0xc
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x8
+reset_from = "GBE 1.1 specification register table, p. 37: tm(0) resets 1, every other defined bit 0 (rev 1.1 only; no read of a part at reset)"
 doc = """
 System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are tdwni and
 tupi and bits 3:2 tm(1) (bit 2) and tm(0) (bit 3), described as normal operation states;
@@ -558,7 +587,7 @@ width = 32
 grade = "established"
 reset = 0x10
 reset_from = "GBE 1.1 specification VC_3 table, p. 47: vc_oddeven (bit 4) resets 1, every other field 0"
-doc = "The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear."
+doc = "The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear. current_field is read-only, and the specification says descriptor-list DMA does not work on revision 1.1 (p. 47)."
 
 [registers.vc_3.fields]
 descr_ptr = { bits = [31, 5], grade = "established" }
@@ -573,6 +602,8 @@ offset = 0x1004c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 41: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX kernel writes the same vertical part as DID_START_XY without the extra line, and the horizontal blank end minus 4. The placement of the parts follows the fields here (inferred)."
 
 [registers.vc_start_xy.fields]
@@ -586,6 +617,9 @@ count = 5
 stride = 0x4
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 47 to 48: every tile address resets zero (rev 1.1 only; no read of a part at reset)"
+doc = "The last word, VC_8, is write-only (p. 48)."
 
 [registers.vc_tiles.fields]
 tile_first = { bits = [31, 16], grade = "established" }
@@ -596,6 +630,8 @@ offset = 0x1001c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = """
 Field-to-frame lock line, VT_7. The register table ([gbe-spec] p. 39) puts vt_f2rf, the
 line where the left/right synchronisation signal toggles, in bits 11:0 and vt_frmlock, the
@@ -613,6 +649,8 @@ offset = 0x10014
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it, packing the active width in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9)."
 
 [registers.vt_hblank.fields]
@@ -626,9 +664,11 @@ offset = 0x10034
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = """
 Horizontal pixel-enable window, VT_13. The spec prose says the horizontal and vertical
-enables combine with OR. The table does not settle that rule. The shipped IRIX kernel parks 0xffffff here before the frame buffer is set up and writes it last in the start-up sequence: the high field is the horizontal blank end minus 0x13 (total pixels added first when that is negative), the low field is (active width + that value - 2) modulo total pixels."""
+enables combine with OR (p. 20), but a dot taking a pixel only when both are set is inferred from the window and frame-buffer sizes IRIX programs (gbe.md, "Pixel enable and DMA aliases"). The shipped IRIX kernel parks 0xffffff here before the frame buffer is set up and writes it last in the start-up sequence: the high field is the horizontal blank end minus 0x13 (total pixels added first when that is negative), the low field is (active width + that value - 2) modulo total pixels."""
 
 [registers.vt_hpixen.fields]
 off = { bits = [11, 0], grade = "established" }
@@ -641,6 +681,8 @@ offset = 0x1000c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "Horizontal sync turns off and on at these pixel counts (VT_3)."
 
 [registers.vt_hsync.fields]
@@ -654,6 +696,8 @@ offset = 0x10010
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it, packing the active height in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9)."
 
 [registers.vt_vblank.fields]
@@ -667,6 +711,8 @@ offset = 0x10038
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "Vertical pixel-enable window, VT_14. The shipped IRIX kernel parks 0xffffff here and writes it last in the start-up sequence with the vertical blank end in the high field and the vertical blank start in the low field."
 
 [registers.vt_vpixen.fields]
@@ -680,6 +726,8 @@ offset = 0x10008
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = """
 Vertical sync turns off and on at these lines (VT_2). The page 38 text for the on
 row repeats the off comparator, so the positions are established but that description
@@ -694,6 +742,8 @@ offset = 0x10018
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = """
 Output polarity and control bits 6:0 (VT_6). The register table ([gbe-spec] p. 39) names
 every bit and gives all of them a reset of zero: vsync invert, vsync forced low, hsync
@@ -725,6 +775,8 @@ offset = 0x1003c
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX kernel writes the horizontal blank window: start in the high field, end in the low field, in pixels."
 
 [registers.vt_hcmap.fields]
@@ -736,7 +788,9 @@ offset = 0x10020
 access = "rw"
 width = 32
 grade = "established"
-doc = "Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686)."
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)"
+doc = "Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y equals its field (p. 39); line n is CRIME interrupt 16 + n."
 
 [registers.vt_intr01.fields]
 line0 = { bits = [23, 12], grade = "established" }
@@ -747,7 +801,9 @@ offset = 0x10024
 access = "rw"
 width = 32
 grade = "established"
-doc = "Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686)."
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)"
+doc = "Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y equals its field (p. 39); line n is CRIME interrupt 16 + n."
 
 [registers.vt_intr23.fields]
 line2 = { bits = [23, 12], grade = "established" }
@@ -760,6 +816,8 @@ offset = 0x10040
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)"
 doc = "The shipped IRIX kernel writes the vertical blank window: start in the high field, end in the low field, in lines."
 
 [registers.vt_vcmap.fields]
@@ -785,7 +843,9 @@ offset = 0x10004
 access = "rw"
 width = 32
 grade = "established"
-doc = "The shipped IRIX timing routine writes 0 here, and the start-up sequence writes the totals once the frame buffer is set up. The kernel stores the record's total pixels and total lines, not one less than them; whether the hardware expects one less is unknown."
+reset = 0x0
+reset_from = "GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)"
+doc = "The shipped IRIX timing routine writes 0 here, and the start-up sequence writes the totals once the frame buffer is set up. The kernel stores the record's total pixels and total lines, not one less than them; the specification resets each counter when it equals the value (p. 38), which would make a period one longer. Which the silicon does is unknown; a measured frame rate against the programmed words would settle it."
 
 [registers.vt_xymax.fields]
 vtotal = { bits = [23, 12], grade = "established" }
@@ -802,7 +862,9 @@ offset = 0x14
 access = "rw"
 width = 32
 grade = "established"
-doc = "Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the field split is not recorded."
+reset = 0x666
+reset_from = "GBE 1.1 specification register table, p. 37: device_id resets to 0x666 (rev 1.1 only; no read of a part at reset)"
+doc = "Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the specification gives all 32 bits as one identity, the same one JTAG reads (p. 37)."
 
 [registers.gmap]
 name_source = "public"
@@ -835,7 +897,7 @@ width = 32
 count = 64
 stride = 0x4
 grade = "established"
-doc = "Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven digits, taken as a typo because it does not fit the 24-bit register space or the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a 32-word table and writes 0 to words 32 to 63. Reading the words as a 32 by 32 bitmap at two bits per pixel is inferred; the text port draws with the first 32 words only (inferred)."
+doc = "Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven digits, taken as a typo because it does not fit the 24-bit register space or the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a 32-word table and writes 0 to words 32 to 63. The glyph is two words per 32-pixel row, top to bottom, two bits per pixel with the leftmost in bits 31:30, and index 0 is transparent (pp. 21-22 and 46), so the text port's 32 words fill the top 16 rows."
 
 [constants]
 CMAP_ENTRIES_REV1 = { value = 0x1200, grade = "established", doc = "revision 1.1" }

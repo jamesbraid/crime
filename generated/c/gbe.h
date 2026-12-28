@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6fd0ad9c1f43f2ddb01d2ba37f70c589bfce28ca26637d682ddebf81b1887e72 */
+/* input sha256 cdc399df98b3c1cc5e707a0860c6979edcb9471b1a2cf17e12f7a9a88591a25f */
 /* O2 GBE display back end register words */
 #ifndef GBE_GEN_H
 #define GBE_GEN_H
@@ -18,7 +18,9 @@
  * is an input. Bit 4 is the monitor sense input from the DAC, read-only, so
  * software
  * can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is
- * unknown. Bits 26 (half-phase) and 27 (composite
+ * unknown (the DAC data sheet or an O2 schematic would settle it). A data bit
+ * whose output is disabled reads the pin. Bits 26 (half-phase) and 27
+ * (composite
  * sync polarity, "1 makes csync active low") reset to zero. No IRIX source
  * write sets
  * bit 27; the diagnostics set bit 26 for the 1600SW panel. Bits 3:0 are the
@@ -26,8 +28,9 @@
  * revision, read-only: 1 is the original part and 2 its successor (IRIX
  * source).
  */
-/* ctrlstat: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* ctrlstat: rw32, reset 0x3ffffc1; published GBE 1.1 specification, public
+ * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
+ */
 #define GBE_CTRLSTAT_OFFSET                          0x0u /* established */
 #define GBE_CTRLSTAT_PCLK_SELECT_SHIFT               28 /* established */
 #define GBE_CTRLSTAT_PCLK_SELECT_MASK                0x3u
@@ -131,8 +134,8 @@
  * run reading
  * is inferred). See devices/gbe/gbe.md, "Clock status".
  */
-/* dotclock: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* dotclock: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_DOTCLOCK_OFFSET                          0x4u /* established */
 #define GBE_DOTCLOCK_TEST_SHIFT                      24 /* established */
 #define GBE_DOTCLOCK_TEST_MASK                       0x3u
@@ -180,7 +183,7 @@
  * The
  * register table alone does not say that writing 1 releases a line.
  */
-/* i2c: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* i2c: rw32, reset 0x3; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_I2C_OFFSET                               0x8u /* established */
 #define GBE_I2C_SDC_SHIFT                            1 /* established */
@@ -199,8 +202,8 @@
  * defined
  * bit zero, so the reset value is 0x8.
  */
-/* sysclk: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* sysclk: rw32, reset 0x8; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_SYSCLK_OFFSET                            0xcu /* established */
 #define GBE_SYSCLK_DIVIDER_SHIFT                     12 /* established */
 #define GBE_SYSCLK_DIVIDER_MASK                      0x7u
@@ -224,7 +227,7 @@
  * option are
  * detected through it (devices/gbe/flat-panel-1600sw.md).
  */
-/* i2cfp: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* i2cfp: rw32, reset 0x3; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_I2CFP_OFFSET                             0x10u /* established */
 #define GBE_I2CFP_SDC_SHIFT                          1 /* established */
@@ -237,9 +240,10 @@
 /*
  * Device identity and chip revision (gbe-spec register table, page 34). The
  * shipped IRIX kernel reads this word first and leaves the block untouched
- * unless it reads DEVICE_ID_VALUE; the field split is not recorded.
+ * unless it reads DEVICE_ID_VALUE; the specification gives all 32 bits as one
+ * identity, the same one JTAG reads (p. 37).
  */
-/* device_id: rw32, reset unknown; published GBE 1.1 specification, public Linux
+/* device_id: rw32, reset 0x666; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_DEVICE_ID_OFFSET                         0x14u /* established */
 
@@ -269,11 +273,13 @@
 /*
  * The shipped IRIX timing routine writes 0 here, and the start-up sequence
  * writes the totals once the frame buffer is set up. The kernel stores the
- * record's total pixels and total lines, not one less than them; whether the
- * hardware expects one less is unknown.
+ * record's total pixels and total lines, not one less than them; the
+ * specification resets each counter when it equals the value (p. 38), which
+ * would make a period one longer. Which the silicon does is unknown; a measured
+ * frame rate against the programmed words would settle it.
  */
-/* vt_xymax: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_xymax: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_XYMAX_OFFSET                          0x10004u /* established */
 #define GBE_VT_XYMAX_VTOTAL_SHIFT                    12 /* established */
 #define GBE_VT_XYMAX_VTOTAL_MASK                     0xfffu
@@ -289,8 +295,8 @@
  * description
  * is not.
  */
-/* vt_vsync: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_vsync: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_VSYNC_OFFSET                          0x10008u /* established */
 #define GBE_VT_VSYNC_ON_SHIFT                        12 /* established */
 #define GBE_VT_VSYNC_ON_MASK                         0xfffu
@@ -302,8 +308,8 @@
 /*
  * Horizontal sync turns off and on at these pixel counts (VT_3).
  */
-/* vt_hsync: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_hsync: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_HSYNC_OFFSET                          0x1000cu /* established */
 #define GBE_VT_HSYNC_ON_SHIFT                        12 /* established */
 #define GBE_VT_HSYNC_ON_MASK                         0xfffu
@@ -320,8 +326,8 @@
  * or has a board id below 8 (the routine tests the installed value, id plus
  * one, below 9).
  */
-/* vt_vblank: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_vblank: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_VBLANK_OFFSET                         0x10010u /* established */
 #define GBE_VT_VBLANK_ON_SHIFT                       12 /* established */
 #define GBE_VT_VBLANK_ON_MASK                        0xfffu
@@ -338,8 +344,8 @@
  * is absent or has a board id below 8 (the routine tests the installed value,
  * id plus one, below 9).
  */
-/* vt_hblank: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_hblank: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_HBLANK_OFFSET                         0x10014u /* established */
 #define GBE_VT_HBLANK_ON_SHIFT                       12 /* established */
 #define GBE_VT_HBLANK_ON_MASK                        0xfffu
@@ -372,8 +378,8 @@
  * option table always returns a string for that lookup, so the value is 0 or 2
  * (see flat-panel-1600sw.md). See devices/gbe/gbe.md, "Sync output polarity".
  */
-/* vt_flags: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_flags: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_FLAGS_OFFSET                          0x10018u /* established */
 #define GBE_VT_FLAGS_STEREO_FORCED_HIGH_SHIFT        6 /* established */
 #define GBE_VT_FLAGS_STEREO_FORCED_HIGH_MASK         0x1u
@@ -407,9 +413,8 @@
  * start line in the high field, and repeats it in the low field when the
  * frame-lock flag bits (mask 0x12) of its timing record are set, else 0xfff.
  */
-/* vt_f2rf_lock: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* vt_f2rf_lock: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_F2RF_LOCK_OFFSET                      0x1001cu /* established */
 #define GBE_VT_F2RF_LOCK_FRAME_LOCK_Y_SHIFT          12 /* established */
 #define GBE_VT_F2RF_LOCK_FRAME_LOCK_Y_MASK           0xfffu
@@ -422,10 +427,11 @@
  * Linux gbefb sets this register to 0xffffffff when it sets up a mode, which
  * leaves both match lines above any visible line (established, Linux
  * db2ddb87143519e20a95aa36c60b36107b736a58
- * drivers/video/fbdev/gbefb.c:685-686).
+ * drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y
+ * equals its field (p. 39); line n is CRIME interrupt 16 + n.
  */
-/* vt_intr01: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_intr01: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_INTR01_OFFSET                         0x10020u /* established */
 #define GBE_VT_INTR01_LINE0_SHIFT                    12 /* established */
 #define GBE_VT_INTR01_LINE0_MASK                     0xfffu
@@ -438,10 +444,11 @@
  * Linux gbefb sets this register to 0xffffffff when it sets up a mode, which
  * leaves both match lines above any visible line (established, Linux
  * db2ddb87143519e20a95aa36c60b36107b736a58
- * drivers/video/fbdev/gbefb.c:685-686).
+ * drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y
+ * equals its field (p. 39); line n is CRIME interrupt 16 + n.
  */
-/* vt_intr23: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_intr23: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_INTR23_OFFSET                         0x10024u /* established */
 #define GBE_VT_INTR23_LINE2_SHIFT                    12 /* established */
 #define GBE_VT_INTR23_LINE2_MASK                     0xfffu
@@ -459,12 +466,12 @@
  * compares both halves of FP_DE with the horizontal counter. The totals
  * shipped software writes for two fixed panels (806 and 771, 1065 and 1024)
  * look like line counts, not pixel counts (inferred from magnitude); which
- * counter FP_DE really uses is unknown. The value the shipped IRIX timing
- * routine writes depends on the board's panel set-up byte and on whether a
- * dual-channel option is fitted.
+ * counter FP_DE really uses is unknown (a scope on the panel signals would
+ * settle it). The value the shipped IRIX timing routine writes depends on the
+ * board's panel set-up byte and on whether a dual-channel option is fitted.
  */
-/* fp_hdrv: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* fp_hdrv: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_FP_HDRV_OFFSET                           0x10028u /* established */
 #define GBE_FP_HDRV_ON_SHIFT                         12 /* established */
 #define GBE_FP_HDRV_ON_MASK                          0xfffu
@@ -477,8 +484,8 @@
  * The value the shipped IRIX timing routine writes depends on the board's panel
  * set-up byte and on whether a dual-channel option is fitted.
  */
-/* fp_vdrv: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* fp_vdrv: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_FP_VDRV_OFFSET                           0x1002cu /* established */
 #define GBE_FP_VDRV_ON_SHIFT                         12 /* established */
 #define GBE_FP_VDRV_ON_MASK                          0xfffu
@@ -491,7 +498,7 @@
  * The shipped IRIX timing routine writes it only for the default set-up and
  * panel set-ups 130 and 131, and only when no dual-channel option is fitted.
  */
-/* fp_de: rw32, reset unknown; published GBE 1.1 specification, public Linux and
+/* fp_de: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_FP_DE_OFFSET                             0x10030u /* established */
 #define GBE_FP_DE_ON_SHIFT                           12 /* established */
@@ -504,14 +511,16 @@
 /*
  * Horizontal pixel-enable window, VT_13. The spec prose says the horizontal and
  * vertical
- * enables combine with OR. The table does not settle that rule. The shipped
- * IRIX kernel parks 0xffffff here before the frame buffer is set up and writes
- * it last in the start-up sequence: the high field is the horizontal blank end
- * minus 0x13 (total pixels added first when that is negative), the low field is
- * (active width + that value - 2) modulo total pixels.
+ * enables combine with OR (p. 20), but a dot taking a pixel only when both are
+ * set is inferred from the window and frame-buffer sizes IRIX programs (gbe.md,
+ * "Pixel enable and DMA aliases"). The shipped IRIX kernel parks 0xffffff here
+ * before the frame buffer is set up and writes it last in the start-up
+ * sequence: the high field is the horizontal blank end minus 0x13 (total pixels
+ * added first when that is negative), the low field is (active width + that
+ * value - 2) modulo total pixels.
  */
-/* vt_hpixen: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_hpixen: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_HPIXEN_OFFSET                         0x10034u /* established */
 #define GBE_VT_HPIXEN_ON_SHIFT                       12 /* established */
 #define GBE_VT_HPIXEN_ON_MASK                        0xfffu
@@ -525,8 +534,8 @@
  * here and writes it last in the start-up sequence with the vertical blank end
  * in the high field and the vertical blank start in the low field.
  */
-/* vt_vpixen: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_vpixen: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_VPIXEN_OFFSET                         0x10038u /* established */
 #define GBE_VT_VPIXEN_ON_SHIFT                       12 /* established */
 #define GBE_VT_VPIXEN_ON_MASK                        0xfffu
@@ -539,8 +548,8 @@
  * The shipped IRIX kernel writes the horizontal blank window: start in the high
  * field, end in the low field, in pixels.
  */
-/* vt_hcmap: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_hcmap: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_HCMAP_OFFSET                          0x1003cu /* established */
 #define GBE_VT_HCMAP_ON_SHIFT                        12 /* established */
 #define GBE_VT_HCMAP_ON_MASK                         0xfffu
@@ -553,8 +562,8 @@
  * The shipped IRIX kernel writes the vertical blank window: start in the high
  * field, end in the low field, in lines.
  */
-/* vt_vcmap: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* vt_vcmap: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VT_VCMAP_OFFSET                          0x10040u /* established */
 #define GBE_VT_VCMAP_ON_SHIFT                        12 /* established */
 #define GBE_VT_VCMAP_ON_MASK                         0xfffu
@@ -587,9 +596,8 @@
  * pixels added when that is negative; the 54 is a kernel constant. The
  * placement of the parts follows the fields here (inferred).
  */
-/* crs_start_xy: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* crs_start_xy: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_CRS_START_XY_OFFSET                      0x10048u /* established */
 #define GBE_CRS_START_XY_STARTY_SHIFT                12 /* established */
 #define GBE_CRS_START_XY_STARTY_MASK                 0xfffu
@@ -603,9 +611,8 @@
  * the extra line, and the horizontal blank end minus 4. The placement of the
  * parts follows the fields here (inferred).
  */
-/* vc_start_xy: rw32, reset unknown; published GBE 1.1 specification, public
- * Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings
- */
+/* vc_start_xy: rw32, reset 0x0; published GBE 1.1 specification, public Linux
+ * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_START_XY_OFFSET                       0x1004cu /* established */
 #define GBE_VC_START_XY_STARTY_SHIFT                 12 /* established */
 #define GBE_VC_START_XY_STARTY_MASK                  0xfffu
@@ -634,7 +641,9 @@
 
 /*
  * The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the
- * value it has just written to the overlay control word.
+ * value it has just written to the overlay control word. This is the word in
+ * use: hardware copies OVR_CONTROL into it at the beginning of blanking (p.
+ * 42).
  */
 /* ovr_inhwctrl: rw32, reset 0x0; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -690,7 +699,8 @@
 
 /*
  * The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the
- * value it has just written to the frame control word.
+ * value it has just written to the frame control word. This is the word in use:
+ * hardware copies FRM_CONTROL into it at the beginning of blanking (p. 43).
  */
 /* frm_inhwctrl: rw32, reset 0x0; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -714,6 +724,10 @@
 #define GBE_FRM_CONTROL_DMA_ENABLE_MASK              0x1u
 #define GBE_FRM_CONTROL_DMA_ENABLE_INPLACE (GBE_FRM_CONTROL_DMA_ENABLE_MASK << GBE_FRM_CONTROL_DMA_ENABLE_SHIFT)
 
+/*
+ * This is the word in use: hardware copies DID_CONTROL into it at the beginning
+ * of blanking (p. 44).
+ */
 /* did_inhwctrl: rw32, reset 0x0; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_DID_INHWCTRL_OFFSET                      0x40000u /* established */
@@ -799,8 +813,14 @@
 #define GBE_CMAP_B_MASK                              0xffu
 #define GBE_CMAP_B_INPLACE (GBE_CMAP_B_MASK << GBE_CMAP_B_SHIFT)
 
-/* cmap_fifo: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/*
+ * Bits 5:0 count the free entries of the 64-deep colour-map write FIFO, which
+ * drains during blanking (p. 18). An empty FIFO reads 63 on revision 2 and 0 on
+ * revision 1 (the six-bit wrap of 64 on revision 1 is inferred), so 0 on
+ * revision 1 means empty or full.
+ */
+/* cmap_fifo: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_CMAP_FIFO_OFFSET                         0x58000u /* established */
 #define GBE_CMAP_FIFO_FREE_SHIFT                     0 /* established */
 #define GBE_CMAP_FIFO_FREE_MASK                      0x3fu
@@ -839,11 +859,11 @@
 #define GBE_CRS_POS_X_INPLACE (GBE_CRS_POS_X_MASK << GBE_CRS_POS_X_SHIFT)
 
 /*
- * The shipped IRIX text port writes 1 after the glyph and colours are loaded;
- * what the other bits mean there is unknown.
+ * The specification names only bit 0 (enable) and bit 1 (crosshair) (p. 46).
+ * The shipped IRIX text port writes 1 after the glyph and colours are loaded.
  */
-/* crs_ctl: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/* crs_ctl: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_CRS_CTL_OFFSET                           0x70004u /* established */
 #define GBE_CRS_CTL_CROSSHAIR_SHIFT                  1 /* established */
 #define GBE_CRS_CTL_CROSSHAIR_MASK                   0x1u
@@ -868,9 +888,10 @@
  * 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven
  * digits, taken as a typo because it does not fit the 24-bit register space or
  * the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a
- * 32-word table and writes 0 to words 32 to 63. Reading the words as a 32 by 32
- * bitmap at two bits per pixel is inferred; the text port draws with the first
- * 32 words only (inferred).
+ * 32-word table and writes 0 to words 32 to 63. The glyph is two words per
+ * 32-pixel row, top to bottom, two bits per pixel with the leftmost in bits
+ * 31:30, and index 0 is transparent (pp. 21-22 and 46), so the text port's 32
+ * words fill the top 16 rows.
  */
 /* crs_gly: rw32, reset unknown; published GBE 1.1 specification, public Linux
  * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -935,7 +956,8 @@
  * The shipped IRIX video driver clears it when a capture path stops and writes
  * the field select alone each field. It reads field_corrupt and end_of_field
  * and only writes 0 to them, so writing 0 clears them (inferred); they are not
- * write-1-to-clear.
+ * write-1-to-clear. current_field is read-only, and the specification says
+ * descriptor-list DMA does not work on revision 1.1 (p. 47).
  */
 /* vc_3: rw32, reset 0x10; published GBE 1.1 specification, public Linux and
  * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
@@ -959,8 +981,11 @@
 #define GBE_VC_3_FIELD_SELECT_MASK                   0x1u
 #define GBE_VC_3_FIELD_SELECT_INPLACE (GBE_VC_3_FIELD_SELECT_MASK << GBE_VC_3_FIELD_SELECT_SHIFT)
 
-/* vc_tiles: rw32, reset unknown; published GBE 1.1 specification, public Linux
- * and NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
+/*
+ * The last word, VC_8, is write-only (p. 48).
+ */
+/* vc_tiles: rw32, reset 0x0; published GBE 1.1 specification, public Linux and
+ * NetBSD O2 framebuffer drivers, and shipped IRIX software readings */
 #define GBE_VC_TILES_OFFSET                          0x80010u /* established */
 #define GBE_VC_TILES_COUNT                           5
 #define GBE_VC_TILES_STRIDE                          4

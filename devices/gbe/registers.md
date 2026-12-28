@@ -1,11 +1,15 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6fd0ad9c1f43f2ddb01d2ba37f70c589bfce28ca26637d682ddebf81b1887e72 -->
+<!-- input sha256 cdc399df98b3c1cc5e707a0860c6979edcb9471b1a2cf17e12f7a9a88591a25f -->
 
 # O2 GBE display back end register words
 
-GBE display back end register words, tables and offsets.
+GBE display back end register words, tables and offsets. GBE is the O2 display chip, the "Graphics Back End"; the IRIX kernel and X module call it `crm`, Linux `gbefb`, NetBSD `crmfb`, and IRIX source names the second revision Arsenic. It sits at physical 0x16000000 on the O2.
+
+Accesses are 32 bits and aligned; unused bits read as undefined (GBE 1.1 specification p. 34). Reset values are revision 1.1's, from the specification; revision 2's are unknown, and a revision 2 specification would settle them. The window-ID, colour, gamma and cursor colour tables and the cursor glyph RAM have no stated reset (pp. 44 to 46); IRIX loads them before use, and a dump of an O2 taken before any write would settle their contents.
+
+The behaviour checklist and the unit's cold read are in README.md. This page was last read against QEMU `sgi-origami` b9ee65669ee1 at c166b5c: the hardware-only gaps are those the README and gbe.md list.
 
 Unit `gbe`, macro prefix `GBE`.
 Default source: published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings.
@@ -16,32 +20,32 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `ctrlstat` | 0x0 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `dotclock` | 0x4 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `i2c` | 0x8 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `sysclk` | 0xc | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `i2cfp` | 0x10 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `device_id` | 0x14 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `ctrlstat` | 0x0 | rw | 32 |  |  | 0x3ffffc1 (GBE 1.1 specification register table, p. 36: chip revision 1, all ten pin pairs 11, bits 26 to 29 zero; bit 4 (monitor sense) has no reset and is 0 in this value (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `dotclock` | 0x4 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 36: M, N, P, tdwni and tupi reset zero; status bits 22 and 23 have no reset (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `i2c` | 0x8 | rw | 32 |  |  | 0x3 (GBE 1.1 specification register table, p. 37: sda and sdc reset 1 (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `sysclk` | 0xc | rw | 32 |  |  | 0x8 (GBE 1.1 specification register table, p. 37: tm(0) resets 1, every other defined bit 0 (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `i2cfp` | 0x10 | rw | 32 |  |  | 0x3 (GBE 1.1 specification register table, p. 37: sda and sdc reset 1 (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `device_id` | 0x14 | rw | 32 |  |  | 0x666 (GBE 1.1 specification register table, p. 37: device_id resets to 0x666 (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vt_xy` | 0x10000 | rw | 32 |  |  | 0x80000000 (GBE 1.1 specification VT_0 table, p. 38: vt_x and vt_y 12-bit, both reset zero; vt_freeze reset 1) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_xymax` | 0x10004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_vsync` | 0x10008 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_hsync` | 0x1000c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_vblank` | 0x10010 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_hblank` | 0x10014 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_flags` | 0x10018 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_f2rf_lock` | 0x1001c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_intr01` | 0x10020 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_intr23` | 0x10024 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `fp_hdrv` | 0x10028 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `fp_vdrv` | 0x1002c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `fp_de` | 0x10030 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_hpixen` | 0x10034 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_vpixen` | 0x10038 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_hcmap` | 0x1003c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vt_vcmap` | 0x10040 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `did_start_xy` | 0x10044 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 41: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `crs_start_xy` | 0x10048 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vc_start_xy` | 0x1004c | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_xymax` | 0x10004 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_vsync` | 0x10008 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_hsync` | 0x1000c | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_vblank` | 0x10010 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_hblank` | 0x10014 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 38: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_flags` | 0x10018 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_f2rf_lock` | 0x1001c | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_intr01` | 0x10020 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_intr23` | 0x10024 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `fp_hdrv` | 0x10028 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `fp_vdrv` | 0x1002c | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 39: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `fp_de` | 0x10030 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_hpixen` | 0x10034 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_vpixen` | 0x10038 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_hcmap` | 0x1003c | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vt_vcmap` | 0x10040 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `did_start_xy` | 0x10044 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `crs_start_xy` | 0x10048 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 40: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vc_start_xy` | 0x1004c | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 41: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `ovr_width_tile` | 0x20000 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `ovr_inhwctrl` | 0x20004 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `ovr_control` | 0x20008 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 42: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
@@ -53,24 +57,24 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `did_control` | 0x40004 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 44: every field resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `wid` | 0x48000 | rw | 32 | 32 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `cmap` | 0x50000 | rw | 32 | 4608 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `cmap_fifo` | 0x58000 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `cmap_fifo` | 0x58000 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 45: the free count resets to 000000 (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `gmap` | 0x60000 | rw | 32 | 256 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_pos` | 0x70000 | rw | 32 |  |  | 0x0 (GBE 1.1 specification CRS_0 table, p. 46: crs_posx and crs_posy reset zero) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `crs_ctl` | 0x70004 | rw | 32 |  |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `crs_ctl` | 0x70004 | rw | 32 |  |  | 0x0 (GBE 1.1 specification register table, p. 46: enable and crosshair reset zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_cm` | 0x70008 | rw | 32 | 3 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `crs_gly` | 0x78000 | rw | 32 | 64 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_0` | 0x80000 | rw | 32 |  |  | 0x0 (GBE 1.1 specification, video capture table, PDF 47: both fields reset zero) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_1` | 0x80004 | rw | 32 |  |  | 0x0 (GBE 1.1 specification, video capture table, PDF 47: both fields reset zero) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_2` | 0x80008 | rw | 32 |  |  | 0x6 (GBE 1.1 specification VC_2 table, p. 47: vc_flick (bit 1) and vc_autofield (bit 2) reset 1, all other bits 0) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 | `vc_3` | 0x8000c | rw | 32 |  |  | 0x10 (GBE 1.1 specification VC_3 table, p. 47: vc_oddeven (bit 4) resets 1, every other field 0) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
-| `vc_tiles` | 0x80010 | rw | 32 | 5 |  | unknown | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
+| `vc_tiles` | 0x80010 | rw | 32 | 5 |  | 0x0 (GBE 1.1 specification register table, p. 47 to 48: every tile address resets zero (rev 1.1 only; no read of a part at reset)) | established | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |
 
 ### Register `ctrlstat`
 
 Pin pair n is data at bit 6+2n and an active-low output enable at bit 7+2n, for
 n = 0 to 9. Reset is 11 for every pair (data high, output disabled), so every pin
 is an input. Bit 4 is the monitor sense input from the DAC, read-only, so software
-can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown. Bits 26 (half-phase) and 27 (composite
+can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown (the DAC data sheet or an O2 schematic would settle it). A data bit whose output is disabled reads the pin. Bits 26 (half-phase) and 27 (composite
 sync polarity, "1 makes csync active low") reset to zero. No IRIX source write sets
 bit 27; the diagnostics set bit 26 for the 1600SW panel. Bits 3:0 are the chip
 revision, read-only: 1 is the original part and 2 its successor (IRIX source).
@@ -176,7 +180,7 @@ detected through it (devices/gbe/flat-panel-1600sw.md).
 
 ### Register `device_id`
 
-Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the field split is not recorded.
+Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the specification gives all 32 bits as one identity, the same one JTAG reads (p. 37).
 
 ### Register `vt_xy`
 
@@ -190,7 +194,7 @@ VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits 23:12), b
 
 ### Register `vt_xymax`
 
-The shipped IRIX timing routine writes 0 here, and the start-up sequence writes the totals once the frame buffer is set up. The kernel stores the record's total pixels and total lines, not one less than them; whether the hardware expects one less is unknown.
+The shipped IRIX timing routine writes 0 here, and the start-up sequence writes the totals once the frame buffer is set up. The kernel stores the record's total pixels and total lines, not one less than them; the specification resets each counter when it equals the value (p. 38), which would make a period one longer. Which the silicon does is unknown; a measured frame rate against the programmed words would settle it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -274,7 +278,7 @@ line vt_y is preset to on a frame-lock edge, in bits 23:12, and gives both a res
 
 ### Register `vt_intr01`
 
-Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
+Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y equals its field (p. 39); line n is CRIME interrupt 16 + n.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -283,7 +287,7 @@ Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leave
 
 ### Register `vt_intr23`
 
-Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).
+Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y equals its field (p. 39); line n is CRIME interrupt 16 + n.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -300,7 +304,7 @@ counter and FP_VDRV and the "y" halves with the vertical counter, but it
 compares both halves of FP_DE with the horizontal counter. The totals
 shipped software writes for two fixed panels (806 and 771, 1065 and 1024)
 look like line counts, not pixel counts (inferred from magnitude); which
-counter FP_DE really uses is unknown. The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted.
+counter FP_DE really uses is unknown (a scope on the panel signals would settle it). The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -328,7 +332,7 @@ The shipped IRIX timing routine writes it only for the default set-up and panel 
 ### Register `vt_hpixen`
 
 Horizontal pixel-enable window, VT_13. The spec prose says the horizontal and vertical
-enables combine with OR. The table does not settle that rule. The shipped IRIX kernel parks 0xffffff here before the frame buffer is set up and writes it last in the start-up sequence: the high field is the horizontal blank end minus 0x13 (total pixels added first when that is negative), the low field is (active width + that value - 2) modulo total pixels.
+enables combine with OR (p. 20), but a dot taking a pixel only when both are set is inferred from the window and frame-buffer sizes IRIX programs (gbe.md, "Pixel enable and DMA aliases"). The shipped IRIX kernel parks 0xffffff here before the frame buffer is set up and writes it last in the start-up sequence: the high field is the horizontal blank end minus 0x13 (total pixels added first when that is negative), the low field is (active width + that value - 2) modulo total pixels.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -401,7 +405,7 @@ Overlay width must be a multiple of 32 pixels, so the 32-byte remainder is whole
 
 ### Register `ovr_inhwctrl`
 
-The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word.
+The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word. This is the word in use: hardware copies OVR_CONTROL into it at the beginning of blanking (p. 42).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -435,7 +439,7 @@ Frame height in pixels, shared by the normal and overlay planes. Reset zero.
 
 ### Register `frm_inhwctrl`
 
-The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word.
+The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word. This is the word in use: hardware copies FRM_CONTROL into it at the beginning of blanking (p. 43).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -451,6 +455,8 @@ Both IRIX stop routines (the mode-change one and the shutdown one) save it, clea
 | 0 | `dma_enable` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 
 ### Register `did_inhwctrl`
+
+This is the word in use: hardware copies DID_CONTROL into it at the beginning of blanking (p. 44).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -492,6 +498,8 @@ Array of 4608 registers, stride 4.
 
 ### Register `cmap_fifo`
 
+Bits 5:0 count the free entries of the 64-deep colour-map write FIFO, which drains during blanking (p. 18). An empty FIFO reads 63 on revision 2 and 0 on revision 1 (the six-bit wrap of 64 on revision 1 is inferred), so 0 on revision 1 means empty or full.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 5:0 | `free` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
@@ -516,7 +524,7 @@ negative position goes out as 12-bit two's complement (inferred that the chip re
 
 ### Register `crs_ctl`
 
-The shipped IRIX text port writes 1 after the glyph and colours are loaded; what the other bits mean there is unknown.
+The specification names only bit 0 (enable) and bit 1 (crosshair) (p. 46). The shipped IRIX text port writes 1 after the glyph and colours are loaded.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -531,7 +539,7 @@ Array of 3 registers, stride 4.
 
 ### Register `crs_gly`
 
-Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven digits, taken as a typo because it does not fit the 24-bit register space or the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a 32-word table and writes 0 to words 32 to 63. Reading the words as a 32 by 32 bitmap at two bits per pixel is inferred; the text port draws with the first 32 words only (inferred).
+Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven digits, taken as a typo because it does not fit the 24-bit register space or the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a 32-word table and writes 0 to words 32 to 63. The glyph is two words per 32-pixel row, top to bottom, two bits per pixel with the leftmost in bits 31:30, and index 0 is transparent (pp. 21-22 and 46), so the text port's 32 words fill the top 16 rows.
 
 Array of 64 registers, stride 4.
 
@@ -567,7 +575,7 @@ The shipped IRIX video driver clears VC_0 to VC_3 (written as zero when a captur
 
 ### Register `vc_3`
 
-The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear.
+The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear. current_field is read-only, and the specification says descriptor-list DMA does not work on revision 1.1 (p. 47).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -579,6 +587,8 @@ The shipped IRIX video driver clears it when a capture path stops and writes the
 | 0 | `field_select` | established |  | published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings |  |
 
 ### Register `vc_tiles`
+
+The last word, VC_8, is write-only (p. 48).
 
 Array of 5 registers, stride 4.
 

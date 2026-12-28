@@ -2,9 +2,13 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6fd0ad9c1f43f2ddb01d2ba37f70c589bfce28ca26637d682ddebf81b1887e72 -->
+<!-- input sha256 cdc399df98b3c1cc5e707a0860c6979edcb9471b1a2cf17e12f7a9a88591a25f -->
 <genxml unit="gbe" prefix="GBE" title="O2 GBE display back end register words" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings">
-  <doc>GBE display back end register words, tables and offsets.</doc>
+  <doc>GBE display back end register words, tables and offsets. GBE is the O2 display chip, the "Graphics Back End"; the IRIX kernel and X module call it `crm`, Linux `gbefb`, NetBSD `crmfb`, and IRIX source names the second revision Arsenic. It sits at physical 0x16000000 on the O2.
+
+Accesses are 32 bits and aligned; unused bits read as undefined (GBE 1.1 specification p. 34). Reset values are revision 1.1's, from the specification; revision 2's are unknown, and a revision 2 specification would settle them. The window-ID, colour, gamma and cursor colour tables and the cursor glyph RAM have no stated reset (pp. 44 to 46); IRIX loads them before use, and a dump of an O2 taken before any write would settle their contents.
+
+The behaviour checklist and the unit's cold read are in README.md. This page was last read against QEMU `sgi-origami` b9ee65669ee1 at c166b5c: the hardware-only gaps are those the README and gbe.md list.</doc>
   <enum name="ctrlstat_pclk_select">
     <value name="external" value="0" grade="established"/>
     <value name="differential" value="1" grade="established"/>
@@ -30,11 +34,11 @@
     <value name="upper" value="2" grade="established"/>
     <value name="both" value="3" grade="established"/>
   </enum>
-  <struct name="CTRLSTAT" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x0" access="rw" reset="unknown">
+  <struct name="CTRLSTAT" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x0" access="rw" reset="0x3ffffc1">
     <doc>Pin pair n is data at bit 6+2n and an active-low output enable at bit 7+2n, for
 n = 0 to 9. Reset is 11 for every pair (data high, output disabled), so every pin
 is an input. Bit 4 is the monitor sense input from the DAC, read-only, so software
-can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown. Bits 26 (half-phase) and 27 (composite
+can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown (the DAC data sheet or an O2 schematic would settle it). A data bit whose output is disabled reads the pin. Bits 26 (half-phase) and 27 (composite
 sync polarity, "1 makes csync active low") reset to zero. No IRIX source write sets
 bit 27; the diagnostics set bit 26 for the 1600SW panel. Bits 3:0 are the chip
 revision, read-only: 1 is the original part and 2 its successor (IRIX source).</doc>
@@ -72,7 +76,7 @@ revision, read-only: 1 is the original part and 2 its successor (IRIX source).</
       <expect field="chip_rev" value="0"/>
     </test>
   </struct>
-  <struct name="DOTCLOCK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x4" access="rw" reset="unknown">
+  <struct name="DOTCLOCK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x4" access="rw" reset="0x0">
     <doc>Bits 22 (out of range) and 23 (out of lock) are PLL status bits. The table leaves their
 reset contents and polarity unspecified, and the PLL text (pp. 30-32) leaves the cycle
 count and phase-error limit that set them as "TBD", so no lock time is published. No
@@ -96,7 +100,7 @@ is inferred). See devices/gbe/gbe.md, "Clock status".</doc>
       <expect field="p" value="0"/>
     </test>
   </struct>
-  <struct name="I2C" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x8" access="rw" reset="unknown">
+  <struct name="I2C" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x8" access="rw" reset="0x3">
     <doc>Monitor DDC bus. Bit 0 is the data line and bit 1 the clock line; both reset to 1.
 The spec gives separate output and synchronized input pins (page 22): a write sets
 the outputs, and a read returns the bus state, which can differ from the output
@@ -113,7 +117,7 @@ register table alone does not say that writing 1 releases a line.</doc>
     <field name="sdc" start="1" size="1" type="uint" grade="established"/>
     <field name="sda" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="SYSCLK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0xc" access="rw" reset="unknown">
+  <struct name="SYSCLK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0xc" access="rw" reset="0x8">
     <doc>System PLL test controls, gains and divider ([gbe-spec] p. 37). Bits 1:0 are tdwni and
 tupi and bits 3:2 tm(1) (bit 2) and tm(0) (bit 3), described as normal operation states;
 the field below spans all four. Reset has bit 3 (tm(0)) set and every other defined
@@ -126,7 +130,7 @@ bit zero, so the reset value is 0x8.</doc>
       <expect field="tm" value="8"/>
     </test>
   </struct>
-  <struct name="I2CFP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10" access="rw" reset="unknown">
+  <struct name="I2CFP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10" access="rw" reset="0x3">
     <doc>Flat-panel I2C bus, same layout and active-low polarity as I2C: data at bit 0 and
 clock at bit 1, both reset to 1. The spec places external pullups on the flat-panel
 clock and data outputs (page 4). The 1600SW adapter and the dual-channel option are
@@ -134,8 +138,8 @@ detected through it (devices/gbe/flat-panel-1600sw.md).</doc>
     <field name="sdc" start="1" size="1" type="uint" grade="established"/>
     <field name="sda" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="DEVICE_ID" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x14" access="rw" reset="unknown">
-    <doc>Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the field split is not recorded.</doc>
+  <struct name="DEVICE_ID" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x14" access="rw" reset="0x666">
+    <doc>Device identity and chip revision (gbe-spec register table, page 34). The shipped IRIX kernel reads this word first and leaves the block untouched unless it reads DEVICE_ID_VALUE; the specification gives all 32 bits as one identity, the same one JTAG reads (p. 37).</doc>
   </struct>
   <struct name="VT_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10000" access="rw" reset="0x80000000">
     <doc>VT_0 holds a 12-bit X counter (bits 11:0) and a 12-bit Y counter (bits 23:12), both reset zero, and a freeze bit that resets set: vt_x increments only while vt_freeze is 0 (established, [gbe-spec] p. 38). The shipped IRIX start-up sequence compares its whole unmasked value with the vertical blank start line; the stop sequence reads bit 31 as the freeze state and freezes the word by writing VT_XY_FREEZE. The kernel reading derived this offset from the numbering of the other timing words and graded it inferred; the specification's table gives it.</doc>
@@ -143,8 +147,8 @@ detected through it (devices/gbe/flat-panel-1600sw.md).</doc>
     <field name="y" start="12" size="12" type="uint" grade="established"/>
     <field name="x" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_XYMAX" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10004" access="rw" reset="unknown">
-    <doc>The shipped IRIX timing routine writes 0 here, and the start-up sequence writes the totals once the frame buffer is set up. The kernel stores the record's total pixels and total lines, not one less than them; whether the hardware expects one less is unknown.</doc>
+  <struct name="VT_XYMAX" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10004" access="rw" reset="0x0">
+    <doc>The shipped IRIX timing routine writes 0 here, and the start-up sequence writes the totals once the frame buffer is set up. The kernel stores the record's total pixels and total lines, not one less than them; the specification resets each counter when it equals the value (p. 38), which would make a period one longer. Which the silicon does is unknown; a measured frame rate against the programmed words would settle it.</doc>
     <field name="vtotal" start="12" size="12" type="uint" grade="established"/>
     <field name="htotal" start="0" size="12" type="uint" grade="established"/>
     <test value="0x20d320" kind="vector">
@@ -152,29 +156,29 @@ detected through it (devices/gbe/flat-panel-1600sw.md).</doc>
       <expect field="vtotal" value="525"/>
     </test>
   </struct>
-  <struct name="VT_VSYNC" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10008" access="rw" reset="unknown">
+  <struct name="VT_VSYNC" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10008" access="rw" reset="0x0">
     <doc>Vertical sync turns off and on at these lines (VT_2). The page 38 text for the on
 row repeats the off comparator, so the positions are established but that description
 is not.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_HSYNC" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1000c" access="rw" reset="unknown">
+  <struct name="VT_HSYNC" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1000c" access="rw" reset="0x0">
     <doc>Horizontal sync turns off and on at these pixel counts (VT_3).</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_VBLANK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10010" access="rw" reset="unknown">
+  <struct name="VT_VBLANK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10010" access="rw" reset="0x0">
     <doc>Vertical blanking turns off and on at these lines (VT_4). The shipped IRIX timing routine stores it, packing the active height in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9).</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_HBLANK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10014" access="rw" reset="unknown">
+  <struct name="VT_HBLANK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10014" access="rw" reset="0x0">
     <doc>Horizontal blanking turns off and on at these pixel counts (VT_5). The shipped IRIX timing routine stores it, packing the active width in the high field and 0xfff in the low field, when a board-description byte (read as an interlace flag, inferred; see gbe.md) is non-zero and the dual-channel option is absent or has a board id below 8 (the routine tests the installed value, id plus one, below 9).</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_FLAGS" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10018" access="rw" reset="unknown">
+  <struct name="VT_FLAGS" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10018" access="rw" reset="0x0">
     <doc>Output polarity and control bits 6:0 (VT_6). The register table ([gbe-spec] p. 39) names
 every bit and gives all of them a reset of zero: vsync invert, vsync forced low, hsync
 invert, hsync forced low, composite sync forced high (4) or low (5), and left/right
@@ -196,24 +200,24 @@ option table always returns a string for that lookup, so the value is 0 or 2
     <field name="vertical_forced_low" start="1" size="1" type="uint" grade="established"/>
     <field name="vertical_invert" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_F2RF_LOCK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1001c" access="rw" reset="unknown">
+  <struct name="VT_F2RF_LOCK" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1001c" access="rw" reset="0x0">
     <doc>Field-to-frame lock line, VT_7. The register table ([gbe-spec] p. 39) puts vt_f2rf, the
 line where the left/right synchronisation signal toggles, in bits 11:0 and vt_frmlock, the
 line vt_y is preset to on a frame-lock edge, in bits 23:12, and gives both a reset of zero. The shipped IRIX timing routine stores the vertical blank start line in the high field, and repeats it in the low field when the frame-lock flag bits (mask 0x12) of its timing record are set, else 0xfff.</doc>
     <field name="frame_lock_y" start="12" size="12" type="uint" grade="established"/>
     <field name="stereo_toggle_y" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_INTR01" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10020" access="rw" reset="unknown">
-    <doc>Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).</doc>
+  <struct name="VT_INTR01" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10020" access="rw" reset="0x0">
+    <doc>Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y equals its field (p. 39); line n is CRIME interrupt 16 + n.</doc>
     <field name="line0" start="12" size="12" type="uint" grade="established"/>
     <field name="line1" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_INTR23" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10024" access="rw" reset="unknown">
-    <doc>Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686).</doc>
+  <struct name="VT_INTR23" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10024" access="rw" reset="0x0">
+    <doc>Linux gbefb sets this register to 0xffffffff when it sets up a mode, which leaves both match lines above any visible line (established, Linux db2ddb87143519e20a95aa36c60b36107b736a58 drivers/video/fbdev/gbefb.c:685-686). GBE raises line n's interrupt when vt_y equals its field (p. 39); line n is CRIME interrupt 16 + n.</doc>
     <field name="line2" start="12" size="12" type="uint" grade="established"/>
     <field name="line3" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="FP_HDRV" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10028" access="rw" reset="unknown">
+  <struct name="FP_HDRV" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10028" access="rw" reset="0x0">
     <doc>The three flat-panel drive registers and the three start-preset registers
 share one layout: two 12-bit counts, "off" or "x" in the low half. The
 specification names them VT_10 to VT_12 and VT_17 to VT_19 (pages 39 and
@@ -222,7 +226,7 @@ counter and FP_VDRV and the "y" halves with the vertical counter, but it
 compares both halves of FP_DE with the horizontal counter. The totals
 shipped software writes for two fixed panels (806 and 771, 1065 and 1024)
 look like line counts, not pixel counts (inferred from magnitude); which
-counter FP_DE really uses is unknown. The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted.</doc>
+counter FP_DE really uses is unknown (a scope on the panel signals would settle it). The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
     <test value="0xfff" kind="vector">
@@ -230,7 +234,7 @@ counter FP_DE really uses is unknown. The value the shipped IRIX timing routine 
       <expect field="on" value="0"/>
     </test>
   </struct>
-  <struct name="FP_VDRV" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1002c" access="rw" reset="unknown">
+  <struct name="FP_VDRV" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1002c" access="rw" reset="0x0">
     <doc>The value the shipped IRIX timing routine writes depends on the board's panel set-up byte and on whether a dual-channel option is fitted.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
@@ -239,7 +243,7 @@ counter FP_DE really uses is unknown. The value the shipped IRIX timing routine 
       <expect field="on" value="1"/>
     </test>
   </struct>
-  <struct name="FP_DE" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10030" access="rw" reset="unknown">
+  <struct name="FP_DE" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10030" access="rw" reset="0x0">
     <doc>The shipped IRIX timing routine writes it only for the default set-up and panel set-ups 130 and 131, and only when no dual-channel option is fitted.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
@@ -248,23 +252,23 @@ counter FP_DE really uses is unknown. The value the shipped IRIX timing routine 
       <expect field="on" value="771"/>
     </test>
   </struct>
-  <struct name="VT_HPIXEN" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10034" access="rw" reset="unknown">
+  <struct name="VT_HPIXEN" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10034" access="rw" reset="0x0">
     <doc>Horizontal pixel-enable window, VT_13. The spec prose says the horizontal and vertical
-enables combine with OR. The table does not settle that rule. The shipped IRIX kernel parks 0xffffff here before the frame buffer is set up and writes it last in the start-up sequence: the high field is the horizontal blank end minus 0x13 (total pixels added first when that is negative), the low field is (active width + that value - 2) modulo total pixels.</doc>
+enables combine with OR (p. 20), but a dot taking a pixel only when both are set is inferred from the window and frame-buffer sizes IRIX programs (gbe.md, "Pixel enable and DMA aliases"). The shipped IRIX kernel parks 0xffffff here before the frame buffer is set up and writes it last in the start-up sequence: the high field is the horizontal blank end minus 0x13 (total pixels added first when that is negative), the low field is (active width + that value - 2) modulo total pixels.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_VPIXEN" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10038" access="rw" reset="unknown">
+  <struct name="VT_VPIXEN" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10038" access="rw" reset="0x0">
     <doc>Vertical pixel-enable window, VT_14. The shipped IRIX kernel parks 0xffffff here and writes it last in the start-up sequence with the vertical blank end in the high field and the vertical blank start in the low field.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_HCMAP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1003c" access="rw" reset="unknown">
+  <struct name="VT_HCMAP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1003c" access="rw" reset="0x0">
     <doc>The shipped IRIX kernel writes the horizontal blank window: start in the high field, end in the low field, in pixels.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VT_VCMAP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10040" access="rw" reset="unknown">
+  <struct name="VT_VCMAP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10040" access="rw" reset="0x0">
     <doc>The shipped IRIX kernel writes the vertical blank window: start in the high field, end in the low field, in lines.</doc>
     <field name="on" start="12" size="12" type="uint" grade="established"/>
     <field name="off" start="0" size="12" type="uint" grade="established"/>
@@ -274,12 +278,12 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="starty" start="12" size="12" type="uint" grade="established"/>
     <field name="startx" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="CRS_START_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10048" access="rw" reset="unknown">
+  <struct name="CRS_START_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x10048" access="rw" reset="0x0">
     <doc>The shipped IRIX kernel writes the same vertical part as DID_START_XY, with one line added (0x1000), and the horizontal blank end minus 54 with total pixels added when that is negative; the 54 is a kernel constant. The placement of the parts follows the fields here (inferred).</doc>
     <field name="starty" start="12" size="12" type="uint" grade="established"/>
     <field name="startx" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="VC_START_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1004c" access="rw" reset="unknown">
+  <struct name="VC_START_XY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x1004c" access="rw" reset="0x0">
     <doc>The shipped IRIX kernel writes the same vertical part as DID_START_XY without the extra line, and the horizontal blank end minus 4. The placement of the parts follows the fields here (inferred).</doc>
     <field name="starty" start="12" size="12" type="uint" grade="established"/>
     <field name="startx" start="0" size="12" type="uint" grade="established"/>
@@ -291,7 +295,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="remainder" start="0" size="5" type="uint" grade="established"/>
   </struct>
   <struct name="OVR_INHWCTRL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x20004" access="rw" reset="0x0">
-    <doc>The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word.</doc>
+    <doc>The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word. This is the word in use: hardware copies OVR_CONTROL into it at the beginning of blanking (p. 42).</doc>
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="OVR_CONTROL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x20008" access="rw" reset="0x0">
@@ -310,7 +314,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="height" start="16" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="FRM_INHWCTRL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x30008" access="rw" reset="0x0">
-    <doc>The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word.</doc>
+    <doc>The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word. This is the word in use: hardware copies FRM_CONTROL into it at the beginning of blanking (p. 43).</doc>
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="FRM_CONTROL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x3000c" access="rw" reset="0x0">
@@ -319,6 +323,7 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DID_INHWCTRL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x40000" access="rw" reset="0x0">
+    <doc>This is the word in use: hardware copies DID_CONTROL into it at the beginning of blanking (p. 44).</doc>
     <field name="dma_enable" start="16" size="1" type="uint" grade="established"/>
     <field name="did_base" start="0" size="16" type="uint" grade="established"/>
   </struct>
@@ -354,7 +359,8 @@ enables combine with OR. The table does not settle that rule. The shipped IRIX k
       <expect field="b" value="64"/>
     </test>
   </struct>
-  <struct name="CMAP_FIFO" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x58000" access="rw" reset="unknown">
+  <struct name="CMAP_FIFO" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x58000" access="rw" reset="0x0">
+    <doc>Bits 5:0 count the free entries of the 64-deep colour-map write FIFO, which drains during blanking (p. 18). An empty FIFO reads 63 on revision 2 and 0 on revision 1 (the six-bit wrap of 64 on revision 1 is inferred), so 0 on revision 1 means empty or full.</doc>
     <field name="free" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="GMAP" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x60000" access="rw" count="256" stride="4" reset="unknown">
@@ -368,8 +374,8 @@ negative position goes out as 12-bit two's complement (inferred that the chip re
     <field name="y" start="16" size="16" type="uint" grade="established"/>
     <field name="x" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="CRS_CTL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x70004" access="rw" reset="unknown">
-    <doc>The shipped IRIX text port writes 1 after the glyph and colours are loaded; what the other bits mean there is unknown.</doc>
+  <struct name="CRS_CTL" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x70004" access="rw" reset="0x0">
+    <doc>The specification names only bit 0 (enable) and bit 1 (crosshair) (p. 46). The shipped IRIX text port writes 1 after the glyph and colours are loaded.</doc>
     <field name="crosshair" start="1" size="1" type="uint" grade="established"/>
     <field name="enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
@@ -377,7 +383,7 @@ negative position goes out as 12-bit two's complement (inferred that the chip re
     <doc>Cursor colour map, three entries (gbe-spec register table, page 34). Each is in the byte order red, green, blue, zero; the shipped IRIX text port writes 0xffffff00 to the first and 0xff000000 to the second.</doc>
   </struct>
   <struct name="CRS_GLY" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x78000" access="rw" count="64" stride="4" reset="unknown">
-    <doc>Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven digits, taken as a typo because it does not fit the 24-bit register space or the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a 32-word table and writes 0 to words 32 to 63. Reading the words as a 32 by 32 bitmap at two bits per pixel is inferred; the text port draws with the first 32 words only (inferred).</doc>
+    <doc>Cursor glyph RAM, 64 words from the page 34 address table (0x078000 to 0x0780FC). The page 46 register heading prints the start as 0x0780000, seven digits, taken as a typo because it does not fit the 24-bit register space or the 0x0780FC end. The shipped IRIX text port loads words 0 to 31 from a 32-word table and writes 0 to words 32 to 63. The glyph is two words per 32-pixel row, top to bottom, two bits per pixel with the leftmost in bits 31:30, and index 0 is transparent (pp. 21-22 and 46), so the text port's 32 words fill the top 16 rows.</doc>
   </struct>
   <struct name="VC_0" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x80000" access="rw" reset="0x0">
     <doc>Both edges are inclusive. Reset state is zero for both fields, and bits 31:24 are unused (established, [gbe-spec] PDF 47).</doc>
@@ -398,7 +404,7 @@ negative position goes out as 12-bit two's complement (inferred that the chip re
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="VC_3" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x8000c" access="rw" reset="0x10">
-    <doc>The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear.</doc>
+    <doc>The shipped IRIX video driver clears it when a capture path stops and writes the field select alone each field. It reads field_corrupt and end_of_field and only writes 0 to them, so writing 0 clears them (inferred); they are not write-1-to-clear. current_field is read-only, and the specification says descriptor-list DMA does not work on revision 1.1 (p. 47).</doc>
     <field name="descr_ptr" start="5" size="27" type="uint" grade="established"/>
     <field name="current_field" start="4" size="1" type="uint" grade="established"/>
     <field name="end_of_field" start="3" size="1" type="uint" grade="established"/>
@@ -406,7 +412,8 @@ negative position goes out as 12-bit two's complement (inferred that the chip re
     <field name="descr_dma_enable" start="1" size="1" type="uint" grade="established"/>
     <field name="field_select" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="VC_TILES" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x80010" access="rw" count="5" stride="4" reset="unknown">
+  <struct name="VC_TILES" size="4" grade="established" from="published GBE 1.1 specification, public Linux and NetBSD O2 framebuffer drivers, and shipped IRIX software readings" register="yes" offset="0x80010" access="rw" count="5" stride="4" reset="0x0">
+    <doc>The last word, VC_8, is write-only (p. 48).</doc>
     <field name="tile_first" start="16" size="16" type="uint" grade="established"/>
     <field name="tile_second" start="0" size="16" type="uint" grade="established"/>
   </struct>

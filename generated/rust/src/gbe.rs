@@ -1,7 +1,7 @@
 // @generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6fd0ad9c1f43f2ddb01d2ba37f70c589bfce28ca26637d682ddebf81b1887e72
+// input sha256 cdc399df98b3c1cc5e707a0860c6979edcb9471b1a2cf17e12f7a9a88591a25f
 // O2 GBE display back end register words
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -850,7 +850,7 @@ pub mod fp_de {
         }
     }
 }
-/// Horizontal pixel-enable window, VT_13. The spec prose says the horizontal and vertical enables combine with OR. The table does not settle that rule. T (established)
+/// Horizontal pixel-enable window, VT_13. The spec prose says the horizontal and vertical enables combine with OR (p. 20), but a dot taking a pixel only  (established)
 pub mod vt_hpixen {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10034;
@@ -1060,7 +1060,7 @@ pub mod ovr_width_tile {
         }
     }
 }
-/// The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word. (established)
+/// The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the overlay control word. This is the word in (established)
 pub mod ovr_inhwctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20004;
@@ -1188,7 +1188,7 @@ pub mod frm_size_pixel {
         }
     }
 }
-/// The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word. (established)
+/// The shipped IRIX start-up sequence polls bit 0 until it equals bit 0 of the value it has just written to the frame control word. This is the word in u (established)
 pub mod frm_inhwctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x30008;
@@ -1228,7 +1228,7 @@ pub mod frm_control {
         }
     }
 }
-/// (established)
+/// This is the word in use: hardware copies DID_CONTROL into it at the beginning of blanking (p. 44). (established)
 pub mod did_inhwctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x40000;
@@ -1448,7 +1448,7 @@ pub mod cmap {
         }
     }
 }
-/// (established)
+/// Bits 5:0 count the free entries of the 64-deep colour-map write FIFO, which drains during blanking (p. 18). An empty FIFO reads 63 on revision 2 and 0 (established)
 pub mod cmap_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x58000;
@@ -1495,7 +1495,7 @@ pub mod crs_pos {
         }
     }
 }
-/// The shipped IRIX text port writes 1 after the glyph and colours are loaded; what the other bits mean there is unknown. (established)
+/// The specification names only bit 0 (enable) and bit 1 (crosshair) (p. 46). The shipped IRIX text port writes 1 after the glyph and colours are loaded. (established)
 pub mod crs_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x70004;
@@ -1704,7 +1704,7 @@ pub mod vc_3 {
         }
     }
 }
-/// (established)
+/// The last word, VC_8, is write-only (p. 48). (established)
 pub mod vc_tiles {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80010;
