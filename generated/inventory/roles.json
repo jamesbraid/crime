@@ -1,4 +1,5 @@
 {"family":"O2 (CRIME and GBE)","schema":1,"roles":{
+"ABS":["id sets the negative flag from the result"],
 "Accumulate":["adds the colour buffer s pixels times a value to the accumulation buffer s cells over the clip rectangle"],
 "AccumulateLoad":["id copies the frame buffer into user memory according to its callee note and the call inside this routine s loop id at # gives it a stack buffer at sp # so this routine is part of the pixel read back", "reads frame buffer pixels back in passes and hands them to the vice buffer calls because the first call is crmreadpixelsxfer whose committed note for the o build reads the frame buffer into user memory and the later calls are vice dmbuf settlb vice etc dramp cacheflush and vice put"],
 "Add":["adds a value scaled to the fixed point range to every component of every cell of the accumulation buffer in the clip rectangle"],
@@ -325,6 +326,7 @@
 "MTE_SRC1_OFFSET":["rw space re reset unknown"],
 "MTE_SRC_YSTEP_OFFSET":["rw space re reset unknown"],
 "MTE_STIPPLEMASK_OFFSET":["w space re reset unknown"],
+"MULT":["id s signedness the id bit of id and id with nothing pending", "whether the operands are signed"],
 "MakeCurrent":["attaches the depth buffer to a drawable buffer by running the shared make current routine and copying fields of the drawable buffer into the depth record under a flag test"],
 "MiB":["read for an emulated # gib o that took a bus error in a kernel zero fill"],
 "Mult":["multiplies every cell of the accumulation buffer in the clip rectangle by a value"],
@@ -718,7 +720,9 @@
 "VICE_TABLE_MEM_OFFSET":["rw space vice reset unknown"],
 "VICE_TLB_OFFSET":["rw space vice reset unknown"],
 "VLT":["id id id and id set their slice s id compare bit when true and clear the high byte clear id take id into id when true and id otherwise and read id for the second half of a double precision compare"],
+"VMACF":["id s rounding multiply tie rounding the low half clamps accumulator contents the programs do not read and the other lanes of id"],
 "VMRG":["id takes id where the id bit is set and id elsewhere and does not change id"],
+"VMUDN":["id takes id as unsigned"],
 "VMULB":["the specification states no scaling for the multiply forms"],
 "VMULF":["id id id converts ycbcr to rgb with exactly the bt # factors for example # # id # plus id by # # # #"],
 "VMULQ":["the result sits in bits # # # bit value times #"],

@@ -1,10 +1,12 @@
 # VICE microcode: program files, instruction encodings and table formats
 
-This page adds to [vice.md](vice.md) what the shipped programs of the media signal processor (MSP) and bitstream
-processor (BSP) show about their instruction encodings and the BSP's table formats, which the held design specification
-prints only in part. Source key: **[vice]** is the *VICE Design
-Specification*, 099-0123-003, version 1.0. Page numbers are PDF pages; they match the printed numbers up to page 249. The machine-readable tables are
-`retools/tools/ucode/isa/vice.toml`, and this disassembles a `.mex` or `.bex` program from them:
+VICE (the product literature's ICE, the O2 imaging and compression engine) runs microcode: `.mex` programs on the signal
+processor and `.bex` programs on the bitstream processor. This page adds to [vice.md](vice.md) what the shipped programs
+of the media signal processor (MSP) and bitstream processor (BSP) show about their instruction encodings and the BSP's
+table formats, which the held design specification prints only in part. Source key: **[vice]** is the *VICE Design
+Specification*, 099-0123-003, version 1.0. Page numbers are PDF pages; they match the printed numbers up to page 249.
+The machine-readable tables are `retools/tools/ucode/isa/vice.toml`, and this disassembles a `.mex` or `.bex` program
+from them:
 
 ```sh
 retools/tools/ucode/ucodedis.py --isa vice djpeg.mex djpeg.bex
@@ -476,7 +478,10 @@ same code in `djpeg.mex`). The specification (p. 149) instead describes `SWV` as
 which the block would not come out transposed.
 
 Inferred: `LRV` loads the bytes of the quadword below the effective address and not the byte at it, although p. 149
-says "inclusive". The programs pair `LQV` at an address with `LRV` 16 bytes on to load an unaligned quadword.
+says "inclusive". The programs pair `LQV` at an address with `LRV` 16 bytes on to load an unaligned quadword. So with
+`n` the address mod 16, `LQV` fills register bytes 0 to `15 - n`, `LRV` fills bytes `16 - n` to 15 from the start of
+its quadword, and `LRV` at an aligned address loads nothing. `SRV`, which no program uses, is taken to store those
+same register bytes to the same memory bytes (inferred from the pair).
 
 Inferred, byte lanes. The element field is a byte offset into the register and byte `2k` is the high byte of lane *k*.
 "`<< 7`" means the byte sits in bits 14:7 of the lane, so a full-scale byte is `0x7f80`.
@@ -604,7 +609,8 @@ depends on it. The first table is the model to build; the second rates each clai
 | `VMULQ` keeps its negative rounding term in `ACC`, where `VMACQ` or `VMACF` reads it | inferred: MPEG-1 inverse quantisation is exact only so. For a product of -64 the standard gives -1, which `VMACQ` reaches from a stored -64 + 31; from a bare -64 it gives -2, and for a product of -1 it gives -1 for 0. Every product in `mpeg1dec.mex` is even, so `31` never leaves a multiple of 32 for `VMACQ` to misread. `mpeg2dec` reads only `vd` and agrees either way |
 | `accum.mex` under a negative scale | inferred from the row above: its `VMACF` after `VMULQ` carries the 31 into `vd`. No shipped software fixes the value |
 | The clamp of `VMULQ` and `VMACQ` covers all of `ACC[47:21]` | inferred: MPEG products reach about 252000 after the shift, and the standards saturate them. This clamp, lane for lane (element 0), is the programs' only coefficient saturation; `VMACQ` applies it after oddification, as MPEG-1 orders the two, and `mpeg2dec` before its mismatch parity |
-| Signedness of `VMUDN`'s `vt` | established from the specification (p. 161): `vt` is signed. `accum.mex` `0x20fc` alone cannot show it without the host's scale values |
+| `VMUDN`'s `vt` is signed, as the specification says | established for the host's values: `libGLcore.so` (`b33ef449a0ffa93a`) writes an accumulation scale `s` as `trunc((s - trunc(s)) * 32768)` at parameter word `0x14` and `trunc(s)` at `0x18` (`0xd93988c`-`0xd9399c8`, `0xd939bcc`-`0xd939cc0`), and `accum.mex` uses their low halves as `vt` (`0x2028`, `0x202c`). The fraction is negative for a negative fractional scale, which an unsigned `vt` would get wrong |
+| Any clamp on `VMUDN`'s low half | unknown; `accum.mex` does not read it |
 | `VMULB`, `VMACB` scale by 1/256 | inferred: `rs.mex` filter taps sum to 256. Its rounding is unknown (truncate); the clamp is not reached, since unsigned taps summing to 256 cannot exceed 255 |
 | `-32768 * -32768` in `VMULF` or `VMACF` | not reached in the constants read. Clamp to 32767 |
 | Contents of slices 15:0 and 47:32 after a multiply | not reached by the converters. `VSAW` reads them only in OpenGL programs that save and restore them |
@@ -726,6 +732,10 @@ Established as specification text ([vice] pp. 151-152, 162-163), the flags:
   lane `i` (inferred for slice equal to lane; it fits `__glDoBlendSourceSAT.mex`).
 - `VLT`, `VEQ`, `VNE` and `VGE` set their slice's `VCC` compare bit when true and clear the high byte, clear `VCO`, take
   `vs` into `vd` when true and `vt` otherwise, and read `VCO` for the second half of a double-precision compare.
+  Unknown: how they combine the two `VCO` bits with the comparison, since [vice] pp. 160 and 162-163 give no formula.
+  Revision history for the specification or a result from a chip would settle it. No shipped `.mex` program runs a
+  select while `VCO` holds a carry or borrow (a linear reading of each file), so a model's choice is safe; the RSP's
+  rule is the obvious one to borrow.
 - `VMRG` takes `vs` where the `VCC` bit is set and `vt` elsewhere, and does not change `VCC`.
 - For the clips, `VCC`'s low byte holds the direction and the high byte whether `vs` was out of range. `VCL` clips to a
   two's complement range and `VCR` to a one's complement range; both clear `VCO` and `VCE`. `VCH` is the first half of
@@ -847,11 +857,30 @@ inferred from the programs. Opcodes are numbered as the appendix lists them.
 | C, arithmetic and copies | 13:10 | extension 9, `rD` 8:6, `rS` 5:3, `rT` 2:0 |
 | D, bitstream | 13:10 | `q` 9, `p` 8, `rD` 8:6 |
 
+The opcode numbers, and the numbers `COPYTO` and `COPYFROM` give the alternate registers:
+
+| Format | Opcodes from 0 |
+|---|---|
+| A | `LoadH`, `LoadBl`, `LoadBh`, `StoreH`, `StoreBl`, `StoreBh`, `LDI_l`, `LDI_h` |
+| B | `NOP`, `CMPI`, `ANDI`, `B`, `BREAK`, `ADDI`, `JR`, `RESUME` |
+| C | `ADD`, `SUB`, `CMP`, `AND`, `OR`, `LSHIFT`, `ARSHIFT`, `MULT`, `XLATE`, `XOR`, `ABS`, `NEG`, `COPYTO`, `COPYFROM`, `LLOADH`, `LSTOREH` |
+| D | `getBits`, `probeBits`, `ShiftStream`, `getBits` by register, `generic_lookup_pack`, `leaf_run_level_parse`, `block_run_level_parse`, `load_code_pack_H261`, `generic_leaf_parse`, `block_run_size_parse`, `code_search`, none, `pack_bitstream`, `load_code_pack`, `byte_align` |
+| alternate registers | `rPage`, `alpha_h`, `alpha_l`, `beta_h`, `beta_l`, `cmp_h`, `cmp_l`, `mask_h`, `mask_l`, `root_tbl_ptr`, `tbl_res`, `block_data`, `block_address`, `block_ptr`, `acc_run`, `status_cntl` |
+
+
 - Branch offsets count instructions from the delay slot, so the target is the branch address plus 2 plus twice the
   offset. Loops in all programs close on their poll or load instruction.
 - Conditions 0 to 7 are equal, not equal, greater or equal, less than, `EXT0`, `EXT1`, `EXT2` and always.
   [Which status bits the last three test](#ext-conditions) is below.
 - The extension bit turns `ADD` into `ADDC`.
+- The ALU flags are `status_cntl` bits 15 to 12: negative, zero, carry or borrow, overflow ([vice] p. 178).
+  `LSHIFT` shifts by 0 to 15 and `ARSHIFT` by one place (p. 262). `ABS` of `0x8000` is `0x8000`, and its negative flag
+  is the sign of the operand, not of the result (pp. 178, 182); no program uses it.
+- `MULT` writes the low half of the product to `rD` and the high half to `cmp_h`. Unknown: whether the operands are
+  signed. The two places that read `cmp_h` (`mpeg1dec.bex` `0x0722`, `0x0770`) multiply positions by the picture width,
+  which are not negative (inferred), so no shipped program depends on it; a result from a chip would settle it.
+- Every `RESUME` in the shipped programs is followed by `NOP`s, so whether it has a delay slot does not matter to
+  them.
 - `LLOADH` loads `rD` from the address in `rT`, and `LSTOREH` stores `rS` to the address in `rT`. The specification
   writes these operands as `rD, rS` and `rS, rT`. The programs' register polls and DMA starts only work this way.
 - `COPYTO` takes its source from `rS` and names the alternate register in bit 9 followed by 8:6. `COPYFROM` writes
@@ -979,7 +1008,9 @@ specification. The shipped programs contradict it.
 - Alternate scan: both scans feed the same MSP transform, so it must use the same layout. No shipped program holds an
   alternate table or an asymmetric constant that would check it directly.
 - The MPEG quantiser matrices at data RAM `0x8500` and `0x8580` are multiplied element by element onto the block, so
-  the host must supply them column-major (inferred; the builder in `vicempeg.so` has not been read).
+  the host must supply them column-major (inferred). `mpeg1dec.mex` (`24ad04b9a904128c`, `0x201c`-`0x2054`) fetches
+  the 256 bytes of both by DMA from the system address in parameter word 2, one of the application's buffers; a model
+  copies them as they are.
 - Unknown: how the DV decoders rearrange a 2-4-8 block; it is MSP work and does not change `XLATE`.
 
 ### The JPEG decoders do not reload two chroma quantiser rows
@@ -1016,6 +1047,9 @@ two tables differ in those columns; no hardware decode has been compared. A mode
 
 ### Other stream instructions
 
+- Format D's `q` bit on `getBits` and `ShiftStream` turns on JPEG byte swallowing, which drops a `0x00` that follows a
+  byte-aligned `0xFF`; `block_run_size_parse` enables swallowing itself, and its `q` bit selects the DC form instead
+  ([vice] pp. 182-183). Established as specification text.
 - `getBits` and `probeBits` take the low four bits of the instruction plus one, 1 to 16, right justified and zero
   filled; the register form takes `rT[3:0] + 1` (established: `mpeg1dec.bex` `0x0592`-`0x059a` passes size minus
   one for a DC difference of `size` bits).
@@ -1024,10 +1058,12 @@ two tables differ in those columns; no hardware decode has been compared. A mode
   bit from the picture's parameter block and both escape handlers double the result into a halfword address). The
   instruction has no mode operand. The index is [column-major](#coefficient-block-order), not raster.
 - `code_search` advances until the next 32 stream bits equal `cmp_h:cmp_l` under `mask_h:mask_l`, and leaves the match
-  unconsumed (established: `djpeg.bex` reads the marker and length with `getBits` after it, `0x008e`-`0x009c`).
-  `q` 1 tests byte-aligned positions only ([vice]). `djpeg.bex` sets `p` 1 only for the search for the start of scan
-  (`0x02de`); the meaning is unknown, possibly it turns on byte swallowing for what follows. The specification raises
-  the code-not-found interrupt after 1024K bits without a match, and gives no entry address for it.
+  unconsumed (established: `djpeg.bex` reads the marker and length with `getBits` after it, `0x008e`-`0x009c`). `q` 1
+  tests byte-aligned positions only ([vice]). `djpeg.bex` sets `p` 1 only for the search for the start of scan
+  (`0x02de`); the specification's appendix calls it byte insertion, which means nothing on input. Unknown: its effect,
+  possibly swallowing for what follows. Every `getBits` after that search has `q` 1 and the parses swallow anyway, so no
+  shipped program depends on it; a result from a chip on a stream with `FF 00` after the search would settle it. The
+  specification raises the code-not-found interrupt after 1024K bits without a match, and gives no entry address for it.
 - `load_code_pack_H261` occurs in no shipped program and no H.261 table is held; the VICE converters include none for
   H.261. The specification describes it as `load_code_pack` with H.261 coding and a left-justified code table
   ([vice] pp. 184, 188-189). Behaviour unknown: a model should report it as unimplemented.
@@ -1121,9 +1157,11 @@ the code left justified; `cjpeg.bex` uses it with `rT` 0 for end of block (`0x02
 entries suit it). How `rT` enters the index is in doubt: [one path passes 1 where end of block is
 wanted](bsp.md#andi-writes-no-register). `q` 1 inserts a zero byte after `0xFF` output.
 `pack_bitstream` appends bits 7:4 plus 1 bits from the left of `rT`, and `byte_align` pads to a byte boundary with the
-top bits of `cmp_h` ([vice]). The encode path needs 8 cycles to drain ([vice] p. 191). The output write buffer is four
-halfwords and drains only when full ([vice] p. 238). `cjpeg.bex` ends its output on a group of four before it waits for
-bit 8 ([padding](#padding-before-the-end-marker)). `BSP_OUT_COUNT` counts halfwords.
+top bits of `cmp_h` ([vice]). Only the two encoders use `byte_align`; unknown whether, with no output pending, it moves
+the input to a byte boundary (a result from a chip would settle it, and no shipped program depends on it). The encode
+path needs 8 cycles to drain ([vice] p. 191). The output write buffer is four halfwords and drains only when full
+([vice] p. 238). `cjpeg.bex` ends its output on a group of four before it waits for bit 8
+([padding](#padding-before-the-end-marker)). `BSP_OUT_COUNT` counts halfwords.
 
 Established: the check above confirms the codes against the decode table. The specification calls the code left
 justified ([vice] pp. 188-189), and only the luma end-of-block entry is (`0x24a000`). Words with bit 21 clear are
@@ -1132,3 +1170,43 @@ filler.
 The H.261 encode entry is in the specification (p. 189): valid bit 21, code size in 20:16, code left justified in
 15:0. Unknown: whether the chip reads it so, and the H.261 decode tables beyond the generic node; no held program or
 table is for H.261.
+
+## Cold read
+
+Last read at 5ecfa107c532 on 2026-12-28: 9 gaps fixed, 3 software gaps left open, 10 hardware-only and 2 model
+differences listed below.
+
+Read against the QEMU model (`hw/misc/sgi-vice-msp.c`, `sgi-vice-bsp.c` and the manual page, `sgi-origami`
+b9ee65669ee1).
+
+Software gaps still open, none of which changes how a model is built:
+
+- Whether `libGLcore.so` passes a negative row step as a [stride](#stride-bit-15): trace its fill of the parameter words
+  `main.mex` turns into strides.
+- The system addresses in the MPEG decoders' other buffer words and in the OpenGL paths not read
+  ([where addresses come from](#where-the-other-programs-system-addresses-come-from)): trace `vice.o`'s multi-buffer
+  send and those `libGLcore.so` paths.
+- How the DV decoders [rearrange a 2-4-8 block](#coefficient-block-order): read the transform in `dvcntsc.mex`.
+
+Model differences:
+
+- `VMUDN` takes `vt` as unsigned; it is signed ([multiply forms](#multiply-forms-as-the-programs-use-them)).
+- `ABS` sets the negative flag from the result; the specification gives the operand's sign.
+
+Hardware-only gaps, each settled only by a result from a chip unless another source is named:
+
+- Whether signed overflow of `add`, `addi` and `sub` wraps or saturates.
+- A zero width or line count outside a FIFO transfer, a write to the running DMA set, a transfer through a missing
+  translation entry, addresses from `0x00030000` to `0x007fffff`, `DMA_STAT` bit 0 after reset or an error, and what a
+  flush leaves past the last packed halfword.
+- `VMACF`'s rounding, multiply tie rounding, the low-half clamps, accumulator contents the programs do not read and
+  the other lanes of `VSUM`.
+- The flags of `VCL` and `VCH`, double-precision compares, element selector 1, and the function codes of the unused
+  operations (the specification's missing Appendix A would also give these).
+- The vector issue pairing rules, and an access that leaves its base's bank.
+- Store type 15's byte swap or shift, unaligned `LTV` and `STV`, and `SAV`'s byte marks.
+- `MULT`'s signedness, the `p` bit of `code_search` and `byte_align` with nothing pending.
+- State after an invalid code or a run past position 63, how `rT` indexes `generic_lookup_pack`, and
+  `load_code_pack_H261` with its table format (an H.261 program would also give these).
+- Why revision B programs load vectors twice, and why the DV ones do not (a revision B erratum sheet).
+- How the returned JPEG size comes out: the packer's uncounted halfwords, and whether bit 8 waits for a partial group.
