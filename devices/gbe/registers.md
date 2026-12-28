@@ -1,7 +1,7 @@
 <!-- generated from devices/gbe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 83b75ca5f0993a3f93f1b00f213a9e4e89dd01d837ec1c448280390bd1fa9bc9 -->
+<!-- input sha256 6fd0ad9c1f43f2ddb01d2ba37f70c589bfce28ca26637d682ddebf81b1887e72 -->
 
 # O2 GBE display back end register words
 
@@ -69,8 +69,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 Pin pair n is data at bit 6+2n and an active-low output enable at bit 7+2n, for
 n = 0 to 9. Reset is 11 for every pair (data high, output disabled), so every pin
-is an input. Bit 4 is the monitor sense pin, an external read-only input whose
-polarity and wiring are not established. Bits 26 (half-phase) and 27 (composite
+is an input. Bit 4 is the monitor sense input from the DAC, read-only, so software
+can tell whether a monitor is plugged in (gbe-spec p. 11); its polarity is unknown. Bits 26 (half-phase) and 27 (composite
 sync polarity, "1 makes csync active low") reset to zero. No IRIX source write sets
 bit 27; the diagnostics set bit 26 for the 1600SW panel. Bits 3:0 are the chip
 revision, read-only: 1 is the original part and 2 its successor (IRIX source).
@@ -506,7 +506,8 @@ Array of 256 registers, stride 4.
 
 Cursor position, CRS_0. The table gives 16-bit X in bits 15:0 and Y in bits 31:16,
 reset zero (established, [gbe-spec] p. 46). The spec's functional text (pp. 20-22) calls positions 12-bit, and NetBSD
-treats the fields as signed. Width and signedness are unresolved. The shipped IRIX text port writes 0 at set-up.
+treats the fields as signed. IRIX masks each coordinate to 12 bits before writing it, so a
+negative position goes out as 12-bit two's complement (inferred that the chip reads it so).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

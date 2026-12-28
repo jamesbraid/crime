@@ -32,6 +32,9 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | When the shadow registers are copied to the live ones | [Shadow-register copy edge](gbe.md#shadow-register-copy-edge-rev-11-irix-6530-crime_retraceo-and-crime_inito) |
 | Line-compare interrupts: which lines software arms and when | [Line-compare interrupts](gbe.md#line-compare-interrupts-what-software-arms-and-when), [Interrupts](gbe.md#interrupts-gbe-spec-pp-20-7) |
 | Video capture registers `VC_0` to `VC_8` | [Video capture block](gbe.md#video-capture-block) |
+| What IRIX programs for screen capture, pixel format, ten-tile limit, `VC_3` status and latching | [GBE video capture](https://github.com/jamesbraid/chips/blob/main/devices/gbe/video-capture.md), in the chips repository |
+| Which revision a real O2 has, and the `gfxinfo` letter | [Chip revision](gbe.md#chip-revision-and-the-colour-map-fifo) |
+| Whether the pixel enables combine as AND or OR; the monitor sense bit | [Pixel enable](gbe.md#pixel-enable-and-dma-aliases), [I2C and pin pairs](gbe.md#i2c-and-pin-pairs) |
 | Cursor RAM format and compositing priority | [Cursor glyph and crosshair](gbe.md#cursor-glyph-and-crosshair), [Overlay, cursor and display-mode compositing](gbe.md#overlay-cursor-and-display-mode-compositing), [Kernel textport cursor set-up](gbe.md#kernel-textport-cursor-set-up) |
 | Monitor DDC and the I2C bit-banging | [I2C and pin pairs](gbe.md#i2c-and-pin-pairs), [the panel bus and its EDID read](flat-panel-1600sw.md#edid-on-the-panel-bus-separate-optional) |
 | Window-ID and display-ID tables | [Window ID table](gbe.md#window-id-table-0x48000), [Display-ID table construction](gbe.md#display-id-table-construction) |
@@ -46,7 +49,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 
 ## Board strap and errors
 
-**Board wiring (strap pins).** The kernel and the diagnostics read `CTRLSTAT` bits 12, 14, 16 and 18, the data bits of auxiliary pins `IO_3` to `IO_6`, as a 4-bit board number (bit 12 as bit 0), after making those pins inputs; `gfxinfo` prints it as the board revision. Established: 56 of 56 `gfxinfo` captures from real O2s, across R5000, R10000 and R12000 and many IRIX releases, show board number 2 and GBE revision B, so `IO_4` reads 1 and `IO_3`, `IO_5` and `IO_6` read 0 (published `gfxinfo` output from newsgroup and mailing-list posts, counted in [the `gfxinfo` entry of the binaries notes](../../references/binaries.md); that the pins are fixed board wiring is inferred from the absence of any exception). What `IO_0` to `IO_2` and `IO_7` to `IO_9` are wired to, and whether the O2+ module differs, are unknown (routes in [the strap section](gbe.md#board-strap-and-the-dual-channel-option)). The kernel's only use of the number is the gamma-table workaround, which loads an alternate table when the number is 0 ([gamma section](gbe.md#what-the-kernel-loads-into-the-gamma-map-and-the-x-servers-default-gamma)). The flat-panel and dual-channel option wiring is in [flat-panel-1600sw.md](flat-panel-1600sw.md#the-bus-i2cfp-gbe-offset-0x10).
+**Board wiring (strap pins).** The kernel and the diagnostics read `CTRLSTAT` bits 12, 14, 16 and 18, the data bits of auxiliary pins `IO_3` to `IO_6`, as a 4-bit board number (bit 12 as bit 0), after making those pins inputs; `gfxinfo` prints it as the board revision. Established: 56 of 56 `gfxinfo` captures from real O2s, across R5000, R10000 and R12000 and many IRIX releases, show board number 2 and GBE revision B (`CTRLSTAT` revision 1, [the letter is 'A' plus the nibble](gbe.md#chip-revision-and-the-colour-map-fifo)), so `IO_4` reads 1 and `IO_3`, `IO_5` and `IO_6` read 0 (published `gfxinfo` output from newsgroup and mailing-list posts, counted in [the `gfxinfo` entry of the binaries notes](../../references/binaries.md); that the pins are fixed board wiring is inferred from the absence of any exception). What `IO_0` to `IO_2` and `IO_7` to `IO_9` are wired to, and whether the O2+ module differs, are unknown (routes in [the strap section](gbe.md#board-strap-and-the-dual-channel-option)). The kernel's only use of the number is the gamma-table workaround, which loads an alternate table when the number is 0 ([gamma section](gbe.md#what-the-kernel-loads-into-the-gamma-map-and-the-x-servers-default-gamma)). The flat-panel and dual-channel option wiring is in [flat-panel-1600sw.md](flat-panel-1600sw.md#the-bus-i2cfp-gbe-offset-0x10).
 
 **Error behaviour.** The registers define no error or underrun status for display DMA; the only status bits are the dot-clock out-of-range and out-of-lock bits (reset contents unspecified, no IRIX code tests them, [clock status](gbe.md#clock-status)), the colour-map FIFO count ([chip revision](gbe.md#chip-revision-and-the-colour-map-fifo)) and, on revision 2, the self-test status (`bist`, whose layout is unknown). The bus response for a display DMA fetch outside the populated window is unknown ([tile lists and DMA](gbe.md#tile-lists-and-dma-gbe-spec-pp-4-7-14-17)); would be settled by a revision 1.1 specification page on read errors or a hardware test. The dual-channel option probe reads the port with no answer as zero, which means the option is absent ([board strap section](gbe.md#board-strap-and-the-dual-channel-option)); the panel probe is in [flat-panel-1600sw.md](flat-panel-1600sw.md#the-probe-crime_i2cfpprobe). Writing the display FIFO reset bits (`FRM_0` bit 15, `OVR_0` bit 13) while DMA is active has an unknown effect; Linux and NetBSD stop DMA and the clock first, then pulse the frame bit high and low, and continue after a timeout ([FIFO reset bits](gbe.md#frame-and-overlay-fifo-reset-bits-frm_0-15-ovr_0-13)). Source for the driver sequence: Linux `gbefb.c` and NetBSD `crmfb.c` (established).
 
@@ -75,16 +78,22 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 49451812c26b on 2026-12-21: 9 gaps fixed, 20 hardware-only, 11 model approximations listed below.
+Last read at de2f881a82b0 on 2026-12-28, against QEMU `sgi-origami` b9ee65669ee1 (`hw/display/sgi/gbe.c` and its manual page).
 
-- Pixel enable: the model ANDs the horizontal and vertical windows; the specification text says OR and the silicon rule is unknown.
-- `VT_6` forced-low bits: the model drives the sync line low whatever the invert bit says; the specification gives the invert level.
-- Composite sync: the model uses the exclusive OR of the two syncs and ignores `CTRLSTAT` bit 27; the combining rule and the bit's polarity are unknown.
-- `DOTCLK` status: the model resets bits 22 and 23 both set, reads both set as out of range, and locks only inside Linux's 80 to 220 MHz window with no lock delay; the polarity, reset contents and limits are unknown, and the specification's table reads the other way.
-- `CTRLSTAT` bit 4 (monitor sense) reads 1; the page records it as unknown.
-- Board strap: the auxiliary pins are unwired, so the strap reads 0 and IRIX takes its gamma workaround, where 56 of 56 captured boards read 2.
-- Cursor: the model drops the (31, 31) offset the specification states and reads the position as signed 16-bit; the width and sign are unknown.
-- Tile lists: the model reads up to 4096 entries a plane against list RAMs of 128 (normal) and 32 (overlay), and a zero entry in the normal list fetches nothing, which the page records as unknown.
-- Display-ID table: the model reads only the entries it consumes, and uses one fixed start phase (20 dots, one line) where NetBSD's differs by two lines.
-- Colour map: the model has 4608 entries and no write FIFO (`CMFIFO` reads 0 on revision 1, 63 on revision 2); the revision 2 map size, `config`, `bist`, the 10-bit gamma map and the linear bit are not modelled.
-- 1600SW port: the model latches all of bits 4:0, resets the port to 0 and answers the backlight chip with 0xff; only bit 2 is established.
+Where the model differs and this page has the answer:
+
+- Forced-low sync (`VT_6` bits 1 and 3): the model drives the line low whatever the invert bit says; the output holds the invert level ([sync polarity](gbe.md#sync-output-polarity-vt_flags-and-ctrlstat-bit-27)).
+- The manual page leaves the `gfxinfo` revision letter unknown; it is 'A' plus the `CTRLSTAT` revision ([chip revision](gbe.md#chip-revision-and-the-colour-map-fifo)).
+- Revision 2 (6144-entry colour map, write FIFO, `config`, `bist`, 10-bit gamma map, linear bit) is not modelled; what is known is in [revision differences](gbe.md#revision-2-additions-and-differences).
+
+Model approximations that stand on a hardware-only gap: the composite sync rule, the dot-clock status and lock behaviour, the monitor sense level, the shadow copy edge, the cursor's (31, 31) offset, the display-ID start phase and the tile-list length limit.
+
+Hardware-only gaps:
+
+- Timing: which blanking edge copies the shadow words; counter period N or N + 1; what a freeze does; a line interrupt rewritten onto the current line; `vt_frmlock` at or past `vt_maxy`.
+- Dot clock: bit 20's exact role, the polarity and reset of the two status bits, lock delay and VCO limits.
+- Sync and pins: the composite rule and `CTRLSTAT` bit 27; the monitor sense level; what `IO_0` to `IO_2` and `IO_7` to `IO_9` drive; the O2+ strap.
+- DMA: a zero entry in the normal tile list; lists longer than the list RAM; a fetch outside memory; the low-address decode; FIFO reset bits while DMA runs.
+- Display ID and cursor: malformed tables and prefetch; which of the two counter presets applies; the cursor Y counter condition; whether position bits 15:12 are read.
+- Capture: converted byte order and matrix, bit 15 in RGB555, dropped columns, when the tile registers latch, a field past ten tiles, a `VC_8` read ([GBE video capture](https://github.com/jamesbraid/chips/blob/main/devices/gbe/video-capture.md)).
+- Revision 2 register layouts and reset values.

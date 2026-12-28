@@ -25,11 +25,11 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 82 | 1 | 1 | 80 | 97.6 | - |
 | functions | 14188 | 6 | 7920 | 6262 | 44.1 | 15128 (6931) |
-| mmio | 204 | 0 | 7 | 197 | 96.6 | - |
+| mmio | 204 | 0 | 6 | 198 | 97.1 | - |
 | tokens | 98 | 17 | 0 | 81 | 82.7 | - |
 | ioctls | 42 | 0 | 0 | 42 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
-| spec-registers | 234 | 2 | 1 | 231 | 98.7 | - |
+| spec-registers | 234 | 2 | 0 | 232 | 99.1 | - |
 
 Checklist key `819791b03fb6` (82 files in scope); cross-workspace check: kona 06a887515e17, odsy ce5b83267575.
 <!-- re-status:end -->

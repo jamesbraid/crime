@@ -1396,17 +1396,17 @@
       "audited_date": "2026-11-02",
       "audited_real_pct": "75.0",
       "audited_sample": 20,
-      "done": 197,
+      "done": 198,
       "grades": {
-        "located": 7,
+        "located": 6,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 197,
+        "understood": 198,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 7,
-      "pct_done": "96.6",
+      "partial": 6,
+      "pct_done": "97.1",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 0,
@@ -1414,7 +1414,7 @@
       "table": "mmio",
       "templated": 0,
       "to_do": 0,
-      "understood_distinct": 186,
+      "understood_distinct": 187,
       "understood_with_open": 1
     },
     {
@@ -1494,17 +1494,17 @@
       "audited_date": "2026-10-29",
       "audited_real_pct": "100.0",
       "audited_sample": 10,
-      "done": 231,
+      "done": 232,
       "grades": {
-        "located": 1,
+        "located": 0,
         "named-only": 2,
         "no-software-dependency": 2,
-        "understood": 229,
+        "understood": 230,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 1,
-      "pct_done": "98.7",
+      "partial": 0,
+      "pct_done": "99.1",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "99.1",
       "reused": 0,
@@ -1512,7 +1512,7 @@
       "table": "spec-registers",
       "templated": 0,
       "to_do": 2,
-      "understood_distinct": 218,
+      "understood_distinct": 219,
       "understood_with_open": 3
     }
   ]
