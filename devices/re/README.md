@@ -78,7 +78,8 @@ or description of the chip, whichever is available.
   read at `+0x4004` after an idle engine and again with queued work, comparing it with the doubleword read at `+0x4000`.
 - WinOffset in GL mode: the kernel loads `origin - 0x1000` into both halves for every GL window and the library biases
   vertices by 4096, so the offset applies to GL vertices (**established**, inferred for the silicon); the
-  same adder serves rectangles as they are a vertex pair. Whether it wraps at 13 or 16 bits is unknown. Test: a
+  same adder serves rectangles as they are a vertex pair. The halves are signed 16-bit numbers (inferred,
+  [de-2d-drawing.md](de-2d-drawing.md)). Whether the sum wraps at 13 or 16 bits is unknown. Test: a
   window origin that makes the sum exceed 8191 and one that exceeds 65535, each with one visible pixel.
 - Per-context set-up order for GL drawing (**established** as software order, [opengl.md](../../software/opengl/opengl.md),
   [context.md](../../software/kernel/context.md)): when the kernel first switches a client in it loads the tile
@@ -105,14 +106,17 @@ or description of the chip, whichever is available.
 **Clip ID and states the model refuses**
 
 - ClipMode bit 11 `enCid` enables the clip-ID test; bit 10 is `cidMapSel`, named `CM_CID_MAP_1` in the IRIX header, and
-  the screen-mask setter writes it with the map-1 drawing (**established**, [clip-id.md](clip-id.md)). The
+  the screen-mask setter writes it with the map-1 drawing (**established**, [clip-id.md](clip-id.md)). The plane holds
+  one bit per pixel and no register holds an ID to compare, so the pixel's bit is the pass flag (inferred). It is built
+  in screen coordinates (established) and read at the pixel's final screen position (inferred). The
   same ClipMode word accompanies every primitive kind the shipped user draws, so the bit applies per draw, not per
-  primitive kind (inferred). Unknown: window- against screen-relative lookup. Test: set a window origin that is not
-  the screen origin, fill the clip-ID plane with a column ramp and draw with the ID that matches only a column
-  measured from the window or only one measured from the screen.
-- States the chip accepts beyond the model's refusals: shipped IRIX issues only the states listed in
-  [refused-states.md](refused-states.md), and a model refusing outside them stops no shipped guest. States outside
-  that list are unknown.
+  primitive kind (inferred). Unknown: whether a pixel passes where the table entry is zero
+  ([a zero entry](clip-id.md#a-zero-entry)). Test: enable bit 11 over a row group whose entry is zero and draw.
+- States an emulator may not model: [who issues them](refused-states.md#who-issues-the-refused-combinations) lists
+  what IRIX 6.5.30 draws (textured points, lines and rectangles, fog on every primitive, state carried into pixel
+  transfers among them), so a model that drops those breaks stock programs (**established** for what the library
+  writes). What the chip does with values no shipped builder writes is **unknown**; a CRIME hardware description would
+  settle it.
 
 **Pixel arithmetic**
 
@@ -121,8 +125,6 @@ or description of the chip, whichever is available.
   author ([pixel-arithmetic.md](pixel-arithmetic.md#dither)). Still **unknown**: whether the index is screen or
   window relative, how a shaded colour enters, and the 16-bit-in-32 split buffers (BufMode `0x226` and `0x227`).
   Settler for the index: the same threshold sweep in a window whose origin is not a multiple of 4.
-- Stencil: the operation codes, the compare order and DECR stopping at zero are **established** from real-O2 readbacks
-  ([pixel-arithmetic.md](pixel-arithmetic.md#stencil)); INCR at the maximum and the depth-fail case are not measured.
 - Blend: the equation and factor codes are established from the driver. SRC_ALPHA_SATURATE (source code 12) is sent
   unchanged with alpha and rewritten to ZERO without destination alpha, so a conformant engine computes
   `min(As, 1 - Ad)` (**established**: OpenGL's formula carried over, no CRIME source shows it). Unknown:
@@ -143,11 +145,13 @@ or description of the chip, whichever is available.
   half-covered antialiased point with alpha reference `0x80` under each of bit 13 set and clear, with a fog start of
   half, read back, compared with a plain point; code 8 to 15: draw with each and see whether the fragment passes.
 - Stencil: operation and comparison codes, field order, comparison operand order and INCR and DECR saturation are
-  **established** (library software test and driver mapping). Unknown: operation codes 6 to 15, the chip's
-  own order when stencil and depth outcomes combine. Settler: the stencil section of a later specification revision (the
-  held copy marks it TBD, PDF 214); test: run each code 6 to 15 as the pass operation on a stencil byte of `0x55` and
-  read the byte back, then draw one fragment that passes stencil and fails depth and one that fails stencil, with a
-  different operation in each of the three fields, and see which operation changed the byte.
+  **established** (library software test and driver mapping), and the operation codes, compare order and DECR stopping
+  at zero are also **established** from real-O2 readbacks ([pixel-arithmetic.md](pixel-arithmetic.md#stencil)). Unknown:
+  operation codes 6 to 15, INCR at the maximum on the chip, and the chip's order when stencil and depth outcomes combine.
+  Settler: the stencil section of a later specification revision (the held copy marks it TBD, PDF 214); test: run each
+  code 6 to 15 as the pass operation on a stencil byte of `0x55` and read the byte back, then draw one fragment that
+  passes stencil and fails depth and one that fails stencil, with a different operation in each of the three fields, and
+  see which operation changed the byte.
 - Texture: the tile layout, stepper scales and the half-unit adjustment are established. Texel widening: the library
   reads a narrow channel back by dividing by the channel maximum and narrows by truncation, so it treats the top code
   as full scale (**established**, library read-back only); the chip's widening rule is unknown. Test: sample a
@@ -155,14 +159,15 @@ or description of the chip, whichever is available.
   over 31 gives `0x83`, zero fill gives `0x80`. Textured point: the library issues primitive-0 draws with texture on and
   relies on them (**established**); that the chip textures a point as it does a triangle fragment is only
   **inferred**; the level of detail and the footprint of a wide point are unknown. Test: draw a width-1 textured point
-  twice, once with stale large slopes and once with zero slopes, and compare the texel read. Unknown, with the sections
-  7.3.7.6 to 7.3.7.8 and the texel look-up and filtering chapters as the settler: level-of-detail precision, mip fraction
-  weights, bilinear rounding, the zero-Q neighbour, the texture-function alpha equations (modulate, blend, replace and
-  decal; the texture-application section 7.3.7.8 is the one that gives only "modulated or blended"), decal on
+  twice, once with stale large slopes and once with zero slopes, and compare the texel read. Level of detail in
+  sixteenths, 4-bit bilinear weights and texel truncation have been read back from a real O2
+  ([pixel-arithmetic.md](pixel-arithmetic.md#texel-filtering)). Unknown: the texture-function alpha equations (modulate,
+  blend, replace and decal; the texture-application section 7.3.7.8 gives only "modulated or blended"), decal on
   single-channel kinds 5 to 8 (the library's consistency test lets decal reach only RGB and RGBA textures except in the
-  antialiased path), and the Q stepper width and overflow. Tests: a mip chain of flat distinct colours drawn at ratios
-  1.0, 1.25 and 1.5 gives the level and the weight; a Q start of 2^17 and of 2^18 in the register map's 18.12 units (raw words 2^29 and 2^30; the driver writes
-  2^29 for q = 1) with zero slope shows where the stepper wraps; a luminance-alpha texel under decal at alpha `0x80` gives the formula.
+  antialiased path), the few filtering cases the measurements miss, the zero-Q neighbour, and the Q stepper width and
+  overflow. Tests: a Q start of 2^17 and of 2^18 in the register map's 18.12 units (raw words 2^29 and 2^30; the driver
+  writes 2^29 for q = 1) with zero slope shows where the stepper wraps; a luminance-alpha texel under decal at alpha
+  `0x80` gives the formula.
 - Transfer engine: the IRIX kernel's hardware-copy layer uses the engine for a copy only when source and destination
   agree in their low five address bits, so a copy whose columns differ inside a 32-byte word is a case software avoids
   (**established**, see [mte.md](../mte/mte.md)). Every other corner case is **unknown**, each with a test:
@@ -223,33 +228,49 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 3b6334b74a9a on 2026-12-24: 2 gaps fixed, 65 hardware-only, 28 model approximations listed below. Partial: only the passages changed since daca8752314c were re-read.
+Last read at 87cda10 on 2026-12-28, against the QEMU `sgi-origami` model at 6692f5c26240: 3 gaps fixed (the clip-ID
+lookup position, the duplicated stencil answer and the claim that no stock guest issues a refused state). No question
+left on this page was found that shipped software could answer.
 
-- Little-endian CPU: the model takes the address-invariant rule; the page's working reading is the lane rule, and the chip is unknown.
-- Texture on a point, line or rectangle is refused; the library issues textured points, lines and wide-point rectangles and relies on them, and the page infers the chip draws them.
-- Fog, texture, alpha test, depth or stencil on a colour pixel transfer is refused; the library leaves those enables on for glDrawPixels and glCopyPixels, and the page infers the chip applies them.
-- A 32-bit linear RGB (pixel type 1) source is read with red in the first byte; the page infers that software expects an unused byte, then red, green and blue.
-- Dither uses a fixed 4 by 4 matrix with its own rounding; the chip's matrix and flat-colour arithmetic are measured ([pixel-arithmetic.md](pixel-arithmetic.md#dither)) and differ from the library's software table.
-- Fog: only a factor of one on points, lines and rectangles; the product is floored (which a ramp measured on a real O2 excludes, [pixel-arithmetic.md](pixel-arithmetic.md#fog)) and the stepper wraps at 21 bits; the chip's rounding and the fog-on-span cases are unknown.
-- Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged; the chip's formula and rounding are unknown.
-- Alpha test runs before depth and stencil, and coverage with the alpha test is refused; the chip's order is unknown.
-- Stencil increment and decrement saturate and codes 6 to 15 are refused; the page rates saturation established from the library's software test only.
-- Clip-ID table: IRIX's entries carry bit 15 and its unused entries are zero; what a plane test does through a zero entry is unknown ([clip-id.md](clip-id.md#a-zero-entry)).
-- Interface buffer: the buffer never fills, level reads 0, and under the legacy software profile a read of `+0x400` returns 1; the power-on and after-write values are unknown.
-- Renderer interrupts: the default engine raises none of inputs 22 to 27; with `x-engine=iris` it pulses only the latched idle and empty inputs (24 and 22). The page infers that input 25 asserts once the level is at or below the empty field.
-- Smooth-colour steppers wrap modulo 2^21, and depth is stepped exactly, clamped to 24 bits and refused past a fixed range; the chip's widths and overflow behaviour are unknown.
-- Texture and blend arithmetic is exact-rational with saturating ADD and SUBTRACT and round-to-nearest; 16-bit pixels truncate to 5 bits. The chip's rounding is unknown.
-- An ARGB1555 pixel's alpha bit is set when alpha is at least one half; the chip's threshold is unknown.
-- Decal on texel kinds 5 to 8 uses the OpenGL RGBA decal on expanded texels; the chip's decal arithmetic is unknown.
-- Level of detail comes from one-pixel finite differences; the chip's derivation is unknown.
-- Q is stepped exactly in 64 bits and a zero Q is refused; the chip's width and zero-Q result are unknown.
-- Double-pixel select 0 draws the last byte and select 1 the first; shipped software expects the same ([which half](refused-states.md#which-half)); the chip is unmeasured.
-- BufMode bits 31:13 are ignored; the chip's reading of them is unknown.
-- Depth.func bits 31:28 are accepted only when all clear or all set; the chip's reading is unknown.
-- Depth-tag (bit 24) generation-clear semantics are modelled from the driver's use; what the chip does with the bit is unknown.
-- A disabled depth test takes the stencil pass operation; the chip's rule is unknown.
-- A line's depth start is anchored at the first endpoint's 1/64 position; the chip's anchor is unknown.
-- ClipMode bit 11 is accepted only over an empty mask 0, where it draws nothing, and bit 10 is then ignored; any other bit 11 command is refused, and the chip's behaviour is unknown.
-- The per-primitive DrawMode masks refuse a smoothed line with depth, stencil or texture, which the library issues; what the chip does with it is unknown.
-- A 12-bit colour index in a 16-bit pixel is stored in the low 16 bits; the chip's placement is unknown.
-- The high CPU alias is taken as the upper half of the full window; which agent answers it is unknown.
+Hardware-only gaps that remain are those under [open engine questions](#open-engine-questions-what-the-software-settles-and-what-it-leaves)
+and in the [reset section](#reset-ordering-errors-and-wiring): register power-on values, buffer overrun, renderer
+interrupt timing, vertex and WinOffset overflow, the depth aperture, the little-endian byte rule, pixel rounding and
+widening, texture application and Q width, slanted-line and edge-tie pixels, stipple carry and wrap, transfer-engine corner cases and what a zero clip-ID entry passes.
+
+Where the chip is unknown or the model is narrower than the chip, the model chooses as follows. A reviewer should treat
+each as the model's choice, not a finding. Refusals and drawing rules describe the legacy engine unless iris is named.
+
+- A rectangle with any Primitive bit outside 17:16 set is refused, though the o32 stipple span writer leaves stack
+  contents there. Slanted lines interpolate by flooring, a rule no source gives.
+- Little-endian CPU: it takes the address-invariant rule; the working reading here is the lane rule.
+- The legacy engine skips texture on points, rectangles and unsmoothed lines, any fog factor but one on points, lines
+  and rectangles, and pixel transfers carrying fog, texture, depth or stencil. The iris engine draws a textured
+  unsmoothed line and draws the other cases without the missing stage. IRIX issues all of them.
+- Anti-aliased lines wider than the library's 64 are drawn as 64; two details of the coverage table follow iris.
+- Fog on a triangle rounds the channel to nearest over 256 and wraps its stepper at 21 bits.
+- Dither indexes the measured matrix by frame-buffer position and applies the flat-colour half step to shaded and
+  textured colour.
+- Source blend factor 12 is `min(As, 1 - Ad)` on colour with alpha unchanged. Blend arithmetic is exact, with
+  saturating add and subtract.
+- An ARGB1555 alpha bit is set from alpha one half up.
+- The alpha test runs before depth and stencil; coverage with the alpha test is refused.
+- Stencil increment and decrement saturate, codes 6 to 15 are refused and a disabled depth test takes the pass
+  operation.
+- Decal on texel kinds 5 to 8 keeps the fragment for alpha textures and applies OpenGL's RGBA rule for the others.
+- Level of detail comes from one-pixel finite differences and is skipped when both filters are the same non-mipmap one.
+  Q is stepped in 64 bits, and a zero Q skips the draw.
+- Smooth-colour steppers wrap at 21 bits. Depth steps the low 38 bits of its words and clamps the 24-bit result.
+- A line's depth start is anchored at the first endpoint's 1/64 position, a GL line stipple restarts at its starting
+  index, and a GL triangle owns samples on its top and left edges.
+- Depth-tag (bit 24) clears are modelled from the driver's use.
+- BufMode bits 31:13 are ignored.
+- Depth.func bits 31:28 are accepted only all clear or all set, though they are stack leftovers in the library and can
+  hold any value ([pixel-arithmetic.md](pixel-arithmetic.md)), so a stock guest can be refused.
+- Double-pixel select 1 is the upper half, as software expects; bits 15:12 of a smooth 12-bit index are stored as zero.
+- A command starts only from the registers the model knows as a command's last, not from every START alias.
+- A clip-ID entry of zero clips and logs (the iris engine draws the pixel), and a tile number keeps 15 bits.
+- The legacy engine's interface buffer never fills and reads level 0, and the legacy profile returns 1 for a read of
+  `+0x400`. The iris engine queues writes, waits on a full buffer and drops a write that finds it still full.
+- Renderer interrupts: once `+0x400` is written, the levels follow the buffer level and engine idle. An engine with no
+  queue therefore asserts empty and idle at once and never full.
+- The high CPU alias is taken as the upper half of the full window.
