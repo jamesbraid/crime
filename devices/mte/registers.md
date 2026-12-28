@@ -1,11 +1,15 @@
 <!-- generated from devices/mte/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8a6cd602ae7a75b037cbefa2923067246c47d38ba7b3f02f3446a4162a227600 -->
+<!-- input sha256 acfe5d65af9dfe26916b6fbfe41d47c27e07b4154918ad2935c65125bfcb0e46 -->
 
 # O2 CRIME memory transfer engine registers and tile layout
 
-CRIME memory transfer engine registers, address word and tile geometry.
+CRIME memory transfer engine registers, address word and tile geometry. Also called: MTE, the DMA clear/copy engine, `mte_zero` and `mte_copy` in the IRIX kernel. How the engine behaves, the behaviour checklist and the cold read are in README.md and mte.md beside this page.
+
+Offsets are from the rendering engine base, physical 0x15000000. Software stores 32 bits and starts an operation by making its last parameter store at the register's offset plus 0x800, the start alias (established, [spec] PDF 186 names the offset START_OFFSET; the X server and NetBSD give 0x800). The engine's idle bits are in the rendering engine status register, unit `re`.
+
+Reset values are unknown for every register: Table 7-15 has no reset column and no shipped software or published source depends on one. A hardware description or a read after power-on would settle it.
 
 Unit `mte`, macro prefix `MTE`.
 Default source: published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings.
@@ -16,7 +20,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Space | Offset unit | Description |
 |---|---|---|
-| re | byte |  |
+| re | byte | Byte offsets from the rendering engine base, physical 0x15000000. |
 
 ## Registers
 
@@ -59,39 +63,41 @@ Write-only, and marked non-global in Table 7-15 (established, [spec] PDF 183). R
 
 ### Register `fg`
 
-The clear value, 32 bits, readable and writable (established, [spec] PDF 183).
+The clear value, 32 bits, readable and writable (established, [spec] PDF 183). On a tiled destination at 8 bits the byte at byte column X is byte X & 3 of this word, most significant first (inferred, devices/mte/mte.md). For a linear destination it is unknown, and every shipped caller clears with 0; a hardware description of the clear path would settle it.
 
 ### Register `src0`
 
-Source start address, framebuffer or linear, 32 bits, readable and writable (established, [spec] PDF 183).
+Source start address, framebuffer or linear, 32 bits, readable and writable (established, [spec] PDF 183). Holds an ADDR word on a tiled buffer and a linear address on a linear one.
 
 ### Register `src1`
 
-Second source address word, framebuffer or linear, 32 bits, readable and writable. Table 7-15 describes it as a start address, the same as src0 (established, [spec] PDF 183).
+Source end address, inclusive, framebuffer or linear, 32 bits, readable and writable. Table 7-15 calls it a start address, the same text as src0 (established, [spec] PDF 183); the X server and the kernel write it with the last byte of the source range (established as what software writes, devices/mte/mte.md).
 
 ### Register `dst0`
 
-Destination start address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183).
+Destination start address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183). What a read returns is unknown; no shipped software reads it, and a hardware description would settle it.
 
 ### Register `dst1`
 
-Destination end address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183).
+Destination end address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183). The end is inclusive, and the X server and NetBSD start the operation through this register's start alias (established as what software writes).
+
+What a read returns is unknown; no shipped software reads it, and a hardware description would settle it.
 
 ### Register `src_ystep`
 
-Source row step, 32 bits, readable and writable (established, [spec] PDF 184).
+Source row step, 32 bits, readable and writable (established, [spec] PDF 184). Shipped software writes 1, and NetBSD writes -1 to copy overlapping rows from the bottom up; linear operations write no step (established as what software writes). The effect of any other value, or of steps that differ between source and destination, is unknown; a hardware description would settle it.
 
 ### Register `dst_ystep`
 
-Destination row step, 32 bits, readable and writable (established, [spec] PDF 184).
+Destination row step, 32 bits, readable and writable (established, [spec] PDF 184). Takes the same values as src_ystep.
 
 ### Register `null`
 
-Null register, write-only and marked non-global (established, [spec] PDF 184). Its effect is not stated (see devices/mte/mte.md).
+Null register, write-only and marked non-global (established, [spec] PDF 184). Its effect is unknown and no shipped software writes it (devices/mte/mte.md). By its name and its pixel pipeline counterpart, a write through the start alias probably starts the pending operation without changing a parameter (inferred). A hardware description would settle it.
 
 ### Register `flush`
 
-Flush command, 32 bits, write-only (established, [spec] PDF 184).
+Flush command, 32 bits, write-only (established, [spec] PDF 184). The X server and the kernel write 0 after the last operation of a batch and then wait for idle (established as what software writes). The effect of a nonzero value is unknown; a specification revision that defines the command would settle it.
 
 ## Words
 
@@ -100,6 +106,8 @@ Flush command, 32 bits, write-only (established, [spec] PDF 184).
 | `ADDR` | 32 | established | published CRIME 1.5 draft specification, public NetBSD O2 framebuffer driver, and shipped IRIX software readings |
 
 ### Word `ADDR`
+
+What src0, src1, dst0 and dst1 hold for a tiled buffer: a byte column, whatever the pixel size, and a row. An end word names the last byte of the last pixel (established, X server and NetBSD). For a linear buffer the four registers instead hold a 32-bit byte address translated by the linear table the mode selects, end inclusive (established, IRIX kernel and PROM code, devices/mte/mte.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

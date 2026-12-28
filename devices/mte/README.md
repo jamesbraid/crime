@@ -55,7 +55,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1c02f2d624f9 on 2026-12-28: 6 gaps fixed (which start alias commits, what value MTE.flush takes, Y steps for linear commands, how the X server orders its copies, revision differences and the ECC bits on a clear). What remains needs hardware or a description of the engine that is not held. Each is a choice the QEMU model makes:
+Last read at c166b5ca6437 on 2026-12-28, the generated [registers.md](registers.md) included: that page now gives the base address and start alias, the linear form of the address registers, that src1 holds the end of the source, and an unknown with what would settle it for reset values, the null and flush registers, the Y steps and reads of write-only registers. What remains needs hardware or a description of the engine that is not held. Each is a choice the QEMU model makes:
 
 - Commands complete inside their commit write and the status word reads idle. Unknown: how long a command takes.
 - Linear clear writes fill byte `X & 3` at byte column X, as a tiled clear does. Unknown: which fill byte a linear clear stores; every shipped caller clears with 0.
@@ -68,3 +68,5 @@ Last read at 1c02f2d624f9 on 2026-12-28: 6 gaps fixed (which start alias commits
 - A Y step other than 1 or -1, or unequal steps in a tiled copy, is refused. Unknown: what the engine does with them.
 - Engine reset zeroes every MTE parameter. Unknown: reset values.
 - A write to the null start alias (`+0x3870`) commits the pending command without changing a parameter. Unknown: whether that alias does anything.
+- A read of DST0, DST1 or the stipple mask returns 0 and is logged. Unknown: what a write-only register reads as.
+- A stipple-mask write through its start alias starts only a tiled clear; in any other mode the word is stored and the command skipped. Unknown: what the engine does with one.

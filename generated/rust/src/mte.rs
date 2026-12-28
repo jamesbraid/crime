@@ -1,7 +1,7 @@
 // @generated from devices/mte/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8a6cd602ae7a75b037cbefa2923067246c47d38ba7b3f02f3446a4162a227600
+// input sha256 acfe5d65af9dfe26916b6fbfe41d47c27e07b4154918ad2935c65125bfcb0e46
 // O2 CRIME memory transfer engine registers and tile layout
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -208,52 +208,52 @@ pub mod stipplemask {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3010;
 }
-/// The clear value, 32 bits, readable and writable (established, [spec] PDF 183). (established)
+/// The clear value, 32 bits, readable and writable (established, [spec] PDF 183). On a tiled destination at 8 bits the byte at byte column X is byte X &  (established)
 pub mod fg {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3018;
 }
-/// Source start address, framebuffer or linear, 32 bits, readable and writable (established, [spec] PDF 183). (established)
+/// Source start address, framebuffer or linear, 32 bits, readable and writable (established, [spec] PDF 183). Holds an ADDR word on a tiled buffer and a  (established)
 pub mod src0 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3020;
 }
-/// Second source address word, framebuffer or linear, 32 bits, readable and writable. Table 7-15 describes it as a start address, the same as src0 (estab (established)
+/// Source end address, inclusive, framebuffer or linear, 32 bits, readable and writable. Table 7-15 calls it a start address, the same text as src0 (esta (established)
 pub mod src1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3028;
 }
-/// Destination start address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183). (established)
+/// Destination start address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183). What a read returns is unkn (established)
 pub mod dst0 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3030;
 }
-/// Destination end address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183). (established)
+/// Destination end address, framebuffer or linear, 32 bits, write-only and marked non-global (established, [spec] PDF 183). The end is inclusive, and the (established)
 pub mod dst1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3038;
 }
-/// Source row step, 32 bits, readable and writable (established, [spec] PDF 184). (established)
+/// Source row step, 32 bits, readable and writable (established, [spec] PDF 184). Shipped software writes 1, and NetBSD writes -1 to copy overlapping row (established)
 pub mod src_ystep {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3040;
 }
-/// Destination row step, 32 bits, readable and writable (established, [spec] PDF 184). (established)
+/// Destination row step, 32 bits, readable and writable (established, [spec] PDF 184). Takes the same values as src_ystep. (established)
 pub mod dst_ystep {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3048;
 }
-/// Null register, write-only and marked non-global (established, [spec] PDF 184). Its effect is not stated (see devices/mte/mte.md). (established)
+/// Null register, write-only and marked non-global (established, [spec] PDF 184). Its effect is unknown and no shipped software writes it (devices/mte/mt (established)
 pub mod null {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3070;
 }
-/// Flush command, 32 bits, write-only (established, [spec] PDF 184). (established)
+/// Flush command, 32 bits, write-only (established, [spec] PDF 184). The X server and the kernel write 0 after the last operation of a batch and then wai (established)
 pub mod flush {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x3078;
 }
-/// (established)
+/// What src0, src1, dst0 and dst1 hold for a tiled buffer: a byte column, whatever the pixel size, and a row. An end word names the last byte of the last (established)
 pub mod addr {
     pub const WIDTH: u32 = 32;
     pub mod byte_col { // bits 31:16, established

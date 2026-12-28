@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8a6cd602ae7a75b037cbefa2923067246c47d38ba7b3f02f3446a4162a227600 */
+/* input sha256 acfe5d65af9dfe26916b6fbfe41d47c27e07b4154918ad2935c65125bfcb0e46 */
 /* O2 CRIME memory transfer engine registers and tile layout */
 #ifndef MTE_GEN_H
 #define MTE_GEN_H
@@ -99,7 +99,10 @@
 
 /*
  * The clear value, 32 bits, readable and writable (established, [spec] PDF
- * 183).
+ * 183). On a tiled destination at 8 bits the byte at byte column X is byte X &
+ * 3 of this word, most significant first (inferred, devices/mte/mte.md). For a
+ * linear destination it is unknown, and every shipped caller clears with 0; a
+ * hardware description of the clear path would settle it.
  */
 /* fg: rw32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
@@ -107,16 +110,19 @@
 
 /*
  * Source start address, framebuffer or linear, 32 bits, readable and writable
- * (established, [spec] PDF 183).
+ * (established, [spec] PDF 183). Holds an ADDR word on a tiled buffer and a
+ * linear address on a linear one.
  */
 /* src0: rw32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
 #define MTE_SRC0_OFFSET                              0x3020u /* established */
 
 /*
- * Second source address word, framebuffer or linear, 32 bits, readable and
- * writable. Table 7-15 describes it as a start address, the same as src0
- * (established, [spec] PDF 183).
+ * Source end address, inclusive, framebuffer or linear, 32 bits, readable and
+ * writable. Table 7-15 calls it a start address, the same text as src0
+ * (established, [spec] PDF 183); the X server and the kernel write it with the
+ * last byte of the source range (established as what software writes,
+ * devices/mte/mte.md).
  */
 /* src1: rw32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
@@ -124,7 +130,9 @@
 
 /*
  * Destination start address, framebuffer or linear, 32 bits, write-only and
- * marked non-global (established, [spec] PDF 183).
+ * marked non-global (established, [spec] PDF 183). What a read returns is
+ * unknown; no shipped software reads it, and a hardware description would
+ * settle it.
  */
 /* dst0: w32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
@@ -132,7 +140,12 @@
 
 /*
  * Destination end address, framebuffer or linear, 32 bits, write-only and
- * marked non-global (established, [spec] PDF 183).
+ * marked non-global (established, [spec] PDF 183). The end is inclusive, and
+ * the X server and NetBSD start the operation through this register's start
+ * alias (established as what software writes).
+ *
+ * What a read returns is unknown; no shipped software reads it, and a hardware
+ * description would settle it.
  */
 /* dst1: w32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
@@ -140,7 +153,11 @@
 
 /*
  * Source row step, 32 bits, readable and writable (established, [spec] PDF
- * 184).
+ * 184). Shipped software writes 1, and NetBSD writes -1 to copy overlapping
+ * rows from the bottom up; linear operations write no step (established as what
+ * software writes). The effect of any other value, or of steps that differ
+ * between source and destination, is unknown; a hardware description would
+ * settle it.
  */
 /* src_ystep: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -149,7 +166,7 @@
 
 /*
  * Destination row step, 32 bits, readable and writable (established, [spec] PDF
- * 184).
+ * 184). Takes the same values as src_ystep.
  */
 /* dst_ystep: rw32, space re, reset unknown; published CRIME 1.5 draft
  * specification, public NetBSD O2 framebuffer driver, and shipped IRIX software
@@ -158,19 +175,34 @@
 
 /*
  * Null register, write-only and marked non-global (established, [spec] PDF
- * 184). Its effect is not stated (see devices/mte/mte.md).
+ * 184). Its effect is unknown and no shipped software writes it
+ * (devices/mte/mte.md). By its name and its pixel pipeline counterpart, a write
+ * through the start alias probably starts the pending operation without
+ * changing a parameter (inferred). A hardware description would settle it.
  */
 /* null: w32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
 #define MTE_NULL_OFFSET                              0x3070u /* established */
 
 /*
- * Flush command, 32 bits, write-only (established, [spec] PDF 184).
+ * Flush command, 32 bits, write-only (established, [spec] PDF 184). The X
+ * server and the kernel write 0 after the last operation of a batch and then
+ * wait for idle (established as what software writes). The effect of a nonzero
+ * value is unknown; a specification revision that defines the command would
+ * settle it.
  */
 /* flush: w32, space re, reset unknown; published CRIME 1.5 draft specification,
  * public NetBSD O2 framebuffer driver, and shipped IRIX software readings */
 #define MTE_FLUSH_OFFSET                             0x3078u /* established */
 
+/*
+ * What src0, src1, dst0 and dst1 hold for a tiled buffer: a byte column,
+ * whatever the pixel size, and a row. An end word names the last byte of the
+ * last pixel (established, X server and NetBSD). For a linear buffer the four
+ * registers instead hold a 32-bit byte address translated by the linear table
+ * the mode selects, end inclusive (established, IRIX kernel and PROM code,
+ * devices/mte/mte.md).
+ */
 /* word ADDR: 32 bits; published CRIME 1.5 draft specification, public NetBSD O2
  * framebuffer driver, and shipped IRIX software readings */
 #define MTE_ADDR_WIDTH                               32 /* established */
