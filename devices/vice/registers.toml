@@ -3,7 +3,7 @@ unit = "vice"
 prefix = "VICE"
 name_source = "ours"
 title = "O2 VICE imaging and compression engine registers"
-doc = "VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers."
+doc = "VICE, the O2 imaging and compression engine (the product literature's ICE, the MVP unit in hinv): chip, signal processor, bitstream processor, mailbox and DMA channel registers. Outside the chip memories, each offset names an 8-byte slot with a narrower register right-justified in it, so its 32-bit access goes to the slot's second word."
 from = "published VICE design specification"
 public_from = ["published VICE design specification"]
 
@@ -197,7 +197,7 @@ width = 32
 grade = "established"
 space = "vice"
 doc = """
-Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz MSP clock."""
+Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined. Both points are unknown and would be settled by reading, writing and reading the counter after a reset on a fitted part. The count runs on the 66 MHz MSP clock."""
 
 [registers.bsp_ctl_stat]
 name_source = "public"
@@ -215,6 +215,15 @@ flags = { bits = [15, 12], grade = "established" }
 ext0 = { bits = [11, 11], grade = "inferred", cite = "continues the order fixed for ext2; no shipped BSP program tests or sets it" }
 ext1 = { bits = [10, 10], grade = "inferred", cite = "continues the order fixed for ext2; no shipped BSP program tests or sets it" }
 ext2 = { bits = [9, 9], grade = "established", cite = "mpeg1dec.bex (sha256 f3991587) 0x02e2-0x02fe sets it for intra macroblocks and the escape handler's B.ext2 at 0x0046 tests it; mpeg2dec.bex (sha256 c8013f14) 0x02cc-0x02e8 and 0x0030" }
+write_buffer_empty = { bits = [8, 8], grade = "established" }
+fifo_empty_int_mask = { bits = [7, 7], grade = "established" }
+code_not_found_int_mask = { bits = [6, 6], grade = "established" }
+out_count_reset = { bits = [5, 5], grade = "established", doc = "A change from 1 to 0 clears the output bit counter." }
+in_count_reset = { bits = [4, 4], grade = "established", doc = "A change from 1 to 0 clears the input bit counter." }
+auto_increment = { bits = [3, 3], grade = "established", doc = "Named in the figure; what it does is not described." }
+valid_bits_reset = { bits = [2, 2], grade = "established", doc = "A change from 1 to 0 empties the bitstream window." }
+alternate_scan = { bits = [1, 1], grade = "established", doc = "0 selects zig-zag coefficient order, 1 the MPEG-2 alternate scan." }
+encode_pipe_empty = { bits = [0, 0], grade = "established" }
 
 [registers.bsp_watchpoint]
 name_source = "public"
@@ -236,7 +245,7 @@ width = 32
 grade = "established"
 space = "vice"
 doc = """
-24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here; the reset is unknown."""
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here. The reset is unknown and would be settled by reading the count after a reset on a fitted part."""
 
 [registers.bsp_out_count]
 name_source = "public"
@@ -247,7 +256,7 @@ width = 32
 grade = "established"
 space = "vice"
 doc = """
-24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here; the reset is unknown."""
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here. The reset is unknown and would be settled by reading the count after a reset on a fitted part."""
 
 [registers.bsp_pc]
 name_source = "public"
@@ -269,7 +278,7 @@ width = 16
 grade = "established"
 space = "vice"
 doc = """
-Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which."""
+Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown. Which holds would be settled by reading it after a reset on a fitted part."""
 
 [registers.bsp_halt_reset]
 name_source = "public"
@@ -284,7 +293,8 @@ bsp_halt_reset: IRIX source (the installed register header) names bit 0 reset, b
 acknowledge. The specification's table 32 and prose disagree about polarity. IRIX's job start writes 3, then 2,
 then 0 to run (devices/vice/boot.md), so reset and halt are active high (inferred), as in section 2.6.1 (PDF 59).
 Table 6 lists the register read-only; the driver writes it, so read/write is kept. Reset value unknown:
-table 6 and the prose give 0x00, table 32 gives bit 1 set."""
+table 6 and the prose give 0x00, table 32 gives bit 1 set; a read after reset on a fitted part
+would settle it."""
 
 [registers.bsp_halt_reset.fields]
 halt_ack = { bits = [2, 2], grade = "established" }
@@ -301,6 +311,16 @@ reset = 0x0
 reset_from = "VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table"
 grade = "established"
 space = "vice"
+
+[registers.bsp_cause.fields]
+load_address = { bits = [0, 0], grade = "established" }
+store_address = { bits = [1, 1], grade = "established" }
+breakpoint = { bits = [2, 2], grade = "established" }
+watchpoint = { bits = [3, 3], grade = "established" }
+reserved_instruction = { bits = [4, 4], grade = "established" }
+instruction_address = { bits = [5, 5], grade = "established" }
+bitstream_error = { bits = [6, 6], grade = "established" }
+write_buffer_address = { bits = [7, 7], grade = "established" }
 
 [registers.int]
 name_source = "public"
@@ -547,6 +567,12 @@ access = "rw"
 width = 16
 grade = "established"
 space = "vice"
+doc = """
+Each channel has four descriptor sets of eight 16-bit registers, all laid out alike. The control word uses the
+DMA_DESC_CTL layout. SMEM_HI and SMEM_LO are the halves of the system address, translated unless the channel
+bypasses; WIDTH is the bytes in one strip, STRIDE the bytes from one strip's start to the next and LINES the
+number of strips. VMEM_Y and VMEM_C are the 8-byte-granular chip addresses of the luma (or only) block and the
+chroma block. All are undefined at reset."""
 
 [registers.dma_smem_hi_ch1_d1]
 name_source = "public"
@@ -693,13 +719,11 @@ space = "vice"
 doc = """
 The chip's memories sit in the same 64 KiB window as its registers. Each
 region's base and extent are the specification's address map: the bitstream
-processor's output buffer and input buffer (2 KiB each), the three
-2 KiB data RAM banks and the translation buffer. An access to an
-unimplemented part of a range reads zeros. The access width is not given
-by the map: banks are listed at the 32-bit width of the signal processor's
-scalar unit and the bitstream buffers at the 16-bit width of the bitstream
-processor, which is inferred. The specification gives the translation buffer 64 entries. IRIX's driver
-writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devices/vice/jobs.md), and only the first entry is listed."""
+processor's output buffer and input buffer (2 KiB each) and the three
+2 KiB data RAM banks. An access to an unimplemented part of a range reads
+zeros. The access width is not given by the map: banks are listed at the
+32-bit width of the signal processor's scalar unit and the bitstream buffers
+at the 16-bit width of the bitstream processor, which is inferred."""
 
 [registers.bsp_in_buf]
 offset = 0x7800
@@ -774,8 +798,14 @@ name_cite = "VICE design specification 099-0123-003, register address map summar
 offset = 0xf000
 access = "rw"
 width = 32
+count = 128
+stride = 8
 grade = "established"
 space = "vice"
+doc = """
+Translation buffer, one TLB_ENTRY per 8-byte slot, written through the slot's low word. IRIX's register header
+and driver have 128 entries (established, devices/vice/jobs.md); the specification describes 64. The index
+taken from address bits 22:16 for linear addresses is inferred."""
 
 [registers.bsp_rpage]
 name_source = "public"
@@ -799,10 +829,10 @@ count = 1024
 grade = "inferred"
 space = "vice"
 doc = """
-MSP instruction RAM, 4 KB. The map gives the size and the specification says
-the host loads it, while the MSP itself can only fetch from it. The access
-width is not published: 32 bits is inferred from the scalar instruction size.
-The DMA location table lists this RAM at 16 bits, so the width is unresolved."""
+MSP instruction RAM, 4 KB. The host and the DMA engine load it; the MSP can only fetch from it. IRIX's driver
+loads it with 32-bit stores (established, devices/vice/boot.md). The specification's DMA location table lists
+it at 16 bits, against the 32 used here; what a narrower store does is unknown and would be settled by
+writing one on a fitted part."""
 
 [registers.bsp_i_ram]
 name_source = "public"
@@ -827,7 +857,8 @@ space = "vice"
 doc = """
 Bitstream processor table memory, 1280 entries of 22 bits (block diagram and
 map). Each entry is presented as a 32-bit word, with the top ten bits reading
-zero. The 32-bit presentation is inferred from the span the map gives."""
+zero. The 32-bit presentation is inferred from the span the map gives; IRIX's
+driver loads it with 32-bit stores (established, devices/vice/boot.md)."""
 
 [registers.table_mem.fields.value]
 bits = [21, 0]
@@ -1427,7 +1458,7 @@ width = 32
 grade = "established"
 
 [words.DMASTAT.fields]
-code = { bits = [11, 8], grade = "established" }
+code = { bits = [11, 8], grade = "established", enums = { idle = { value = 0, grade = "established" }, stopped = { value = 1, grade = "established" }, halted = { value = 2, grade = "established" }, computing = { value = 3, grade = "established" }, host_wait_4 = { value = 4, grade = "established" }, host_wait_5 = { value = 5, grade = "established" }, moving = { value = 6, grade = "established" }, tlb_miss = { value = 7, grade = "established" }, read_only_page = { value = 8, grade = "established" } }, doc = "The specification also has a descriptor-fetch state but prints a five-bit code for it; its value is unknown, and a status read during a descriptor fetch on a fitted part would settle it." }
 descr_pt = { bits = [7, 4], grade = "established" }
 rw = { bits = [3, 3], grade = "established" }
 active = { bits = [2, 2], grade = "established" }

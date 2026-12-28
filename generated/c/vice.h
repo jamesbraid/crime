@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf */
+/* input sha256 10eaffad2a15f1d80d335edcccc9ce951671554c18a3b0dcde601dcdd58ef846 */
 /* O2 VICE imaging and compression engine registers */
 #ifndef VICE_GEN_H
 #define VICE_GEN_H
@@ -151,8 +151,9 @@
  * Read/write per Table 22 (PDF 53), which says the counter is writable for
  * diagnostics and would become read-only if the physical design adds scan
  * logic; the register map (Table 6) says read-only. Reset: Table 22 says 0,
- * Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz
- * MSP clock.
+ * Table 6 says undefined. Both points are unknown and would be settled by
+ * reading, writing and reading the counter after a reset on a fitted part. The
+ * count runs on the 66 MHz MSP clock.
  */
 /* msp_count: rw32, space vice, reset unknown; published VICE design
  * specification */
@@ -181,26 +182,55 @@
 #define VICE_BSP_CTL_STAT_EXT2_SHIFT                 9 /* established */
 #define VICE_BSP_CTL_STAT_EXT2_MASK                  0x1u
 #define VICE_BSP_CTL_STAT_EXT2_INPLACE (VICE_BSP_CTL_STAT_EXT2_MASK << VICE_BSP_CTL_STAT_EXT2_SHIFT)
+#define VICE_BSP_CTL_STAT_WRITE_BUFFER_EMPTY_SHIFT   8 /* established */
+#define VICE_BSP_CTL_STAT_WRITE_BUFFER_EMPTY_MASK    0x1u
+#define VICE_BSP_CTL_STAT_WRITE_BUFFER_EMPTY_INPLACE (VICE_BSP_CTL_STAT_WRITE_BUFFER_EMPTY_MASK << VICE_BSP_CTL_STAT_WRITE_BUFFER_EMPTY_SHIFT)
+#define VICE_BSP_CTL_STAT_FIFO_EMPTY_INT_MASK_SHIFT  7 /* established */
+#define VICE_BSP_CTL_STAT_FIFO_EMPTY_INT_MASK_MASK   0x1u
+#define VICE_BSP_CTL_STAT_FIFO_EMPTY_INT_MASK_INPLACE (VICE_BSP_CTL_STAT_FIFO_EMPTY_INT_MASK_MASK << VICE_BSP_CTL_STAT_FIFO_EMPTY_INT_MASK_SHIFT)
+#define VICE_BSP_CTL_STAT_CODE_NOT_FOUND_INT_MASK_SHIFT 6 /* established */
+#define VICE_BSP_CTL_STAT_CODE_NOT_FOUND_INT_MASK_MASK 0x1u
+#define VICE_BSP_CTL_STAT_CODE_NOT_FOUND_INT_MASK_INPLACE (VICE_BSP_CTL_STAT_CODE_NOT_FOUND_INT_MASK_MASK << VICE_BSP_CTL_STAT_CODE_NOT_FOUND_INT_MASK_SHIFT)
+#define VICE_BSP_CTL_STAT_OUT_COUNT_RESET_SHIFT      5 /* established */
+#define VICE_BSP_CTL_STAT_OUT_COUNT_RESET_MASK       0x1u
+#define VICE_BSP_CTL_STAT_OUT_COUNT_RESET_INPLACE (VICE_BSP_CTL_STAT_OUT_COUNT_RESET_MASK << VICE_BSP_CTL_STAT_OUT_COUNT_RESET_SHIFT)
+#define VICE_BSP_CTL_STAT_IN_COUNT_RESET_SHIFT       4 /* established */
+#define VICE_BSP_CTL_STAT_IN_COUNT_RESET_MASK        0x1u
+#define VICE_BSP_CTL_STAT_IN_COUNT_RESET_INPLACE (VICE_BSP_CTL_STAT_IN_COUNT_RESET_MASK << VICE_BSP_CTL_STAT_IN_COUNT_RESET_SHIFT)
+#define VICE_BSP_CTL_STAT_AUTO_INCREMENT_SHIFT       3 /* established */
+#define VICE_BSP_CTL_STAT_AUTO_INCREMENT_MASK        0x1u
+#define VICE_BSP_CTL_STAT_AUTO_INCREMENT_INPLACE (VICE_BSP_CTL_STAT_AUTO_INCREMENT_MASK << VICE_BSP_CTL_STAT_AUTO_INCREMENT_SHIFT)
+#define VICE_BSP_CTL_STAT_VALID_BITS_RESET_SHIFT     2 /* established */
+#define VICE_BSP_CTL_STAT_VALID_BITS_RESET_MASK      0x1u
+#define VICE_BSP_CTL_STAT_VALID_BITS_RESET_INPLACE (VICE_BSP_CTL_STAT_VALID_BITS_RESET_MASK << VICE_BSP_CTL_STAT_VALID_BITS_RESET_SHIFT)
+#define VICE_BSP_CTL_STAT_ALTERNATE_SCAN_SHIFT       1 /* established */
+#define VICE_BSP_CTL_STAT_ALTERNATE_SCAN_MASK        0x1u
+#define VICE_BSP_CTL_STAT_ALTERNATE_SCAN_INPLACE (VICE_BSP_CTL_STAT_ALTERNATE_SCAN_MASK << VICE_BSP_CTL_STAT_ALTERNATE_SCAN_SHIFT)
+#define VICE_BSP_CTL_STAT_ENCODE_PIPE_EMPTY_SHIFT    0 /* established */
+#define VICE_BSP_CTL_STAT_ENCODE_PIPE_EMPTY_MASK     0x1u
+#define VICE_BSP_CTL_STAT_ENCODE_PIPE_EMPTY_INPLACE (VICE_BSP_CTL_STAT_ENCODE_PIPE_EMPTY_MASK << VICE_BSP_CTL_STAT_ENCODE_PIPE_EMPTY_SHIFT)
 
 /* bsp_watchpoint: rw16, space vice, reset 0x0; published VICE design
  * specification */
 #define VICE_BSP_WATCHPOINT_OFFSET                   0x118u /* established */
 
 /*
- * 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset
- * (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT
- * bit 4 is the documented way to clear it, so read-only is kept here; the reset
- * is unknown.
+ * 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined
+ * reset; its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT
+ * bit 4 is the documented way to clear it, so read-only is kept here. The reset
+ * is unknown and would be settled by reading the count after a reset on a
+ * fitted part.
  */
 /* bsp_in_count: r32, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_BSP_IN_COUNT_OFFSET                     0x120u /* established */
 
 /*
- * 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset
- * (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT
- * bit 5 is the documented way to clear it, so read-only is kept here; the reset
- * is unknown.
+ * 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined
+ * reset; its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT
+ * bit 5 is the documented way to clear it, so read-only is kept here. The reset
+ * is unknown and would be settled by reading the count after a reset on a
+ * fitted part.
  */
 /* bsp_out_count: r32, space vice, reset unknown; published VICE design
  * specification */
@@ -211,7 +241,8 @@
 
 /*
  * Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says
- * unknown; unknown which.
+ * unknown. Which holds would be settled by reading it after a reset on a fitted
+ * part.
  */
 /* bsp_epc: r16, space vice, reset unknown; published VICE design specification
  */
@@ -226,7 +257,9 @@
  * (inferred), as in section 2.6.1 (PDF 59).
  * Table 6 lists the register read-only; the driver writes it, so read/write is
  * kept. Reset value unknown:
- * table 6 and the prose give 0x00, table 32 gives bit 1 set.
+ * table 6 and the prose give 0x00, table 32 gives bit 1 set; a read after reset
+ * on a fitted part
+ * would settle it.
  */
 /* bsp_halt_reset: rw16, space vice, reset unknown; published VICE design
  * specification */
@@ -243,6 +276,30 @@
 
 /* bsp_cause: r16, space vice, reset 0x0; published VICE design specification */
 #define VICE_BSP_CAUSE_OFFSET                        0x158u /* established */
+#define VICE_BSP_CAUSE_WRITE_BUFFER_ADDRESS_SHIFT    7 /* established */
+#define VICE_BSP_CAUSE_WRITE_BUFFER_ADDRESS_MASK     0x1u
+#define VICE_BSP_CAUSE_WRITE_BUFFER_ADDRESS_INPLACE (VICE_BSP_CAUSE_WRITE_BUFFER_ADDRESS_MASK << VICE_BSP_CAUSE_WRITE_BUFFER_ADDRESS_SHIFT)
+#define VICE_BSP_CAUSE_BITSTREAM_ERROR_SHIFT         6 /* established */
+#define VICE_BSP_CAUSE_BITSTREAM_ERROR_MASK          0x1u
+#define VICE_BSP_CAUSE_BITSTREAM_ERROR_INPLACE (VICE_BSP_CAUSE_BITSTREAM_ERROR_MASK << VICE_BSP_CAUSE_BITSTREAM_ERROR_SHIFT)
+#define VICE_BSP_CAUSE_INSTRUCTION_ADDRESS_SHIFT     5 /* established */
+#define VICE_BSP_CAUSE_INSTRUCTION_ADDRESS_MASK      0x1u
+#define VICE_BSP_CAUSE_INSTRUCTION_ADDRESS_INPLACE (VICE_BSP_CAUSE_INSTRUCTION_ADDRESS_MASK << VICE_BSP_CAUSE_INSTRUCTION_ADDRESS_SHIFT)
+#define VICE_BSP_CAUSE_RESERVED_INSTRUCTION_SHIFT    4 /* established */
+#define VICE_BSP_CAUSE_RESERVED_INSTRUCTION_MASK     0x1u
+#define VICE_BSP_CAUSE_RESERVED_INSTRUCTION_INPLACE (VICE_BSP_CAUSE_RESERVED_INSTRUCTION_MASK << VICE_BSP_CAUSE_RESERVED_INSTRUCTION_SHIFT)
+#define VICE_BSP_CAUSE_WATCHPOINT_SHIFT              3 /* established */
+#define VICE_BSP_CAUSE_WATCHPOINT_MASK               0x1u
+#define VICE_BSP_CAUSE_WATCHPOINT_INPLACE (VICE_BSP_CAUSE_WATCHPOINT_MASK << VICE_BSP_CAUSE_WATCHPOINT_SHIFT)
+#define VICE_BSP_CAUSE_BREAKPOINT_SHIFT              2 /* established */
+#define VICE_BSP_CAUSE_BREAKPOINT_MASK               0x1u
+#define VICE_BSP_CAUSE_BREAKPOINT_INPLACE (VICE_BSP_CAUSE_BREAKPOINT_MASK << VICE_BSP_CAUSE_BREAKPOINT_SHIFT)
+#define VICE_BSP_CAUSE_STORE_ADDRESS_SHIFT           1 /* established */
+#define VICE_BSP_CAUSE_STORE_ADDRESS_MASK            0x1u
+#define VICE_BSP_CAUSE_STORE_ADDRESS_INPLACE (VICE_BSP_CAUSE_STORE_ADDRESS_MASK << VICE_BSP_CAUSE_STORE_ADDRESS_SHIFT)
+#define VICE_BSP_CAUSE_LOAD_ADDRESS_SHIFT            0 /* established */
+#define VICE_BSP_CAUSE_LOAD_ADDRESS_MASK             0x1u
+#define VICE_BSP_CAUSE_LOAD_ADDRESS_INPLACE (VICE_BSP_CAUSE_LOAD_ADDRESS_MASK << VICE_BSP_CAUSE_LOAD_ADDRESS_SHIFT)
 
 /*
  * The three interrupt registers share one nine-bit cause layout (CAUSE).
@@ -388,6 +445,17 @@
  */
 #define VICE_BSP_OUT_BOX_OFFSET                      0x1f8u /* established */
 
+/*
+ * Each channel has four descriptor sets of eight 16-bit registers, all laid out
+ * alike. The control word uses the
+ * DMA_DESC_CTL layout. SMEM_HI and SMEM_LO are the halves of the system
+ * address, translated unless the channel
+ * bypasses; WIDTH is the bytes in one strip, STRIDE the bytes from one strip's
+ * start to the next and LINES the
+ * number of strips. VMEM_Y and VMEM_C are the 8-byte-granular chip addresses of
+ * the luma (or only) block and the
+ * chroma block. All are undefined at reset.
+ */
 /* dma_ctl_ch1_d1: rw16, space vice, reset unknown; published VICE design
  * specification */
 #define VICE_DMA_CTL_CH1_D1_OFFSET                   0x1000u /* established */
@@ -645,10 +713,13 @@
 #define VICE_DMA_VMEM_C_CH2_D4_OFFSET                0x11f8u /* established */
 
 /*
- * MSP instruction RAM, 4 KB. The map gives the size and the specification says
- * the host loads it, while the MSP itself can only fetch from it. The access
- * width is not published: 32 bits is inferred from the scalar instruction size.
- * The DMA location table lists this RAM at 16 bits, so the width is unresolved.
+ * MSP instruction RAM, 4 KB. The host and the DMA engine load it; the MSP can
+ * only fetch from it. IRIX's driver
+ * loads it with 32-bit stores (established, devices/vice/boot.md). The
+ * specification's DMA location table lists
+ * it at 16 bits, against the 32 used here; what a narrower store does is
+ * unknown and would be settled by
+ * writing one on a fitted part.
  */
 /* msp_i_ram: rw32, space vice, reset unknown; published VICE design
  * specification */
@@ -671,7 +742,8 @@
 /*
  * Bitstream processor table memory, 1280 entries of 22 bits (block diagram and
  * map). Each entry is presented as a 32-bit word, with the top ten bits reading
- * zero. The 32-bit presentation is inferred from the span the map gives.
+ * zero. The 32-bit presentation is inferred from the span the map gives; IRIX's
+ * driver loads it with 32-bit stores (established, devices/vice/boot.md).
  */
 /* table_mem: rw32, space vice, reset unknown; published VICE design
  * specification */
@@ -685,15 +757,11 @@
 /*
  * The chip's memories sit in the same 64 KiB window as its registers. Each
  * region's base and extent are the specification's address map: the bitstream
- * processor's output buffer and input buffer (2 KiB each), the three
- * 2 KiB data RAM banks and the translation buffer. An access to an
- * unimplemented part of a range reads zeros. The access width is not given
- * by the map: banks are listed at the 32-bit width of the signal processor's
- * scalar unit and the bitstream buffers at the 16-bit width of the bitstream
- * processor, which is inferred. The specification gives the translation buffer
- * 64 entries. IRIX's driver
- * writes 128 at an 8-byte stride (established from the IRIX VICE driver, see
- * devices/vice/jobs.md), and only the first entry is listed.
+ * processor's output buffer and input buffer (2 KiB each) and the three
+ * 2 KiB data RAM banks. An access to an unimplemented part of a range reads
+ * zeros. The access width is not given by the map: banks are listed at the
+ * 32-bit width of the signal processor's scalar unit and the bitstream buffers
+ * at the 16-bit width of the bitstream processor, which is inferred.
  */
 /* bsp_out_buf: rw16, space vice, reset unknown; published VICE design
  * specification */
@@ -741,8 +809,17 @@
 /* int_en: rw16, space vice, reset 0x0; published VICE design specification */
 #define VICE_INT_EN_OFFSET                           0xe010u /* established */
 
+/*
+ * Translation buffer, one TLB_ENTRY per 8-byte slot, written through the slot's
+ * low word. IRIX's register header
+ * and driver have 128 entries (established, devices/vice/jobs.md); the
+ * specification describes 64. The index
+ * taken from address bits 22:16 for linear addresses is inferred.
+ */
 /* tlb: rw32, space vice, reset unknown; published VICE design specification */
 #define VICE_TLB_OFFSET                              0xf000u /* established */
+#define VICE_TLB_COUNT                               128
+#define VICE_TLB_STRIDE                              8
 
 /* word CAUSE: 32 bits; published VICE design specification */
 #define VICE_CAUSE_WIDTH                             32 /* established */
@@ -803,6 +880,15 @@
 #define VICE_DMASTAT_CODE_SHIFT                      8 /* established */
 #define VICE_DMASTAT_CODE_MASK                       0xfu
 #define VICE_DMASTAT_CODE_INPLACE (VICE_DMASTAT_CODE_MASK << VICE_DMASTAT_CODE_SHIFT)
+#define VICE_DMASTAT_CODE_IDLE                       0 /* established */
+#define VICE_DMASTAT_CODE_STOPPED                    1 /* established */
+#define VICE_DMASTAT_CODE_HALTED                     2 /* established */
+#define VICE_DMASTAT_CODE_COMPUTING                  3 /* established */
+#define VICE_DMASTAT_CODE_HOST_WAIT_4                4 /* established */
+#define VICE_DMASTAT_CODE_HOST_WAIT_5                5 /* established */
+#define VICE_DMASTAT_CODE_MOVING                     6 /* established */
+#define VICE_DMASTAT_CODE_TLB_MISS                   7 /* established */
+#define VICE_DMASTAT_CODE_READ_ONLY_PAGE             8 /* established */
 #define VICE_DMASTAT_DESCR_PT_SHIFT                  4 /* established */
 #define VICE_DMASTAT_DESCR_PT_MASK                   0xfu
 #define VICE_DMASTAT_DESCR_PT_INPLACE (VICE_DMASTAT_DESCR_PT_MASK << VICE_DMASTAT_DESCR_PT_SHIFT)

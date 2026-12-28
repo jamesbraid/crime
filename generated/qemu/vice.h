@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf */
+/* input sha256 10eaffad2a15f1d80d335edcccc9ce951671554c18a3b0dcde601dcdd58ef846 */
 /* O2 VICE imaging and compression engine registers */
 /* Names are VICE_*; name source: ours. */
 #ifndef HW_VICE_REGS_H
@@ -118,6 +118,15 @@ FIELD(VICE_BSP_CTL_STAT, FLAGS, 12, 4) /* established */
 FIELD(VICE_BSP_CTL_STAT, EXT0, 11, 1) /* inferred */
 FIELD(VICE_BSP_CTL_STAT, EXT1, 10, 1) /* inferred */
 FIELD(VICE_BSP_CTL_STAT, EXT2, 9, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, WRITE_BUFFER_EMPTY, 8, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, FIFO_EMPTY_INT_MASK, 7, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, CODE_NOT_FOUND_INT_MASK, 6, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, OUT_COUNT_RESET, 5, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, IN_COUNT_RESET, 4, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, AUTO_INCREMENT, 3, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, VALID_BITS_RESET, 2, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, ALTERNATE_SCAN, 1, 1) /* established */
+FIELD(VICE_BSP_CTL_STAT, ENCODE_PIPE_EMPTY, 0, 1) /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
@@ -159,6 +168,14 @@ FIELD(VICE_BSP_HALT_RESET, RESET, 0, 1) /* established */
  * 7)) */
 REG16(VICE_BSP_CAUSE, 0x158)
 #define VICE_BSP_CAUSE_RESET 0x0u /* established */
+FIELD(VICE_BSP_CAUSE, WRITE_BUFFER_ADDRESS, 7, 1) /* established */
+FIELD(VICE_BSP_CAUSE, BITSTREAM_ERROR, 6, 1) /* established */
+FIELD(VICE_BSP_CAUSE, INSTRUCTION_ADDRESS, 5, 1) /* established */
+FIELD(VICE_BSP_CAUSE, RESERVED_INSTRUCTION, 4, 1) /* established */
+FIELD(VICE_BSP_CAUSE, WATCHPOINT, 3, 1) /* established */
+FIELD(VICE_BSP_CAUSE, BREAKPOINT, 2, 1) /* established */
+FIELD(VICE_BSP_CAUSE, STORE_ADDRESS, 1, 1) /* established */
+FIELD(VICE_BSP_CAUSE, LOAD_ADDRESS, 0, 1) /* established */
 
 /* established; name source: public (VICE design specification 099-0123-003,
  * register address map summary (table 6) and DMA descriptor address map (table
@@ -652,6 +669,8 @@ REG16(VICE_INT_EN, 0xe010)
  * register address map summary (table 6) and DMA descriptor address map (table
  * 7)) */
 REG32(VICE_TLB, 0xf000)
+#define VICE_TLB_COUNT 128
+#define VICE_TLB_STRIDE 0x8
 
 #define VICE_CAUSE_WIDTH 32 /* established; word */
 FIELD(VICE_CAUSE, DMA2_ERROR, 8, 1) /* established */
@@ -675,6 +694,15 @@ FIELD(VICE_DMACTL, GO, 0, 1) /* established */
 
 #define VICE_DMASTAT_WIDTH 32 /* established; word */
 FIELD(VICE_DMASTAT, CODE, 8, 4) /* established */
+#define VICE_DMASTAT_CODE_IDLE 0 /* established */
+#define VICE_DMASTAT_CODE_STOPPED 1 /* established */
+#define VICE_DMASTAT_CODE_HALTED 2 /* established */
+#define VICE_DMASTAT_CODE_COMPUTING 3 /* established */
+#define VICE_DMASTAT_CODE_HOST_WAIT_4 4 /* established */
+#define VICE_DMASTAT_CODE_HOST_WAIT_5 5 /* established */
+#define VICE_DMASTAT_CODE_MOVING 6 /* established */
+#define VICE_DMASTAT_CODE_TLB_MISS 7 /* established */
+#define VICE_DMASTAT_CODE_READ_ONLY_PAGE 8 /* established */
 FIELD(VICE_DMASTAT, DESCR_PT, 4, 4) /* established */
 FIELD(VICE_DMASTAT, RW, 3, 1) /* established */
 FIELD(VICE_DMASTAT, ACTIVE, 2, 1) /* established */

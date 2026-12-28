@@ -50,7 +50,7 @@ Source keys as in [VICE](vice.md): **[vice]** is the VICE design specification, 
 | revision differences | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) and [microcode](vice.md#microcode-shipped-with-the-irix-installation-media) |
 | software expectations | [Reported behaviour](vice.md#reported-behaviour-from-software-users) and [identity probe](vice.md#irix-identity-probe) |
 | pixel formats and arithmetic | [Block summary](vice.md#block-summary) and [DMA channels](vice.md#dma-channels); vector arithmetic: established ([vice] PDF 144 and 151 to 162), unsigned byte and signed, unsigned or fractional halfword operands, per-instruction rounding, and saturation clamping of results written to the vector registers; the held text names no dither or blend operation (text search) |
-| algorithms | [Arithmetic of each operation](microcode.md#arithmetic-of-each-operation), [vector computation](microcode.md#vector-computation), [bitstream instruction set](vice.md#bitstream-processor-instruction-set), [lookups and parses](microcode.md#bitstream-processor-lookups-and-parses) and [table formats](microcode.md#bitstream-processor-table-formats); Unknown: vector function codes 46 to 49 and 54 to 63, and where `VSUMB`, `VSACB`, `VRND` and `VRNDB` sit; no shipped program uses them, and Appendix A of the specification (printed pages 250 to 391, absent from the copy held) would settle them |
+| algorithms | [Arithmetic of each operation](microcode.md#arithmetic-of-each-operation), [vector computation](microcode.md#vector-computation), [bitstream instruction set](vice.md#bitstream-processor-instruction-set), [lookups and parses](microcode.md#bitstream-processor-lookups-and-parses) and [table formats](microcode.md#bitstream-processor-table-formats); Unknown: vector function codes 46 to 49 and 54 to 63, and where `VSUMB`, `VSACB`, `VRND` and `VRNDB` sit; no shipped program uses them, so this would be settled by Appendix A of the specification (printed pages 250 to 391), absent from the copy held |
 | errata and driver workarounds | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
 | board wiring | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
 
@@ -58,15 +58,16 @@ Checklist: complete
 
 ## Cold read
 
-Last read at de2f881a82b0 on 2026-12-28, against the QEMU `sgi-origami` model at b9ee65669ee1. These need the chip, and no
+Last read at 3cf24cda00cf on 2026-12-28, against the QEMU `sgi-origami` model at b9ee65669ee1. These need the chip, and no
 shipped program or document held settles them:
 
 - Registers and reset: the reset values the specification disputes or leaves undefined (the MSP program counter and
   exception registers, the BSP registers, the descriptors and translation entries); whether `VICEMSP_COUNT` is writable;
-  what access to the unassigned offsets, the holes above the translation buffer and a read-only register does.
+  what access to the unassigned offsets, the holes above the translation buffer and a read-only register does; whether
+  the MSP instruction RAM takes a store narrower than 32 bits.
 - DMA: a zero width or line count outside a FIFO transfer, field mode (bit 7), a rewrite of the descriptor set in
   use, what a control write during a transfer changes, whether STOP finishes the unit in flight and what a channel
-  reset clears, arbitration between the channels, which register permits DMA writes to the translation buffer, whether
+  reset clears, the status code during a descriptor fetch, arbitration between the channels, which register permits DMA writes to the translation buffer, whether
   `VICE_CFG` bit 1 gates host-programmed bypass, and addresses from `0x00030000` to `0x007fffff` and above
   `0x00bfffff`.
 - MSP: signed overflow, the second word of a fetch at `0x2ffc`, flags and EPC when exceptions coincide or fall in a delay

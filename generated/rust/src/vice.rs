@@ -1,7 +1,7 @@
 // @generated from devices/vice/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf
+// input sha256 10eaffad2a15f1d80d335edcccc9ce951671554c18a3b0dcde601dcdd58ef846
 // O2 VICE imaging and compression engine registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -377,18 +377,108 @@ pub mod bsp_ctl_stat {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+    pub mod write_buffer_empty { // bits 8:8, established
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_empty_int_mask { // bits 7:7, established
+        pub const SHIFT: u32 = 7;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod code_not_found_int_mask { // bits 6:6, established
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod out_count_reset { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod in_count_reset { // bits 4:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod auto_increment { // bits 3:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod valid_bits_reset { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alternate_scan { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod encode_pipe_empty { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod bsp_watchpoint {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x118;
 }
-/// 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_S (established)
+/// 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit (established)
 pub mod bsp_in_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x120;
 }
-/// 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_S (established)
+/// 24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit (established)
 pub mod bsp_out_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x128;
@@ -398,7 +488,7 @@ pub mod bsp_pc {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x140;
 }
-/// Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which. (established)
+/// Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown. Which holds would be settled by reading it after a reset on a fitted p (established)
 pub mod bsp_epc {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x148;
@@ -442,6 +532,86 @@ pub mod bsp_halt_reset {
 pub mod bsp_cause {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x158;
+    pub mod write_buffer_address { // bits 7:7, established
+        pub const SHIFT: u32 = 7;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod bitstream_error { // bits 6:6, established
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod instruction_address { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod reserved_instruction { // bits 4:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod watchpoint { // bits 3:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod breakpoint { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod store_address { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod load_address { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// The three interrupt registers share one nine-bit cause layout (CAUSE). VICE.int reads the causes, VICE.int_reset clears the bits written as one and VI (established)
 pub mod int {
@@ -608,7 +778,7 @@ pub mod bsp_out_box {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1f8;
 }
-/// (established)
+/// Each channel has four descriptor sets of eight 16-bit registers, all laid out alike. The control word uses the DMA_DESC_CTL layout. SMEM_HI and SMEM_L (established)
 pub mod dma_ctl_ch1_d1 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1000;
@@ -928,7 +1098,7 @@ pub mod dma_vmem_c_ch2_d4 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x11f8;
 }
-/// MSP instruction RAM, 4 KB. The map gives the size and the specification says the host loads it, while the MSP itself can only fetch from it. The acces (inferred)
+/// MSP instruction RAM, 4 KB. The host and the DMA engine load it; the MSP can only fetch from it. IRIX's driver loads it with 32-bit stores (established (inferred)
 pub mod msp_i_ram {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2000;
@@ -1029,10 +1199,12 @@ pub mod int_en {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0xe010;
 }
-/// (established)
+/// Translation buffer, one TLB_ENTRY per 8-byte slot, written through the slot's low word. IRIX's register header and driver have 128 entries (establishe (established)
 pub mod tlb {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf000;
+    pub const COUNT: u32 = 128;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod cause {
@@ -1213,6 +1385,58 @@ pub mod dmastat {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const IDLE: u32 = 0; // established
+        pub const STOPPED: u32 = 1; // established
+        pub const HALTED: u32 = 2; // established
+        pub const COMPUTING: u32 = 3; // established
+        pub const HOST_WAIT_4: u32 = 4; // established
+        pub const HOST_WAIT_5: u32 = 5; // established
+        pub const MOVING: u32 = 6; // established
+        pub const TLB_MISS: u32 = 7; // established
+        pub const READ_ONLY_PAGE: u32 = 8; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Idle,
+            Stopped,
+            Halted,
+            Computing,
+            HostWait4,
+            HostWait5,
+            Moving,
+            TlbMiss,
+            ReadOnlyPage,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Idle,
+                    1 => Self::Stopped,
+                    2 => Self::Halted,
+                    3 => Self::Computing,
+                    4 => Self::HostWait4,
+                    5 => Self::HostWait5,
+                    6 => Self::Moving,
+                    7 => Self::TlbMiss,
+                    8 => Self::ReadOnlyPage,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Idle => 0,
+                    Self::Stopped => 1,
+                    Self::Halted => 2,
+                    Self::Computing => 3,
+                    Self::HostWait4 => 4,
+                    Self::HostWait5 => 5,
+                    Self::Moving => 6,
+                    Self::TlbMiss => 7,
+                    Self::ReadOnlyPage => 8,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod descr_pt { // bits 7:4, established

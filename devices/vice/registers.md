@@ -1,11 +1,11 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf -->
+<!-- input sha256 10eaffad2a15f1d80d335edcccc9ce951671554c18a3b0dcde601dcdd58ef846 -->
 
 # O2 VICE imaging and compression engine registers
 
-VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.
+VICE, the O2 imaging and compression engine (the product literature's ICE, the MVP unit in hinv): chip, signal processor, bitstream processor, mailbox and DMA channel registers. Outside the chip memories, each offset names an 8-byte slot with a narrower register right-justified in it, so its 32-bit access goes to the slot's second word.
 
 Unit `vice`, macro prefix `VICE`.
 Default source: published VICE design specification.
@@ -138,7 +138,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cfg` | 0xe000 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
 | `int_reset` | 0xe008 | w | 16 |  | vice | unknown | established | published VICE design specification |
 | `int_en` | 0xe010 | rw | 16 |  | vice | 0x0 (VICE design specification 099-0123-003, Table 6 (PDF 40-41) and the register's own format table) | established | published VICE design specification |
-| `tlb` | 0xf000 | rw | 32 |  | vice | unknown | established | published VICE design specification |
+| `tlb` | 0xf000 | rw | 32 | 128 | vice | unknown | established | published VICE design specification |
 
 ### Register `id`
 
@@ -222,7 +222,7 @@ width is a placeholder and the grade says so.
 
 ### Register `msp_count`
 
-Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz MSP clock.
+Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined. Both points are unknown and would be settled by reading, writing and reading the counter after a reset on a fitted part. The count runs on the 66 MHz MSP clock.
 
 ### Register `bsp_ctl_stat`
 
@@ -234,22 +234,31 @@ Bit layout from the specification's figure 47 (PDF 178-179). The reset value is 
 | 11 | `ext0` | inferred |  | published VICE design specification; continues the order fixed for ext2; no shipped BSP program tests or sets it |  |
 | 10 | `ext1` | inferred |  | published VICE design specification; continues the order fixed for ext2; no shipped BSP program tests or sets it |  |
 | 9 | `ext2` | established |  | published VICE design specification; mpeg1dec.bex (sha256 f3991587) 0x02e2-0x02fe sets it for intra macroblocks and the escape handler's B.ext2 at 0x0046 tests it; mpeg2dec.bex (sha256 c8013f14) 0x02cc-0x02e8 and 0x0030 |  |
+| 8 | `write_buffer_empty` | established |  | published VICE design specification |  |
+| 7 | `fifo_empty_int_mask` | established |  | published VICE design specification |  |
+| 6 | `code_not_found_int_mask` | established |  | published VICE design specification |  |
+| 5 | `out_count_reset` | established |  | published VICE design specification | A change from 1 to 0 clears the output bit counter. |
+| 4 | `in_count_reset` | established |  | published VICE design specification | A change from 1 to 0 clears the input bit counter. |
+| 3 | `auto_increment` | established |  | published VICE design specification | Named in the figure; what it does is not described. |
+| 2 | `valid_bits_reset` | established |  | published VICE design specification | A change from 1 to 0 empties the bitstream window. |
+| 1 | `alternate_scan` | established |  | published VICE design specification | 0 selects zig-zag coefficient order, 1 the MPEG-2 alternate scan. |
+| 0 | `encode_pipe_empty` | established |  | published VICE design specification |  |
 
 ### Register `bsp_watchpoint`
 
 ### Register `bsp_in_count`
 
-24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here; the reset is unknown.
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here. The reset is unknown and would be settled by reading the count after a reset on a fitted part.
 
 ### Register `bsp_out_count`
 
-24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here; the reset is unknown.
+24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here. The reset is unknown and would be settled by reading the count after a reset on a fitted part.
 
 ### Register `bsp_pc`
 
 ### Register `bsp_epc`
 
-Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which.
+Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown. Which holds would be settled by reading it after a reset on a fitted part.
 
 ### Register `bsp_halt_reset`
 
@@ -257,7 +266,8 @@ bsp_halt_reset: IRIX source (the installed register header) names bit 0 reset, b
 acknowledge. The specification's table 32 and prose disagree about polarity. IRIX's job start writes 3, then 2,
 then 0 to run (devices/vice/boot.md), so reset and halt are active high (inferred), as in section 2.6.1 (PDF 59).
 Table 6 lists the register read-only; the driver writes it, so read/write is kept. Reset value unknown:
-table 6 and the prose give 0x00, table 32 gives bit 1 set.
+table 6 and the prose give 0x00, table 32 gives bit 1 set; a read after reset on a fitted part
+would settle it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -266,6 +276,17 @@ table 6 and the prose give 0x00, table 32 gives bit 1 set.
 | 0 | `reset` | established |  | published VICE design specification |  |
 
 ### Register `bsp_cause`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `write_buffer_address` | established |  | published VICE design specification |  |
+| 6 | `bitstream_error` | established |  | published VICE design specification |  |
+| 5 | `instruction_address` | established |  | published VICE design specification |  |
+| 4 | `reserved_instruction` | established |  | published VICE design specification |  |
+| 3 | `watchpoint` | established |  | published VICE design specification |  |
+| 2 | `breakpoint` | established |  | published VICE design specification |  |
+| 1 | `store_address` | established |  | published VICE design specification |  |
+| 0 | `load_address` | established |  | published VICE design specification |  |
 
 ### Register `int`
 
@@ -348,6 +369,12 @@ bitstream processor the output one; the directions here are the map's.
 ### Register `bsp_out_box`
 
 ### Register `dma_ctl_ch1_d1`
+
+Each channel has four descriptor sets of eight 16-bit registers, all laid out alike. The control word uses the
+DMA_DESC_CTL layout. SMEM_HI and SMEM_LO are the halves of the system address, translated unless the channel
+bypasses; WIDTH is the bytes in one strip, STRIDE the bytes from one strip's start to the next and LINES the
+number of strips. VMEM_Y and VMEM_C are the 8-byte-granular chip addresses of the luma (or only) block and the
+chroma block. All are undefined at reset.
 
 ### Register `dma_smem_hi_ch1_d1`
 
@@ -477,10 +504,10 @@ bitstream processor the output one; the directions here are the map's.
 
 ### Register `msp_i_ram`
 
-MSP instruction RAM, 4 KB. The map gives the size and the specification says
-the host loads it, while the MSP itself can only fetch from it. The access
-width is not published: 32 bits is inferred from the scalar instruction size.
-The DMA location table lists this RAM at 16 bits, so the width is unresolved.
+MSP instruction RAM, 4 KB. The host and the DMA engine load it; the MSP can only fetch from it. IRIX's driver
+loads it with 32-bit stores (established, devices/vice/boot.md). The specification's DMA location table lists
+it at 16 bits, against the 32 used here; what a narrower store does is unknown and would be settled by
+writing one on a fitted part.
 
 Array of 1024 registers, stride 4.
 
@@ -495,7 +522,8 @@ Array of 1024 registers, stride 2.
 
 Bitstream processor table memory, 1280 entries of 22 bits (block diagram and
 map). Each entry is presented as a 32-bit word, with the top ten bits reading
-zero. The 32-bit presentation is inferred from the span the map gives.
+zero. The 32-bit presentation is inferred from the span the map gives; IRIX's
+driver loads it with 32-bit stores (established, devices/vice/boot.md).
 
 Array of 1280 registers, stride 4.
 
@@ -507,13 +535,11 @@ Array of 1280 registers, stride 4.
 
 The chip's memories sit in the same 64 KiB window as its registers. Each
 region's base and extent are the specification's address map: the bitstream
-processor's output buffer and input buffer (2 KiB each), the three
-2 KiB data RAM banks and the translation buffer. An access to an
-unimplemented part of a range reads zeros. The access width is not given
-by the map: banks are listed at the 32-bit width of the signal processor's
-scalar unit and the bitstream buffers at the 16-bit width of the bitstream
-processor, which is inferred. The specification gives the translation buffer 64 entries. IRIX's driver
-writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devices/vice/jobs.md), and only the first entry is listed.
+processor's output buffer and input buffer (2 KiB each) and the three
+2 KiB data RAM banks. An access to an unimplemented part of a range reads
+zeros. The access width is not given by the map: banks are listed at the
+32-bit width of the signal processor's scalar unit and the bitstream buffers
+at the 16-bit width of the bitstream processor, which is inferred.
 
 Array of 1024 registers, stride 2.
 
@@ -545,6 +571,12 @@ Array of 512 registers, stride 4.
 ### Register `int_en`
 
 ### Register `tlb`
+
+Translation buffer, one TLB_ENTRY per 8-byte slot, written through the slot's low word. IRIX's register header
+and driver have 128 entries (established, devices/vice/jobs.md); the specification describes 64. The index
+taken from address bits 22:16 for linear addresses is inferred.
+
+Array of 128 registers, stride 8.
 
 ## Words
 
@@ -587,7 +619,7 @@ Array of 512 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:8 | `code` | established |  | published VICE design specification |  |
+| 11:8 | `code` | established | idle=0, stopped=1, halted=2, computing=3, host_wait_4=4, host_wait_5=5, moving=6, tlb_miss=7, read_only_page=8 | published VICE design specification | The specification also has a descriptor-fetch state but prints a five-bit code for it; its value is unknown, and a status read during a descriptor fetch on a fitted part would settle it. |
 | 7:4 | `descr_pt` | established |  | published VICE design specification |  |
 | 3 | `rw` | established |  | published VICE design specification |  |
 | 2 | `active` | established |  | published VICE design specification |  |

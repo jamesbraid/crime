@@ -2,9 +2,9 @@
 <!-- generated from devices/vice/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 673b4c0eca48e148e706cee43f9309e3a19a6828aa92ae13836222c2909b07bf -->
+<!-- input sha256 10eaffad2a15f1d80d335edcccc9ce951671554c18a3b0dcde601dcdd58ef846 -->
 <genxml unit="vice" prefix="VICE" title="O2 VICE imaging and compression engine registers" from="published VICE design specification">
-  <doc>VICE imaging and compression engine chip, signal processor, bitstream processor, mailbox and DMA channel registers.</doc>
+  <doc>VICE, the O2 imaging and compression engine (the product literature's ICE, the MVP unit in hinv): chip, signal processor, bitstream processor, mailbox and DMA channel registers. Outside the chip memories, each offset names an 8-byte slot with a narrower register right-justified in it, so its 32-bit access goes to the slot's second word.</doc>
   <space name="vice" unit="byte"/>
   <enum name="id_revision">
     <value name="vice_a" value="1" grade="established"/>
@@ -20,6 +20,17 @@
     <value name="vuri" value="5" grade="established"/>
     <value name="con" value="6" grade="established"/>
     <value name="adei" value="7" grade="established"/>
+  </enum>
+  <enum name="dmastat_code">
+    <value name="idle" value="0" grade="established"/>
+    <value name="stopped" value="1" grade="established"/>
+    <value name="halted" value="2" grade="established"/>
+    <value name="computing" value="3" grade="established"/>
+    <value name="host_wait_4" value="4" grade="established"/>
+    <value name="host_wait_5" value="5" grade="established"/>
+    <value name="moving" value="6" grade="established"/>
+    <value name="tlb_miss" value="7" grade="established"/>
+    <value name="read_only_page" value="8" grade="established"/>
   </enum>
   <enum name="dma_desc_ctl_direction">
     <value name="write" value="0" grade="established"/>
@@ -106,7 +117,7 @@ width is a placeholder and the grade says so.</doc>
     <field name="bank_a" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="MSP_COUNT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x108" access="rw" space="vice" reset="unknown">
-    <doc>Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined (0xXX); unknown which. The count runs on the 66 MHz MSP clock.</doc>
+    <doc>Read/write per Table 22 (PDF 53), which says the counter is writable for diagnostics and would become read-only if the physical design adds scan logic; the register map (Table 6) says read-only. Reset: Table 22 says 0, Table 6 says undefined. Both points are unknown and would be settled by reading, writing and reading the counter after a reset on a fitted part. The count runs on the 66 MHz MSP clock.</doc>
   </struct>
   <struct name="BSP_CTL_STAT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x110" access="rw" space="vice" reset="unknown">
     <doc>Bit layout from the specification's figure 47 (PDF 178-179). The reset value is in conflict: Table 6 says 0x00, while the text under the figure gives reset 1 for FIMASK (bit 7), SIMASK (bit 6), WBEMT (bit 8) and BRESET (bit 2) and 0 for the flag, EXT and scan bits, which makes 0x1c4 with the encode-pipeline-empty bit (bit 0) unstated. Unknown which; would be settled by reading the register after a reset on a fitted part.</doc>
@@ -114,31 +125,49 @@ width is a placeholder and the grade says so.</doc>
     <field name="ext0" start="11" size="1" type="uint" grade="inferred"/>
     <field name="ext1" start="10" size="1" type="uint" grade="inferred"/>
     <field name="ext2" start="9" size="1" type="uint" grade="established"/>
+    <field name="write_buffer_empty" start="8" size="1" type="uint" grade="established"/>
+    <field name="fifo_empty_int_mask" start="7" size="1" type="uint" grade="established"/>
+    <field name="code_not_found_int_mask" start="6" size="1" type="uint" grade="established"/>
+    <field name="out_count_reset" start="5" size="1" type="uint" grade="established"/>
+    <field name="in_count_reset" start="4" size="1" type="uint" grade="established"/>
+    <field name="auto_increment" start="3" size="1" type="uint" grade="established"/>
+    <field name="valid_bits_reset" start="2" size="1" type="uint" grade="established"/>
+    <field name="alternate_scan" start="1" size="1" type="uint" grade="established"/>
+    <field name="encode_pipe_empty" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="BSP_WATCHPOINT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x118" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="BSP_IN_COUNT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x120" access="r" space="vice" reset="unknown">
-    <doc>24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here; the reset is unknown.</doc>
+    <doc>24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 24 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 4 is the documented way to clear it, so read-only is kept here. The reset is unknown and would be settled by reading the count after a reset on a fitted part.</doc>
   </struct>
   <struct name="BSP_OUT_COUNT" size="4" grade="established" from="published VICE design specification" register="yes" offset="0x128" access="r" space="vice" reset="unknown">
-    <doc>24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset (0xXX); its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here; the reset is unknown.</doc>
+    <doc>24-bit count in bits 23:0. Table 6 lists it read-only with an undefined reset; its own table 25 (PDF 55) says read/write and reset 0. BSP_CTL_STAT bit 5 is the documented way to clear it, so read-only is kept here. The reset is unknown and would be settled by reading the count after a reset on a fitted part.</doc>
   </struct>
   <struct name="BSP_PC" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x140" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="BSP_EPC" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x148" access="r" space="vice" reset="unknown">
-    <doc>Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown; unknown which.</doc>
+    <doc>Table 6 gives reset 0x00 and the register's own table 31 (PDF 59) says unknown. Which holds would be settled by reading it after a reset on a fitted part.</doc>
   </struct>
   <struct name="BSP_HALT_RESET" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x150" access="rw" space="vice" reset="unknown">
     <doc>bsp_halt_reset: IRIX source (the installed register header) names bit 0 reset, bit 1 halt and bit 2 halt
 acknowledge. The specification's table 32 and prose disagree about polarity. IRIX's job start writes 3, then 2,
 then 0 to run (devices/vice/boot.md), so reset and halt are active high (inferred), as in section 2.6.1 (PDF 59).
 Table 6 lists the register read-only; the driver writes it, so read/write is kept. Reset value unknown:
-table 6 and the prose give 0x00, table 32 gives bit 1 set.</doc>
+table 6 and the prose give 0x00, table 32 gives bit 1 set; a read after reset on a fitted part
+would settle it.</doc>
     <field name="halt_ack" start="2" size="1" type="uint" grade="established"/>
     <field name="halt" start="1" size="1" type="uint" grade="established"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="BSP_CAUSE" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x158" access="r" space="vice" reset="0x0">
+    <field name="write_buffer_address" start="7" size="1" type="uint" grade="established"/>
+    <field name="bitstream_error" start="6" size="1" type="uint" grade="established"/>
+    <field name="instruction_address" start="5" size="1" type="uint" grade="established"/>
+    <field name="reserved_instruction" start="4" size="1" type="uint" grade="established"/>
+    <field name="watchpoint" start="3" size="1" type="uint" grade="established"/>
+    <field name="breakpoint" start="2" size="1" type="uint" grade="established"/>
+    <field name="store_address" start="1" size="1" type="uint" grade="established"/>
+    <field name="load_address" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INT" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x160" access="r" space="vice" reset="0x0">
     <doc>The three interrupt registers share one nine-bit cause layout (CAUSE).
@@ -205,6 +234,11 @@ bitstream processor the output one; the directions here are the map's.</doc>
   <struct name="BSP_OUT_BOX" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1f8" access="rw" space="vice" reset="0x0">
   </struct>
   <struct name="DMA_CTL_CH1_D1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1000" access="rw" space="vice" reset="unknown">
+    <doc>Each channel has four descriptor sets of eight 16-bit registers, all laid out alike. The control word uses the
+DMA_DESC_CTL layout. SMEM_HI and SMEM_LO are the halves of the system address, translated unless the channel
+bypasses; WIDTH is the bytes in one strip, STRIDE the bytes from one strip's start to the next and LINES the
+number of strips. VMEM_Y and VMEM_C are the 8-byte-granular chip addresses of the luma (or only) block and the
+chroma block. All are undefined at reset.</doc>
   </struct>
   <struct name="DMA_SMEM_HI_CH1_D1" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x1008" access="rw" space="vice" reset="unknown">
   </struct>
@@ -333,10 +367,10 @@ bitstream processor the output one; the directions here are the map's.</doc>
   <struct name="DMA_VMEM_C_CH2_D4" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x11f8" access="rw" space="vice" reset="unknown">
   </struct>
   <struct name="MSP_I_RAM" size="4" grade="inferred" from="published VICE design specification" register="yes" offset="0x2000" access="rw" count="1024" stride="4" space="vice" reset="unknown">
-    <doc>MSP instruction RAM, 4 KB. The map gives the size and the specification says
-the host loads it, while the MSP itself can only fetch from it. The access
-width is not published: 32 bits is inferred from the scalar instruction size.
-The DMA location table lists this RAM at 16 bits, so the width is unresolved.</doc>
+    <doc>MSP instruction RAM, 4 KB. The host and the DMA engine load it; the MSP can only fetch from it. IRIX's driver
+loads it with 32-bit stores (established, devices/vice/boot.md). The specification's DMA location table lists
+it at 16 bits, against the 32 used here; what a narrower store does is unknown and would be settled by
+writing one on a fitted part.</doc>
   </struct>
   <struct name="BSP_I_RAM" size="2" grade="established" from="published VICE design specification" register="yes" offset="0x4000" access="rw" count="1024" stride="2" space="vice" reset="unknown">
     <doc>BSP instruction RAM, 1K by 16 bits (2 KB). The host loads it; the BSP can only
@@ -345,19 +379,18 @@ fetch from it. The unused tail of the window is not implemented and reads zero.<
   <struct name="TABLE_MEM" size="4" grade="inferred" from="published VICE design specification" register="yes" offset="0x5000" access="rw" count="1280" stride="4" space="vice" reset="unknown">
     <doc>Bitstream processor table memory, 1280 entries of 22 bits (block diagram and
 map). Each entry is presented as a 32-bit word, with the top ten bits reading
-zero. The 32-bit presentation is inferred from the span the map gives.</doc>
+zero. The 32-bit presentation is inferred from the span the map gives; IRIX's
+driver loads it with 32-bit stores (established, devices/vice/boot.md).</doc>
     <field name="value" start="0" size="22" type="uint" grade="established"/>
   </struct>
   <struct name="BSP_OUT_BUF" size="2" grade="inferred" from="published VICE design specification" register="yes" offset="0x7000" access="rw" count="1024" stride="2" space="vice" reset="unknown">
     <doc>The chip's memories sit in the same 64 KiB window as its registers. Each
 region's base and extent are the specification's address map: the bitstream
-processor's output buffer and input buffer (2 KiB each), the three
-2 KiB data RAM banks and the translation buffer. An access to an
-unimplemented part of a range reads zeros. The access width is not given
-by the map: banks are listed at the 32-bit width of the signal processor's
-scalar unit and the bitstream buffers at the 16-bit width of the bitstream
-processor, which is inferred. The specification gives the translation buffer 64 entries. IRIX's driver
-writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devices/vice/jobs.md), and only the first entry is listed.</doc>
+processor's output buffer and input buffer (2 KiB each) and the three
+2 KiB data RAM banks. An access to an unimplemented part of a range reads
+zeros. The access width is not given by the map: banks are listed at the
+32-bit width of the signal processor's scalar unit and the bitstream buffers
+at the 16-bit width of the bitstream processor, which is inferred.</doc>
   </struct>
   <struct name="BSP_IN_BUF" size="2" grade="inferred" from="published VICE design specification" register="yes" offset="0x7800" access="rw" count="1024" stride="2" space="vice" reset="unknown">
   </struct>
@@ -375,7 +408,10 @@ writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devic
   </struct>
   <struct name="INT_EN" size="2" grade="established" from="published VICE design specification" register="yes" offset="0xe010" access="rw" space="vice" reset="0x0">
   </struct>
-  <struct name="TLB" size="4" grade="established" from="published VICE design specification" register="yes" offset="0xf000" access="rw" space="vice" reset="unknown">
+  <struct name="TLB" size="4" grade="established" from="published VICE design specification" register="yes" offset="0xf000" access="rw" count="128" stride="8" space="vice" reset="unknown">
+    <doc>Translation buffer, one TLB_ENTRY per 8-byte slot, written through the slot's low word. IRIX's register header
+and driver have 128 entries (established, devices/vice/jobs.md); the specification describes 64. The index
+taken from address bits 22:16 for linear addresses is inferred.</doc>
   </struct>
   <struct name="CAUSE" size="4" grade="established" from="published VICE design specification">
     <field name="dma2_error" start="8" size="1" type="uint" grade="established"/>
@@ -398,7 +434,7 @@ writes 128 at an 8-byte stride (established from the IRIX VICE driver, see devic
     <field name="go" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DMASTAT" size="4" grade="established" from="published VICE design specification">
-    <field name="code" start="8" size="4" type="uint" grade="established"/>
+    <field name="code" start="8" size="4" type="dmastat_code" grade="established"/>
     <field name="descr_pt" start="4" size="4" type="uint" grade="established"/>
     <field name="rw" start="3" size="1" type="uint" grade="established"/>
     <field name="active" start="2" size="1" type="uint" grade="established"/>
