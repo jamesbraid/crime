@@ -2,9 +2,13 @@
 
 What the IRIX 6.5.30 IP32 kernel, the PROM and the standalone diagnostics write to, read from and expect of CRIME's error registers, ECC, watchdog and refresh counter. Register layouts are in [registers.toml](registers.toml); the MACE PCI half of the error path is in the chips repository, `devices/mace_pci/kernel-errors.md`.
 
+Also called: CRIME error handling; the CPU error address, status and enable registers; the memory error status and address registers; the ECC syndrome, check-bit and replacement registers; `CRMERR` (interrupt 20) and `MEMERR` (interrupt 21); bus error, ECC or parity memory error, watchdog ("dog"), refresh counter.
+
 ## Sources
 
 Binaries, sha256: `kernel.o` `ebf09eeae80f3726d7b324e2d829983adee15f79af215d256b6d33ed24cef3b6`; `pcimh.o` `c092a7a45a20151f82e90c524d77fac698efd1d93483fcd0ef04164544cb0cb0`; `os.a` (members `trap.o`, `startup.o`) `9bd72a24c18d8ebc219a37594db140eb1cf7952a1cae9d79745b9db8ed3649f4`; `ide.IP32` `9c2ded7e65b68405131606bc34389872c89307c8089fe2f7df5b01454aafea13`; `symmon.IP32` `12d8ecedae658546c92999b23e3a6526e166d7af8d14ff8cc91fc1a67a69d2d7`; PROM 4.18 `ip32prom.image` `11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c`. Addresses are section offsets for objects, virtual addresses for `ide.IP32` and `symmon.IP32`, image offsets for the PROM. Everything below is established (read from those addresses) unless marked otherwise. These are software expectations, not measurements of a part.
+
+The IRIX 6.5.7 source tree adds two things the shipped binaries lack: the IP32 kernel's error handler with its debug-build ECC injector, and the memory diagnostics for the IP32 PROM debug card, which began as the first CRIME's design verification tests. The debug card is not a shipped product, so what those tests expect is what SGI expected of the CRIME of that time. "The debug-card tests" below means these.
 
 "No access found" below means a scan that follows `lui`/`ori`/`addiu` constants through `kernel.o`, every other IP32boot object and archive, `ide.IP32`, `symmon.IP32` and the PROM image. The same scan finds the neighbouring registers, but an address loaded from memory would escape it.
 
@@ -51,7 +55,7 @@ A model must therefore flag nothing for any access that matches a bank register,
 
 ## MACE source ID
 
-Bits 6:0 of the memory error status name the MACE block that made the request ([spec] PDF 125 to 126 and 148). The MACE specification says each message between the two chips carries a 6-bit code naming the block (Table 88, PDF 173). Inferred: CRIME saves that code in bits 5:0. The widths differ, no document joins the two fields, bit 6 is unexplained (read 0 by this table), and no shipped software decodes the ID (IRIX prints only that MACE made the access).
+Bits 6:0 of the memory error status name the MACE block that made the request ([spec] PDF 125 to 126 and 148). The MACE specification says each message between the two chips carries a 6-bit code naming the block (Table 88, PDF 173). The CRIME specification's link chapter agrees: the packets between the two chips carry a 6-bit source tag in bits 37:32, and the read reply goes back to it (established, [spec] PDF 70 to 75). Inferred: CRIME saves that tag in bits 5:0. The memory controller's message is 7 bits ([spec] PDF 125 to 126), no document joins the two fields, bit 6 is unexplained (read 0 by this table), and no shipped software decodes the ID (IRIX prints only that MACE made the access).
 
 | ID | Block |
 |---|---|
@@ -75,7 +79,7 @@ The table names the video input codes "memory read" although video input writes 
 
 ## Soft reset store
 
-PROM 4.18's reset dispatcher (image 0x6a4 to 0x6ec) sends code 1 to a loop that stores `0x400` to CONTROL (0x838 to 0x84c) until the machine resets; a firmware-segment routine does the same (0xe134), and so does `ide.IP32` (0xa00e47a8). What the bit does on a shipped part is unknown ([register](registers.md#register-control)).
+PROM 4.18's reset dispatcher (image 0x6a4 to 0x6ec) sends code 1 to a loop that stores `0x400` to CONTROL (0x838 to 0x84c) until the machine resets; a firmware-segment routine does the same (0xe134), and so does `ide.IP32` (0xa00e47a8). The debug card's register header calls `0x400` the R5000's warm reset and `0x800` the soft reset, where the kernel's names are soft and hard reset (established, IRIX source). What `0x400` does on a shipped part is unknown ([register](registers.md#register-control)); the CRIME 1.1 specification's reset chapter would settle it.
 
 ## Probing for absent hardware
 
@@ -125,8 +129,24 @@ On later parts bits 0 and 2 are a CPU bus error and bit 1 goes to `vice_err`, wh
 
 All 64 are distinct and of odd weight (56 of weight 3, 8 of weight 5), a single-error-correcting, double-error-detecting code, as the specification says (PDF 144). Two software quirks: the search stops at index 62, so data bit 63 (`c8`) is reported as -1; and when the low 16 bits are zero, bytes 2 and 3 are numbered as bytes 0 and 1, with the difference carried only in the DIMM name printed.
 
-- Inferred: check bits are the XOR of the table entries of the set data bits.
-- Unknown: whether the stored check byte is inverted or offset by a constant. No shipped software generates check bits or writes `+0x270` as data. A CRIME or R4000 document giving the generator would settle it.
+The IRIX source gives the same table and names it the R4000's, which is where the CRIME specification sends the reader ([spec] PDF 146).
+
+- Established (IRIX source, debug-card tests): the check byte of a doubleword is the XOR of the table entries of its set data bits, with no inversion and no constant, so zero data has a zero check byte. All 408 pairs of data and check byte in the tests' tables and notes agree.
+- Established (debug-card tests): the check-bit register holds the four check bytes of the last 32-byte line read, the doubleword at offset 0 in bits 31:24 and the one at offset 24 in bits 7:0. The syndrome register uses the same byte order (the field names in [registers.toml](registers.toml)).
+- Inferred: each syndrome byte is the stored check byte XOR the check byte of the data read. One wrong data bit then gives its table entry and one wrong check bit gives a single set bit, which is how the kernel decodes it.
+
+## ECC behaviour software expects
+
+All established as software expectations from the debug-card tests unless marked; the status values are for a processor access.
+
+- Memory control bit 1 puts the replacement byte in place of the generated check bits on writes, also while bit 0 (checking) is clear. The tests write bad lines that way and then set bit 0. The kernel's debug-build injector sets bit 1 with checking left on.
+- The low byte of the replacement register goes to all four doublewords of the line, as the specification says (PDF 145 and 155): two tests that expect a single wrong check bit only get one on that reading. Some tests write 32-bit values, and the IRIX and Linux headers give a 32-bit mask, but no result depends on bits 31:8. The register test reads back bits 7:0.
+- Checking off: reads return the data as stored and narrow writes complete, and neither raises an error.
+- Checking on, one wrong bit: doubleword, word, halfword and byte reads return corrected data. A read sets status `0x00940000` (processor, soft, read). A narrower-than-64-bit write sets `0x01140000` (processor, soft, read-modify-write; bit 23 clear). Both raise interrupt 21.
+- Checking on, two wrong bits: a read sets `0x00a40000` and a narrow write `0x01240000`. A second hard error before the status is cleared adds bit 22 and leaves the address at the first one.
+- The error address is the physical address of the doubleword. Accesses at offsets 4, 6 and 7 of the bad doubleword report offset 0.
+- A zero write to the status clears it: the next error reports only its own bits.
+- An uncorrectable read also raises an exception on the processor: the handlers step over the faulting load, and the tests' history calls it a Cache Error on the R5000 (Triton) model. Inferred for the R10000 and R12000: a bus error, since their manual raises one for read data flagged uncorrectable ([cpu-interface.md](cpu-interface.md#processor-requests-and-completion)).
 
 ## What the diagnostics and PROM add
 
@@ -138,5 +158,18 @@ All 64 are distinct and of odd weight (56 of weight 3, 8 of weight 5), a single-
 
 - Whether the MACE source ID really is the MACE message code, and what bit 6 is. A CRIME document of its MACE port would settle it.
 - Which accesses set CPU error status bit 2. A CRIME chapter defining "invalid address" would settle it.
-- Whether a part clears the status latches on a zero write (all software assumes so) and whether that also clears the address registers. The specification makes the address registers read-only and describes only new errors writing them, and no software reads an address after clearing the status, so a model may keep it (inferred). Settled by a CRIME document.
-- What sets "multiple errors" and which bit a second error keeps: see [memory.md](../re/memory.md#ecc-coding-read-suppression-and-error-latching).
+- Whether a zero write to a status also clears its address register. The specification makes the address registers read-only and describes only new errors writing them, and no software reads an address after clearing the status, so a model may keep it (inferred). A CRIME document would settle it.
+- What a soft error latches after an uncleared hard error ([memory.md](../re/memory.md#ecc-coding-read-suppression-and-error-latching)). A specification revision would settle it; no software mixes the two.
+- Whether bits 31:8 of the replacement register are stored on a shipped part. A CRIME 1.1 register table would settle it.
+
+## Cold read
+
+Last read at 1c02f2d624f9 on 2026-12-28, this page against the QEMU model: 0 non-hardware gaps left.
+
+An implementer starts from this page, [registers.toml](registers.toml) and, for watchdog and refresh reset values, [the unit page](README.md#reset-errors-timing-and-wiring). Where the QEMU model (`sgi-crime`, `sgi-origami` at b9ee65669ee1) differs from what is here:
+
+- No ECC: check and syndrome registers read 0, the replacement byte is stored but never applied, and no soft, hard or multiple error is raised. The check-bit code and the behaviour above are enough to add it.
+- A memory address error records the byte address; the debug-card tests show the doubleword address for ECC errors, and the same is inferred for address errors.
+- CPU error status bit 2 is set only for addresses no chip claims (inferred set).
+
+Hardware-only gaps are the five under Unknown, plus the effect of the `0x400` reset bit and which exception an R10000 or R12000 takes on an uncorrectable read.
