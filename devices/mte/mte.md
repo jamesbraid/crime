@@ -13,6 +13,13 @@ Rating: established.
 
 A clear or copy that hits an invalid linear entry, or a page outside installed RAM, is covered under [validity and misses](../re/memory.md#validity-and-misses). Widths other than a 32-bit store are under [access widths](../re/interface-buffer.md#access-widths-other-than-a-32-bit-store).
 
+## Starting, finishing and ordering
+
+- Established: software commits through the start alias of whichever register it writes last. The X server and NetBSD use DST1 (`+0x3838`). The kernel's linear clear and copy and the PROM's memory clear use MODE (`+0x3800`).
+- Established (every X server and kernel sequence read): MTE.flush (`+0x3078`) is only ever written with 0, after the last operation of a batch. The idle wait that follows tests status bit 28 ([interface buffer](../re/interface-buffer.md)). What a nonzero value does is unknown; no shipped software writes one, and a specification revision that defines the command would settle it. Inferred: a model that completes each operation at its commit can ignore the write.
+- Established (kernel and PROM): linear clears and copies write no Y step. Inferred: a linear operation does not use the Y-step registers, whatever an earlier user left in them.
+- Unknown: what a Y step other than 1 or -1 does, or different source and destination steps in a copy. No shipped software or NetBSD writes either; hardware would settle it.
+
 ## Reserved mode values
 
 The specification marks mode bits 31:12, depth value 3 and buffer selector 7 as reserved and says nothing about what a start does with them ([spec] PDF 184 to 185). IRIX source declares bits 31:12 reserved too. What the engine does with any of the three (ignore, mask, do nothing, hang) is unknown. No shipped writer sets bits 31:12. The kernel clear cannot produce depth 3, but it shifts the destination byte of the request into the mode word without a range check ([kernel clear](#kernel-clear-for-comparison)), so a client can ask for selector 7; no shipped library does. A CRIME hardware description would settle it, as would a start with each value and a read of the status word and the destination.
@@ -35,6 +42,8 @@ Rating: established (NetBSD driver; the box is a constructed example).
 
 ## Copy sequence in the X server
 
+Established: these are buffer copies from translation group B to group A, and SRC0 and DST0 are stored from the same register, as are SRC1 and DST1. The stores to SRC0 in `crm.so` are all in four such sequences (crm.s 21135-21165, 26953-26985, 29709-29742 and 56287-56316), so the server issues no other transfer-engine copy: no shifted columns and no overlap.
+
 Established (crm.s 26890-27051 and the identical sequences at 29640-29720 and 56225-56260):
 
 1. Global set-up, each value written both to the hardware register and to a shadow block: BufMode (`+0x2000`, `+0x2008`), DrawMode `0x00200278` (transfer enable, logic op, all four byte-mask bits), LogicOp `3` (copy), transfer X and Y steps both 1, Primitive `0x03020000` (rectangle, edge type 2), MTE mode `0x820`, MTE BYTEMASK `-1` (or the GC plane mask), MTE source and destination Y steps both `1`.
@@ -44,7 +53,7 @@ Established (crm.s 26890-27051 and the identical sequences at 29640-29720 and 56
 
 Inferred: the split exists because the MTE moves only multiples of a fixed unit of rows and bytes. The masks are 16 rows by 256 bytes for 16-bit pixels and 8 rows by 256 bytes for 32-bit pixels, i.e. 256 bytes in x for both. As far as software reaches: NetBSD's MTE fills (`crmfb_fill_rect`) take any row range and its MTE copies any multiple of the font height, so the row unit is the X server's choice for its copies, not a rule software elsewhere obeys. Whether the engine itself copies tiles faster or only correctly in such units: unknown: no shipped software or published source depends on it. Routes tried: the X module, NetBSD `crmfb`, [spec], `ide.IP32`.
 
-Established: the MTE Y step is only ever written as `+1` here. NetBSD writes `-1` for a copy whose destination lies below the source in memory order (`crmfb_set_mte_direction`) and swaps the start and end rows. The X server does not; it orders the boxes instead (not decoded), so the descending-copy case is established only from NetBSD.
+Established: the MTE Y step is only ever written as `+1` here. NetBSD writes `-1` for a copy whose destination lies below the source in memory order (`crmfb_set_mte_direction`) and swaps the start and end rows. The X server never needs it, since its transfer-engine copies go between two buffers at the same place, so the descending-copy case is established only from NetBSD, whose `crmfb_scroll` overlaps source and destination at equal columns.
 
 ## Fills
 
@@ -99,6 +108,11 @@ Established (`crime_dma.o` listing `software/kernel/disasm/crime_dma/crime_dma.t
 
 So the destination select is whatever byte the library sends, read with the specification's encoding (0 tiles A, 1 B, 2 C, 3 texture, 4 linear A, 5 linear B, 6 clip ID; spec PDF 184-185). The library sends byte +8 = 4 and byte +9 = 2 for the depth and stencil clears (`software/opengl/libglcore-o32.md`, "bytes 4 and 2"), which makes tile group C the target of a depth clear; that agrees with the tile-load evidence in [memory.md](../re/memory.md) (the bullet that loads the depth tiles into translation group C). Colour clears send the BufMode buffer-type bits 12:10 in the same byte. The engine's reading of the select is the specification's table; no shipped code reads the select back.
 
+## Stand-alone code
+
+- Established (IRIX 6.5.7 source): the IP32 stand-alone diagnostics have no transfer-engine clear or copy test. The console text routines they share load FG with the colour byte repeated four times and fill through the pixel pipeline.
+- The PROM source's graphics power-on test has a transfer-engine fill that gives pixel columns, not byte columns, on a 32-bit tile. The shipped 4.18 image's only transfer-engine uses are the colour store and the memory clear above, so this test is not evidence about the column unit.
+
 ## Unknown
 
 - Copy whose source and destination columns differ inside a 32-byte word: the IRIX 6.5.7 kernel's hardware-copy layer describes the engine with a restriction that the low five bits of the source and destination addresses must agree for a copy, and sends a copy elsewhere when they do not (**established**, so the engine is not expected to do the shifted copy). What the engine does if asked anyway is unknown: no shipped software or published source depends on it. Routes tried are under "Address word".
@@ -109,7 +123,9 @@ So the destination select is whatever byte the library sends, read with the spec
 - Linear clear with a fill word whose bytes differ: unknown ([the clear value](#the-clear-value-which-byte-lands-where)). A manufacturer description of the clear path would settle it.
 - Overlapping linear copies: whether a copy whose source and destination share bytes runs in a fixed order, and which order, is not stated in the specification or in any shipped software read (unknown: no shipped software read depends on it, and the kernel layer makes no overlap check; a later specification revision would settle it).
 
-The specification does not define the physical depth-two byte-mask wiring or phase, ECC effects on the clear, the fault response for a partial-pixel endpoint at 16 or 32 bits, or timing. Unknown; would be settled by hardware MTE clears at depth 2 starting and ending on byte boundaries inside a pixel with distinguishable masks.
+The mode word's two ECC bits ask for ECC on the source read and the destination write ([spec] PDF 185). A clear reads no source, and the IRIX 6.5.7 kernel source says the source bit is ignored for a clear (established). The memory controller generates ECC on every write ([spec] PDF 144), so inferred: the destination bit changes no byte a clear stores, and clearing memory initialises its check bits, which is why the kernel and PROM use the engine for that.
+
+The specification does not define the physical depth-two byte-mask wiring or phase, the fault response for a partial-pixel endpoint at 16 or 32 bits, or timing. Unknown; would be settled by hardware MTE clears at depth 2 starting and ending on byte boundaries inside a pixel with distinguishable masks.
 Rating: unknown.
 
 With 64 KiB tile bases and 512-byte tile rows, the low five bits of the final physical byte address equal the low five bits of the byte column, so a mask phase counted from the physical address and one counted from the byte column coincide for tiled frame buffers. This does not show a wider mask rule or which of the two the hardware uses.
