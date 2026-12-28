@@ -1,7 +1,7 @@
 # VICE bitstream processor behaviour
 
 This page says how the bitstream processor's (BSP) stream input, immediates, compares, negation and stream output
-behave, as far as the shipped programs show. It rests only on shipped code. The instruction encoding is in
+behave, as far as the shipped programs show. It rests on shipped code, and on the design specification where it says so. The instruction encoding is in
 `retools/tools/ucode/isa/vice.toml`, summarised under [instruction fields](microcode.md#bitstream-processor-instruction-fields).
 
 Programs are the `var/arch/vicetre/` files of the IRIX 6.5 base foundation disc 1 unless a line says otherwise; `.bex`
@@ -108,9 +108,11 @@ branches on `lt` against `0xb0` to tell slice start codes, `0x01` to `0xaf`, fro
 immediate sign-extended to `0xffb0`, a signed compare would find no slice and an unsigned one would take every header
 for a slice.
 
-Unknown: whether `lt` and `ge` after `CMPI` or `CMP` order their operands as signed or unsigned. With the immediate
-zero-extended both orders give the same answer at `0x00b4`, and at every other `lt` or `ge` compare examined the
-operands are small non-negative numbers (block and picture-type counts, coefficient positions, macroblock addresses,
+Established: `CMPI` is an unsigned 8-bit compare of the register's low byte ([VICE design specification](vice.md),
+p. 184), so `lt` and `ge` after it order unsigned.
+
+Unknown: whether `lt` and `ge` after the 16-bit `CMP` order their operands as signed or unsigned; a fitted part would
+settle it. At every `lt` or `ge` compare examined the operands are small non-negative numbers (block and picture-type counts, coefficient positions, macroblock addresses,
 motion values). After a logical or arithmetic instruction `ge` does test the result's sign (`mpeg1dec.bex` `0x064c`,
 `0x064e`), which says nothing about how a compare sets it.
 

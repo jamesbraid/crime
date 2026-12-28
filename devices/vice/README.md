@@ -4,7 +4,7 @@ VICE imaging and compression engine chip, signal processor, bitstream processor,
 
 Source: published VICE design specification.
 
-Also called: VICE, ICE (the product literature's name), the O2 imaging and compression engine, the MVP unit (`hinv` prints `Video: MVP unit`), and `Vice: DX` or `Vice: TRE` by revision.
+Also called: VICE, ICE (the product literature's name), the O2 imaging and compression engine, the MVP unit (`hinv` prints `Video: MVP unit`), and `Vice: DX` or `Vice: TRE` by revision. Its two processors are the media signal processor (MSP) and the bitstream processor (BSP).
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md).
 
@@ -50,7 +50,7 @@ Source keys as in [VICE](vice.md): **[vice]** is the VICE design specification, 
 | revision differences | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) and [microcode](vice.md#microcode-shipped-with-the-irix-installation-media) |
 | software expectations | [Reported behaviour](vice.md#reported-behaviour-from-software-users) and [identity probe](vice.md#irix-identity-probe) |
 | pixel formats and arithmetic | [Block summary](vice.md#block-summary) and [DMA channels](vice.md#dma-channels); vector arithmetic: established ([vice] PDF 144 and 151 to 162), unsigned byte and signed, unsigned or fractional halfword operands, per-instruction rounding, and saturation clamping of results written to the vector registers; the held text names no dither or blend operation (text search) |
-| algorithms | [Bitstream processor instruction set](vice.md#bitstream-processor-instruction-set), [Scalar unit](vice.md#scalar-unit) and [Block summary](vice.md#block-summary); Unknown: the vector codes no program uses and the programs' algorithms beyond the names the code fixes; the shipped programs are held, their container and opcode statistics are in [microcode](vice.md#microcode-shipped-with-the-irix-installation-media), and the vector function codes with their evidence are in [microcode](microcode.md#vector-computation); would be settled by Appendix A of the design specification (printed pages 250 to 391, absent from the copy held) or by matching a program's vector sequence to a known kernel (the JPEG inverse transform in `djpeg.mex`) |
+| algorithms | [Arithmetic of each operation](microcode.md#arithmetic-of-each-operation), [vector computation](microcode.md#vector-computation), [bitstream instruction set](vice.md#bitstream-processor-instruction-set), [lookups and parses](microcode.md#bitstream-processor-lookups-and-parses) and [table formats](microcode.md#bitstream-processor-table-formats); Unknown: vector function codes 46 to 49 and 54 to 63, and where `VSUMB`, `VSACB`, `VRND` and `VRNDB` sit; no shipped program uses them, and Appendix A of the specification (printed pages 250 to 391, absent from the copy held) would settle them |
 | errata and driver workarounds | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
 | board wiring | [Reset, errors, ordering and wiring](#reset-errors-ordering-and-wiring) |
 
@@ -58,45 +58,25 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 4e87315d70fc on 2026-12-24: 7 gaps fixed, 44 hardware-only, 40 model approximations listed below.
+Last read at de2f881a82b0 on 2026-12-28, against the QEMU `sgi-origami` model at b9ee65669ee1. These need the chip, and no
+shipped program or document held settles them:
 
-- VICE_ID reads `0xe1` for every part, and the model accepts only part-id 225. A TRE part reads `0xe3`, since hinv prints TRE only for that word.
-- The model has 64 translation entries (`+0xf000` to `+0xf1f8`), but IRIX writes and clears 128, so a write at `+0xf200` or above halts it. Partial: the entry count (64 or 128).
-- A translation entry must be a whole 8-byte store or the low word of its slot, and a store with bits 15:2 set halts. Partial: which half of the slot holds the entry; whether bits 15:2 are reserved.
-- A translated DMA address outside the linear and tile ranges faults with code 7 and halts DMA. IRIX's output address `0x00c00000` does this. Partial: whether the linear space reaches `0x00ffffff`.
-- `VICEMSP_COUNT` refuses writes. Partial: whether it is writable, and its reset value.
-- A write to the read-only `VICE_INT` is discarded, although the driver writes 0 there, but a write to a read-only DMA pointer or count halts. Partial: what hardware does with a write to a read-only register.
-- The software-interrupt strobes latch only on a store of at least 4 bytes that ends at the slot's last byte, so `+0x1bc` latches and a 4-byte store at `+0x80` halts. Partial: whether a store to the first half of the slot latches.
-- A descriptor register takes only a store of at least 16 bits that ends at the slot's last byte, and a write to the active set halts. Partial: what a read-modify of the active set does.
-- A descriptor with zero width or lines, width times lines above 65535, a stride with bit 15 set and more than one line, or skip with halt halts the model. Partial: whether zero means 65536; whether the stride is signed; the skip-and-halt precedence.
-- Fill with write direction or with odd width halts the model. Partial: whether fill accepts an odd width.
-- Y/C split, luma-only, interleave, half-pel and chroma-only descriptors halt the model, although the page grades the split modes established.
-- The completion cause latches only when the channel's interrupt enable is set. Partial: which enable gates the completion cause.
-- The fill pattern's high byte goes first. Partial: the byte order of the fill pattern.
-- `DMA_CTL` bit 9 (flush) is stored and no flush is performed, and a GO with bit 9 set halts.
-- While a channel is active, a `DMA_CTL` write other than a reset halts unless it changes only GO, IE or STOP, and a GO rewrite or a STOP clear halts. Partial: what a `DMA_CTL` write during an active transfer does.
-- `DMA_VICE_PT` reads as a 32-bit value. Partial: its width, 16 or 32 bits.
-- DMA state codes 4 and 5 and the descriptor-fetch state are never reported. Partial: the descriptor-fetch state code.
-- The model takes separate device and MSP clock inputs, and a stable-reference property stands in for the 100 ms PLL wait; release needs 16 device clocks. The main qtest fixture uses 60 MHz and 66 MHz. Partial: the clock the shipped board drives.
-- Host writes to the unimplemented holes are discarded and reads return zero. Partial: what a host write to those holes does.
-- Host reads and writes to unassigned ports (`+0x10` to `+0x27`, `+0x1b0`, `+0x7000` to `+0x7fff`) halt the model. Partial: what host access to those ports does.
-- The BSP registers, mailboxes and buffers halt the model, except the `+0x80` strobe, so the driver's BSP steps stop a run. Partial: the BSP reset values; the BSP_HALT_RESET polarity; the bitstream-error and FIFO entry points.
-- `MSP_D_RAM` keeps all 32 bits as written. Partial: whether bits above 2:0 are stored.
-- `VICE_CFG` halts on a write with bits above 1 set, and bit 0 is stored but never checked, so `VICE_INT` bit 6 never sets.
-- After reset `MSP_PC`, `MSP_BadAddr`, `MSP_EPC` and `MSP_CAUSE` read zero, `MSP_PC` reads the last decoded PC while halted, and descriptor words and translation entries also read zero. Partial: those four reset values; the `MSP_PC` value while halted.
-- A write to `MSP_PC` while the MSP runs or drains halts the model. Partial: whether such a write is honoured.
-- The MSP exception interrupt is raised when the pipeline drains, not at detection. Partial: when the interrupt is raised relative to the drain.
-- `MSP_ExcpFlag` takes a plain store, events OR into it, and the capture registers keep the first event while any flag is set. Partial: whether writing zero or writing ones clears the flags.
-- A load from a denied bank or with an address error returns zero. Partial: the value a faulted load returns.
-- A halfword at an offset of 2 mod 4 halts the model. Partial: the halfword alignment rule.
-- A fetch pair starting at `0x2ffc` halts the model. Partial: the second word of that pair.
-- Signed overflow on ADD, ADDI and SUB halts the model. Partial: the overflow behaviour.
-- Vector-unit groups and a few branch-link and delay-slot cases halt the model. Partial: the vector encodings and function codes, since appendix A is missing from the copy.
-- A host or DMA write to MSP instruction RAM while the MSP runs halts the model, and MSP instruction-RAM stores narrower than 4 bytes halt. Partial: whether a fetched word sees a runtime write; the width of MSP instruction RAM.
-- DMA bypass is sampled per request and needs VICE_CFG bit 1 and channel bit 8, and a descriptor whose local address is in the translation buffer halts. Partial: when the permission is sampled; which register holds the host permission for translation-buffer writes; whether bit 1 also gates host-programmed DMA.
-- The interrupt output is a QEMU level, high when cause and enable overlap, with no active-low pin modelled, and no machine creates the chip, so CRIME input 31 is never driven.
-- `MSP_SW_INT` is reached only as coprocessor-1 selector 23. Partial: whether it is CFC1 23 or CTC1 31.
-- A channel reset shows control `0x18` while held and keeps the descriptor words and fill value. Partial: what a channel reset clears.
-- STOP lets the staged unit finish, and a channel reset discards it. Partial: whether a unit in flight completes on STOP.
-- `DMA_MEM_PT` updates after translation and before the target check, so a refused target still updates it. Partial: the update points of the DMA pointers.
-- A halt by reset cuts the pipeline at once, a delay-slot fault puts that instruction in EPC, and BREAK ignores its code field. Partial: where the reset cut falls; the EPC of a delay-slot fault; the meaning of the BREAK code.
+- Registers and reset: the reset values the specification disputes or leaves undefined (the MSP program counter and
+  exception registers, the BSP registers, the descriptors and translation entries); whether `VICEMSP_COUNT` is writable;
+  what access to the unassigned offsets, the holes above the translation buffer and a read-only register does.
+- DMA: a zero width or line count outside a FIFO transfer, field mode (bit 7), a rewrite of the descriptor set in
+  use, what a control write during a transfer changes, whether STOP finishes the unit in flight and what a channel
+  reset clears, arbitration between the channels, which register permits DMA writes to the translation buffer, whether
+  `VICE_CFG` bit 1 gates host-programmed bypass, and addresses from `0x00030000` to `0x007fffff` and above
+  `0x00bfffff`.
+- MSP: signed overflow, the second word of a fetch at `0x2ffc`, flags and EPC when exceptions coincide or fall in a delay
+  slot, which instructions pair, the `VMACF` rounding term, `VSUM`'s other lanes, element selector 1, the clip flags,
+  the accumulator contents no page states and the unused vector function codes.
+- BSP: how `rT` enters `generic_lookup_pack`'s index, the order of `lt` and `ge` after a 16-bit `CMP`, whether `MULT`
+  is signed, shifts past 8, what the input window holds after a reset, state after an invalid code, the entry points of
+  the FIFO-empty and code-not-found interrupts, and `load_code_pack_H261`.
+- Board and timing: the clock the board drives, the minimum reset hold, the time from a transfer
+  to its interrupt, and where a reset cuts the pipeline.
+
+One point the specification settles differs from the model: `VMUDN` and `VMADN` take `vt` as signed
+([arithmetic](microcode.md#arithmetic-of-each-operation)), and the model reads it unsigned.

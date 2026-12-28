@@ -72,9 +72,10 @@ halfword access at either half of a word.
 
 ### Signed overflow
 
-Unknown: whether `add`, `addi` and `sub` trap, wrap or saturate on signed overflow. The programs use them beside
-`addu` and `addiu`, and no code found depends on any of the three answers (a partial search, not a proof). One place
-can overflow in normal use: `dfjpeg.mex` negates `MSP_COUNT` at `0x200c`-`0x2010` and adds the later count at
+Established: they raise no exception, since the eight exception codes include none for overflow ([vice] pp. 27-29).
+Unknown: whether `add`, `addi` and `sub` wrap or saturate on signed overflow; a fitted part would settle it. The
+programs use them beside `addu` and `addiu`, and no code found depends on either answer (a partial search, not a
+proof). One place can overflow in normal use: `dfjpeg.mex` negates `MSP_COUNT` at `0x200c`-`0x2010` and adds the later count at
 `0x2e18`-`0x2e24` with `add`, which overflows if the free-running counter crosses `0x7fffffff` during a job. A model
 should wrap.
 
@@ -582,7 +583,7 @@ depends on it. The first table is the model to build; the second rates each clai
 | `VRNDP`, `VRNDN` | add `vt << 16`, one when `ACC` is not negative, the other when it is negative | `ACC >> 16`, signed clamp | `djpeg`, `djfif` |
 | `VMULQ` | replaced by `(vs * vt) << 16`, plus `31 << 16` if the product is negative | `ACC[47:21]` clamped to -2048..2047, times 16 | `mpeg1dec`, `mpeg2dec`, `mpeg2dec_fld`; `accum` |
 | `VMACQ` | moves an even, nonzero 12-bit result one step toward zero | as `VMULQ` | `mpeg1dec` |
-| `VMUDN` | unknown signedness of `vt`; product at bit 0 | bits 15:0; not used on its own | `accum` |
+| `VMUDN` | unsigned `vs` by signed `vt` ([next section](#arithmetic-of-each-operation)); product at bit 0 | bits 15:0; not used on its own | `accum` |
 | `VMULB`, `VMACB` | two accumulators per lane, one per byte: replaced by, or adds, `a * b` | each byte `ACC >> 8`, 0..255 | `rs` |
 | `VMULU` | as `VMULF` (unknown) | unsigned clamp (unknown) | OpenGL blend and colour-table programs |
 
@@ -603,7 +604,7 @@ depends on it. The first table is the model to build; the second rates each clai
 | `VMULQ` keeps its negative rounding term in `ACC`, where `VMACQ` or `VMACF` reads it | inferred: MPEG-1 inverse quantisation is exact only so. For a product of -64 the standard gives -1, which `VMACQ` reaches from a stored -64 + 31; from a bare -64 it gives -2, and for a product of -1 it gives -1 for 0. Every product in `mpeg1dec.mex` is even, so `31` never leaves a multiple of 32 for `VMACQ` to misread. `mpeg2dec` reads only `vd` and agrees either way |
 | `accum.mex` under a negative scale | inferred from the row above: its `VMACF` after `VMULQ` carries the 31 into `vd`. No shipped software fixes the value |
 | The clamp of `VMULQ` and `VMACQ` covers all of `ACC[47:21]` | inferred: MPEG products reach about 252000 after the shift, and the standards saturate them. This clamp, lane for lane (element 0), is the programs' only coefficient saturation; `VMACQ` applies it after oddification, as MPEG-1 orders the two, and `mpeg2dec` before its mismatch parity |
-| Signedness of `VMUDN`'s `vt`, and any clamp on its low half | unknown; `accum.mex` `0x20fc` needs the host's scale values to decide. Treat `vt` as unsigned there |
+| Signedness of `VMUDN`'s `vt` | established from the specification (p. 161): `vt` is signed. `accum.mex` `0x20fc` alone cannot show it without the host's scale values |
 | `VMULB`, `VMACB` scale by 1/256 | inferred: `rs.mex` filter taps sum to 256. Its rounding is unknown (truncate); the clamp is not reached, since unsigned taps summing to 256 cannot exceed 255 |
 | `-32768 * -32768` in `VMULF` or `VMACF` | not reached in the constants read. Clamp to 32767 |
 | Contents of slices 15:0 and 47:32 after a multiply | not reached by the converters. `VSAW` reads them only in OpenGL programs that save and restore them |
@@ -1128,4 +1129,6 @@ Established: the check above confirms the codes against the decode table. The sp
 justified ([vice] pp. 188-189), and only the luma end-of-block entry is (`0x24a000`). Words with bit 21 clear are
 filler.
 
-Unknown: the H.261 table format in practice, since no held program or table is for H.261.
+The H.261 encode entry is in the specification (p. 189): valid bit 21, code size in 20:16, code left justified in
+15:0. Unknown: whether the chip reads it so, and the H.261 decode tables beyond the generic node; no held program or
+table is for H.261.

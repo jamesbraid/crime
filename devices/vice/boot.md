@@ -23,6 +23,9 @@ are those of [registers.md](registers.md).
 A model therefore has to latch the software-interrupt cause on any write to `MSP_SW_INT`, raise CRIME input 31 while an
 enabled cause is set, and drop it when the cause is cleared. `VICE_INT_EN` is left at 4.
 
+- `MSP_SW_INT`: established. `vice_regs_init` (vice.o, at offset 0x1b0c) stores zero here to raise the software
+  interrupt that CRIME then reports, which is how it finds the chip.
+
 ### The trigger write
 
 Established: the trigger is one 32-bit store of zero to host offset `0x1bc` (the low word of slot `0x1b8`), at 0x1be4 in
@@ -71,6 +74,9 @@ and where its images are in a buffer the library filled. All loading is by proce
 
 The driver skips the code and table loads when the previous job had the same program and the job asks for reuse. It
 does not write `BSP_FIFO_CTL_STAT` or `VICE_CFG` in this path.
+
+- `BSP_CTL_STAT`: established. The start routine in vice.o at offset 0x228c writes `0xf4` and then `0xc0` to reset
+  both bit counters and the valid-bit count before each job that uses the bitstream processor.
 
 ## Completion and results
 
