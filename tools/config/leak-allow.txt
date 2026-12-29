@@ -3,3 +3,4 @@ qemu-irix	public third-party tree whose system call numbers are cross-checked
 /emdash	PostScript glyph name (the em dash character) inside vendor PDF font tables; not a tool name
 address and library path in the table there	message of an already-pushed commit
 and the library path of its copy, docs/sources/README.md says where	message of an already-pushed commit
+�hAb	compressed bytes in the public SGI manual PDF 007-3275-003 that happen to spell a word on the term list
